@@ -12,7 +12,8 @@ const json = (obj, code = 200) => ({
 export default async function handler(request) {
   if (request.method === "OPTIONS") return { statusCode: 204, headers: { "Access-Control-Allow-Origin": "https://aryaseptian.my.id", "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type" } };
   try {
-    const body = JSON.parse(request.body || "{}");
+    const raw = request.body;
+    const body = typeof raw === "object" && raw !== null ? raw : JSON.parse(raw || "{}");
     const prompt = String(body.prompt || "").slice(0, 400);
     const kawiOutput = String(body.kawiOutput || "").slice(0, 1000);
     const correction = String(body.correction || "").slice(0, 1000);
