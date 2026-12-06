@@ -15,7 +15,7 @@ const FACTS = [
   'Kawi is a Llama-style language model trained 100% from scratch, bilingual Indonesian-English.',
   'Hard rules: no distillation, no third-party model APIs, no pretrained weights.',
   'Corpus: KawiLM/kawi-corpus on Hugging Face — ~11.73B tokens, 12 shards, per-source quality gates (py, code, git, tech, en, id), measured py fertility 0.2983, 0 special tokens.',
-  'Current phase: F2 data-mix ablations at 20M params — a0 baseline, a1 (id 10%), a2 (id 25%) complete; a3 (tech 25%) running. Decision so far: keep the default mix (id 15%) for the 100M model; compared by bits-per-byte per source.',
+  'Current phase: F2 data-mix ablations at 20M params are complete (2026-12-07) — a0 baseline, a1 (id 10%), a2 (id 25%), a3 (tech 25%). Best run: a3, val loss 2.8965, overall bpb 1.1043, with id/code/git all at their best and English costing only 0.015. Final 100M data mix is decided in F3; the a3 recipe is the leading candidate.',
   'Roadmap: F2 ablations -> F3 recipe -> kawi-100m (100M params).',
   'Named after the Kawi script, an ancient Javanese writing system.',
 ].join(' ');

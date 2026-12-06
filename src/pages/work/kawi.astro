@@ -73,14 +73,17 @@ import SectionHeading from '../../components/SectionHeading.astro';
           <tr><td>a0</td><td>baseline</td><td>2.9755</td><td>1.2767</td><td>1.3478</td><td>0.8238</td><td>1.0064</td></tr>
           <tr><td>a1</td><td>id 15→10%</td><td>2.9623</td><td>1.3092</td><td>1.3324</td><td>0.8234</td><td>1.0050</td></tr>
           <tr><td>a2</td><td>id 15→25%</td><td>3.0746</td><td>1.2744</td><td>1.4278</td><td>0.8654</td><td>1.0420</td></tr>
-          <tr><td>a3</td><td>tech 15→25%</td><td colspan="5" class="mutedcell">running</td></tr>
+          <tr><td>a3</td><td>tech 15→25%</td><td>2.8965</td><td>1.2519</td><td>1.3631</td><td>0.7926</td><td>0.9737</td></tr>
         </tbody>
       </table>
     </div>
     <div class="reading" style="margin-top: var(--s-5);">
       <p>
-        Decision from the curve (2026-12-06): keep the default mix with id at 15% — going from 15%
-        to 25% Indonesian improved id bpb by only 0.002 while costing English 0.08.
+        Decision from the curves: on the Indonesian axis (a0/a1/a2), 15%→25% improved id bpb by
+        only 0.002 while costing English 0.08. On the technical axis (a3, 2026-12-07), raising
+        tech to 25% produced the best val loss overall (2.8965) with id, code and git all
+        improving — English paid only 0.015. Final 100M data mix is decided in F3 after the FIM
+        and annealing gates; the a3 recipe is the leading candidate.
       </p>
 
       <SectionHeading title="What works today" />
@@ -100,8 +103,8 @@ import SectionHeading from '../../components/SectionHeading.astro';
 
       <SectionHeading title="Next steps" />
       <p>
-        Close F2 (a3 running), then scale pretraining to 100M parameters on the chosen data mix;
-        SFT and evaluation come after.
+        F2 is closed (a0–a3 done). Next: the F3 recipe (FIM and annealing gates, final 100M data
+        mix), then scale pretraining to 100M parameters; SFT and evaluation come after.
       </p>
 
       <SectionHeading title="Links" />
