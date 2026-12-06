@@ -1,10 +1,15 @@
 {
-  "functions": {
-    "api/demo.py": {
-      "maxDuration": 30,
-      "memory": 1024
-    }
-  },
+  "builds": [
+    { "src": "api/chat.js", "use": "@vercel/node" },
+    { "src": "api/learn.js", "use": "@vercel/node" },
+    { "src": "api/demo.py", "use": "@vercel/python" },
+    { "src": "package.json", "use": "@vercel/static-build", "config": { "distDir": "dist" } }
+  ],
+  "routes": [
+    { "src": "/api/(.*)", "dest": "/api/$1" },
+    { "src": "/(.*)", "dest": "/dist/$1" },
+    { "src": "/(.*)", "dest": "/dist/404.html" }
+  ],
   "headers": [
     {
       "source": "/(.*)",
