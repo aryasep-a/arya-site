@@ -1,0 +1,4 @@
+Contact: mailto:aryasep.anggara@gmail.com
+Expires: 2027-12-06T00:00:00.000Z
+Preferred-Languages: en, id
+Canonical: https://aryaseptian.my.id/.well-known/security.txt

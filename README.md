@@ -1,41 +1,76 @@
 # arya-site
 
-Portfolio of **Arya Septian Anggara** (aryasep-a) — independent developer building [Kawi](https://github.com/aryasep-a/kawi), a bilingual Indonesian–English LLM trained 100% from scratch.
+Personal site of **Arya Septian Anggara** — independent engineer, documented in progress.
+Live at [https://aryaseptian.my.id](https://aryaseptian.my.id).
+
+The flagship piece: a **live demo of Kawi**, a bilingual Indonesian–English LLM trained 100%
+from scratch (no pretrained weights, no distillation, no third-party model APIs), running
+**numpy inference on a serverless function**. Visitors can also submit corrections of the
+demo's output ("support kawi") — samples land in a private repo marked `pending-review`;
+nothing enters any training pipeline without manual review.
 
 ## Stack
 
-- **Astro 7** static site (`src/`), zero-JS-per-default with one bundled client script
-- **GSAP 3.15 + ScrollTrigger** — per-word hero reveal, card/timeline entrances
-- **Lenis 1.3** — smooth scroll (anchors + ScrollTrigger integration)
-- Self-hosted variable fonts (Inter Tight, JetBrains Mono) via Fontsource — no third-party font CDN
-- `/api/chat` — serverless AI concierge (Groq `llama-3.3-70b-versatile` primary, Gemini `gemini-2.0-flash` fallback)
-- Live status pulls real data from public GitHub APIs at visit time, with graceful "last known values" degradation
+- **Astro** (static output) + a small amount of vanilla TypeScript — **~4 KB of JS** total.
+  No GSAP, no Lenis, no animation libraries (they were removed in v4 on purpose).
+- **Typography**: Satoshi (self-hosted, `public/fonts/`, preloaded) + JetBrains Mono for code.
+- **Deployment**: Vercel. Static pages from `dist/`, Python + Node serverless functions in `api/`.
+- Build version (`git SHA`) is stamped in the footer from `VERCEL_GIT_COMMIT_SHA`.
+
+## Pages
+
+`/` · `/work/` · `/work/kawi/` (project page with measured ablation results) · `/about/`
+(timeline 2020–2026, including failures) · `/contact/`. Stale legacy routes
+(`/kawi-labs`, `/tokenizer-lab`, …) are 301-redirected.
+
+## Live Kawi demo
+
+- **Model**: [KawiLM/kawi-20m-ckpt-a0](https://huggingface.co/KawiLM/kawi-20m-ckpt-a0) —
+  21.7M-param Llama-style model (RMSNorm, RoPE, SwiGLU, GQA, tied embeddings), F2 ablation
+  baseline, 3.3B training tokens. Public and downloadable — verified, not just claimed.
+- **Path**: fp16 numpy weights in the HF repo → cold-start download on the function →
+  `api/demo.py` runs a pure-numpy forward (verified against PyTorch to 1e-5).
+- **Honesty note**: a 20M base model produces word salad most of the time. The page says so.
+  The demo exists to exercise the full pipeline, not to impress.
+
+## AI concierge (`/api/chat.js`)
+
+A 4-provider fallback chain — Groq → Gemini → Plugsky → OpenRouter — all keys via env vars.
+This assistant is **not Kawi** and says so when asked. Hardening: same-origin enforcement
+(missing `Origin` is rejected), 8 KB body cap, in-memory rate limit (10 req / 5 min / IP,
+best-effort on serverless), markdown-safe rendering on the client (escaped + whitelist).
+
+## Environment variables
+
+| Var | Used by |
+| --- | --- |
+| `GROQ_API_KEY`, `GROQ_MODEL` | chat.js (primary) |
+| `GEMINI_API_KEY`, `GEMINI_MODEL` | chat.js (fallback 1) |
+| `PLUGSKY_API_KEY`, `PLUGSKY_MODEL` | chat.js (fallback 2) |
+| `OPENROUTER_API_KEY`, `OPENROUTER_MODEL` | chat.js (fallback 3) |
+| `HF_TOKEN` | demo.py (cold-start model download) |
+| `GH_LEARN_TOKEN` | learn.js (writes correction samples to a private repo) |
 
 ## Security
 
-- CSP via meta tag (`script-src 'self'` — no inline scripts), plus security headers in `vercel.json`
-  (nosniff, DENY framing, strict referrer, HSTS, permissions policy)
-- Chat input: client + server length caps, `textContent` rendering (no HTML injection), server-side
-  rate limit (10 req / 5 min / IP), provider keys never leave the server env
-- All outbound links `rel="noopener noreferrer"`
+- CSP, `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, `Permissions-Policy` and
+  immutable caching for hashed assets are served as **headers** via `vercel.json`.
+- Input is rendered with `textContent`; LLM output goes through an escaped, whitelisted
+  markdown renderer. No raw HTML from any user or model content.
+- `/.well-known/security.txt` is published.
 
-## Env vars (Vercel)
-
-| Var | Purpose |
-|-----|---------|
-| `GROQ_API_KEY` | concierge primary provider (free tier) |
-| `GEMINI_API_KEY` | concierge fallback provider (free tier) |
-
-## Honesty rules (deliberate, aligned with the Kawi project)
-
-- The concierge is **not** Kawi — it never claims to be. Kawi is in pretraining.
-- The concierge's system prompt carries pinned facts; anything else it says is labeled AI guesswork,
-  and real numbers live in the live-status section sourced from public APIs.
-
-## Dev
+## Development
 
 ```bash
 npm install
-npm run dev    # localhost:4321
-npm run build  # dist/
+npm run dev       # local dev server
+npm run build     # static build to dist/
+npx astro check   # type check
 ```
+
+Node 22.23+ (see `.nvmrc`). Deploy happens on push to `main` via Vercel.
+
+## Repo
+
+Issues and PRs are welcome. Note: development is assistant-assisted — all commits are made
+under Arya's direction and review.

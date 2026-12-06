@@ -53,10 +53,12 @@ function clientIp(req) {
   return raw || null;
 }
 
-// Same-origin guard: allow direct navigation and same-site requests only.
+// Same-origin guard: only same-site requests. A missing Origin header means a
+// non-browser client (curl/script) — rejected, since the site's own fetch
+// always sends Origin. This closes the "omit the header" bypass.
 function originAllowed(req) {
   const origin = req.headers.origin;
-  if (!origin) return true; // curl / direct navigation
+  if (!origin) return false;
   try {
     return new URL(origin).host === 'aryaseptian.my.id';
   } catch {
@@ -145,6 +147,12 @@ export default async function handler(req, res) {
   }
 
   let body;
+  // body-size cap: the client maxlength=500 is advisory; curl bypasses it.
+  const len = parseInt(String(req.headers['content-length'] || '0'), 10);
+  if (len > 8192) {
+    res.status(413).json({ error: 'payload too large' });
+    return;
+  }
   try {
     body = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
   } catch {

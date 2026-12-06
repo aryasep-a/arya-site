@@ -22,7 +22,13 @@ function rateLimited(ip) {
   if (arr.length >= RATE.limit) return true;
   arr.push(now);
   hits.set(ip, arr);
-  if (hits.size > 5000) hits.clear();
+  if (hits.size > 5000) {
+    // prune expired entries instead of wiping the table (a wipe would let a
+    // burst of spam reset everyone's budget)
+    const now2 = Date.now();
+    for (const [k, v] of hits) if (v.every((t) => now2 - t >= RATE.windowMs)) hits.delete(k);
+    if (hits.size > 20000) hits.clear();
+  }
   return false;
 }
 
@@ -35,8 +41,7 @@ function clean(s, max) {
 
 export default async function handler(request) {
   if (request.method === "OPTIONS") return { statusCode: 204, headers: { "Access-Control-Allow-Origin": "https://aryaseptian.my.id", "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type" } };
-  const origin = request.headers?.origin || "";
-  if (origin && !origin.endsWith("aryaseptian.my.id")) {
+  if (origin === undefined || origin === null || !origin.endsWith("aryaseptian.my.id")) {
     return json({ error: "forbidden" }, 403);
   }
   try {

@@ -5,7 +5,7 @@ import SectionHeading from '../components/SectionHeading.astro';
 
 <Layout
   title="About — Arya Septian Anggara"
-  description="The full story: from HTML landing pages in 2020 to training a language model from scratch in 2026 — plus the working principles."
+  description="The full story: from HTML landing pages in 2020 to training a language model from scratch in 2026 — including the failures, plus the working principles."
   canonical="https://aryaseptian.my.id/about/"
 >
   <section class="hero" style="padding-bottom: var(--s-7);">
@@ -13,7 +13,8 @@ import SectionHeading from '../components/SectionHeading.astro';
       <p class="eyebrow">About</p>
       <h1>Independent engineer, documented in progress.</h1>
       <p class="lede">
-        I build, investigate, and document systems — alone, practice-first, and honestly.
+        I build, investigate, and document systems — alone, practice-first, and honestly,
+        including the parts that didn't work.
       </p>
     </div>
   </section>
@@ -25,7 +26,7 @@ import SectionHeading from '../components/SectionHeading.astro';
         <li>
           <span class="year">2020</span>
           <div class="story">
-            <strong>HTML & CSS</strong>
+            <strong>HTML &amp; CSS</strong>
             <p>Built simple landing pages — first contact with how the web is actually put together.</p>
           </div>
         </li>
@@ -42,7 +43,7 @@ import SectionHeading from '../components/SectionHeading.astro';
         <li>
           <span class="year">2022–23</span>
           <div class="story">
-            <strong>Python & bots</strong>
+            <strong>Python &amp; bots</strong>
             <p>
               Built my own Telegram bots with Pyrogram and Telethon; rewrote other people's bot
               repos, added my own features, closed gaps the originals left open.
@@ -50,12 +51,33 @@ import SectionHeading from '../components/SectionHeading.astro';
           </div>
         </li>
         <li>
+          <span class="year">2023</span>
+          <div class="story">
+            <strong>Golang &amp; bot platforms</strong>
+            <p>
+              Picked up Go, and kept building bots across Telegram, Discord and WhatsApp — a
+              thread that runs from 2023 straight through 2026.
+            </p>
+          </div>
+        </li>
+        <li>
           <span class="year">2024–25</span>
           <div class="story">
-            <strong>Databases, servers, AI</strong>
+            <strong>Databases, servers, game engines</strong>
             <p>
-              Went deeper on Python; learned PostgreSQL and MongoDB; moved into VPS, servers and
-              cloud — and started studying AI properly.
+              Went deeper on Python, VPS/hosting and cloud — especially PostgreSQL and MongoDB.
+              Picked up Node.js, then frameworks. Also spent 2024–2025 on game engines: Godot,
+              and Luau scripting in Roblox, where I built tools for Roblox maps.
+            </p>
+          </div>
+        </li>
+        <li>
+          <span class="year">2025</span>
+          <div class="story">
+            <strong>Learning AI — before touching it</strong>
+            <p>
+              Started studying what AI actually is: how models train, what tokens and loss mean.
+              Theory only, no practice yet — deliberately.
             </p>
           </div>
         </li>
@@ -64,13 +86,41 @@ import SectionHeading from '../components/SectionHeading.astro';
           <div class="story">
             <strong>Kawi</strong>
             <p>
-              Focused on the skills to train my own AI model. That became Kawi: a from-scratch
-              bilingual Indonesian–English LLM — custom tokenizer, corpus with per-source quality
-              gates, training on free GPU tiers. Still in pretraining, and stated plainly.
+              Switched to the technical side and started practicing for real: building my own AI
+              model. That became Kawi — a from-scratch bilingual Indonesian–English LLM — custom
+              tokenizer, corpus with per-source quality gates, training on free GPU tiers. Still
+              in pretraining, and stated plainly.
             </p>
           </div>
         </li>
       </ul>
+
+      <div class="principles reveal" style="margin-top: var(--s-7);">
+        <h3 style="font-size: var(--f-h3);">Failures, kept</h3>
+        <p style="color: var(--text-2); margin-top: var(--s-3);">
+          Kept here on purpose — this is a record, not a highlight reel.
+        </p>
+        <ul>
+          <li>
+            The first smoke-test model (kawi-tiny) scored 0.0 on HumanEval and MBPP. Expected at
+            720k training tokens, but it is the honest number, so it stays public.
+          </li>
+          <li>
+            Early site versions shipped real bugs: an invisible hero heading, a font that rendered
+            Javanese script as boxes, a mobile navbar that force-fit everything into one frame.
+            Each one was caught after deploy, not before.
+          </li>
+          <li>
+            An ablation run (25% Indonesian data) made the model worse overall — val loss went up,
+            English bpb degraded. The result killed my own preferred hypothesis, and that is why
+            the default mix kept 15%.
+          </li>
+          <li>
+            The first demo deployment failed four different ways (404, 500, invocation failure)
+            before a WSGI wrapper made it run. The debugging notes are kept, not deleted.
+          </li>
+        </ul>
+      </div>
 
       <div class="principles reveal">
         <h3 style="font-size: var(--f-h3);">Working principles</h3>
@@ -78,8 +128,6 @@ import SectionHeading from '../components/SectionHeading.astro';
           <li>Understand before optimizing.</li>
           <li>Small experiments to test assumptions.</li>
           <li>Document decisions and limitations.</li>
-          <li>Evidence over claims.</li>
-          <li>Learn in public.</li>
         </ul>
       </div>
     </div>

@@ -167,8 +167,13 @@ def handler(request):
     t0 = time.time()
     if request.method == "OPTIONS":
         return {"statusCode": 204, "headers": _cors()}
+    # body cap: reject oversized payloads before parsing (bad input = 4xx, not 503)
+    if len(request.body or b"") > 16384:
+        return _json({"error": "payload too large"}, 413)
     try:
         body = json.loads(request.body or "{}")
+        if not isinstance(body, dict):
+            return _json({"error": "body must be a JSON object"}, 400)
         prompt = str(body.get("prompt", ""))[:400]
         max_new = min(int(body.get("max_tokens", 48)), 64)
         temperature = min(max(float(body.get("temperature", 0.7)), 0.05), 1.2)
@@ -186,6 +191,9 @@ def handler(request):
             "out_tokens": len(out_ids),
             "ms": int((time.time() - t0) * 1000),
         })
+    except (ValueError, TypeError):
+        # malformed input (bad JSON, wrong types) is a client error
+        return _json({"error": "invalid request body"}, 400)
     except Exception as e:  # noqa: BLE001 — generic error, no internals leaked
         print("demo error:", repr(e))
         return _json({"error": "demo temporarily unavailable"}, 503)

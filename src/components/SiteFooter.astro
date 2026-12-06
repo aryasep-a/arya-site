@@ -1,10 +1,12 @@
 ---
 const year = new Date().getFullYear();
+// Build version: injected by Vercel at build time; falls back to "dev" locally.
+const sha = (import.meta.env.VERCEL_GIT_COMMIT_SHA as string | undefined || '').slice(0, 7);
 ---
 
 <footer class="site-footer">
   <div class="container">
-    <div class="idline">© {year} Arya Septian Anggara · independent engineering, documented in progress</div>
+    <div class="idline">© {year} Arya Septian Anggara · independent engineering, documented in progress{sha ? ` · build ${sha}` : ''}</div>
     <nav aria-label="Footer navigation">
       <a href="https://github.com/aryasep-a" rel="noopener noreferrer" target="_blank">GitHub</a>
       <a href="https://t.me/aryaseptian" rel="noopener noreferrer" target="_blank">Telegram</a>
