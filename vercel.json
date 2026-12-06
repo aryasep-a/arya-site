@@ -6,6 +6,9 @@
     { "src": "package.json", "use": "@vercel/static-build", "config": { "distDir": "dist" } }
   ],
   "routes": [
+    { "src": "/api/demo", "dest": "/api/demo.py" },
+    { "src": "/api/chat", "dest": "/api/chat.js" },
+    { "src": "/api/learn", "dest": "/api/learn.js" },
     { "src": "/api/(.*)", "dest": "/api/$1" },
     { "src": "/(.*)", "dest": "/dist/$1" },
     { "src": "/(.*)", "dest": "/dist/404.html" }
