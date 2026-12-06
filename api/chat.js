@@ -18,9 +18,38 @@ Be concise, friendly, technically honest. If you don't know a detail (e.g. lates
 
 const FACTS_VERSION = 'kawi-f2-2026-12';
 
+// --- in-memory rate limit: 10 requests / 5 min / IP (best-effort on serverless) ---
+const WINDOW_MS = 5 * 60 * 1000;
+const LIMIT = 10;
+const hits = new Map();
+
+function rateLimited(ip) {
+  const now = Date.now();
+  const arr = (hits.get(ip) || []).filter((t) => now - t < WINDOW_MS);
+  if (arr.length >= LIMIT) return true;
+  arr.push(now);
+  hits.set(ip, arr);
+  if (hits.size > 5000) { // prevent unbounded memory growth
+    for (const [k, v] of hits) if (v.every((t) => now - t >= WINDOW_MS)) hits.delete(k);
+  }
+  return false;
+}
+
+function clientIp(req) {
+  return (req.headers['x-real-ip'] || req.headers['x-forwarded-for'] || 'unknown')
+    .toString()
+    .split(',')[0]
+    .trim();
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     res.status(405).json({ error: 'method not allowed' });
+    return;
+  }
+  const ip = clientIp(req);
+  if (rateLimited(ip)) {
+    res.status(429).json({ error: 'too many requests — take a short break (limit: 10 per 5 minutes)' });
     return;
   }
   let body;

@@ -1,0 +1,145 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Arya Septian Anggara — Building Kawi"
+  description="Arya Septian Anggara — independent developer training Kawi, a bilingual Indonesian-English LLM, 100% from scratch."
+>
+  <header>
+    <div class="wrap">
+      <div class="logo">ARYA</div>
+      <nav>
+        <a href="#live">live</a>
+        <a href="#work">work</a>
+        <a href="#console">console</a>
+        <a href="#about">about</a>
+        <a href="#contact">contact</a>
+        <span id="clock">JKT --:--</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <p class="kicker">INDEPENDENT DEVELOPER · INDONESIA</p>
+      <h1 id="hero-title">Training a language model from zero tokens to syntax.<span class="cursor"></span></h1>
+      <p class="tagline">
+        Hi, I'm <strong>Arya</strong>. I'm building <strong>Kawi</strong> — a bilingual Indonesian–English
+        LLM trained 100% from scratch. No pretrained weights. No distillation. No third-party model APIs.
+        Every token in its corpus is measured, gated, and verified.
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="#live">live status ↓</a>
+        <a class="btn" href="https://github.com/aryasep-a/kawi" rel="noopener noreferrer" target="_blank">github.com/aryasep-a/kawi</a>
+        <a class="btn" href="https://huggingface.co/KawiLM" rel="noopener noreferrer" target="_blank">huggingface.co/KawiLM</a>
+      </div>
+    </div>
+  </main>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-inner">
+      <span><b>BUILD</b> ꦏ</span><span><b>STUDY</b> ꦮ</span><span><b>SHIP IT</b> ꦶ</span><span><b>BREAK IT</b> ꦕ</span><span><b>FIX IT</b> ꦭ</span><span><b>REPEAT</b> ꦩ</span>
+      <span><b>BUILD</b> ꦏ</span><span><b>STUDY</b> ꦮ</span><span><b>SHIP IT</b> ꦶ</span><span><b>BREAK IT</b> ꦕ</span><span><b>FIX IT</b> ꦭ</span><span><b>REPEAT</b> ꦩ</span>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section id="live">
+      <h2 class="sec-title">kawi, live</h2>
+      <div class="live-grid">
+        <div class="stat"><div class="v" id="s-tokens">11.67B</div><div class="k">corpus tokens</div></div>
+        <div class="stat"><div class="v">F2 ablation</div><div class="k">current phase</div></div>
+        <div class="stat"><div class="v" id="s-stars">—</div><div class="k">github stars</div></div>
+        <div class="stat"><div class="v" id="s-ci">—</div><div class="k">CI status</div></div>
+      </div>
+      <p class="live-note" id="live-note"><span class="dot">●</span> pulled live from public GitHub APIs at visit time — measured numbers only, no vanity metrics</p>
+    </section>
+
+    <section id="work">
+      <h2 class="sec-title">the work</h2>
+      <div class="card">
+        <h3>Kawi <span class="tag">main project · ongoing</span></h3>
+        <p>
+          A Llama-style language model built from a blank file: custom BPE tokenizer, data pipeline with
+          per-source quality gates, training loops (single-GPU & DDP), ablation harness, and evals
+          (bits-per-byte per source, HumanEval/MBPP, MMLU). Bilingual Indonesian–English by design, named
+          after the ancient Javanese Kawi script. Runs on free GPU tiers.
+        </p>
+        <div class="tags"><span>PYTHON</span><span>PYTORCH</span><span>TRANSFORMER</span><span>BPE TOKENIZER</span><span>DDP</span><span>HUGGING FACE</span></div>
+      </div>
+      <div class="card">
+        <h3>kawi-corpus <span class="tag">dataset · public</span></h3>
+        <p>
+          ~11.67B tokens across 12 shards, each with published per-part metadata: token counts, fertility,
+          special-token hygiene. Quality gates are verifiable from the released data, not promised in a
+          README. Sources: py, code, git, tech, en, id.
+        </p>
+        <div class="tags"><span>DATASET</span><span>DATA GATES</span><span>FERTILITY 0.2983</span><span>12 SHARDS</span></div>
+      </div>
+      <div class="card">
+        <h3>training infrastructure <span class="tag">tooling</span></h3>
+        <p>
+          GitHub Actions → kernel dispatch, resumable checkpointing to Hugging Face, per-experiment
+          checkpoint repos, ablation fairness controls (tokens/step parity across GPU configs), CI-guarded
+          repo with DDP smoke tests and lint gates.
+        </p>
+        <div class="tags"><span>GITHUB ACTIONS</span><span>CI/CD</span><span>AUTO-RESUME</span><span>PYTEST</span><span>RUFF</span></div>
+      </div>
+    </section>
+
+    <section id="console">
+      <h2 class="sec-title">console</h2>
+      <div class="console">
+        <div class="console-bar">
+          <span class="dots"><i></i><i></i><i></i></span>
+          concierge — ask me anything about kawi
+        </div>
+        <div class="console-out" id="out">
+          <div class="msg system">
+            <div class="body">kawi-console v1 — ask about the project, the corpus, the training setup. I'm an AI assistant, <b>not</b> Kawi itself — Kawi is still in pretraining.</div>
+          </div>
+        </div>
+        <div class="console-in">
+          <span>&gt;</span>
+          <input id="in" type="text" placeholder="type here… (enter to send)" autocomplete="off" maxlength="500" />
+        </div>
+        <div class="console-foot">powered by <b>Groq / Gemini free tier</b> · every answer is an AI guess — real numbers live in the <a href="#live">live status</a> above</div>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2 class="sec-title">about</h2>
+      <ul class="tl">
+        <li><div class="when">NOW</div><div class="what"><strong>Kawi — from-scratch LLM engineering</strong><span>F2 ablations running (data-mix experiments at 20M params), corpus at 11.67B tokens, recipe decisions driven by bits-per-byte per source. Next: F3 recipe → kawi-100m.</span></div></li>
+        <li><div class="when">2026</div><div class="what"><strong>Corpus engineering</strong><span>Built the 12-shard bilingual corpus with verifiable per-source gates — measured fertility (py 0.2983), zero special tokens, published metadata.</span></div></li>
+        <li><div class="when">2026</div><div class="what"><strong>Infrastructure</strong><span>Full pipeline automation: CI dispatch, resumable checkpoints, ablation fairness controls, DDP smoke tests.</span></div></li>
+        <li><div class="when">EARLIER</div><div class="what"><strong>Learning in public</strong><span>Python, TypeScript, neural networks, design — one experiment at a time. I like understanding things beneath the surface: hand-rolled tokenizers, hand-verified training math.</span></div></li>
+      </ul>
+    </section>
+
+    <section id="contact">
+      <h2 class="sec-title">say hi</h2>
+      <div class="contact-grid">
+        <a href="mailto:aryasep.anggara@gmail.com"><span class="label">email</span><span class="value">aryasep.anggara@gmail.com</span></a>
+        <a href="https://t.me/aryaseptian" rel="noopener noreferrer" target="_blank"><span class="label">telegram</span><span class="value">t.me/aryaseptian</span></a>
+        <a href="https://removed.invalid" rel="noopener noreferrer" target="_blank"><span class="label">whatsapp</span><span class="value">removed</span></a>
+        <a href="https://instagram.com/aryasptn.a" rel="noopener noreferrer" target="_blank"><span class="label">instagram</span><span class="value">@aryasptn.a</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="copy">© 2026 Arya Septian Anggara · hand-built · <i style="color: var(--amber)">Rp0 budget</i></div>
+      <div class="links">
+        <a href="https://github.com/aryasep-a" rel="noopener noreferrer" target="_blank">github</a>
+        <a href="https://huggingface.co/aryasptn-a" rel="noopener noreferrer" target="_blank">hugging face</a>
+        <a href="https://instagram.com/aryasptn.a" rel="noopener noreferrer" target="_blank">instagram</a>
+        <a href="https://t.me/aryaseptian" rel="noopener noreferrer" target="_blank">telegram</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../scripts/main.ts"></script>
+</Layout>
