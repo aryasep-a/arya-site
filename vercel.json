@@ -6,6 +6,28 @@
   "functions": {
     "api/demo.py": { "maxDuration": 30 }
   },
+  "redirects": [
+    { "source": "/kawi-labs/:path*", "destination": "/work/kawi/", "permanent": true },
+    { "source": "/kawi-labs", "destination": "/work/kawi/", "permanent": true },
+    { "source": "/kawi-games/:path*", "destination": "/work/", "permanent": true },
+    { "source": "/kawi-games", "destination": "/work/", "permanent": true },
+    { "source": "/kawi-templates/:path*", "destination": "/work/", "permanent": true },
+    { "source": "/kawi-templates", "destination": "/work/", "permanent": true },
+    { "source": "/tokenizer-lab/:path*", "destination": "/work/kawi/", "permanent": true },
+    { "source": "/tokenizer-lab", "destination": "/work/kawi/", "permanent": true },
+    { "source": "/aksara-lab/:path*", "destination": "/work/kawi/", "permanent": true },
+    { "source": "/aksara-lab", "destination": "/work/kawi/", "permanent": true },
+    { "source": "/aksara-vision/:path*", "destination": "/work/kawi/", "permanent": true },
+    { "source": "/aksara-vision", "destination": "/work/kawi/", "permanent": true },
+    { "source": "/kawi-tiny/:path*", "destination": "/work/kawi/", "permanent": true },
+    { "source": "/kawi-tiny", "destination": "/work/kawi/", "permanent": true },
+    { "source": "/records/:path*", "destination": "/work/", "permanent": true },
+    { "source": "/records", "destination": "/work/", "permanent": true },
+    { "source": "/rss/:path*", "destination": "/", "permanent": true },
+    { "source": "/rss", "destination": "/", "permanent": true },
+    { "source": "/feed/:path*", "destination": "/", "permanent": true },
+    { "source": "/feed", "destination": "/", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",
