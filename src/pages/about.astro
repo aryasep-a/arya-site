@@ -21,7 +21,7 @@ import SectionHeading from '../components/SectionHeading.astro';
 
   <section class="section" style="border-top: 0; padding-top: 0;">
     <div class="container">
-      <SectionHeading title="2020 – 2026" />
+      <SectionHeading title="2020–2026" />
       <ul class="timeline">
         <li>
           <span class="year">2020</span>
@@ -66,7 +66,7 @@ import SectionHeading from '../components/SectionHeading.astro';
             <strong>Databases, servers, game engines</strong>
             <p>
               Went deeper on Python, VPS/hosting and cloud — especially PostgreSQL and MongoDB.
-              Picked up Node.js, then frameworks. Also spent 2024–2025 on game engines: Godot,
+              Picked up Node.js, then frameworks. Also spent 2024–25 on game engines: Godot,
               and Luau scripting in Roblox, where I built tools for Roblox maps.
             </p>
           </div>
@@ -111,9 +111,10 @@ import SectionHeading from '../components/SectionHeading.astro';
             Each one was caught after deploy, not before.
           </li>
           <li>
-            An ablation run (25% Indonesian data) made the model worse overall — val loss went up,
-            English bpb degraded. The result killed my own preferred hypothesis, and that is why
-            the default mix kept 15%.
+            An ablation run (a2, 25% Indonesian data) made the model worse overall — val loss
+            went up, English bpb degraded, while lowering Indonesian to 10% (a1) actually
+            improved it. The curve killed my preferred hypothesis, and that is why the default
+            mix kept 15%.
           </li>
           <li>
             The first demo deployment failed four different ways (404, 500, invocation failure)

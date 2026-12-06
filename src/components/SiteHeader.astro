@@ -6,7 +6,7 @@ const nav = [
   { href: '/contact/', label: 'Contact' },
 ];
 const path = Astro.url.pathname;
-const current = (href: string) => (href === '/' ? path === '/' : path.startsWith(href.replace(/\/$/, ''))) ? 'page' : undefined;
+const current = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(href)) ? 'page' : undefined;
 ---
 
 <header class="site-header">
@@ -22,7 +22,7 @@ const current = (href: string) => (href === '/' ? path === '/' : path.startsWith
     </button>
   </div>
 </header>
-<div class="mobile-nav" id="mobile-nav" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+<nav class="mobile-nav" id="mobile-nav" aria-label="Menu" hidden>
   {nav.map((n) => <a href={n.href} aria-current={current(n.href)}>{n.label}</a>)}
   <a class="ext" href="https://github.com/aryasep-a" rel="noopener noreferrer" target="_blank">GitHub ↗</a>
-</div>
+</nav>

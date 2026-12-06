@@ -40,10 +40,13 @@ export default async function handler(req, res) {
     res.status(405).json({ error: "method not allowed" });
     return;
   }
-  // Strict same-origin: the site's own fetch always sends Origin; a missing
-  // Origin header means a non-browser client — rejected.
+  // Strict same-origin: exact host compare (parse, don't suffix-match — a
+  // suffix match would accept attacker hosts like evil-aryaseptian.my.id).
+  // The site's own fetch always sends Origin; missing Origin = non-browser → rejected.
   const origin = (req.headers.origin || "").toString();
-  if (!origin.endsWith("aryaseptian.my.id")) {
+  let originOk = false;
+  try { originOk = new URL(origin).host === "aryaseptian.my.id"; } catch { originOk = false; }
+  if (!originOk) {
     res.status(403).json({ error: "forbidden" });
     return;
   }

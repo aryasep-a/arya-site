@@ -11,7 +11,7 @@
 const UPSTREAM_TIMEOUT_MS = 12000;
 
 const FACTS = [
-  'Arya Septian Anggara (aryasep-a on GitHub, aryasptn-a on Hugging Face) is an independent developer.',
+  'Arya Septian Anggara (aryasep-a on GitHub; the model artifacts live under the KawiLM org on Hugging Face) is an independent developer.',
   'Kawi is a Llama-style language model trained 100% from scratch, bilingual Indonesian-English.',
   'Hard rules: no distillation, no third-party model APIs, no pretrained weights.',
   'Corpus: KawiLM/kawi-corpus on Hugging Face — ~11.73B tokens, 12 shards, per-source quality gates (py, code, git, tech, en, id), measured py fertility 0.2983, 0 special tokens.',

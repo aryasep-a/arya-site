@@ -42,7 +42,7 @@ const ghKawi = 'https://github.com/aryasep-a/kawi';
             pretraining experiments at 20M parameters to pick the final data mix.
           </p>
           <p class="meta">
-            <span class="status"><span class="dot"></span> In development</span>
+            <span class="status"><span class="dot" aria-hidden="true"></span> In development</span>
             · updated 2026-12-06 · <a href="/work/kawi/">project detail →</a>
           </p>
         </div>
@@ -55,10 +55,10 @@ const ghKawi = 'https://github.com/aryasep-a/kawi';
     <div class="container">
       <SectionHeading index="02" title="Selected work" />
       <div class="feature reveal">
-        <span class="status"><span class="dot"></span> In development</span>
+        <span class="status"><span class="dot" aria-hidden="true"></span> In development</span>
         <h3>Kawi</h3>
         <p>
-          From-scratch LLM: custom BPE tokenizer, a 11.73B-token bilingual corpus with per-source
+          From-scratch LLM: custom BPE tokenizer, an 11.73B-token bilingual corpus with per-source
           quality gates, resumable training on free GPU tiers, and an ablation harness. Everything
           measured and published — the corpus card shows the fertility numbers, not a promise.
         </p>
@@ -84,7 +84,7 @@ const ghKawi = 'https://github.com/aryasep-a/kawi';
             <h3>Telegram bots</h3>
             <p>Personal bots built with Pyrogram and Telethon — rewritten other people's repos, added features, closed gaps.</p>
           </div>
-          <div class="meta">Python · 2022–2023</div>
+          <div class="meta">Python · 2022–23</div>
         </div>
         <div class="work-item reveal">
           <div>
@@ -118,10 +118,10 @@ const ghKawi = 'https://github.com/aryasep-a/kawi';
       <SectionHeading index="04" title="Interact" />
       <div class="explain">
         <p>
-          Two live surfaces, both honest about what they are. The <strong>concierge</strong> is an
-          AI assistant that answers questions about my work — it is not Kawi. The <strong>Kawi
-          demo</strong> runs the real 20M checkpoint on this server: it continues text you give it,
-          and it will make mistakes — every correction you send becomes training material.
+          Two live things on this page. The concierge is a small AI assistant that answers
+          questions about my work — it is not Kawi. The demo below runs the actual 20M Kawi
+          checkpoint on this server: give it a prompt and it continues the text, mistakes
+          included. If it gets something wrong, send a correction — those become training samples.
         </p>
       </div>
 
@@ -136,7 +136,7 @@ const ghKawi = 'https://github.com/aryasep-a/kawi';
       </div>
 
       <div class="panel reveal">
-        <div class="demo-out mono" id="demo-out" role="log" aria-live="polite">A base model at 20M parameters — give it a start and it continues the text.</div>
+        <div class="demo-out mono" id="demo-out" role="log" aria-live="polite">Kawi at 20M — small, unfiltered, continues whatever you start.</div>
         <div class="console-in">
           <span>&gt;</span>
           <input id="demo-prompt" type="text" placeholder="prompt…" maxlength="300" aria-label="Prompt for Kawi" />
@@ -156,10 +156,10 @@ const ghKawi = 'https://github.com/aryasep-a/kawi';
   <section class="section">
     <div class="container">
       <SectionHeading index="05" title="About" />
-      <div class="reading" style="padding: 0;">
+      <div class="reading">
         <p>
           Started with HTML/CSS in 2020, learned JavaScript by rewriting other people's code line
-          by line, spent 2022–2023 building Telegram bots in Python, then databases, servers and
+          by line, spent 2022–23 building Telegram bots in Python, then databases, servers and
           cloud — and since 2026, training my own AI model from scratch.
         </p>
         <p style="margin-top: var(--s-4);">

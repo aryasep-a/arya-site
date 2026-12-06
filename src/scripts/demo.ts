@@ -47,10 +47,10 @@ export function initDemo(): void {
       elOut.innerHTML =
         `<span class="src">&gt; ${escapeHtml(prompt)}</span>` +
         escapeHtml(lastOutput) +
-        `<br/><br/><span style="color:var(--faint)">[${data.out_tokens ?? 0} tokens · ${data.ms ?? 0} ms]</span>`;
+        `<br/><br/><span style="color:var(--muted)">[${data.out_tokens ?? 0} tokens · ${data.ms ?? 0} ms]</span>`;
       elActions.hidden = false;
     } catch {
-      elOut.innerHTML += `<br/><span style="color:var(--amber)">demo temporarily unavailable — try again.</span>`;
+      elOut.innerHTML += `<br/><span style="color:var(--warm)">demo temporarily unavailable — try again.</span>`;
     } finally {
       elOut.classList.remove('waiting');
       elGo.disabled = false;
@@ -69,12 +69,18 @@ export function initDemo(): void {
         body: JSON.stringify({ prompt: lastPrompt, kawiOutput: lastOutput, correction }),
       });
       const data = (await res.json()) as { ok?: boolean; error?: string };
-      if (!res.ok || !data.ok) throw new Error(data.error);
+      if (!res.ok || !data.ok) throw new Error(data.error || String(res.status));
       elFix.value = '';
       elActions.hidden = true;
-      elOut.innerHTML += `<br/><span style="color:var(--green)">✓ correction saved — kawi thanks you.</span>`;
-    } catch {
-      elOut.innerHTML += `<br/><span style="color:var(--amber)">couldn't save the correction — try again later.</span>`;
+      elOut.innerHTML += `<br/><span style="color:var(--success)">✓ correction saved — kawi thanks you.</span>`;
+    } catch (e) {
+      const msg = String((e as Error).message || '');
+      const clientError = /^(400|403|413)/.test(msg);
+      elOut.innerHTML += `<br/><span style="color:var(--warm)">` +
+        (clientError
+          ? `correction not saved — check your input and try again.`
+          : `service is temporarily down — your correction wasn't lost, please retry.`) +
+        `</span>`;
     } finally {
       elSend.disabled = false;
       elSend.textContent = 'support kawi';

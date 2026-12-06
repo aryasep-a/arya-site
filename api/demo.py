@@ -37,7 +37,7 @@ def _fetch(fname: str, cache_path: str) -> bytes:
     tok = os.environ.get("HF_TOKEN", "")
     if tok:
         req.add_header("Authorization", f"Bearer {tok}")
-    with urllib.request.urlopen(req, timeout=60) as r:
+    with urllib.request.urlopen(req, timeout=50) as r:
         data = r.read()
     try:
         with open(cache_path, "wb") as f:
@@ -124,7 +124,7 @@ class KawiNumpy:
         x = rmsnorm(x[-1:], w["norm.weight"], cfg["norm_eps"])
         return self._lm_head(x)
 
-    def generate(self, tokens, max_new, temperature=0.7, eos_ids=(2,), seed=0):
+    def generate(self, tokens, max_new, temperature=0.7, eos_ids=(2, 6), seed=0):
         rng = np.random.default_rng(seed)
         kc = [[None, None] for _ in self.layers]
         out = []

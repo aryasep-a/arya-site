@@ -27,7 +27,7 @@ a:hover { text-decoration: underline; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 ::selection { background: rgba(192, 239, 120, 0.25); color: var(--text); }
 
-.num, .mono {
+.mono {
   font-family: var(--mono);
   font-variant-numeric: tabular-nums;
 }
@@ -141,7 +141,6 @@ strong { color: var(--text); font-weight: 500; }
   font-family: var(--mono); font-size: var(--f-small); color: var(--text-2);
 }
 .status .dot { width: 7px; height: 7px; background: var(--accent); flex: none; }
-.status.paused .dot { background: var(--warm); }
 
 /* ---------- current focus ---------- */
 .focus-block {
@@ -239,10 +238,9 @@ strong { color: var(--text); font-weight: 500; }
 }
 .demo-actions textarea:focus { border-color: var(--accent); }
 .demo-q { font-family: var(--mono); font-size: var(--f-small); color: var(--text-2); margin: 0; }
-.demo-out { height: auto; min-height: 96px; max-height: 260px; }
+.demo-out { height: auto; min-height: 96px; max-height: 260px; overflow-y: auto; }
 .demo-out .src { color: var(--accent); }
 .demo-out.waiting::after { content: '▍'; color: var(--accent); }
-.demo-out .dim { color: var(--muted); }
 
 /* ---------- about / timeline ---------- */
 .timeline { list-style: none; }
@@ -280,6 +278,12 @@ strong { color: var(--text); font-weight: 500; }
 }
 
 /* ---------- data tables (scroll inside the page, never overflow it) ---------- */
+.data-table { width: 100%; border-collapse: collapse; font-size: var(--f-small); }
+.data-table .head > td, .data-table .head > th { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--border); color: var(--muted); text-align: left; }
+.data-table td { padding: 8px 12px 8px 0; }
+.data-table tbody tr { border-bottom: 1px dashed var(--border); }
+.data-table .num, .data-table td:nth-child(n+3) { text-align: right; }
+.data-table .mutedcell { color: var(--muted); }
 .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .table-scroll table { min-width: 560px; }
 .table-scroll::-webkit-scrollbar { height: 6px; }
