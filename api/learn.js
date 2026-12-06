@@ -1,20 +1,13 @@
 // "Support Kawi" — stores user corrections of the demo's output as training
-// material candidates. Each submission = one .jsonl sample file in the private
-// repo aryasep-a/kawi-learn (via GitHub Contents API), marked "pending-review":
-// nothing flows into any training pipeline before manual review + filtering.
-// Hardening: per-IP rate limit, control-char strip, length caps, origin check.
+// material candidates. Each submission = one .json file in the private repo
+// aryasep-a/kawi-learn (GitHub Contents API), folder pending/<date>/, marked
+// "pending-review": nothing flows into any training pipeline before manual
+// review + filtering.
+// Hardening: strict origin check, per-IP rate limit, control-char strip,
+// length caps, 8KB body cap.
 const REPO = "aryasep-a/kawi-learn";
-
-const json = (obj, code = 200) => ({
-  statusCode: code,
-  headers: { "Content-Type": "application/json" },
-  body: JSON.stringify(obj),
-});
-
-// best-effort in-memory limiter (serverless instances may reset it; the
-// hard guarantee is the manual review gate before anything enters training)
-const hits = new Map();
 const RATE = { limit: 5, windowMs: 3600_000 };
+const hits = new Map();
 
 function rateLimited(ip) {
   const now = Date.now();
@@ -25,8 +18,7 @@ function rateLimited(ip) {
   if (hits.size > 5000) {
     // prune expired entries instead of wiping the table (a wipe would let a
     // burst of spam reset everyone's budget)
-    const now2 = Date.now();
-    for (const [k, v] of hits) if (v.every((t) => now2 - t >= RATE.windowMs)) hits.delete(k);
+    for (const [k, v] of hits) if (v.every((t) => now - t >= RATE.windowMs)) hits.delete(k);
     if (hits.size > 20000) hits.clear();
   }
   return false;
@@ -39,34 +31,57 @@ function clean(s, max) {
     .slice(0, max);
 }
 
-export default async function handler(request) {
-  if (request.method === "OPTIONS") return { statusCode: 204, headers: { "Access-Control-Allow-Origin": "https://aryaseptian.my.id", "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type" } };
-  if (origin === undefined || origin === null || !origin.endsWith("aryaseptian.my.id")) {
-    return json({ error: "forbidden" }, 403);
+export default async function handler(req, res) {
+  if (req.method === "OPTIONS") {
+    res.status(204).end();
+    return;
+  }
+  if (req.method !== "POST") {
+    res.status(405).json({ error: "method not allowed" });
+    return;
+  }
+  // Strict same-origin: the site's own fetch always sends Origin; a missing
+  // Origin header means a non-browser client — rejected.
+  const origin = (req.headers.origin || "").toString();
+  if (!origin.endsWith("aryaseptian.my.id")) {
+    res.status(403).json({ error: "forbidden" });
+    return;
+  }
+  const len = parseInt(String(req.headers["content-length"] || "0"), 10);
+  if (len > 8192) {
+    res.status(413).json({ error: "payload too large" });
+    return;
   }
   try {
-    const raw = request.body;
-    const body = typeof raw === "object" && raw !== null ? raw : JSON.parse(raw || "{}");
+    const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body || {};
     const prompt = clean(body.prompt, 400);
     const kawiOutput = clean(body.kawiOutput, 1000);
     const correction = clean(body.correction, 1000);
     if (!prompt || !kawiOutput || !correction) {
-      return json({ error: "prompt, kawiOutput and correction are required" }, 400);
+      res.status(400).json({ error: "prompt, kawiOutput and correction are required" });
+      return;
     }
-    const ip = (request.headers?.["x-forwarded-for"] || "unknown").split(",")[0].trim();
-    if (rateLimited(ip)) return json({ error: "too many submissions — try again later" }, 429);
-
+    const ip = (req.headers["x-real-ip"] || req.headers["x-forwarded-for"] || "unknown").toString().split(",")[0].trim();
+    if (rateLimited(ip)) {
+      res.status(429).json({ error: "too many submissions — try again later (limit: 5 per hour)" });
+      return;
+    }
     const token = process.env.GH_LEARN_TOKEN;
-    if (!token) return json({ error: "not configured" }, 503);
-
+    if (!token) {
+      res.status(503).json({ error: "not configured" });
+      return;
+    }
     const ts = new Date().toISOString();
     const rand = Math.random().toString(36).slice(2, 8);
     const path = `pending/${ts.slice(0, 10)}/${ts}-${rand}.json`;
     const content = Buffer.from(
-      JSON.stringify({ ts, ip_hash: undefined, prompt, kawi_output: kawiOutput, correction, status: "pending-review", source: "arya-site demo" }, null, 1) + "\n"
+      JSON.stringify(
+        { ts, prompt, kawi_output: kawiOutput, correction, status: "pending-review", source: "arya-site demo" },
+        null,
+        1
+      ) + "\n"
     ).toString("base64");
-
-    const res = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}`, {
+    const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}`, {
       method: "PUT",
       headers: {
         Authorization: `Bearer ${token}`,
@@ -74,20 +89,17 @@ export default async function handler(request) {
         "Content-Type": "application/json",
         "User-Agent": "arya-site-learn",
       },
-      body: JSON.stringify({
-        message: `support-kawi (pending review): ${ts.slice(0, 10)} ${rand}`,
-        content,
-      }),
+      body: JSON.stringify({ message: `support-kawi (pending review): ${ts.slice(0, 10)} ${rand}`, content }),
     });
-    if (!res.ok) {
-      const t = await res.text();
-      console.error("github put failed", res.status, t.slice(0, 200));
-      return json({ error: "storage temporarily unavailable" }, 503);
+    if (!r.ok) {
+      console.error("github put failed", r.status, (await r.text()).slice(0, 200));
+      res.status(503).json({ error: "storage temporarily unavailable" });
+      return;
     }
-    const data = await res.json();
-    return json({ ok: true, path: path, html_url: data.content?.html_url || null });
+    const data = await r.json();
+    res.status(200).json({ ok: true, path, html_url: data.content?.html_url || null });
   } catch (e) {
     console.error("learn error", e);
-    return json({ error: "storage temporarily unavailable" }, 503);
+    res.status(400).json({ error: "invalid request body" });
   }
 }
