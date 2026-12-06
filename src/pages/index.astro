@@ -3,6 +3,15 @@ import Layout from '../layouts/Layout.astro';
 import status from '../data/kawi-status.json';
 
 const SITE = 'https://aryaseptian.my.id';
+
+const icons = {
+  github: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.53-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12v3.14c0 .3.21.66.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>`,
+  hf: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.6 3.2c.7 0 1.3.5 1.5 1.2h3.8c.2-.7.8-1.2 1.5-1.2a1.6 1.6 0 0 1 0 3.2c-.3 0-.6-.1-.9-.2l-1 1.8a5.6 5.6 0 0 1 2.8 4.6c0 .8-.2 1.6-.5 2.3h.4a4.3 4.3 0 0 0 4.3-4.3 4.3 4.3 0 0 0-3.1-4.1 5.5 5.5 0 0 0-9.2-1.3l-.2-.1a1.6 1.6 0 0 1 .6-1.7zM5.5 8.4a5.6 5.6 0 0 0-1.2 3.2c0 2 1.1 3.8 2.8 4.9.2.5.5 1 .9 1.4l-.9 1.6c-.2.4-.1.9.3 1.1.4.2.9.1 1.1-.3l.8-1.5c.6.2 1.2.3 1.9.3.6 0 1.3-.1 1.9-.3l.8 1.5c.2.4.7.5 1.1.3.4-.2.5-.7.3-1.1l-.9-1.6c.8-.9 1.3-2.1 1.3-3.4H6.7c0-.5.1-1 .3-1.5l-1.5-.1zM9 14.2a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8zm6 0a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8z"/></svg>`,
+  mail: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>`,
+  telegram: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6 18.9 19c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.25.25-.45.45-.9.45l.3-4.7L18.4 6.4c.35-.3-.08-.5-.55-.2L7.2 12.9l-4.5-1.4c-1-.3-1-1 .2-1.4l17.6-6.8c.8-.3 1.5.2 1.4 1.3z"/></svg>`,
+  instagram: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg>`,
+  whatsapp: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.7 15L2 22l5.2-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.1 14.8l-.4-.2-3 .7.7-2.9-.2-.4A8 8 0 0 1 12 4zm-3 3.6c-.2 0-.5 0-.7.3-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.7 4.2 3.7 2 .8 2.5.7 2.9.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.6-.4l-2-1c-.3-.1-.5-.1-.7.1l-.7.9c-.2.2-.3.2-.6.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4 0-.5.2-.7l.5-.6c.1-.2.2-.3.3-.5v-.5L9.6 8c-.2-.4-.4-.4-.6-.4z"/></svg>`,
+};
 ---
 
 <Layout
@@ -13,30 +22,29 @@ const SITE = 'https://aryaseptian.my.id';
   <header>
     <div class="wrap">
       <div class="logo">ARYA</div>
-      <nav aria-label="Main navigation">
+      <nav id="nav" aria-label="Main navigation">
         <a href="#live">live</a>
-        <a href="#work">work</a>
+        <a href="#demo">demo</a>
         <a href="#console">console</a>
         <a href="#about">about</a>
         <a href="#contact">contact</a>
         <span id="clock">JKT --:--</span>
       </nav>
+      <button id="burger" class="burger" type="button" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </header>
 
   <main class="wrap">
     <section class="hero">
       <p class="kicker">INDEPENDENT DEVELOPER · INDONESIA</p>
-      <h1 id="hero-title">Training a language model from zero tokens to syntax.<span class="cursor"></span></h1>
-      <p class="tagline">
-        Hi, I'm <strong>Arya</strong>. I'm building <strong>Kawi</strong> — a bilingual Indonesian–English
-        LLM trained 100% from scratch. No pretrained weights. No distillation. No third-party model APIs.
-        Every token in its corpus is measured, gated, and verified.
-      </p>
+      <h1 id="hero-title">I build Kawi — a bilingual LLM, from scratch.<span class="cursor"></span></h1>
+      <p class="tagline">No pretrained weights. No distillation. No third-party model APIs. Every token measured.</p>
       <div class="cta">
-        <a class="btn primary" href="#live">live status ↓</a>
-        <a class="btn" href="https://github.com/aryasep-a/kawi" rel="noopener noreferrer" target="_blank">github.com/aryasep-a/kawi</a>
-        <a class="btn" href="https://huggingface.co/KawiLM" rel="noopener noreferrer" target="_blank">huggingface.co/KawiLM</a>
+        <a class="btn primary" href="#demo">try kawi-tiny ↓</a>
+        <a class="btn icon-btn" href="https://github.com/aryasep-a/kawi" rel="noopener noreferrer" target="_blank" set:html={icons.github + '<span>github</span>'} />
+        <a class="btn icon-btn" href="https://huggingface.co/KawiLM" rel="noopener noreferrer" target="_blank" set:html={icons.hf + '<span>hugging face</span>'} />
       </div>
     </section>
 
@@ -48,51 +56,39 @@ const SITE = 'https://aryaseptian.my.id';
     </div>
 
     <section id="live">
-      <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title">kawi, live</h2></div>
+      <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title">live</h2></div>
       <div class="live-grid">
-        <div class="stat"><div class="v">{status.corpus_tokens}</div><div class="k">corpus tokens · measured</div></div>
-        <div class="stat"><div class="v">{status.phase}</div><div class="k">current phase</div></div>
-        <div class="stat"><div class="v" id="s-stars">—</div><div class="k">github stars · live</div></div>
-        <div class="stat"><div class="v" id="s-ci">—</div><div class="k">CI status · live</div></div>
+        <div class="stat"><div class="v">{status.corpus_tokens}</div><div class="k">corpus tokens</div></div>
+        <div class="stat"><div class="v">{status.phase}</div><div class="k">phase</div></div>
+        <div class="stat"><div class="v" id="s-stars">—</div><div class="k">stars · live</div></div>
+        <div class="stat"><div class="v" id="s-ci">—</div><div class="k">CI · live</div></div>
       </div>
       <p class="live-note" id="live-note">
         <span class="dot">●</span>
-        <b>{status.corpus_tokens} tokens / {status.phase}</b> = measured snapshot as of {status.as_of} (see the
-        <a href="https://huggingface.co/datasets/KawiLM/kawi-corpus" rel="noopener noreferrer" target="_blank">dataset card</a>).
-        stars & CI = pulled live from public GitHub APIs now; if the API is rate-limited this page shows its last known values instead of guessing.
+        <b>{status.corpus_tokens} tokens</b> measured as of {status.as_of} (<a href="https://huggingface.co/datasets/KawiLM/kawi-corpus" rel="noopener noreferrer" target="_blank">dataset card</a>).
+        Stars &amp; CI pulled live; falls back to last known values if the API is down.
       </p>
     </section>
 
-    <section id="work">
-      <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">the work</h2></div>
-      <div class="card">
-        <h3>Kawi <span class="tag">main project · ongoing</span></h3>
-        <p>
-          A Llama-style language model built from a blank file: custom BPE tokenizer, data pipeline with
-          per-source quality gates, training loops (single-GPU & DDP), ablation harness, and an eval
-          stack (per-source bits-per-byte, HumanEval/MBPP, MMLU — the harness is built; model scores
-          come once a checkpoint is released). Bilingual Indonesian–English by design, named after the
-          ancient Javanese Kawi script. Runs on free GPU tiers.
-        </p>
-        <div class="tags"><span>PYTHON</span><span>PYTORCH</span><span>TRANSFORMER</span><span>BPE TOKENIZER</span><span>DDP</span><span>HUGGING FACE</span></div>
-      </div>
-      <div class="card">
-        <h3>kawi-corpus <span class="tag">dataset · public</span></h3>
-        <p>
-          ~{status.corpus_tokens} tokens across {status.corpus_shards} shards, each with published per-part metadata:
-          token counts, fertility (py {status.fertility_py}), special-token hygiene. Quality gates are
-          verifiable from the released data, not promised in a README. Sources: py, code, git, tech, en, id.
-        </p>
-        <div class="tags"><span>DATASET</span><span>DATA GATES</span><span>{status.corpus_shards} SHARDS</span><span>CORPUS CARD</span></div>
-      </div>
-      <div class="card">
-        <h3>training infrastructure <span class="tag">tooling</span></h3>
-        <p>
-          GitHub Actions → kernel dispatch, resumable checkpointing to Hugging Face, per-experiment
-          checkpoint repos, ablation fairness controls (tokens/step parity across GPU configs), CI-guarded
-          repo with DDP smoke tests and lint gates.
-        </p>
-        <div class="tags"><span>GITHUB ACTIONS</span><span>CI/CD</span><span>AUTO-RESUME</span><span>PYTEST</span><span>RUFF</span></div>
+    <section id="demo">
+      <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">kawi-tiny — live demo</h2></div>
+      <div class="console demo-console">
+        <div class="console-bar">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span>kawi-20m-a0 · 21.7M params · running on this server, real weights</span>
+        </div>
+        <div class="demo-in">
+          <span class="prompt-sym">&gt;</span>
+          <input id="demo-prompt" type="text" placeholder="give it a start — kawi continues it…" maxlength="300" aria-label="Prompt for Kawi" />
+          <button id="demo-go" class="send" type="button">run →</button>
+        </div>
+        <div class="demo-out mono" id="demo-out" role="log" aria-live="polite">It's a base model, not a chatbot — it continues text. Try code, Indonesian sentences, or a half-thought. It will make mistakes. That's the point.</div>
+        <div class="demo-actions" id="demo-actions" hidden>
+          <p class="demo-q">Wrong? Fix it — your correction becomes a training sample.</p>
+          <textarea id="demo-fix" rows="2" maxlength="1000" placeholder="the corrected continuation…" aria-label="Correction for Kawi"></textarea>
+          <button id="demo-send-fix" class="btn primary" type="button">support kawi</button>
+        </div>
+        <div class="console-foot">runs on this server via numpy — <b>no AI API involved</b> · base model at 20M params, expect nonsense · corrections stored to <code>kawi-learn</code> for future fine-tuning</div>
       </div>
     </section>
 
@@ -101,52 +97,46 @@ const SITE = 'https://aryaseptian.my.id';
       <div class="console">
         <div class="console-bar">
           <span class="dots"><i></i><i></i><i></i></span>
-          concierge — ask me anything about kawi
+          concierge
         </div>
         <div class="console-out" id="out" role="log" aria-live="polite">
           <div class="msg system">
-            <div class="body">kawi-console v1 — ask about the project, the corpus, the training setup. I'm an AI assistant, <b>not</b> Kawi itself — Kawi is still in pretraining.</div>
+            <div class="body">An AI assistant about the project — <b>not</b> Kawi itself.</div>
           </div>
         </div>
         <div class="console-in">
           <span>&gt;</span>
-          <input id="in" type="text" placeholder="type here… (enter to send)" autocomplete="off" maxlength="500" aria-label="Ask a question about Kawi" />
-          <button id="send" class="send" type="button" aria-label="Send message">send →</button>
+          <input id="in" type="text" placeholder="ask anything…" autocomplete="off" maxlength="500" aria-label="Ask a question about Kawi" />
+          <button id="send" class="send" type="button" aria-label="Send message">→</button>
         </div>
-        <div class="console-foot">powered by <b>Groq / Gemini / Plugsky / OpenRouter free tiers</b> · every answer is an AI guess — real numbers live in the <a href="#live">live status</a> above</div>
+        <div class="console-foot">powered by free AI APIs — <b>Groq · Gemini · Plugsky · OpenRouter</b></div>
       </div>
     </section>
 
     <section id="about">
       <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title">about</h2></div>
       <ul class="tl">
-        <li><div class="when">NOW</div><div class="what"><strong>Kawi — from-scratch LLM engineering</strong><span>{status.phase} at {status.ablation_params} params: {status.phase_detail}. Recipe decisions driven by bits-per-byte per source. Next: {status.next}.</span></div></li>
-        <li><div class="when">2026</div><div class="what"><strong>Corpus engineering</strong><span>Built the {status.corpus_shards}-shard bilingual corpus with verifiable per-source gates — measured fertility (py {status.fertility_py}), zero special tokens, published metadata.</span></div></li>
-        <li><div class="when">2026</div><div class="what"><strong>Infrastructure</strong><span>Full pipeline automation: CI dispatch, resumable checkpoints, ablation fairness controls, DDP smoke tests.</span></div></li>
-        <li><div class="when">EARLIER</div><div class="what"><strong>Learning in public</strong><span>Python, TypeScript, neural networks, design — one experiment at a time. I like understanding things beneath the surface: hand-rolled tokenizers, hand-verified training math.</span></div></li>
+        <li><div class="when">NOW</div><div class="what"><strong>Kawi</strong><span>{status.phase} — 20M-param ablations done, scaling to 100M next.</span></div></li>
+        <li><div class="when">2026</div><div class="what"><strong>kawi-corpus</strong><span>{status.corpus_tokens} tokens, {status.corpus_shards} shards, verifiable quality gates.</span></div></li>
+        <li><div class="when">ALWAYS</div><div class="what"><strong>learning in public</strong><span>one experiment at a time.</span></div></li>
       </ul>
     </section>
 
     <section id="contact">
       <div class="sec-head"><span class="sec-num">05</span><h2 class="sec-title">say hi</h2></div>
       <div class="contact-grid">
-        <a href="mailto:aryasep.anggara@gmail.com"><span class="label">email</span><span class="value">aryasep.anggara@gmail.com</span></a>
-        <a href="https://t.me/aryaseptian" rel="noopener noreferrer" target="_blank"><span class="label">telegram</span><span class="value">t.me/aryaseptian</span></a>
-        <a href="https://removed.invalid" rel="noopener noreferrer" target="_blank"><span class="label">whatsapp</span><span class="value">removed</span></a>
-        <a href="https://instagram.com/aryasptn.a" rel="noopener noreferrer" target="_blank"><span class="label">instagram</span><span class="value">@aryasptn.a</span></a>
+        <a href="mailto:aryasep.anggara@gmail.com" aria-label="Email" set:html={icons.mail} />
+        <a href="https://t.me/aryaseptian" rel="noopener noreferrer" target="_blank" aria-label="Telegram" set:html={icons.telegram} />
+        <a href="https://removed.invalid" rel="noopener noreferrer" target="_blank" aria-label="WhatsApp" set:html={icons.whatsapp} />
+        <a href="https://instagram.com/aryasptn.a" rel="noopener noreferrer" target="_blank" aria-label="Instagram" set:html={icons.instagram} />
       </div>
     </section>
   </main>
 
   <footer>
     <div class="wrap">
-      <div class="copy">© 2026 Arya Septian Anggara · hand-built · <span class="budget">Rp0 budget</span></div>
-      <div class="links">
-        <a href="https://github.com/aryasep-a" rel="noopener noreferrer" target="_blank">github</a>
-        <a href="https://huggingface.co/aryasptn-a" rel="noopener noreferrer" target="_blank">hugging face</a>
-        <a href="https://instagram.com/aryasptn.a" rel="noopener noreferrer" target="_blank">instagram</a>
-        <a href="https://t.me/aryaseptian" rel="noopener noreferrer" target="_blank">telegram</a>
-      </div>
+      <div class="copy">© Arya Septian Anggara · built with Astro &amp; GSAP</div>
+      <a class="foot-gh" href="https://github.com/aryasep-a" rel="noopener noreferrer" target="_blank" aria-label="GitHub" set:html={icons.github} />
     </div>
   </footer>
 
