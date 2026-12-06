@@ -203,4 +203,22 @@ def _json(obj, code=200):
     return {"statusCode": code, "headers": {"Content-Type": "application/json", **_cors()}, "body": json.dumps(obj)}
 
 
-app = handler  # Vercel python runtime entrypoint alias
+# --- WSGI entrypoint (Vercel python runtime requires ASGI or WSGI) ---
+class _Req:
+    def __init__(self, environ):
+        self.method = environ.get("REQUEST_METHOD", "GET")
+        length = int(environ.get("CONTENT_LENGTH") or 0)
+        self.body = environ["wsgi.input"].read(length) if length else b""
+
+
+def app(environ, start_response):  # WSGI
+    req = _Req(environ)
+    try:
+        result = handler(req)
+    except Exception as e:  # noqa: BLE001
+        print("demo wsgi error:", repr(e))
+        result = _json({"error": "demo temporarily unavailable"}, 503)
+    status = f"{result['statusCode']} OK"
+    headers = [(k, v) for k, v in result["headers"].items()]
+    start_response(status, headers)
+    return [result["body"].encode()]
