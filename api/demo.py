@@ -201,3 +201,6 @@ def _cors():
 
 def _json(obj, code=200):
     return {"statusCode": code, "headers": {"Content-Type": "application/json", **_cors()}, "body": json.dumps(obj)}
+
+
+app = handler  # Vercel python runtime entrypoint alias
