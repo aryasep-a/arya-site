@@ -1,0 +1,126 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+---
+
+<Layout
+  title="Kawi — Arya Septian Anggara"
+  description="Kawi: a bilingual Indonesian–English language model built 100% from scratch — custom tokenizer, gated corpus, free-GPU pretraining, ablation-driven data decisions."
+  canonical="https://aryaseptian.my.id/work/kawi/"
+>
+  <section class="hero" style="padding-bottom: var(--s-7);">
+    <div class="container">
+      <p class="eyebrow">Work / Kawi</p>
+      <h1>Kawi — a language model from a blank file.</h1>
+      <p class="lede">
+        Bilingual Indonesian–English. No pretrained weights, no distillation, no third-party model
+        APIs. <span class="status"><span class="dot"></span> In development — pretraining experiments at 20M params</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="border-top: 0; padding-top: 0;">
+    <div class="reading" style="padding: 0;">
+      <SectionHeading title="Context" />
+      <p>
+        Most small "own LLM" projects quietly start from an open pretrained checkpoint. Kawi
+        doesn't: the tokenizer is trained on the project's own corpus, the corpus is gated per
+        source, and every recipe decision is driven by measured bits-per-byte. The point isn't to
+        beat anyone's benchmark — it's to build and document the full stack, honestly.
+      </p>
+
+      <SectionHeading title="Goals & non-goals" />
+      <p>
+        <strong>Goals:</strong> end-to-end from-scratch training on free GPU tiers; verifiable
+        data quality; a repeatable ablation process; a bilingual base model at 100M params.
+        <strong>Non-goals:</strong> beating production models; SFT/chat product before the base
+        model works; anything that borrows third-party weights or APIs.
+      </p>
+
+      <SectionHeading title="Implementation" />
+      <p>
+        Llama-style decoder (RMSNorm, RoPE, SwiGLU, GQA) in PyTorch; custom 32k BPE tokenizer
+        (ids 12–23 reserved for future capabilities); data pipeline with per-source gates,
+        dedup, langid, and FIM baking; single-GPU + DDP training with auto-resume; GitHub
+        Actions dispatches Kaggle/Colab kernels; checkpoints land on private Hugging Face repos.
+        An exported HF-compatible format converts to GGUF without special code.
+      </p>
+
+      <SectionHeading title="Artifacts — measured, not claimed" />
+      <p>Corpus (F1, released):</p>
+    </div>
+    <div class="container" style="margin-top: var(--s-4);">
+      <table style="width:100%; border-collapse: collapse; font-size: var(--f-small);" class="mono">
+        <tr style="border-bottom: 1px solid var(--border); color: var(--muted);">
+          <td style="padding: 8px 0;">tokens</td><td style="text-align:right">11.67B</td>
+          <td style="padding: 8px 0 8px 24px;">shards</td><td style="text-align:right">12</td>
+          <td style="padding: 8px 0 8px 24px;">fertility (py)</td><td style="text-align:right">0.2983</td>
+          <td style="padding: 8px 0 8px 24px;">special tokens</td><td style="text-align:right">0</td>
+        </tr>
+      </table>
+    </div>
+    <div class="reading" style="padding: 0; margin-top: var(--s-5);">
+      <p>F2 ablations (20M params, 3.3B tokens each, val bpb per source):</p>
+    </div>
+    <div class="container" style="margin-top: var(--s-4); overflow-x: auto;">
+      <table style="width:100%; border-collapse: collapse; font-size: var(--f-small);" class="mono">
+        <thead>
+          <tr style="border-bottom: 1px solid var(--border); color: var(--muted); text-align: left;">
+            <th style="padding: 8px 12px 8px 0;">run</th><th>mix change</th><th>val loss</th><th>id</th><th>en</th><th>code</th><th>git</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px dashed var(--border);">
+            <td style="padding: 8px 12px 8px 0;">a0</td><td>baseline</td><td>2.9755</td><td>1.2767</td><td>1.3478</td><td>0.8238</td><td>1.0064</td>
+          </tr>
+          <tr style="border-bottom: 1px dashed var(--border);">
+            <td style="padding: 8px 12px 8px 0;">a1</td><td>id 15→10%</td><td>2.9623</td><td>1.3092</td><td>1.3324</td><td>0.8234</td><td>1.0050</td>
+          </tr>
+          <tr style="border-bottom: 1px dashed var(--border);">
+            <td style="padding: 8px 12px 8px 0;">a2</td><td>id 15→25%</td><td>3.0746</td><td>1.2744</td><td>1.4278</td><td>0.8654</td><td>1.0420</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px 12px 8px 0;">a3</td><td>tech 15→25%</td><td colspan="5" style="color: var(--muted)">running</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="reading" style="padding: 0; margin-top: var(--s-5);">
+      <p>
+        Decision from the curve (2026-12-06): keep the default mix with id at 15% — going from 15%
+        to 25% Indonesian improved id bpb by only 0.002 while costing English 0.08.
+      </p>
+
+      <SectionHeading title="What works today" />
+      <p>
+        The 20M checkpoints generate coherent code and Indonesian prose (a live demo runs a real
+        checkpoint on this site's server — see the homepage). Corpus, tokenizer, training,
+        eval and export pipelines all run unattended with auto-resume.
+      </p>
+
+      <SectionHeading title="Limitations" />
+      <p>
+        Base-model only — no SFT yet, so it continues text rather than answering. 20M params is
+        small; facts are unreliable and reasoning is weak. Code benchmarks (HumanEval/MBPP) score
+        zero pass@1 at this scale, as expected. The demo response time and quality reflect all of
+        this honestly.
+      </p>
+
+      <SectionHeading title="Next steps" />
+      <p>
+        Close F2 (a3 running), then scale pretraining to 100M parameters on the chosen data mix;
+        SFT and evaluation come after.
+      </p>
+
+      <SectionHeading title="Links" />
+      <p>
+        <a href="https://github.com/aryasep-a/kawi" rel="noopener noreferrer" target="_blank">GitHub — aryasep-a/kawi ↗</a>
+        · <a href="https://huggingface.co/KawiLM" rel="noopener noreferrer" target="_blank">Hugging Face — KawiLM ↗</a>
+        · <a href="https://huggingface.co/datasets/KawiLM/kawi-corpus" rel="noopener noreferrer" target="_blank">kawi-corpus dataset ↗</a>
+      </p>
+      <p class="mono" style="color: var(--muted); font-size: var(--f-small); margin-top: var(--s-5);">
+        Last verified: 2026-12-06 · status vocabulary: In development
+      </p>
+    </div>
+  </section>
+</Layout>

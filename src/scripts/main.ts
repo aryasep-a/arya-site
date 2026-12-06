@@ -1,13 +1,9 @@
-import { initMotion } from './animations';
-import { initClock } from './clock';
-import { initLive } from './live';
+import { initNavigation } from './navigation';
+import { initReveal } from './reveal';
 import { initConsole } from './console';
 import { initDemo } from './demo';
-import { initBurger } from './burger';
 
-initMotion();
-initClock();
-initLive();
+initNavigation();
+initReveal();
 initConsole();
 initDemo();
-initBurger();
