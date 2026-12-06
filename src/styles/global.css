@@ -238,7 +238,11 @@ strong { color: var(--text); font-weight: 500; }
 }
 .demo-actions textarea:focus { border-color: var(--accent); }
 .demo-q { font-family: var(--mono); font-size: var(--f-small); color: var(--text-2); margin: 0; }
-.demo-out { height: auto; min-height: 96px; max-height: 260px; overflow-y: auto; }
+.demo-out {
+  height: auto; min-height: 96px; max-height: 260px; overflow-y: auto;
+  padding: var(--s-5); font-family: var(--mono); font-size: var(--f-small); line-height: 1.6;
+}
+.demo-note { font-size: var(--f-small); color: var(--text-2); margin: 0 0 var(--s-3); }
 .demo-out .src { color: var(--accent); }
 .demo-out.waiting::after { content: '▍'; color: var(--accent); }
 
