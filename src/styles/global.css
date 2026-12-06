@@ -205,6 +205,12 @@ strong { color: var(--text); font-weight: 500; }
 .msg.user .who { color: var(--warm); }
 .msg.ai .who { color: var(--accent); }
 .msg .body { white-space: pre-wrap; color: var(--text); overflow-wrap: anywhere; }
+.msg .body table { border-collapse: collapse; margin: var(--s-3) 0; font-size: 11px; width: 100%; }
+.msg .body th, .msg .body td { border: 1px solid var(--border); padding: 4px 8px; text-align: left; }
+.msg .body th { color: var(--muted); font-weight: 500; }
+.msg .body ul { margin: var(--s-2) 0 var(--s-2) var(--s-5); }
+.msg .body code { color: var(--accent); background: var(--raised); padding: 1px 4px; }
+.msg .body p { margin: 0 0 var(--s-2); }
 .msg.system .body { color: var(--muted); }
 .console-in { display: flex; border-top: 1px solid var(--border); }
 .console-in span { font-family: var(--mono); font-size: 13px; color: var(--accent); padding: 12px 4px 12px var(--s-5); user-select: none; }

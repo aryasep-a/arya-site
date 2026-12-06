@@ -14,8 +14,8 @@ const FACTS = [
   'Arya Septian Anggara (aryasep-a on GitHub, aryasptn-a on Hugging Face) is an independent developer.',
   'Kawi is a Llama-style language model trained 100% from scratch, bilingual Indonesian-English.',
   'Hard rules: no distillation, no third-party model APIs, no pretrained weights.',
-  'Corpus: KawiLM/kawi-corpus on Hugging Face — ~11.67B tokens, 12 shards, per-source quality gates (py, code, git, tech, en, id), measured py fertility 0.2983, 0 special tokens.',
-  'Current phase: F2 data-mix ablations at 20M params (a0 base done, a2 id25 done, a1 id10 and a3 tech25 in progress); compared by bits-per-byte per source.',
+  'Corpus: KawiLM/kawi-corpus on Hugging Face — ~11.73B tokens, 12 shards, per-source quality gates (py, code, git, tech, en, id), measured py fertility 0.2983, 0 special tokens.',
+  'Current phase: F2 data-mix ablations at 20M params — a0 baseline, a1 (id 10%), a2 (id 25%) complete; a3 (tech 25%) running. Decision so far: keep the default mix (id 15%) for the 100M model; compared by bits-per-byte per source.',
   'Roadmap: F2 ablations -> F3 recipe -> kawi-100m (100M params).',
   'Named after the Kawi script, an ancient Javanese writing system.',
 ].join(' ');

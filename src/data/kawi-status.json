@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-06",
-  "corpus_tokens": "11.67B",
+  "corpus_tokens": "11.73B",
   "corpus_shards": 12,
   "fertility_py": 0.2983,
   "ablation_params": "20M",
