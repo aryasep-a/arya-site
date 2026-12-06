@@ -1,22 +1,34 @@
 // Vercel serverless: AI concierge for arya-site.
-// Groq primary, Gemini fallback. Keys via env: GROQ_API_KEY, GEMINI_API_KEY.
-// This assistant is NOT Kawi — honest labeling is required by the project's rules.
+// Provider chain: Groq (primary) -> Gemini -> Plugsky -> OpenRouter (free models).
+// All keys via env vars — never hardcoded. This assistant is NOT Kawi (honesty rule).
+//
+// Env vars:
+//   GROQ_API_KEY, GROQ_MODEL (default: openai/gpt-oss-120b)
+//   GEMINI_API_KEY, GEMINI_MODEL (default: gemini-flash-latest)
+//   PLUGSKY_API_KEY, PLUGSKY_MODEL (default: plugsky-micro)
+//   OPENROUTER_API_KEY, OPENROUTER_MODEL (default: google/gemma-4-31b-it:free)
 
-const SYSTEM = `You are the AI concierge on Arya Septiananggara's portfolio (aryasep-a on GitHub, aryasptn-a on Hugging Face, aryaseptiananggara on Kaggle).
+const UPSTREAM_TIMEOUT_MS = 12000;
 
-IMPORTANT honesty rule: you are NOT Kawi. Kawi is Arya's LLM project currently in pretraining — never claim to be Kawi or its output. If asked "are you Kawi", say no and explain what Kawi is.
+const FACTS = [
+  'Arya Septian Anggara (aryasep-a on GitHub, aryasptn-a on Hugging Face) is an independent developer.',
+  'Kawi is a Llama-style language model trained 100% from scratch, bilingual Indonesian-English.',
+  'Hard rules: no distillation, no third-party model APIs, no pretrained weights.',
+  'Corpus: KawiLM/kawi-corpus on Hugging Face — ~11.67B tokens, 12 shards, per-source quality gates (py, code, git, tech, en, id), measured py fertility 0.2983, 0 special tokens.',
+  'Current phase: F2 data-mix ablations at 20M params (a0 base done, a2 id25 done, a1 id10 and a3 tech25 in progress); compared by bits-per-byte per source.',
+  'Roadmap: F2 ablations -> F3 recipe -> kawi-100m (100M params).',
+  'Named after the Kawi script, an ancient Javanese writing system.',
+].join(' ');
 
-Facts about Kawi (use these, do not invent):
-- Kawi is a Llama-style language model trained 100% from scratch, bilingual Indonesian-English.
-- Hard rules: no distillation, no third-party model APIs, no pretrained weights.
-- Corpus: KawiLM/kawi-corpus on Hugging Face — ~11.67B tokens, 12 parts, per-source quality gates (py, code, git, tech, en, id), fertility measured (py ~0.2983), 0 special tokens.
-- Currently 20M-param ablation experiments (F2): a0 base, a1 (id 10%), a2 (id 25%), a3 (tech 25%), compared by bits-per-byte per source.
-- Roadmap: F2 ablations -> F3 recipe -> kawi-100m (100M params).
-- Named after the Kawi script, an ancient Javanese writing system.
+const SYSTEM = `You are the AI concierge on Arya Septian Anggara's portfolio site.
 
-Be concise, friendly, technically honest. If you don't know a detail (e.g. latest training numbers), say the live status section shows real data and suggest checking it.`;
+HONESTY RULES (strict):
+- You are NOT Kawi and must never claim to be Kawi or its output. Kawi is Arya's LLM project, still in pretraining. If asked "are you Kawi", say no and explain what Kawi is.
+- If you don't know a current detail (e.g. today's training numbers), say the live status section on the page has real data and suggest checking it. Never invent metrics.
 
-const FACTS_VERSION = 'kawi-f2-2026-12';
+Facts about Kawi (use only these): ${FACTS}
+
+Be concise, friendly, technically honest.`;
 
 // --- in-memory rate limit: 10 requests / 5 min / IP (best-effort on serverless) ---
 const WINDOW_MS = 5 * 60 * 1000;
@@ -29,17 +41,92 @@ function rateLimited(ip) {
   if (arr.length >= LIMIT) return true;
   arr.push(now);
   hits.set(ip, arr);
-  if (hits.size > 5000) { // prevent unbounded memory growth
+  if (hits.size > 5000) {
     for (const [k, v] of hits) if (v.every((t) => now - t >= WINDOW_MS)) hits.delete(k);
   }
   return false;
 }
 
 function clientIp(req) {
-  return (req.headers['x-real-ip'] || req.headers['x-forwarded-for'] || 'unknown')
-    .toString()
-    .split(',')[0]
-    .trim();
+  // do not merge missing IPs into a shared bucket
+  const raw = (req.headers['x-real-ip'] || req.headers['x-forwarded-for'] || '').toString().split(',')[0].trim();
+  return raw || null;
+}
+
+// Same-origin guard: allow direct navigation and same-site requests only.
+function originAllowed(req) {
+  const origin = req.headers.origin;
+  if (!origin) return true; // curl / direct navigation
+  try {
+    return new URL(origin).host === 'aryaseptian.my.id';
+  } catch {
+    return false;
+  }
+}
+
+async function fetchJson(url, options) {
+  const r = await fetch(url, { ...options, signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS) });
+  if (!r.ok) throw new Error('upstream ' + r.status);
+  return r.json();
+}
+
+// --- providers: each returns a reply string or throws ---
+async function askGroq(key, model, messages) {
+  const d = await fetchJson('https://api.groq.com/openai/v1/chat/completions', {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model,
+      messages: [{ role: 'system', content: SYSTEM }, ...messages],
+      temperature: 0.6,
+      max_tokens: 1024, // gpt-oss models are reasoning models: give room for reasoning + answer
+    }),
+  });
+  const msg = d.choices?.[0]?.message;
+  const text = msg?.content?.trim();
+  if (!text) throw new Error('groq empty reply');
+  return text;
+}
+
+async function askGemini(key, model, messages) {
+  const contents = messages.map((m) => ({
+    role: m.role === 'assistant' ? 'model' : 'user',
+    parts: [{ text: m.content }],
+  }));
+  const d = await fetchJson(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, // key in header, not query string
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: SYSTEM }] },
+      contents,
+      generationConfig: { temperature: 0.6, maxOutputTokens: 1024 },
+    }),
+  });
+  const text = d.candidates?.[0]?.content?.parts?.map((p) => p.text).filter(Boolean).join('').trim();
+  if (!text) throw new Error('gemini empty reply');
+  return text;
+}
+
+async function askPlugsky(key, model, messages) {
+  const d = await fetchJson('https://api.plugsky.com/v1/chat/completions', {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ model, messages: [{ role: 'system', content: SYSTEM }, ...messages], temperature: 0.6, max_tokens: 700 }),
+  });
+  const text = d.choices?.[0]?.message?.content?.trim();
+  if (!text) throw new Error('plugsky empty reply');
+  return text;
+}
+
+async function askOpenRouter(key, model, messages) {
+  const d = await fetchJson('https://openrouter.ai/api/v1/chat/completions', {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ model, messages: [{ role: 'system', content: SYSTEM }, ...messages], temperature: 0.6, max_tokens: 700 }),
+  });
+  const text = d.choices?.[0]?.message?.content?.trim();
+  if (!text) throw new Error('openrouter empty reply');
+  return text;
 }
 
 export default async function handler(req, res) {
@@ -47,11 +134,16 @@ export default async function handler(req, res) {
     res.status(405).json({ error: 'method not allowed' });
     return;
   }
+  if (!originAllowed(req)) {
+    res.status(403).json({ error: 'forbidden' });
+    return;
+  }
   const ip = clientIp(req);
-  if (rateLimited(ip)) {
+  if (ip && rateLimited(ip)) {
     res.status(429).json({ error: 'too many requests — take a short break (limit: 10 per 5 minutes)' });
     return;
   }
+
   let body;
   try {
     body = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
@@ -59,58 +151,41 @@ export default async function handler(req, res) {
     res.status(400).json({ error: 'bad request body' });
     return;
   }
+  if (!body || typeof body !== 'object') {
+    res.status(400).json({ error: 'bad request body' });
+    return;
+  }
   const messages = Array.isArray(body.messages) ? body.messages : [];
   const clean = messages
-    .filter(m => m && typeof m.content === 'string')
+    .filter((m) => m && typeof m.content === 'string')
     .slice(-12)
-    .map(m => ({ role: m.role === 'assistant' ? 'assistant' : 'user', content: m.content.slice(0, 2000) }));
+    .map((m) => ({ role: m.role === 'assistant' ? 'assistant' : 'user', content: m.content.slice(0, 2000) }));
   if (!clean.length || clean[clean.length - 1].role !== 'user') {
     res.status(400).json({ error: 'need at least one user message' });
     return;
   }
 
-  const groqKey = process.env.GROQ_API_KEY;
-  const geminiKey = process.env.GEMINI_API_KEY;
+  const chain = [];
+  if (process.env.GROQ_API_KEY) chain.push(['groq', () => askGroq(process.env.GROQ_API_KEY, process.env.GROQ_MODEL || 'openai/gpt-oss-120b', clean)]);
+  if (process.env.GEMINI_API_KEY) chain.push(['gemini', () => askGemini(process.env.GEMINI_API_KEY, process.env.GEMINI_MODEL || 'gemini-flash-latest', clean)]);
+  if (process.env.PLUGSKY_API_KEY) chain.push(['plugsky', () => askPlugsky(process.env.PLUGSKY_API_KEY, process.env.PLUGSKY_MODEL || 'plugsky-micro', clean)]);
+  if (process.env.OPENROUTER_API_KEY) chain.push(['openrouter', () => askOpenRouter(process.env.OPENROUTER_API_KEY, process.env.OPENROUTER_MODEL || 'google/gemma-4-31b-it:free', clean)]);
 
-  if (groqKey) {
-    try {
-      const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-        method: 'POST',
-        headers: { 'Authorization': 'Bearer ' + groqKey, 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          model: 'llama-3.3-70b-versatile',
-          messages: [{ role: 'system', content: SYSTEM + '\n(Facts version: ' + FACTS_VERSION + ')' }, ...clean],
-          temperature: 0.6,
-          max_tokens: 600,
-        }),
-      });
-      if (r.ok) {
-        const d = await r.json();
-        const text = d.choices?.[0]?.message?.content;
-        if (text) { res.status(200).json({ reply: text, provider: 'groq' }); return; }
-      }
-    } catch (e) { /* fall through */ }
+  if (!chain.length) {
+    res.status(503).json({ error: 'AI service is temporarily unavailable — please try again later' });
+    return;
   }
 
-  if (geminiKey) {
+  for (const [name, fn] of chain) {
     try {
-      const contents = clean.map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] }));
-      const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=' + geminiKey, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: SYSTEM + '\n(Facts version: ' + FACTS_VERSION + ')' }] },
-          contents,
-          generationConfig: { temperature: 0.6, maxOutputTokens: 600 },
-        }),
-      });
-      if (r.ok) {
-        const d = await r.json();
-        const text = d.candidates?.[0]?.content?.parts?.map(p => p.text).filter(Boolean).join('');
-        if (text) { res.status(200).json({ reply: text, provider: 'gemini' }); return; }
-      }
-    } catch (e) { /* fall through */ }
+      const reply = await fn();
+      res.status(200).json({ reply, provider: name });
+      return;
+    } catch (e) {
+      console.error('[chat]', name, 'failed:', e && e.message); // server-side log only
+    }
   }
 
-  res.status(503).json({ error: 'no AI provider configured — set GROQ_API_KEY or GEMINI_API_KEY' });
+  // generic message to clients — no env var names, no upstream detail leakage
+  res.status(503).json({ error: 'AI service is temporarily unavailable — please try again later' });
 }

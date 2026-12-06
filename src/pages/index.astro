@@ -1,15 +1,19 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import status from '../data/kawi-status.json';
+
+const SITE = 'https://aryaseptian.my.id';
 ---
 
 <Layout
   title="Arya Septian Anggara — Building Kawi"
   description="Arya Septian Anggara — independent developer training Kawi, a bilingual Indonesian-English LLM, 100% from scratch."
+  canonical={SITE}
 >
   <header>
     <div class="wrap">
       <div class="logo">ARYA</div>
-      <nav>
+      <nav aria-label="Main navigation">
         <a href="#live">live</a>
         <a href="#work">work</a>
         <a href="#console">console</a>
@@ -21,7 +25,7 @@ import Layout from '../layouts/Layout.astro';
   </header>
 
   <main class="wrap">
-    <div class="hero">
+    <section class="hero">
       <p class="kicker">INDEPENDENT DEVELOPER · INDONESIA</p>
       <h1 id="hero-title">Training a language model from zero tokens to syntax.<span class="cursor"></span></h1>
       <p class="tagline">
@@ -34,26 +38,29 @@ import Layout from '../layouts/Layout.astro';
         <a class="btn" href="https://github.com/aryasep-a/kawi" rel="noopener noreferrer" target="_blank">github.com/aryasep-a/kawi</a>
         <a class="btn" href="https://huggingface.co/KawiLM" rel="noopener noreferrer" target="_blank">huggingface.co/KawiLM</a>
       </div>
-    </div>
-  </main>
+    </section>
 
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-inner">
-      <span><b>BUILD</b> ꦏ</span><span><b>STUDY</b> ꦮ</span><span><b>SHIP IT</b> ꦶ</span><span><b>BREAK IT</b> ꦕ</span><span><b>FIX IT</b> ꦭ</span><span><b>REPEAT</b> ꦩ</span>
-      <span><b>BUILD</b> ꦏ</span><span><b>STUDY</b> ꦮ</span><span><b>SHIP IT</b> ꦶ</span><span><b>BREAK IT</b> ꦕ</span><span><b>FIX IT</b> ꦭ</span><span><b>REPEAT</b> ꦩ</span>
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-inner">
+        <span><b>BUILD</b> ꦏꦮꦶ</span><span><b>STUDY</b> ꦏꦮꦶ</span><span><b>SHIP IT</b> ꦏꦮꦶ</span><span><b>BREAK IT</b> ꦏꦮꦶ</span><span><b>FIX IT</b> ꦏꦮꦶ</span><span><b>REPEAT</b> ꦏꦮꦶ</span>
+        <span><b>BUILD</b> ꦏꦮꦶ</span><span><b>STUDY</b> ꦏꦮꦶ</span><span><b>SHIP IT</b> ꦏꦮꦶ</span><span><b>BREAK IT</b> ꦏꦮꦶ</span><span><b>FIX IT</b> ꦏꦮꦶ</span><span><b>REPEAT</b> ꦏꦮꦶ</span>
+      </div>
     </div>
-  </div>
 
-  <main class="wrap">
     <section id="live">
       <h2 class="sec-title">kawi, live</h2>
       <div class="live-grid">
-        <div class="stat"><div class="v" id="s-tokens">11.67B</div><div class="k">corpus tokens</div></div>
-        <div class="stat"><div class="v">F2 ablation</div><div class="k">current phase</div></div>
-        <div class="stat"><div class="v" id="s-stars">—</div><div class="k">github stars</div></div>
-        <div class="stat"><div class="v" id="s-ci">—</div><div class="k">CI status</div></div>
+        <div class="stat"><div class="v">{status.corpus_tokens}</div><div class="k">corpus tokens · measured</div></div>
+        <div class="stat"><div class="v">{status.phase}</div><div class="k">current phase</div></div>
+        <div class="stat"><div class="v" id="s-stars">—</div><div class="k">github stars · live</div></div>
+        <div class="stat"><div class="v" id="s-ci">—</div><div class="k">CI status · live</div></div>
       </div>
-      <p class="live-note" id="live-note"><span class="dot">●</span> pulled live from public GitHub APIs at visit time — measured numbers only, no vanity metrics</p>
+      <p class="live-note" id="live-note">
+        <span class="dot">●</span>
+        <b>{status.corpus_tokens} tokens / {status.phase}</b> = measured snapshot as of {status.as_of} (see the
+        <a href="https://huggingface.co/datasets/KawiLM/kawi-corpus" rel="noopener noreferrer" target="_blank">dataset card</a>).
+        stars & CI = pulled live from public GitHub APIs now; if the API is rate-limited this page shows its last known values instead of guessing.
+      </p>
     </section>
 
     <section id="work">
@@ -62,20 +69,21 @@ import Layout from '../layouts/Layout.astro';
         <h3>Kawi <span class="tag">main project · ongoing</span></h3>
         <p>
           A Llama-style language model built from a blank file: custom BPE tokenizer, data pipeline with
-          per-source quality gates, training loops (single-GPU & DDP), ablation harness, and evals
-          (bits-per-byte per source, HumanEval/MBPP, MMLU). Bilingual Indonesian–English by design, named
-          after the ancient Javanese Kawi script. Runs on free GPU tiers.
+          per-source quality gates, training loops (single-GPU & DDP), ablation harness, and an eval
+          stack (per-source bits-per-byte, HumanEval/MBPP, MMLU — the harness is built; model scores
+          come once a checkpoint is released). Bilingual Indonesian–English by design, named after the
+          ancient Javanese Kawi script. Runs on free GPU tiers.
         </p>
         <div class="tags"><span>PYTHON</span><span>PYTORCH</span><span>TRANSFORMER</span><span>BPE TOKENIZER</span><span>DDP</span><span>HUGGING FACE</span></div>
       </div>
       <div class="card">
         <h3>kawi-corpus <span class="tag">dataset · public</span></h3>
         <p>
-          ~11.67B tokens across 12 shards, each with published per-part metadata: token counts, fertility,
-          special-token hygiene. Quality gates are verifiable from the released data, not promised in a
-          README. Sources: py, code, git, tech, en, id.
+          ~{status.corpus_tokens} tokens across {status.corpus_shards} shards, each with published per-part metadata:
+          token counts, fertility (py {status.fertility_py}), special-token hygiene. Quality gates are
+          verifiable from the released data, not promised in a README. Sources: py, code, git, tech, en, id.
         </p>
-        <div class="tags"><span>DATASET</span><span>DATA GATES</span><span>FERTILITY 0.2983</span><span>12 SHARDS</span></div>
+        <div class="tags"><span>DATASET</span><span>DATA GATES</span><span>{status.corpus_shards} SHARDS</span><span>CORPUS CARD</span></div>
       </div>
       <div class="card">
         <h3>training infrastructure <span class="tag">tooling</span></h3>
@@ -95,24 +103,25 @@ import Layout from '../layouts/Layout.astro';
           <span class="dots"><i></i><i></i><i></i></span>
           concierge — ask me anything about kawi
         </div>
-        <div class="console-out" id="out">
+        <div class="console-out" id="out" role="log" aria-live="polite">
           <div class="msg system">
             <div class="body">kawi-console v1 — ask about the project, the corpus, the training setup. I'm an AI assistant, <b>not</b> Kawi itself — Kawi is still in pretraining.</div>
           </div>
         </div>
         <div class="console-in">
           <span>&gt;</span>
-          <input id="in" type="text" placeholder="type here… (enter to send)" autocomplete="off" maxlength="500" />
+          <input id="in" type="text" placeholder="type here… (enter to send)" autocomplete="off" maxlength="500" aria-label="Ask a question about Kawi" />
+          <button id="send" class="send" type="button" aria-label="Send message">send →</button>
         </div>
-        <div class="console-foot">powered by <b>Groq / Gemini free tier</b> · every answer is an AI guess — real numbers live in the <a href="#live">live status</a> above</div>
+        <div class="console-foot">powered by <b>Groq / Gemini / Plugsky / OpenRouter free tiers</b> · every answer is an AI guess — real numbers live in the <a href="#live">live status</a> above</div>
       </div>
     </section>
 
     <section id="about">
       <h2 class="sec-title">about</h2>
       <ul class="tl">
-        <li><div class="when">NOW</div><div class="what"><strong>Kawi — from-scratch LLM engineering</strong><span>F2 ablations running (data-mix experiments at 20M params), corpus at 11.67B tokens, recipe decisions driven by bits-per-byte per source. Next: F3 recipe → kawi-100m.</span></div></li>
-        <li><div class="when">2026</div><div class="what"><strong>Corpus engineering</strong><span>Built the 12-shard bilingual corpus with verifiable per-source gates — measured fertility (py 0.2983), zero special tokens, published metadata.</span></div></li>
+        <li><div class="when">NOW</div><div class="what"><strong>Kawi — from-scratch LLM engineering</strong><span>{status.phase} at {status.ablation_params} params: {status.phase_detail}. Recipe decisions driven by bits-per-byte per source. Next: {status.next}.</span></div></li>
+        <li><div class="when">2026</div><div class="what"><strong>Corpus engineering</strong><span>Built the {status.corpus_shards}-shard bilingual corpus with verifiable per-source gates — measured fertility (py {status.fertility_py}), zero special tokens, published metadata.</span></div></li>
         <li><div class="when">2026</div><div class="what"><strong>Infrastructure</strong><span>Full pipeline automation: CI dispatch, resumable checkpoints, ablation fairness controls, DDP smoke tests.</span></div></li>
         <li><div class="when">EARLIER</div><div class="what"><strong>Learning in public</strong><span>Python, TypeScript, neural networks, design — one experiment at a time. I like understanding things beneath the surface: hand-rolled tokenizers, hand-verified training math.</span></div></li>
       </ul>
@@ -131,7 +140,7 @@ import Layout from '../layouts/Layout.astro';
 
   <footer>
     <div class="wrap">
-      <div class="copy">© 2026 Arya Septian Anggara · hand-built · <i style="color: var(--amber)">Rp0 budget</i></div>
+      <div class="copy">© 2026 Arya Septian Anggara · hand-built · <span class="budget">Rp0 budget</span></div>
       <div class="links">
         <a href="https://github.com/aryasep-a" rel="noopener noreferrer" target="_blank">github</a>
         <a href="https://huggingface.co/aryasptn-a" rel="noopener noreferrer" target="_blank">hugging face</a>

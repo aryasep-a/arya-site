@@ -1,0 +1,11 @@
+{
+  "as_of": "2026-12-06",
+  "corpus_tokens": "11.67B",
+  "corpus_shards": 12,
+  "fertility_py": 0.2983,
+  "ablation_params": "20M",
+  "phase": "F2 data-mix ablations",
+  "phase_detail": "a0 base done, a2 id25 done, a1 id10 in progress, a3 tech25 queued",
+  "next": "F3 recipe -> kawi-100m",
+  "eval_note": "eval harness exists (per-source bpb, HumanEval/MBPP, MMLU); no released model scores yet"
+}
