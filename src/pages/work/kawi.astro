@@ -74,16 +74,20 @@ import SectionHeading from '../../components/SectionHeading.astro';
           <tr><td>a1</td><td>id 15→10%</td><td>2.9623</td><td>1.3092</td><td>1.3324</td><td>0.8234</td><td>1.0050</td></tr>
           <tr><td>a2</td><td>id 15→25%</td><td>3.0746</td><td>1.2744</td><td>1.4278</td><td>0.8654</td><td>1.0420</td></tr>
           <tr><td>a3</td><td>tech 15→25%</td><td>2.8965</td><td>1.2519</td><td>1.3631</td><td>0.7926</td><td>0.9737</td></tr>
+          <tr><td>a5</td><td>FIM 0 vs 0.5</td><td>2.9884</td><td>—</td><td>1.3484</td><td>—</td><td>1.0065</td></tr>
+          <tr><td>a6</td><td>anneal en70/py30</td><td>3.0227</td><td>1.2921</td><td>1.3479</td><td>0.8376</td><td>1.0175</td></tr>
         </tbody>
       </table>
     </div>
     <div class="reading" style="margin-top: var(--s-5);">
       <p>
         Decision from the curves: on the Indonesian axis (a0/a1/a2), 15%→25% improved id bpb by
-        only 0.002 while costing English 0.08. On the technical axis (a3, 2026-12-07), raising
-        tech to 25% produced the best val loss overall (2.8965) with id, code and git all
-        improving — English paid only 0.015. Final 100M data mix is decided in F3 after the FIM
-        and annealing gates; the a3 recipe is the leading candidate.
+        only 0.002 while costing English 0.08. On the technical axis (a3), raising tech to 25%
+        produced the best val loss overall (2.8965) with id, code and git all improving — English
+        paid only 0.015. The F3 gates are now measured: FIM 0.5 passes (a5 — no left-to-right
+        regression, so it stays), data annealing fails (a6 — switching the final 10% of training
+        to en/py-only data made every source worse, so it is rejected), and the context-length
+        gate (a4, 1024 vs 2048) is running. Leading 100M recipe: a3 mix, FIM 0.5, no annealing.
       </p>
 
       <SectionHeading title="What works today" />
@@ -103,8 +107,9 @@ import SectionHeading from '../../components/SectionHeading.astro';
 
       <SectionHeading title="Next steps" />
       <p>
-        F2 is closed (a0–a3 done). Next: the F3 recipe (FIM and annealing gates, final 100M data
-        mix), then scale pretraining to 100M parameters; SFT and evaluation come after.
+        F3 gates are measured (2026-12-07): FIM 0.5 kept, data annealing rejected, context gate
+        running. Next: lock the 100M recipe, then scale pretraining to 100M parameters; SFT and
+        evaluation come after.
       </p>
 
       <SectionHeading title="Links" />
