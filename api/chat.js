@@ -16,7 +16,7 @@ const FACTS = [
   'Hard rules: no distillation, no third-party model APIs, no pretrained weights.',
   'Corpus: KawiLM/kawi-corpus on Hugging Face — ~11.73B tokens, 12 shards, per-source quality gates (py, code, git, tech, en, id), measured py fertility 0.2983, 0 special tokens.',
   'Current phase: F2 data-mix ablations at 20M params are complete (2026-12-07) — a0 baseline, a1 (id 10%), a2 (id 25%), a3 (tech 25%). Best run: a3, val loss 2.8965, overall bpb 1.1043, with id/code/git all at their best and English costing only 0.015. Final 100M data mix is decided in F3; the a3 recipe is the leading candidate.',
-  'F3 recipe gates (2026-12-07): FIM 0.5 passes (a5-fim0, no left-to-right regression) — kept for 100M; data annealing (en/py-only final 10%) fails (a6-anneal, final val 3.0227 vs a0 2.9755) — rejected; context-length gate (a4, 1024 vs 2048) running. Leading 100M recipe: a3 mix (tech 25%), FIM 0.5, no annealing. Measured T4 throughput at 20M: ~90k tok/s on 2xT4 (786M tokens in 145 min).',
+  'F3 recipe gates — ALL MEASURED (2026-12-07): FIM 0.5 passes (a5-fim0, no left-to-right regression) — kept; data annealing (en/py-only final 10%) fails (a6-anneal, final val 3.0227 vs a0 2.9755) — rejected; context gate fails (a4-seq2048: bpb 1.1530 vs a0 1.1283, every source worse, tok_s −6%) — 100M stays at seq 1024. FINAL 100M recipe: a3 mix (tech 25%), FIM 0.5, seq 1024, no annealing. Measured T4 throughput at 20M: 84.5k-90k tok/s on 2xT4 → 100M (5.2B tokens) ≈ 48-72 GPU-hours ≈ 2-3 weeks at 30h/week.',
   'Named after the Kawi script, an ancient Javanese writing system.',
 ].join(' ');
 
