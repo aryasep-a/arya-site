@@ -20,9 +20,36 @@ import numpy as np
 MODEL_REPO = "KawiLM/kawi-20m-ckpt-a0"
 WEIGHTS_FILE = "weights_fp16.npz"
 CONFIG_FILE = "demo_config.json"
-max_duration = 30
+max_duration = 60  # matches vercel.json functions config (audit2: was 30 here, 60 there)
 
 _state: dict = {}
+_RATE: dict = {}
+RATE_LIMIT = 30        # runs per window per IP (audit2: demo had no throttling at all)
+RATE_WINDOW = 300.0    # 5 minutes, matches the concierge's window
+
+
+def _rate_ok(ip: str) -> bool:
+    now = time.time()
+    hits = [t for t in _RATE.get(ip, []) if now - t < RATE_WINDOW]
+    if len(hits) >= RATE_LIMIT:
+        _RATE[ip] = hits
+        return False
+    hits.append(now)
+    _RATE[ip] = hits
+    return True
+
+
+def _origin_ok(request) -> bool:
+    """Same-origin enforcement like api/chat.js and api/learn.js (audit2 fix).
+
+    Server-to-server callers have no Origin and are also rejected — the demo is
+    a browser feature of this site, not a public API.
+    """
+    origin = request.headers.get("origin", "")
+    try:
+        return bool(origin) and __import__("urllib.parse", fromlist=["urlparse"]).urlparse(origin).netloc == "aryaseptian.my.id"
+    except ValueError:
+        return False
 
 
 def _hf_url(repo: str, fname: str) -> str:
@@ -167,6 +194,11 @@ def handler(request):
     t0 = time.time()
     if request.method == "OPTIONS":
         return {"statusCode": 204, "headers": _cors()}
+    if not _origin_ok(request):
+        return _json({"error": "forbidden origin"}, 403)
+    ip = request.headers.get("x-forwarded-for", "").split(",")[0].strip() or "unknown"
+    if not _rate_ok(ip):
+        return _json({"error": "rate limited — max 30 runs per 5 minutes"}, 429)
     # body cap: reject oversized payloads before parsing (bad input = 4xx, not 503)
     if len(request.body or b"") > 16384:
         return _json({"error": "payload too large"}, 413)
@@ -217,6 +249,8 @@ class _Req:
         self.method = environ.get("REQUEST_METHOD", "GET")
         length = int(environ.get("CONTENT_LENGTH") or 0)
         self.body = environ["wsgi.input"].read(length) if length else b""
+        self.headers = {k[5:].replace("_", "-").lower(): v
+                        for k, v in environ.items() if k.startswith("HTTP_")}
 
 
 def app(environ, start_response):  # WSGI

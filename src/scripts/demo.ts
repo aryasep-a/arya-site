@@ -57,9 +57,32 @@ export function initDemo(): void {
     }
   }
 
-  elSend.addEventListener('click', async () => {
+  elSend.addEventListener('click', () => {
     const correction = elFix.value.trim();
     if (!correction) return;
+    // 2-step consent (audit2): show exactly what will be stored before sending
+    if (!elSend.dataset.confirmed) {
+      elSend.textContent = 'send it →';
+      elSend.dataset.confirmed = '1';
+      let note = document.getElementById('demo-consent');
+      if (!note) {
+        note = document.createElement('p');
+        note.id = 'demo-consent';
+        note.className = 'demo-q';
+        elActions.appendChild(note);
+      }
+      note.innerHTML =
+        `This will <strong>store three texts in this project's public GitHub repo</strong> as ` +
+        `training-data candidates: your prompt ("<code>${escapeHtml(lastPrompt.slice(0, 80))}</code>"), ` +
+        `Kawi's output, and your correction. Nothing trains automatically — every submission is ` +
+        `manually reviewed first. To request deletion, see <a href="/contact/">/contact</a>. ` +
+        `Press "send it" again to confirm.`;
+      return;
+    }
+    void doSend(correction);
+  });
+
+  async function doSend(correction: string): Promise<void> {
     elSend.disabled = true;
     elSend.textContent = 'saving…';
     try {
@@ -72,10 +95,13 @@ export function initDemo(): void {
       if (!res.ok || !data.ok) throw new Error(data.error || String(res.status));
       elFix.value = '';
       elActions.hidden = true;
-      elOut.innerHTML += `<br/><span style="color:var(--success)">✓ correction saved — kawi thanks you.</span>`;
+      const note = document.getElementById('demo-consent');
+      if (note) note.remove();
+      delete elSend.dataset.confirmed;
+      elOut.innerHTML += `<br/><span style="color:var(--success)">✓ stored for manual review — kawi thanks you.</span>`;
     } catch (e) {
       const msg = String((e as Error).message || '');
-      const clientError = /^(400|403|413)/.test(msg);
+      const clientError = /^(400|403|413|429)/.test(msg);
       elOut.innerHTML += `<br/><span style="color:var(--warm)">` +
         (clientError
           ? `correction not saved — check your input and try again.`
@@ -85,7 +111,7 @@ export function initDemo(): void {
       elSend.disabled = false;
       elSend.textContent = 'support kawi';
     }
-  });
+  }
 }
 
 function escapeHtml(s: string): string {

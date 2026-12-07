@@ -26,8 +26,10 @@ nothing enters any training pipeline without manual review.
 ## Live Kawi demo
 
 - **Model**: [KawiLM/kawi-20m-ckpt-a0](https://huggingface.co/KawiLM/kawi-20m-ckpt-a0) —
-  21.7M-param Llama-style model (RMSNorm, RoPE, SwiGLU, GQA, tied embeddings), F2 ablation
+  21.7M-param (checkpoint a0, baseline of the ablation series) Llama-style model (RMSNorm, RoPE, SwiGLU, GQA, tied embeddings), F2 ablation
   baseline, 3.3B training tokens. Public and downloadable — verified, not just claimed.
+- **F3 gates (2026-12-07)**: FIM 0.5 kept (a5), data annealing rejected (a6, 3.0227 vs a0 2.9755),
+  context gate (a4) running; 20M throughput measured ~90k tok/s on 2× T4. Leading 100M recipe: a3 mix + FIM 0.5.
 - **Path**: fp16 numpy weights in the HF repo → cold-start download on the function →
   `api/demo.py` runs a pure-numpy forward (verified against PyTorch to 1e-5).
 - **Honesty note**: a 20M base model produces word salad most of the time. The page says so.
@@ -39,6 +41,8 @@ A 4-provider fallback chain — Groq → Gemini → Plugsky → OpenRouter — a
 This assistant is **not Kawi** and says so when asked. Hardening: same-origin enforcement
 (missing `Origin` is rejected), 8 KB body cap, in-memory rate limit (10 req / 5 min / IP,
 best-effort on serverless), markdown-safe rendering on the client (escaped + whitelist).
+The same-origin + rate-limit treatment now covers **all three endpoints** — `demo.py` included
+(audit2: origin check, 30 runs / 5 min, 64-token output cap).
 
 ## Environment variables
 
@@ -53,7 +57,8 @@ best-effort on serverless), markdown-safe rendering on the client (escaped + whi
 
 ## Security
 
-- CSP, `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, `Permissions-Policy` and
+- CSP, `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, HSTS
+  (`includeSubDomains`) and
   immutable caching for hashed assets are served as **headers** via `vercel.json`.
 - Input is rendered with `textContent`; LLM output goes through an escaped, whitelisted
   markdown renderer. No raw HTML from any user or model content.
