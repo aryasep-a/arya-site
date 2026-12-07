@@ -120,6 +120,16 @@ import SectionHeading from '../components/SectionHeading.astro';
             The first demo deployment failed four different ways (404, 500, invocation failure)
             before a WSGI wrapper made it run. The debugging notes are kept, not deleted.
           </li>
+          <li>
+            The seq-2048 context gate (a4) died of CUDA OOM 153 seconds in — micro-batch 16 at
+            seq length 2048 needed 3.9 GiB more than a T4 has. Fixed by cutting micro-batch to 8
+            and doubling gradient accumulation, which keeps the exact same token budget, so the
+            experiment is unchanged. The failed run and the fix are both in the docs.
+          </li>
+          <li>
+            The annealing experiment (a6) made the model worse — final val loss 3.0227 vs the
+            baseline 2.9755. Rejected, and the rejection is recorded with its numbers.
+          </li>
         </ul>
       </div>
 
