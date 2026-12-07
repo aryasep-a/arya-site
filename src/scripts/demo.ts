@@ -72,7 +72,7 @@ export function initDemo(): void {
         elActions.appendChild(note);
       }
       note.innerHTML =
-        `This will <strong>store three texts in this project's public GitHub repo</strong> as ` +
+        `This will <strong>store three texts in this project's private training-data repo</strong> as ` +
         `training-data candidates: your prompt ("<code>${escapeHtml(lastPrompt.slice(0, 80))}</code>"), ` +
         `Kawi's output, and your correction. Nothing trains automatically — every submission is ` +
         `manually reviewed first. To request deletion, see <a href="/contact/">/contact</a>. ` +

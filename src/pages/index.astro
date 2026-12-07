@@ -133,7 +133,7 @@ const ghKawi = 'https://github.com/aryasep-a/kawi';
           <input id="in" type="text" placeholder="ask about the work…" autocomplete="off" maxlength="500" aria-label="Ask a question about Kawi" />
           <button id="send" class="send" type="button" aria-label="Send message">→</button>
         </div>
-        <div class="panel-foot">AI-generated answers — may be wrong. Usage: 10 questions per 5 minutes. Questions are forwarded to third-party AI providers (Groq/Gemini) to be answered — don't send personal data.</div>
+        <div class="panel-foot">AI-generated answers — may be wrong. Usage: 10 questions per 5 minutes. Questions are forwarded to third-party AI providers (Groq, Gemini, PlugSky) to be answered — don't send personal data.</div>
       </div>
 
       <p class="demo-note">Kawi at 20M — small, unfiltered, continues whatever you start.</p>
@@ -145,7 +145,7 @@ const ghKawi = 'https://github.com/aryasep-a/kawi';
           <button id="demo-go" class="send" type="button">run →</button>
         </div>
         <div class="demo-actions" id="demo-actions" hidden>
-          <p class="demo-q">Wrong? Fix it — your correction (plus this prompt and Kawi's output) gets stored in the project's public GitHub repo as a training-data candidate, after manual review.</p>
+          <p class="demo-q">Wrong? Fix it — your correction (plus this prompt and Kawi's output) gets stored in the project's private training-data repo for manual review. Nothing is public.</p>
           <textarea id="demo-fix" rows="2" maxlength="1000" placeholder="the corrected continuation…" aria-label="Correction for Kawi"></textarea>
           <button id="demo-send-fix" class="btn primary" type="button">support kawi</button>
         </div>

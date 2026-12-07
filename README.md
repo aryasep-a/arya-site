@@ -29,7 +29,9 @@ nothing enters any training pipeline without manual review.
   21.7M-param (checkpoint a0, baseline of the ablation series) Llama-style model (RMSNorm, RoPE, SwiGLU, GQA, tied embeddings), F2 ablation
   baseline, 3.3B training tokens. Public and downloadable — verified, not just claimed.
 - **F3 gates (2026-12-07)**: FIM 0.5 kept (a5), data annealing rejected (a6, 3.0227 vs a0 2.9755),
-  context gate (a4) running; 20M throughput measured ~90k tok/s on 2× T4. Leading 100M recipe: a3 mix + FIM 0.5.
+  All F3 gates are measured (2026-12-07): FIM 0.5 kept (a5), data annealing rejected (a6),
+  context gate rejected 2048 (a4) — 100M stays at seq 1024; 20M throughput measured 84.5k–90k tok/s on 2× T4.
+  Final 100M recipe: a3 mix + FIM 0.5 + seq 1024, no annealing.
 - **Path**: fp16 numpy weights in the HF repo → cold-start download on the function →
   `api/demo.py` runs a pure-numpy forward (verified against PyTorch to 1e-5).
 - **Honesty note**: a 20M base model produces word salad most of the time. The page says so.
