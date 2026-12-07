@@ -111,8 +111,12 @@ import SectionHeading from '../../components/SectionHeading.astro';
       <SectionHeading title="Next steps" />
       <p>
         All F3 gates are measured (2026-12-07): FIM 0.5 kept, data annealing rejected, seq 2048
-        rejected (100M stays at 1024). Next: lock the 100M recipe (a3 mix + FIM 0.5 + seq 1024),
-        then scale pretraining to 100M parameters; SFT and evaluation come after.
+        rejected (100M stays at 1024). The 100M pretraining is running with the locked recipe
+        (a3 mix + FIM 0.5 + seq 1024). Planned releases: <strong>v0.5.0</strong> 100M Base,
+        then <strong>v1.0.0</strong> Base + Instruct with the current eval gates, then
+        <strong>v1.5.0</strong> — a second recipe attempting a satisfying pass (with measured
+        seed noise as the bar). This repo's story ends at v1.5; the next era (300/500M, new
+        corpus and recipe) moves to a new repository, Kawi2.
       </p>
 
       <SectionHeading title="Links" />
