@@ -1,11 +1,11 @@
 // "Support Kawi" — stores user corrections of the demo's output as training
 // material candidates. Each submission = one .json file in the private repo
-// aryasep-a/kawi-learn (GitHub Contents API), folder pending/<date>/, marked
+// aryasep-a/Kawi-learn (GitHub Contents API), folder pending/<date>/, marked
 // "pending-review": nothing flows into any training pipeline before manual
 // review + filtering.
 // Hardening: strict origin check, per-IP rate limit, control-char strip,
 // length caps, 8KB body cap.
-const REPO = "aryasep-a/kawi-learn";
+const REPO = "aryasep-a/Kawi-learn";
 const RATE = { limit: 5, windowMs: 3600_000 };
 const hits = new Map();
 
