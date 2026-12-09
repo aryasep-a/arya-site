@@ -199,6 +199,8 @@ function initGhActivity(): void {
         }
         cal!.appendChild(cdiv);
       }
+      cal!.style.width = `${cols.length * 13}px`;
+      monthsEl!.style.width = `${cols.length * 13}px`;
       // label bulan: absolute agar tidak kumulatif di flex (bug v4.2)
       let lastM = -1;
       let placed = false;

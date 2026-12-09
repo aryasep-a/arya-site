@@ -172,8 +172,10 @@ const journey = [
       <div class="gh-card reveal" id="gh-card">
         <p class="gh-total" id="gh-total" aria-live="polite">Loading GitHub activity…</p>
         <p class="gh-sum" id="gh-sum"></p>
-        <div class="gh-months" id="gh-months" aria-hidden="true"></div>
-        <div class="gh-cal" id="gh-cal" role="img" aria-label="Contribution heatmap for the last year"></div>
+        <div class="gh-scroll">
+          <div class="gh-months" id="gh-months" aria-hidden="true"></div>
+          <div class="gh-cal" id="gh-cal" role="img" aria-label="Contribution heatmap for the last year"></div>
+        </div>
         <div class="gh-legend" aria-hidden="true">Less <span class="cell"></span><span class="cell" data-l="1"></span><span class="cell" data-l="2"></span><span class="cell" data-l="3"></span><span class="cell" data-l="4"></span> More</div>
         <div class="gh-acts" id="gh-acts"></div>
       </div>
