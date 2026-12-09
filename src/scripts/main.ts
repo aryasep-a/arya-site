@@ -1,11 +1,8 @@
-// v7 — client behavior: nav, reveal, i18n, command palette, project filters, GitHub activity.
-// Removed by owner decision: loader/particles/blobs/cursor (audit), WebGL hero (v5.2),
-// inline case-study toggle (v7: Kawi has a dedicated /kawi page).
-import { initI18n, t, getLang, type Lang } from './i18n';
-// Removed (owner decision, audit-driven): loader splash, canvas particles, blob bg, custom cursor.
-// Language: English only (i18n auto removed by owner decision 2026-12-09).
+// v10 — client behavior: nav, reveal, i18n swap. Sengaja minimal —
+// no palette, no filters, no heatmap (owner: minimalis, jangan banyak macam).
+import { initI18n } from '../data/i18n';
 
-/* ---------- mobile nav: Escape, outside click, focus return ---------- */
+/* ---------- mobile nav ---------- */
 function initNav(): void {
   const burger = document.getElementById('nav-burger');
   const links = document.getElementById('nav-links');
@@ -36,22 +33,17 @@ function initNav(): void {
   });
 }
 
-/* ---------- reveal (only when JS is active — html.js set by /boot.js) ---------- */
+/* ---------- reveal ---------- */
 function initReveal(): void {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const heroEls = document.querySelectorAll('.hero .fade');
-  const reveals = document.querySelectorAll('.reveal, .stagger');
+  const reveals = document.querySelectorAll('.reveal');
   if (reduced) {
-    document.querySelectorAll('.reveal, .stagger, .stagger > *').forEach((el) => el.classList.add('in'));
+    reveals.forEach((el) => el.classList.add('in'));
     heroEls.forEach((el) => el.classList.add('in'));
     return;
   }
   requestAnimationFrame(() => heroEls.forEach((el) => el.classList.add('in')));
-  document.querySelectorAll('.stagger').forEach((group) => {
-    [...group.children].forEach((child, i) => {
-      (child as HTMLElement).style.transitionDelay = `${Math.min(i * 70, 560)}ms`;
-    });
-  });
   const io = new IntersectionObserver(
     (entries) => {
       for (const e of entries) {
@@ -61,230 +53,15 @@ function initReveal(): void {
         }
       }
     },
-    { rootMargin: '0px 0px -8% 0px' }
+    { rootMargin: '0px 0px -6% 0px' }
   );
   reveals.forEach((el) => io.observe(el));
-}
-
-/* ---------- command palette (Ctrl/Cmd+K) ---------- */
-function initPalette(): void {
-  const palette = document.getElementById('palette');
-  const input = document.getElementById('palette-input') as HTMLInputElement | null;
-  const list = document.getElementById('palette-list');
-  const hint = document.getElementById('palette-hint');
-  if (!palette || !input || !list) return;
-
-  // label hint: Cmd di Mac, Ctrl di lainnya
-  const kbd = hint?.querySelector('kbd');
-  if (kbd && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) kbd.textContent = '⌘';
-
-  const items = [
-    { label: () => t('nav.about'), hint: 'section', act: () => go('#about') },
-    { label: () => t('nav.work'), hint: 'section', act: () => go('#work') },
-    { label: () => t('nav.skills'), hint: 'section', act: () => go('#skills') },
-    { label: () => t('nav.journey'), hint: 'section', act: () => go('#journey') },
-    { label: () => t('nav.contact'), hint: 'section', act: () => go('#contact') },
-    { label: () => (getLang() === 'id' ? 'Kawi — perkembangan' : 'Kawi — progress'), hint: 'page', act: () => { location.href = '/kawi'; } },
-    { label: 'GitHub profile', hint: 'link', act: () => window.open('https://github.com/aryasep-a', '_blank') },
-    { label: 'Hugging Face — KawiLM', hint: 'link', act: () => window.open('https://huggingface.co/KawiLM', '_blank') },
-    { label: 'Telegram', hint: 'contact', act: () => window.open('https://t.me/aryaseptian', '_blank') },
-    { label: 'Email', hint: 'contact', act: () => { location.href = 'mailto:aryasep.anggara@gmail.com'; } },
-  ];
-  function go(sel: string): void {
-    document.querySelector(sel)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  }
-
-  let sel = 0;
-  let filtered = items;
-  let lastFocus: HTMLElement | null = null;
-  function render(): void {
-    list!.textContent = '';
-    filtered.forEach((it, i) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.textContent = typeof it.label === 'function' ? it.label() : it.label;
-      const tag = document.createElement('small');
-      tag.textContent = it.hint;
-      b.appendChild(tag);
-      if (i === sel) b.classList.add('sel');
-      b.addEventListener('click', () => { close(); it.act(); });
-      list!.appendChild(b);
-    });
-  }
-  function open(): void {
-    lastFocus = document.activeElement as HTMLElement | null;
-    palette!.classList.add('open');
-    input!.value = '';
-    filtered = items; sel = 0; render();
-    input!.focus();
-  }
-  function close(): void {
-    palette!.classList.remove('open');
-    if (lastFocus) { lastFocus.focus(); lastFocus = null; }
-  }
-  function applyFilter(): void {
-    const q = input!.value.toLowerCase().trim();
-    filtered = q ? items.filter((it) => (typeof it.label === 'function' ? it.label() : it.label).toLowerCase().includes(q) || it.hint.includes(q)) : items;
-    sel = 0; render();
-  }
-
-  document.addEventListener('keydown', (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-      e.preventDefault();
-      palette!.classList.contains('open') ? close() : open();
-    } else if (palette!.classList.contains('open')) {
-      if (e.key === 'Escape') close();
-      else if (e.key === 'Tab') e.preventDefault();
-      else if (e.key === 'ArrowDown') { e.preventDefault(); sel = Math.min(sel + 1, filtered.length - 1); render(); scrollSel(); }
-      else if (e.key === 'ArrowUp') { e.preventDefault(); sel = Math.max(sel - 1, 0); render(); scrollSel(); }
-      else if (e.key === 'Enter' && filtered[sel]) { e.preventDefault(); close(); filtered[sel].act(); }
-    }
-  });
-  function scrollSel(): void {
-    (list!.children[sel] as HTMLElement | undefined)?.scrollIntoView({ block: 'nearest' });
-  }
-  input.addEventListener('input', applyFilter);
-  palette.addEventListener('click', (e) => { if (e.target === palette) close(); });
-  hint?.addEventListener('click', open);
-}
-
-/* ---------- github activity: heatmap (/api/contrib) + recent events (DOM API, no innerHTML) ---------- */
-function initGhActivity(): void {
-  const totalEl = document.getElementById('gh-total');
-  const sumEl = document.getElementById('gh-sum');
-  const cal = document.getElementById('gh-cal');
-  const monthsEl = document.getElementById('gh-months');
-  const acts = document.getElementById('gh-acts');
-  if (!totalEl || !cal || !monthsEl || !acts) return;
-
-  // 1) contribution heatmap via /api/contrib (GraphQL GitHub, edge-cached 1h)
-  fetch('/api/contrib')
-    .then((r) => (r.ok ? r.json() : Promise.reject(new Error('cal ' + r.status))))
-    .then((data: any) => {
-      const days: { date: string; count: number; level: number }[] = data?.days ?? [];
-      if (!days.length) throw new Error('empty');
-      const loc = getLang() === 'id' ? 'id-ID' : 'en-US';
-      const b = document.createElement('b');
-      b.textContent = String(data.total ?? '…');
-      totalEl!.textContent = ` ${t('gh.contribs')}`;
-      totalEl!.prepend(b);
-      if (sumEl && data.last) {
-        sumEl.textContent = `${t('gh.last')} ${new Date(data.last.date + 'T00:00:00').toLocaleDateString(loc, { month: 'long', day: 'numeric' })} — ${data.last.count} ${getLang() === 'id' ? 'kontribusi.' : 'contributions.'}`;
-      }
-      // kolom per minggu (7 hari), mulai hari Minggu sesuai data API
-      const cols: typeof days[] = [];
-      for (let i = 0; i < days.length; i += 7) cols.push(days.slice(i, i + 7));
-      for (const col of cols) {
-        const cdiv = document.createElement('div');
-        cdiv.className = 'col';
-        for (const d of col) {
-          const s = document.createElement('span');
-          s.className = 'cell';
-          s.dataset.l = String(d.level);
-          s.title = `${d.date}: ${d.count} contributions`;
-          cdiv.appendChild(s);
-        }
-        cal!.appendChild(cdiv);
-      }
-      cal!.style.width = `${cols.length * 13}px`;
-      monthsEl!.style.width = `${cols.length * 13}px`;
-      // label bulan: absolute agar tidak kumulatif di flex (bug v4.2)
-      let lastM = -1;
-      let placed = false;
-      for (let c = 0; c < cols.length; c++) {
-        const d = cols[c][0]?.date ?? '';
-        const m = new Date(d + 'T00:00:00').getMonth();
-        if (d && m !== lastM) {
-          const sp = document.createElement('span');
-          sp.style.left = `${c * 13}px`;
-          sp.textContent = new Date(d + 'T00:00:00').toLocaleString(getLang() === 'id' ? 'id-ID' : 'en-US', { month: 'short' });
-          monthsEl!.appendChild(sp);
-          lastM = m;
-          placed = true;
-        }
-      }
-      if (!placed) {
-        const sp = document.createElement('span');
-        sp.textContent = '';
-        monthsEl!.appendChild(sp);
-      }
-    })
-    .catch(() => { totalEl!.textContent = t('gh.unavailable'); });
-
-  // 2) recent activity — 4 terbaru saja (section digabung dengan skills)
-  fetch('https://api.github.com/users/aryasep-a/events/public?per_page=4')
-    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-    .then((events: any[]) => {
-      if (!Array.isArray(events) || !events.length) { setErr('No recent public activity.'); return; }
-      const icon = (t: string) => ({ PushEvent: '↑', CreateEvent: '+', WatchEvent: '★', ForkEvent: '⑂', PullRequestEvent: '⇄', IssuesEvent: '!' }[t] ?? '•');
-      const label = (t: string) => ({ PushEvent: 'Pushed to', CreateEvent: 'Created', WatchEvent: 'Starred', ForkEvent: 'Forked', PullRequestEvent: 'Pull request', IssuesEvent: 'Issue' }[t] ?? t);
-      const fmtDate = (s: string) => new Date(s).toLocaleDateString(getLang() === 'id' ? 'id-ID' : 'en-US', { month: 'short', day: 'numeric' });
-      acts!.textContent = '';
-      for (const e of events) {
-        const row = document.createElement('div');
-        row.className = 'gh-act';
-        const ico = document.createElement('span');
-        ico.className = 'ico';
-        ico.setAttribute('aria-hidden', 'true');
-        ico.textContent = icon(e.type) as string;
-        const mid = document.createElement('span');
-        mid.append(`${label(e.type)} `);
-        const repoName = e.repo?.name || '';
-        if (repoName && /^[\w.-]+\/[\w.-]+$/.test(repoName)) {
-          const a = document.createElement('a');
-          a.className = 'repo';
-          a.href = `https://github.com/${repoName}`;
-          a.target = '_blank';
-          a.rel = 'noopener noreferrer';
-          a.textContent = repoName.replace('aryasep-a/', '');
-          mid.appendChild(a);
-        } else {
-          mid.append(repoName.replace('aryasep-a/', ''));
-        }
-        const branch = e.type === 'PushEvent' && typeof e.payload?.ref === 'string' ? e.payload.ref.replace('refs/heads/', '') : '';
-        if (branch) {
-          const bb = document.createElement('b');
-          bb.textContent = ` · ${branch}`;
-          mid.appendChild(bb);
-        }
-        const time = document.createElement('time');
-        time.textContent = fmtDate(e.created_at);
-        row.append(ico, mid, time);
-        acts!.appendChild(row);
-      }
-    })
-    .catch(() => setErr(t('gh.acts.unavailable')));
-
-  function setErr(msg: string): void {
-    acts!.textContent = '';
-    const d = document.createElement('div');
-    d.className = 'gh-err';
-    d.textContent = msg;
-    acts!.appendChild(d);
-  }
-}
-
-/* ---------- project filter chips ---------- */
-function initFilters(): void {
-  const chips = document.querySelectorAll<HTMLButtonElement>('.filter-chips button');
-  const cards = document.querySelectorAll<HTMLElement>('.proj-card');
-  if (!chips.length || !cards.length) return;
-  chips.forEach((chip) => {
-    chip.addEventListener('click', () => {
-      chips.forEach((c) => c.classList.toggle('sel', c === chip));
-      const f = chip.dataset.filter;
-      cards.forEach((card) => { card.hidden = f !== 'all' && card.dataset.cat !== f; });
-    });
-  });
 }
 
 function initAll(): void {
   initI18n();
   initNav();
   initReveal();
-  initFilters();
-  initPalette();
-  initGhActivity();
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initAll, { once: true });

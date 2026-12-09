@@ -2,6 +2,9 @@
 import Layout from '../layouts/Layout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import { kawiSnapshot, kawiTimeline } from '../data/site';
+import { dict } from '../data/i18n';
+const D = (k: string) => dict[k]?.id ?? '';
 ---
 
 <Layout
@@ -11,98 +14,92 @@ import SiteFooter from '../components/SiteFooter.astro';
   <SiteHeader />
 
   <main id="main">
-    <span id="top"></span>
+    <section class="page-head wrap" aria-labelledby="kawi-h1">
+      <a class="back" href="/" data-i18n="kawi.back">{D('kawi.back')}</a>
+      <h1 class="reveal" id="kawi-h1" data-i18n="kawi.h1" set:html={D('kawi.h1')} />
+      <p class="sub reveal" data-i18n="kawi.sub">{D('kawi.sub')}</p>
+    </section>
 
-    <!-- HERO -->
-    <section class="page-hero" aria-label="Tentang Kawi">
-      <div class="page-hero-inner">
-        <a class="back-link reveal" href="/" data-i18n="kawi.back">← Kembali ke beranda</a>
-        <p class="block-kicker reveal" data-i18n="kawi.kicker">Proyek aktif · AI</p>
-        <h1 class="reveal" data-i18n="kawi.h1">Kawi — model bahasa yang saya bangun <span class="grad">dari nol</span>.</h1>
-        <p class="page-hero-sub reveal" data-i18n="kawi.sub">Bukan fine-tune model orang lain. Arsitektur, tokenizer, corpus, dan training loop — semuanya saya bangun dan pahami sendiri, level demi level.</p>
+    <section class="sec wrap" aria-labelledby="snap-title">
+      <div class="sec-head reveal">
+        <span class="sec-no">01</span>
+        <h2 class="sec-title" id="snap-title" data-i18n="kawi.snap.title">{D('kawi.snap.title')}</h2>
+      </div>
+      <div class="snap">
+        {kawiSnapshot.map((s) => (
+          <div class="snap-row reveal">
+            <span class={`num${s.honest ? ' honest' : ''}`}>{s.num}<span class="of">{s.numOf}</span></span>
+            <span class="lbl" data-i18n={s.labelKey} set:html={D(s.labelKey)} />
+          </div>
+        ))}
+      </div>
+      <p class="snap-note reveal" data-i18n="kawi.snap.note">{D('kawi.snap.note')}</p>
+    </section>
+
+    <section class="sec wrap" aria-labelledby="kawi-tl-title">
+      <div class="sec-head reveal">
+        <span class="sec-no">02</span>
+        <h2 class="sec-title" id="kawi-tl-title" data-i18n="kawi.timeline.title">{D('kawi.timeline.title')}</h2>
+      </div>
+      <div class="jr">
+        {kawiTimeline.map((j) => (
+          <div class="jr-row reveal">
+            <time>{j.time === 'now' ? 'Sekarang' : j.time}</time>
+            <div>
+              <h3 data-i18n={j.titleKey} set:html={D(j.titleKey)} />
+              <p data-i18n={j.bodyKey}>{D(j.bodyKey)}</p>
+            </div>
+          </div>
+        ))}
       </div>
     </section>
 
-    <!-- SNAPSHOT -->
-    <section class="block snap-block" aria-labelledby="snap-title">
-      <h2 id="snap-title" class="visually-hidden" data-i18n="kawi.snap.title">Snapshot terbaru</h2>
-      <div class="snap-grid stagger">
-        <div class="snap card reveal"><span class="num">100M</span><span class="lbl" data-i18n="kawi.s.params">Parameter</span></div>
-        <div class="snap card reveal"><span class="num">2.111<span class="of">/10.000</span></span><span class="lbl" data-i18n="kawi.s.step">Langkah training</span></div>
-        <div class="snap card reveal"><span class="num">1.0159</span><span class="lbl" data-i18n="kawi.s.bpb">Loss (bpb)</span></div>
-        <div class="snap card reveal snap-honest"><span class="num">0.0</span><span class="lbl" data-i18n="kawi.s.v.he">0.0 — jujur: belum lolos evaluasi kode</span></div>
-        <div class="snap card reveal"><span class="num">kawi-corpus</span><span class="lbl" data-i18n="kawi.s.v.corpus">Campuran, dibuat sendiri</span></div>
-        <div class="snap card reveal"><span class="num">2.000</span><span class="lbl" data-i18n="kawi.s.v.sft">2.000 sampel</span></div>
+    <section class="sec wrap" aria-labelledby="kawi-next-title">
+      <div class="sec-head reveal">
+        <span class="sec-no">03</span>
+        <h2 class="sec-title" id="kawi-next-title" data-i18n="kawi.next.title">{D('kawi.next.title')}</h2>
       </div>
-      <p class="snap-note reveal" data-i18n="kawi.snap.note">Data diambil 10 Desember 2026 dari checkpoint publik.</p>
+      <div class="jr">
+        {[1, 2, 3, 4].map((n) => (
+          <div class="jr-row reveal">
+            <time>{`0${n}`}</time>
+            <div><p data-i18n={`kawi.next.${n}`}>{D(`kawi.next.${n}`)}</p></div>
+          </div>
+        ))}
+      </div>
     </section>
 
-    <!-- TIMELINE PERKEMBANGAN -->
-    <section class="block" aria-labelledby="kawi-tl-title">
-      <div class="block-head">
-        <div>
-          <h2 class="block-title reveal" id="kawi-tl-title" data-i18n="kawi.timeline.title">Perkembangannya</h2>
-        </div>
+    <section class="sec wrap" aria-labelledby="kawi-links-title">
+      <div class="sec-head reveal">
+        <span class="sec-no">04</span>
+        <h2 class="sec-title" id="kawi-links-title" data-i18n="kawi.links.title">{D('kawi.links.title')}</h2>
       </div>
-      <ol class="timeline stagger">
-        <li class="reveal"><time>Akhir 2025</time><h3 data-i18n="kawi.t1.t">Turun ke lubang kelinci</h3><p data-i18n="kawi.t1.b">Mulai serius belajar cara kerja model AI dari balik kapnya: paper, tokenisasi, attention.</p></li>
-        <li class="reveal"><time>2026</time><h3 data-i18n="kawi.t2.t">Gagal berulang</h3><p data-i18n="kawi.t2.b">Banyak run yang collapse dan desain yang diulang dari awal. Di sini saya belajar apa yang bikin training run gagal — dan itu pelajaran paling mahal sekaligus paling berguna.</p></li>
-        <li class="reveal"><time>Mid–akhir 2026</time><h3 data-i18n="kawi.t3.t">Arsitektur klik</h3><p data-i18n="kawi.t3.b">Desain model akhirnya konsisten. Corpus kawi-corpus dibangun dari nol sebagai fondasi data.</p></li>
-        <li class="reveal"><time>November 2026</time><h3 data-i18n="kawi.t4.t">Kawi mulai ada</h3><p data-i18n="kawi.t4.b">Checkpoint kawi-100m-ckpt dipublikasikan terbuka di Hugging Face. Training berjalan bertahap.</p></li>
-        <li class="reveal hl"><time>Sekarang</time><h3 data-i18n="kawi.t5.t">2.111 / 10.000 langkah</h3><p data-i18n="kawi.t5.b">Pretraining masih berjalan. Loss turun ke 1.0159 bpb; HumanEval masih 0.0 dan saya tampilkan apa adanya — belum bisa nulis kode, dan itu bagian dari cerita.</p></li>
-      </ol>
-    </section>
-
-    <!-- RENCANA -->
-    <section class="block" aria-labelledby="kawi-next-title">
-      <div class="block-head">
-        <div>
-          <p class="block-kicker reveal" data-i18n="kawi.next.title">Rencana selanjutnya</p>
-        </div>
-      </div>
-      <ol class="next-list stagger">
-        <li class="card reveal"><span class="step">1</span><span data-i18n="kawi.next.1">Selesaikan pretraining sampai 10.000 langkah.</span></li>
-        <li class="card reveal"><span class="step">2</span><span data-i18n="kawi.next.2">Evaluasi ulang — bpb, HumanEval, dan tes bahasa.</span></li>
-        <li class="card reveal"><span class="step">3</span><span data-i18n="kawi.next.3">SFT dengan 2.000 sampel corpus yang sudah disetujui.</span></li>
-        <li class="card reveal"><span class="step">4</span><span data-i18n="kawi.next.4">Publikasikan checkpoint baru + catatan prosesnya, terbuka.</span></li>
-      </ol>
-    </section>
-
-    <!-- LINKS -->
-    <section class="block" aria-labelledby="kawi-links-title">
-      <div class="block-head">
-        <div>
-          <h2 class="block-title reveal" id="kawi-links-title" data-i18n="kawi.links.title">Cek sendiri</h2>
-          <p class="block-sub reveal" data-i18n="kawi.links.sub">Semua checkpoint dan data terbuka — tidak ada yang disembunyikan.</p>
-        </div>
-      </div>
-      <div class="kawi-links stagger">
-        <a class="card klink reveal" href="https://huggingface.co/KawiLM/kawi-tiny" target="_blank" rel="noopener noreferrer">
-          <span class="kbadge">🤗 Hugging Face</span>
+      <div class="snap">
+        <a class="klink reveal" href="https://huggingface.co/KawiLM/kawi-tiny" target="_blank" rel="noopener noreferrer">
+          <span class="kbadge">Hugging Face · Model</span>
           <span class="kname">KawiLM/kawi-tiny</span>
-          <span class="kdesc" data-i18n="kawi.link.model">Lihat model di Hugging Face</span>
+          <span class="kdesc" data-i18n="kawi.link.model">{D('kawi.link.model')}</span>
         </a>
-        <a class="card klink reveal" href="https://huggingface.co/datasets/KawiLM/kawi-corpus" target="_blank" rel="noopener noreferrer">
-          <span class="kbadge">🤗 Datasets</span>
+        <a class="klink reveal" href="https://huggingface.co/datasets/KawiLM/kawi-corpus" target="_blank" rel="noopener noreferrer">
+          <span class="kbadge">Hugging Face · Dataset</span>
           <span class="kname">KawiLM/kawi-corpus</span>
-          <span class="kdesc" data-i18n="kawi.link.data">Lihat dataset kawi-corpus</span>
+          <span class="kdesc" data-i18n="kawi.link.data">{D('kawi.link.data')}</span>
         </a>
       </div>
     </section>
 
-    <!-- CTA -->
-    <section class="block" aria-label="Kontak">
-      <div class="contact-card reveal">
-        <h2 class="big" data-i18n="kawi.cta.title">Mau ikuti perkembangannya?</h2>
-        <p class="lead" data-i18n="kawi.cta.sub">Saya posting update saat ada langkah penting — atau ngobrol soalnya langsung sama saya.</p>
-        <div class="contact-list">
-          <a href="https://t.me/aryaseptian" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14.7 1.5 1.2 6.7c-.9.4-.9.9-.2 1.1l3.4 1.1 1.3 4c.2.5.3.6.6.6s.5-.1.8-.4l1.7-1.6 3.5 2.6c.6.3 1 .2 1.2-.6l2.3-10.9c.2-.9-.3-1.3-1.1-.9zM5 8.6l7.7-4.9c.4-.2.7-.1.5.2l-6.6 6-.3 3-1.3-4.3z"/></svg>Telegram</a>
-          <a href="mailto:aryasep.anggara@gmail.com"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 3a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3zm2-.5a.5.5 0 0 0-.5.5v.3l6.5 4.1L14.5 3.3V3a.5.5 0 0 0-.5-.5H2zm12.5 2.4L8.3 9a.6.6 0 0 1-.6 0L1.5 4.9V13a.5.5 0 0 0 .5.5h12a.5.5 0 0 0 .5-.5V4.9z"/></svg>Email</a>
-          <a href="https://github.com/aryasep-a" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.6 0 0 3.6 0 8c0 3.5 2.3 6.5 5.5 7.6.4.1.5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7.1-.5.3-.9.5-1.1-1.8-.2-3.7-.9-3.7-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.6 7.6 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.5 1.1.2 1.9.1 2.1.5.5.8 1.2.8 2.1 0 3.1-1.9 3.8-3.7 4 .3.3.6.8.6 1.5v2.2c0 .2.1.5.5.4A8 8 0 0 0 16 8c0-4.4-3.6-8-8-8z"/></svg>GitHub</a>
-        </div>
+    <section class="contact wrap" aria-label="Kontak">
+      <h2 class="reveal" data-i18n="kawi.cta.title">{D('kawi.cta.title')}</h2>
+      <p class="lead reveal" data-i18n="kawi.cta.sub">{D('kawi.cta.sub')}</p>
+      <div class="contact-links reveal">
+        <a href="https://t.me/aryaseptian" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a href="mailto:aryasep.anggara@gmail.com">Email</a>
+        <a href="https://github.com/aryasep-a" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
     </section>
   </main>
 
-  <SiteFooter />
+  <div class="wrap">
+    <SiteFooter />
+  </div>
 </Layout>

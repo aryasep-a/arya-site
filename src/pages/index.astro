@@ -2,58 +2,9 @@
 import Layout from '../layouts/Layout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-
-// Proyek: semua link sudah diverifikasi (HF API / GitHub).
-const projects = [
-  {
-    key: 'kawi',
-    name: 'Kawi',
-    cat: 'ai',
-    catLabel: 'AI / LLM',
-    active: true,
-    descKey: 'work.kawi.desc',
-    href: 'https://huggingface.co/KawiLM/kawi-tiny',
-    detail: '/kawi',
-    art: 'kawi',
-  },
-  {
-    key: 'corpus',
-    name: 'kawi-corpus',
-    cat: 'ai',
-    catLabel: 'AI / Data',
-    active: true,
-    descKey: 'work.corpus.desc',
-    href: 'https://huggingface.co/datasets/KawiLM/kawi-corpus',
-    art: 'corpus',
-  },
-  {
-    key: 'site',
-    name: 'Portfolio Website',
-    cat: 'web',
-    catLabel: 'Web',
-    active: false,
-    descKey: 'work.site.desc',
-    href: 'https://github.com/aryasep-a/arya-site',
-    art: 'mono',
-  },
-  {
-    key: 'more',
-    name: 'GitHub',
-    cat: 'other',
-    catLabel: 'Lainnya',
-    active: false,
-    descKey: 'work.more.desc',
-    href: 'https://github.com/aryasep-a',
-    art: 'more',
-  },
-];
-
-const skillGroups = [
-  { key: 'web', label: 'Web', icon: 'M1 8a7 7 0 1 0 14 0A7 7 0 0 0 1 8zm1.5 0h11M8 1c2 2.2 3 4.4 3 7s-1 4.8-3 7c-2-2.2-3-4.4-3-7s1-4.8 3-7z' },
-  { key: 'bot', label: 'Bot & Backend', icon: 'M3 5h10a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H9l-3 3v-3H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z' },
-  { key: 'game', label: 'Tools game', icon: 'M2 4h12v8H2V4zm3 2v4M3 7h4m5.5-.5h.01m-2 2h.01' },
-  { key: 'ai', label: 'AI / LLM', icon: 'M8 1v4M8 11v4M1 8h4m6 0h4M4.5 4.5l2 2m5-2-2 2m2 5-2-2m-5 2 2-2' },
-];
+import { projects, skills, journey, contacts } from '../data/site';
+import { dict } from '../data/i18n';
+const D = (k: string) => dict[k]?.id ?? '';
 ---
 
 <Layout title="Arya Septian Anggara — Developer Indie" description="Developer indie dari Indonesia: website, bot Telegram, tools Roblox — dan sekarang membangun model AI, Kawi, dari nol. Open for work.">
@@ -62,200 +13,108 @@ const skillGroups = [
   <main id="main">
     <span id="top"></span>
 
-    <!-- HERO: siapa saya, dalam 5 detik -->
-    <section class="hero" aria-label="Intro">
-      <div class="hero-copy">
-        <p class="avail fade" data-i18n="hero.eyebrow"><span class="dot" aria-hidden="true"></span>Open for work — freelance &amp; kolaborasi</p>
-        <h1 class="fade" style="transition-delay:.1s" data-i18n="hero.h1">Saya Arya — saya bangun <span class="grad">website, bot, dan model AI</span> dari nol.</h1>
-        <p class="hero-sub fade" style="transition-delay:.22s" data-i18n="hero.sub">
-          Developer indie dari Indonesia. 6+ tahun belajar lewat shipping: bot Telegram yang jalan setahun penuh, tools Roblox yang laku terjual, dan sekarang <b>Kawi</b> — model bahasa yang saya latih sendiri.
-        </p>
-        <div class="cta-row fade" style="transition-delay:.32s">
-          <a class="cta cta-1" href="#work" data-i18n="hero.cta1">Lihat proyek<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M6 3h7v7"/></svg></a>
-          <a class="cta cta-2" href="/kawi" data-i18n="hero.cta2">Perkembangan Kawi</a>
-        </div>
-        <div class="stats fade" style="transition-delay:.42s">
-          <div><span class="num">6+</span><span class="lbl" data-i18n="hero.stat1">Tahun ngoding</span></div>
-          <div><span class="num">2</span><span class="lbl" data-i18n="hero.stat2">Proyek terjual</span></div>
-          <div><span class="num">1</span><span class="lbl" data-i18n="hero.stat3">Model AI aktif</span></div>
-        </div>
-      </div>
-      <div class="hero-visual fade" style="transition-delay:.3s" aria-hidden="true">
-        <div class="pill-stack">
-          <div class="pill"></div><div class="pill"></div><div class="pill"></div>
-          <div class="pill"></div><div class="pill"></div><div class="pill"></div>
-        </div>
+    <!-- HERO -->
+    <section class="hero wrap" aria-label="Intro">
+      <p class="hero-meta fade">arya septian anggara · indie developer · <span class="live" data-i18n="nav.status">Open for work</span></p>
+      <h1 class="fade" style="transition-delay:.08s" data-i18n="hero.h1" set:html={D('hero.h1')} />
+      <p class="hero-sub fade" style="transition-delay:.16s">
+        6+ tahun belajar lewat shipping. Sekarang fokus ke satu hal: <b>Kawi</b> — model bahasa yang saya latih sendiri, dibuka semua prosesnya.
+      </p>
+      <div class="hero-cta fade" style="transition-delay:.24s">
+        <a href="#work" data-i18n="hero.cta1">Lihat proyek ↓</a>
+        <a href="/kawi" data-i18n="hero.cta2">Perkembangan Kawi →</a>
       </div>
     </section>
 
-    <!-- TENTANG: singkat, fakta -->
-    <section class="block" id="about" aria-labelledby="about-title">
-      <div class="block-head">
-        <div>
-          <p class="block-kicker reveal" data-i18n="about.kicker">01 · Tentang</p>
-          <h2 class="block-title reveal" id="about-title" data-i18n="about.title">Siapa di balik karya ini</h2>
-        </div>
+    <!-- 01 TENTANG -->
+    <section class="sec wrap" id="about" aria-labelledby="about-title">
+      <div class="sec-head reveal">
+        <span class="sec-no">01</span>
+        <h2 class="sec-title" id="about-title" data-i18n="about.title">Siapa di balik karya ini</h2>
       </div>
-      <div class="about-card card stagger">
-        <div class="reveal">
-          <p data-i18n="about.p1">Nama saya <b>Arya Septian Anggara</b>. Sejak 2020 saya belajar bikin sendiri: mulai dari HTML, CSS, dan JavaScript native, lanjut Python untuk bot dan data, Lua untuk tools game, dan sekarang seluruh stack di balik sebuah model AI.</p>
-          <p data-i18n="about.p2">Saya belajar dengan cara shipping. Semua skill saya lahir dari proyek nyata yang dipakai orang nyata — dan saya suka pekerjaan yang tanggung jawabnya saya pegang dari awal sampai akhir.</p>
-        </div>
-        <dl class="about-facts reveal">
-          <div><dt data-i18n="about.f.name">Nama</dt><dd>Arya Septian Anggara</dd></div>
-          <div><dt data-i18n="about.f.role">Peran</dt><dd>Indie Developer</dd></div>
-          <div><dt data-i18n="about.f.based">Domisili</dt><dd>Indonesia</dd></div>
-          <div><dt data-i18n="about.f.since">Ngoding sejak</dt><dd>2020</dd></div>
-          <div><dt data-i18n="about.f.status">Status</dt><dd data-i18n="about.f.v.open">Open for work</dd></div>
-          <div><dt data-i18n="about.f.now">Sedang</dt><dd data-i18n="about.f.v.kawi">Melatih Kawi</dd></div>
-        </dl>
-      </div>
+      <p class="sec-sub reveal" data-i18n="about.short" set:html={D('about.short')} />
     </section>
 
-    <!-- PROYEK AKTIF -->
-    <section class="block" id="work" aria-labelledby="work-title">
-      <div class="block-head">
-        <div>
-          <p class="block-kicker reveal reveal-l" data-i18n="work.kicker">02 · Proyek</p>
-          <h2 class="block-title reveal" id="work-title" data-i18n="work.title">Proyek yang aktif</h2>
-          <p class="block-sub reveal" data-i18n="work.sub">Bukan showcase lama — ini yang sedang berjalan dan hasilnya bisa kamu cek langsung.</p>
-        </div>
+    <!-- 02 PROYEK -->
+    <section class="sec wrap" id="work" aria-labelledby="work-title">
+      <div class="sec-head reveal">
+        <span class="sec-no">02</span>
+        <h2 class="sec-title" id="work-title" data-i18n="work.title">Proyek yang aktif</h2>
       </div>
-      <div class="filter-row reveal">
-        <div class="filter-chips" role="group" aria-label="Filter proyek">
-          <button type="button" data-filter="all" class="sel" data-i18n="work.f.all">Semua</button>
-          <button type="button" data-filter="ai" data-i18n="work.f.ai">AI / LLM</button>
-          <button type="button" data-filter="web" data-i18n="work.f.web">Web</button>
-          <button type="button" data-filter="other" data-i18n="work.f.other">Lainnya</button>
-        </div>
-      </div>
-      <div class="proj-grid stagger">
+      <div class="list">
         {projects.map((w) => (
-          <article class="proj-card card reveal" data-cat={w.cat}>
-            {w.active && <span class="live-badge" data-i18n={w.key === 'kawi' ? 'work.kawi.status' : 'work.badge.active'}>{w.key === 'kawi' ? 'Aktif · training' : 'Aktif'}</span>}
-            <a class="ext" href={w.href} target="_blank" rel="noopener noreferrer" aria-label={`${w.name} — buka di tab baru`}>
-              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 3h7v7M13 3 6.5 9.5M11 13H3V5"/></svg>
-            </a>
-            <div class="info">
-              <span class="cat">{w.catLabel}</span>
-              <h3>{w.name}</h3>
-              <p class="desc" data-i18n={w.descKey}>{w.descKey === 'work.kawi.desc' ? 'LLM 100M parameter yang saya bangun dan latih sendiri dari nol — arsitektur, tokenizer, training loop. Bukan fine-tune model orang lain.' : ''}</p>
-              {w.key === 'kawi' ? (
-                <a class="view" href={w.detail} data-i18n="work.kawi.cta">Lihat perkembangan Kawi<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-              ) : (
-                <a class="view" href={w.href} target="_blank" rel="noopener noreferrer" data-i18n="work.view">Buka<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M6 3h7v7"/></svg></a>
-              )}
+          <article class="item reveal">
+            <span class="no" aria-hidden="true">{w.no}</span>
+            <div>
+              <h3>{w.active && <span class="live" aria-hidden="true"></span>}{w.name}</h3>
+              <p class="desc" data-i18n={w.descKey} set:html={D(w.descKey)} />
             </div>
-            <div class="art" aria-hidden="true">
-              <div class="art-inner">
-                {w.art === 'kawi' && (
-                  <svg viewBox="0 0 120 60" fill="none">
-                    <path d="M52 8l6 18 18 6-18 6-6 18-6-18-18-6 18-6 6-18z" fill="#fff" opacity=".95"/>
-                    <text x="64" y="38" fill="#0F2A43" font-size="17" font-weight="700" font-family="Satoshi, sans-serif">Kawi</text>
-                  </svg>
-                )}
-                {w.art === 'corpus' && (
-                  <svg viewBox="0 0 120 60" fill="none" stroke="#0F2A43">
-                    <rect x="28" y="10" width="44" height="8" rx="3" opacity=".5"/>
-                    <rect x="34" y="24" width="44" height="8" rx="3" opacity=".35"/>
-                    <rect x="40" y="38" width="44" height="8" rx="3" opacity=".22"/>
-                    <circle cx="100" cy="14" r="3" fill="#fff" stroke="none" opacity=".95"/>
-                    <circle cx="24" cy="46" r="2" fill="#fff" stroke="none" opacity=".7"/>
-                  </svg>
-                )}
-                {w.art === 'mono' && (
-                  <svg viewBox="0 0 120 60" fill="none">
-                    <path d="M42 8 L66 52 L58 52 L48 26 L38 52 L30 52 Z" fill="#fff" opacity=".95"/>
-                    <text x="70" y="36" fill="#0F2A43" font-size="12" font-weight="700" font-family="Satoshi, sans-serif">ARYA</text>
-                  </svg>
-                )}
-                {w.art === 'more' && (
-                  <svg viewBox="0 0 120 60" fill="none" stroke="#0F2A43">
-                    <rect x="18" y="14" width="22" height="32" rx="5" opacity=".35"/>
-                    <rect x="48" y="8" width="22" height="38" rx="5" opacity=".5"/>
-                    <rect x="78" y="18" width="22" height="28" rx="5" opacity=".25"/>
-                    <circle cx="60" cy="30" r="1.5" fill="#fff" stroke="none"/>
-                  </svg>
-                )}
-              </div>
+            <div class="acts">
+              {w.key === 'kawi' ? (
+                <a href={w.detail} data-i18n="work.kawi.cta2">→</a>
+              ) : (
+                <a href={w.href} target="_blank" rel="noopener noreferrer" aria-label={`${w.name} — buka di tab baru`}>↗</a>
+              )}
             </div>
           </article>
         ))}
       </div>
     </section>
 
-    <!-- KEAHLIAN: jawab "bisa apa?" per kebutuhan visitor -->
-    <section class="block" id="skills" aria-labelledby="skills-title">
-      <div class="block-head">
-        <div>
-          <p class="block-kicker reveal" data-i18n="skills.kicker">03 · Keahlian</p>
-          <h2 class="block-title reveal" id="skills-title" data-i18n="skills.title">Bisa apa? Ini buktinya.</h2>
-          <p class="block-sub reveal" data-i18n="skills.sub">Tiap keahlian di bawah ini pernah dipakai di proyek nyata — bukan cuma nama di daftar.</p>
-        </div>
+    <!-- 03 KEAHLIAN -->
+    <section class="sec wrap" id="skills" aria-labelledby="skills-title">
+      <div class="sec-head reveal">
+        <span class="sec-no">03</span>
+        <h2 class="sec-title" id="skills-title" data-i18n="skills.title">Bisa apa? Ini buktinya.</h2>
       </div>
-      <div class="skills-grid stagger">
-        {skillGroups.map((g) => (
-          <div class="skill-group card reveal">
-            <svg class="sg-ico" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d={g.icon}/></svg>
-            <h3 data-i18n={`skills.${g.key}.t`}>{g.key === 'bot' ? 'Bot & Backend' : g.label}</h3>
-            <p data-i18n={`skills.${g.key}.d`}></p>
+      <div class="kv">
+        {skills.map((s) => (
+          <div class="kv-row reveal">
+            <h3 data-i18n={s.titleKey} set:html={D(s.titleKey)} />
+            <p class="d" data-i18n={s.descKey} set:html={D(s.descKey)} />
+            <span class="proof">{s.proof}</span>
           </div>
         ))}
       </div>
-      <div class="gh-card card reveal" id="gh-card">
-        <p class="gh-total" id="gh-total" aria-live="polite" data-i18n="gh.loading">Memuat aktivitas GitHub…</p>
-        <p class="gh-sum" id="gh-sum"></p>
-        <div class="gh-scroll">
-          <div class="gh-months" id="gh-months" aria-hidden="true"></div>
-          <div class="gh-cal" id="gh-cal" role="img" aria-label="Peta kontribusi setahun terakhir"></div>
-        </div>
-        <div class="gh-legend" aria-hidden="true">Less <span class="cell"></span><span class="cell" data-l="1"></span><span class="cell" data-l="2"></span><span class="cell" data-l="3"></span><span class="cell" data-l="4"></span> More</div>
-        <div class="gh-acts" id="gh-acts"></div>
+    </section>
+
+    <!-- 04 PERJALANAN -->
+    <section class="sec wrap" id="journey" aria-labelledby="journey-title">
+      <div class="sec-head reveal">
+        <span class="sec-no">04</span>
+        <h2 class="sec-title" id="journey-title" data-i18n="journey.title">Enam tahun, otodidak</h2>
+      </div>
+      <div class="jr">
+        {journey.map((j) => (
+          <div class="jr-row reveal">
+            <time>{j.year}</time>
+            <div>
+              <h3 data-i18n={j.titleKey} set:html={D(j.titleKey)} />
+              <p data-i18n={j.bodyKey}>{D(j.bodyKey)}</p>
+            </div>
+          </div>
+        ))}
       </div>
     </section>
 
-    <!-- PERJALANAN -->
-    <section class="block" id="journey" aria-labelledby="journey-title">
-      <div class="block-head">
-        <div>
-          <p class="block-kicker reveal reveal-l" data-i18n="journey.kicker">04 · Perjalanan</p>
-          <h2 class="block-title reveal" id="journey-title" data-i18n="journey.title">Enam tahun, otodidak</h2>
-        </div>
+    <!-- 05 KONTAK -->
+    <section class="contact wrap" id="contact" aria-labelledby="contact-title">
+      <h2 class="reveal" id="contact-title" data-i18n="contact.title" set:html={D('contact.title')} />
+      <p class="lead reveal" data-i18n="contact.lead">{D('contact.lead')}</p>
+      <div class="contact-links reveal">
+        {contacts.map((c) => (
+          <a
+            href={c.href}
+            target={c.href.startsWith('http') ? '_blank' : undefined}
+            rel={c.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+          >{c.name}</a>
+        ))}
       </div>
-      <ol class="timeline stagger">
-        <li class="reveal"><time>2020</time><h3 data-i18n="journey.2020.t">Baris kode pertama</h3><p data-i18n="journey.2020.b">Mulai belajar bikin website dengan HTML &amp; CSS polos, dan gak pernah berhenti bangun.</p></li>
-        <li class="reveal"><time>2023</time><h3 data-i18n="journey.2023.t">GitHub &amp; bot pertama</h3><p data-i18n="journey.2023.b">Belajar bikin bot Telegram dengan menulis ulang repo open-source baris per baris. GitHub jadi sekolah saya: fork, clone, pull, push, commit.</p></li>
-        <li class="reveal"><time>2023–2024</time><h3 data-i18n="journey.2024.t">Penghasilan pertama dari kode</h3><p data-i18n="journey.2024.b">Dua tahun membangun dan mengurus bot musik Telegram + jasa bot custom. Belajar MongoDB, PostgreSQL, dan administrasi VPS.</p></li>
-        <li class="reveal"><time>2025</time><h3 data-i18n="journey.2025.t">Tools game yang laku terjual</h3><p data-i18n="journey.2025.b">Pindah ke Roblox &amp; Lua. Bikin dan JUAL map tools — music UI, emote UI, settings, home &amp; loading screen.</p></li>
-        <li class="reveal hl"><time>2026</time><h3 data-i18n="journey.2026.t">Gagal. Gagal. Gagal. Kawi.</h3><p data-i18n="journey.2026.b">Awal 2026 saya putuskan: bangun model AI sendiri. Gagal berulang sepanjang tahun — sampai November 2026, Kawi akhirnya mulai ada.</p></li>
-      </ol>
-    </section>
-
-    <!-- KONTAK -->
-    <section class="block" id="contact" aria-labelledby="contact-title">
-      <div class="contact-card reveal">
-        <p class="block-kicker" style="margin-bottom:16px" data-i18n="contact.kicker">05 · Kontak</p>
-        <h2 class="big" id="contact-title" data-i18n="contact.title">Punya proyek di kepala? <span class="grad">Ceritakan.</span></h2>
-        <p class="lead" data-i18n="contact.lead">Terbuka untuk website, bot, tools game — atau cuma ngobrol soal AI. Balasan tercepat lewat Telegram.</p>
-        <div class="contact-list">
-          <a href="mailto:aryasep.anggara@gmail.com"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 3a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3zm2-.5a.5.5 0 0 0-.5.5v.3l6.5 4.1L14.5 3.3V3a.5.5 0 0 0-.5-.5H2zm12.5 2.4L8.3 9a.6.6 0 0 1-.6 0L1.5 4.9V13a.5.5 0 0 0 .5.5h12a.5.5 0 0 0 .5-.5V4.9z"/></svg>Email</a>
-          <a href="https://t.me/aryaseptian" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14.7 1.5 1.2 6.7c-.9.4-.9.9-.2 1.1l3.4 1.1 1.3 4c.2.5.3.6.6.6s.5-.1.8-.4l1.7-1.6 3.5 2.6c.6.3 1 .2 1.2-.6l2.3-10.9c.2-.9-.3-1.3-1.1-.9zM5 8.6l7.7-4.9c.4-.2.7-.1.5.2l-6.6 6-.3 3-1.3-4.3z"/></svg>Telegram</a>
-          <a href="https://github.com/aryasep-a" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.6 0 0 3.6 0 8c0 3.5 2.3 6.5 5.5 7.6.4.1.5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7.1-.5.3-.9.5-1.1-1.8-.2-3.7-.9-3.7-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.6 7.6 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.5 1.1.2 1.9.1 2.1.5.5.8 1.2.8 2.1 0 3.1-1.9 3.8-3.7 4 .3.3.6.8.6 1.5v2.2c0 .2.1.5.5.4A8 8 0 0 0 16 8c0-4.4-3.6-8-8-8z"/></svg>GitHub</a>
-          <a href="https://instagram.com/aryasptn.a" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.4c2.1 0 2.4 0 3.3.1.8 0 1.2.2 1.5.3.4.1.6.3.9.6.3.3.5.5.6.9.1.3.3.7.3 1.5.1.9.1 1.2.1 3.3s0 2.4-.1 3.3c0 .8-.2 1.2-.3 1.5-.1.4-.3.6-.6.9-.3.3-.5.5-.9.6-.3.1-.7.3-1.5.3-.9.1-1.2.1-3.3.1s-2.4 0-3.3-.1c-.8 0-1.2-.2-1.5-.3a2.5 2.5 0 0 1-.9-.6 2.5 2.5 0 0 1-.6-.9c-.1-.3-.3-.7-.3-1.5C1.4 10.4 1.4 10.1 1.4 8s0-2.4.1-3.3c0-.8.2-1.2.3-1.5.1-.4.3-.6.6-.9.3-.3.5-.5.9-.6.3-.1.7-.3 1.5-.3.9-.1 1.2-.1 3.2-.1zM8 0C5.8 0 5.5 0 4.6.1c-.9 0-1.5.2-2 .4-.5.2-1 .5-1.4 1-.5.4-.7.9-1 1.4-.2.5-.3 1.1-.4 2C0 5.5 0 5.8 0 8s0 2.5.1 3.4c0 .9.2 1.5.4 2 .2.5.5 1 1 1.4.4.5.9.7 1.4 1 .5.2 1.1.3 2 .4.9.1 1.2.1 3.4.1s2.5 0 3.4-.1c.9 0 1.5-.2 2-.4.5-.2 1-.5 1.4-1 .5-.4.7-.9 1-1.4.2-.5.3-1.1.4-2 .1-.9.1-1.2.1-3.4s0-2.5-.1-3.4c0-.9-.2-1.5-.4-2-.2-.5-.5-1-1-1.4-.4-.5-.9-.7-1.4-1-.5-.2-1.1-.3-2-.4C10.5 0 10.2 0 8 0zm0 3.9a4.1 4.1 0 1 0 0 8.2 4.1 4.1 0 0 0 0-8.2zm0 6.8a2.7 2.7 0 1 1 0-5.4 2.7 2.7 0 0 1 0 5.4zm5.2-7a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/></svg>Instagram</a>
-          <a href="https://x.com/aryaanggara0" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12.6 1h2.2L10 6.6 15.7 15h-4.5l-3.5-4.6L3.6 15H1.4l5.1-5.9L1 1h4.6l3.2 4.2L12.6 1zm-.8 12.7h1.2L4.9 2.2H3.6l8.2 11.5z"/></svg>X / Twitter</a>
-          <a href="https://discord.com/users/1577937702148513914" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 2.6A13 13 0 0 0 10.3 1.6l-.4.8a12 12 0 0 0-3.8 0l-.4-.8c-1.1.2-2.2.5-3.2 1C.6 5.3.1 7.9.3 10.5a13 13 0 0 0 3.9 2l.8-1.3c-.4-.2-.9-.4-1.3-.6l.3-.3a9.3 9.3 0 0 0 8 0l.3.3c-.4.2-.9.4-1.3.6l.8 1.3a13 13 0 0 0 3.9-2c.3-3-.5-5.6-2.2-7.9zM5.6 8.9c-.6 0-1.2-.6-1.2-1.3s.5-1.3 1.2-1.3 1.2.6 1.2 1.3-.5 1.3-1.2 1.3zm4.8 0c-.6 0-1.2-.6-1.2-1.3s.5-1.3 1.2-1.3 1.2.6 1.2 1.3-.5 1.3-1.2 1.3z"/></svg>Discord</a>
-        </div>
-        <p class="contact-note" data-i18n="contact.note">Bukan cuma nunggu di-hire — saya juga selalu terbuka buat bikin sesuatu bareng.</p>
-      </div>
+      <p class="contact-note reveal" data-i18n="contact.note">{D('contact.note')}</p>
     </section>
   </main>
 
-  <SiteFooter />
-  <button class="palette-hint" id="palette-hint" type="button"><kbd>Ctrl</kbd> + <kbd>K</kbd> — <span data-i18n="palette.hint">Cari cepat</span></button>
-  <div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Navigasi cepat">
-    <div class="palette-box">
-      <input type="text" id="palette-input" placeholder="Ketik untuk filter — section, proyek, kontak…" autocomplete="off" />
-      <div class="palette-list" id="palette-list"></div>
-    </div>
+  <div class="wrap">
+    <SiteFooter />
   </div>
 </Layout>
