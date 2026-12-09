@@ -66,7 +66,10 @@ function initDecode(): void {
   if (!d) return;
   const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let revealed = false;
-  d.addEventListener('mouseenter', () => {
+  // bind on the row: the span can wrap across lines, so its bounding-box
+  // center can fall between lines and miss hit-testing
+  const host = d.closest('.logbox > div') || d;
+  host.addEventListener('mouseenter', () => {
     if (revealed) return;
     const target = d.dataset.reveal || '';
     if (rm) { d.textContent = target; d.classList.add('revealed'); revealed = true; return; }
