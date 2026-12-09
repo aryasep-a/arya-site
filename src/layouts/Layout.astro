@@ -1,7 +1,5 @@
 ---
 import '../styles/global.css';
-import SiteHeader from '../components/SiteHeader.astro';
-import SiteFooter from '../components/SiteFooter.astro';
 
 const SITE = 'https://aryaseptian.my.id';
 
@@ -11,9 +9,19 @@ interface Props {
   canonical?: string;
   ogImage?: string;
   noindex?: boolean;
+  chrome?: boolean; // nav + footer chrome (false untuk 404 minimal)
+  loader?: boolean;
 }
 
-const { title, description, canonical, ogImage = `${SITE}/og-image.png`, noindex = false } = Astro.props;
+const {
+  title,
+  description,
+  canonical,
+  ogImage = `${SITE}/og-image.png`,
+  noindex = false,
+  chrome = true,
+  loader = true,
+} = Astro.props;
 const url = canonical ?? SITE;
 
 const jsonld = {
@@ -21,17 +29,20 @@ const jsonld = {
   '@type': 'Person',
   name: 'Arya Septian Anggara',
   url: SITE,
-  jobTitle: 'Independent Engineer',
+  jobTitle: 'Indie Developer',
+  email: 'mailto:aryasep.anggara@gmail.com',
   sameAs: [
     'https://github.com/aryasep-a',
     'https://t.me/aryaseptian',
     'https://instagram.com/aryasptn.a',
+    'https://x.com/aryaangara0',
+    'https://discord.com/users/1577937702148513914',
   ],
 };
 ---
 
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -39,6 +50,7 @@ const jsonld = {
     <meta name="description" content={description} />
     {!noindex && <link rel="canonical" href={url} />}
     {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#0a0a0a" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -48,7 +60,9 @@ const jsonld = {
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:site" content="@aryaangara0" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap.xml" />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonld)} />
     <link rel="preload" href="/fonts/Satoshi-Variable.woff2" as="font" type="font/woff2" crossorigin />
@@ -61,14 +75,12 @@ const jsonld = {
         font-style: normal;
       }
     </style>
+    <script defer src="/_vercel/insights/script.js"></script>
   </head>
   <body>
+    {loader && <div class="loader" id="loader" aria-hidden="true"><span>ARYA</span></div>}
     <a class="skip-link" href="#main">Skip to content</a>
-    <SiteHeader />
-    <main id="main">
-      <slot />
-    </main>
-    <SiteFooter />
+    <slot />
     <script src="../scripts/main.ts"></script>
   </body>
 </html>
