@@ -76,7 +76,7 @@ const jsonld = {
       <slot />
     </main>
     <SiteFooter />
-    <div class="ticker" aria-hidden="true"><div class="ticker-track">{tickerHtml}</div></div>
+    <div class="ticker" aria-hidden="true"><div class="ticker-track" set:html={tickerHtml}></div></div>
     <script>
       import { initAll } from '../scripts/v3';
       document.addEventListener('astro:page-load', () => {
