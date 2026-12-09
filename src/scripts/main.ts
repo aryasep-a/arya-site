@@ -1,11 +1,8 @@
-// v7 — client behavior: nav, reveal, i18n, command palette, project filters, GitHub activity.
-// Removed by owner decision: loader/particles/blobs/cursor (audit), WebGL hero (v5.2),
-// inline case-study toggle (v7: Kawi has a dedicated /kawi page).
-import { initI18n, t, getLang, type Lang } from './i18n';
-// Removed (owner decision, audit-driven): loader splash, canvas particles, blob bg, custom cursor.
-// Language: English only (i18n auto removed by owner decision 2026-12-09).
+// v9 client behavior: nav, reveal, i18n swap (ID default), command palette,
+// project filter, GitHub activity. Reveal/gating: html.js by /boot.js.
+import { initI18n, t, getLang } from '../data/i18n';
 
-/* ---------- mobile nav: Escape, outside click, focus return ---------- */
+/* ---------- mobile nav ---------- */
 function initNav(): void {
   const burger = document.getElementById('nav-burger');
   const links = document.getElementById('nav-links');
@@ -36,17 +33,17 @@ function initNav(): void {
   });
 }
 
-/* ---------- reveal (only when JS is active — html.js set by /boot.js) ---------- */
+/* ---------- reveal ---------- */
 function initReveal(): void {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const heroEls = document.querySelectorAll('.hero .fade');
+  const coverEls = document.querySelectorAll('.cover .fade');
   const reveals = document.querySelectorAll('.reveal, .stagger');
   if (reduced) {
     document.querySelectorAll('.reveal, .stagger, .stagger > *').forEach((el) => el.classList.add('in'));
-    heroEls.forEach((el) => el.classList.add('in'));
+    coverEls.forEach((el) => el.classList.add('in'));
     return;
   }
-  requestAnimationFrame(() => heroEls.forEach((el) => el.classList.add('in')));
+  requestAnimationFrame(() => coverEls.forEach((el) => el.classList.add('in')));
   document.querySelectorAll('.stagger').forEach((group) => {
     [...group.children].forEach((child, i) => {
       (child as HTMLElement).style.transitionDelay = `${Math.min(i * 70, 560)}ms`;
@@ -66,15 +63,33 @@ function initReveal(): void {
   reveals.forEach((el) => io.observe(el));
 }
 
-/* ---------- command palette (Ctrl/Cmd+K) ---------- */
+/* ---------- rail dots: chapter aktif ---------- */
+function initRail(): void {
+  const dots = document.querySelectorAll<HTMLAnchorElement>('.rail-dots a');
+  if (!dots.length) return;
+  const targets = [...dots]
+    .map((a) => document.querySelector(a.hash))
+    .filter((el): el is Element => !!el);
+  if (!targets.length) return;
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        dots.forEach((a) => a.classList.toggle('on', a.hash === `#${e.target.id}`));
+      }
+    },
+    { rootMargin: '-40% 0px -55% 0px' }
+  );
+  targets.forEach((el) => io.observe(el));
+}
+
+/* ---------- command palette ---------- */
 function initPalette(): void {
   const palette = document.getElementById('palette');
   const input = document.getElementById('palette-input') as HTMLInputElement | null;
   const list = document.getElementById('palette-list');
   const hint = document.getElementById('palette-hint');
   if (!palette || !input || !list) return;
-
-  // label hint: Cmd di Mac, Ctrl di lainnya
   const kbd = hint?.querySelector('kbd');
   if (kbd && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) kbd.textContent = '⌘';
 
@@ -93,7 +108,6 @@ function initPalette(): void {
   function go(sel: string): void {
     document.querySelector(sel)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
-
   let sel = 0;
   let filtered = items;
   let lastFocus: HTMLElement | null = null;
@@ -127,7 +141,6 @@ function initPalette(): void {
     filtered = q ? items.filter((it) => (typeof it.label === 'function' ? it.label() : it.label).toLowerCase().includes(q) || it.hint.includes(q)) : items;
     sel = 0; render();
   }
-
   document.addEventListener('keydown', (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
@@ -148,7 +161,7 @@ function initPalette(): void {
   hint?.addEventListener('click', open);
 }
 
-/* ---------- github activity: heatmap (/api/contrib) + recent events (DOM API, no innerHTML) ---------- */
+/* ---------- github activity ---------- */
 function initGhActivity(): void {
   const totalEl = document.getElementById('gh-total');
   const sumEl = document.getElementById('gh-sum');
@@ -156,14 +169,13 @@ function initGhActivity(): void {
   const monthsEl = document.getElementById('gh-months');
   const acts = document.getElementById('gh-acts');
   if (!totalEl || !cal || !monthsEl || !acts) return;
+  const loc = getLang() === 'id' ? 'id-ID' : 'en-US';
 
-  // 1) contribution heatmap via /api/contrib (GraphQL GitHub, edge-cached 1h)
   fetch('/api/contrib')
     .then((r) => (r.ok ? r.json() : Promise.reject(new Error('cal ' + r.status))))
     .then((data: any) => {
       const days: { date: string; count: number; level: number }[] = data?.days ?? [];
       if (!days.length) throw new Error('empty');
-      const loc = getLang() === 'id' ? 'id-ID' : 'en-US';
       const b = document.createElement('b');
       b.textContent = String(data.total ?? '…');
       totalEl!.textContent = ` ${t('gh.contribs')}`;
@@ -171,7 +183,6 @@ function initGhActivity(): void {
       if (sumEl && data.last) {
         sumEl.textContent = `${t('gh.last')} ${new Date(data.last.date + 'T00:00:00').toLocaleDateString(loc, { month: 'long', day: 'numeric' })} — ${data.last.count} ${getLang() === 'id' ? 'kontribusi.' : 'contributions.'}`;
       }
-      // kolom per minggu (7 hari), mulai hari Minggu sesuai data API
       const cols: typeof days[] = [];
       for (let i = 0; i < days.length; i += 7) cols.push(days.slice(i, i + 7));
       for (const col of cols) {
@@ -188,7 +199,6 @@ function initGhActivity(): void {
       }
       cal!.style.width = `${cols.length * 13}px`;
       monthsEl!.style.width = `${cols.length * 13}px`;
-      // label bulan: absolute agar tidak kumulatif di flex (bug v4.2)
       let lastM = -1;
       let placed = false;
       for (let c = 0; c < cols.length; c++) {
@@ -197,7 +207,7 @@ function initGhActivity(): void {
         if (d && m !== lastM) {
           const sp = document.createElement('span');
           sp.style.left = `${c * 13}px`;
-          sp.textContent = new Date(d + 'T00:00:00').toLocaleString(getLang() === 'id' ? 'id-ID' : 'en-US', { month: 'short' });
+          sp.textContent = new Date(d + 'T00:00:00').toLocaleString(loc, { month: 'short' });
           monthsEl!.appendChild(sp);
           lastM = m;
           placed = true;
@@ -211,14 +221,13 @@ function initGhActivity(): void {
     })
     .catch(() => { totalEl!.textContent = t('gh.unavailable'); });
 
-  // 2) recent activity — 4 terbaru saja (section digabung dengan skills)
   fetch('https://api.github.com/users/aryasep-a/events/public?per_page=4')
     .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
     .then((events: any[]) => {
       if (!Array.isArray(events) || !events.length) { setErr('No recent public activity.'); return; }
       const icon = (t: string) => ({ PushEvent: '↑', CreateEvent: '+', WatchEvent: '★', ForkEvent: '⑂', PullRequestEvent: '⇄', IssuesEvent: '!' }[t] ?? '•');
       const label = (t: string) => ({ PushEvent: 'Pushed to', CreateEvent: 'Created', WatchEvent: 'Starred', ForkEvent: 'Forked', PullRequestEvent: 'Pull request', IssuesEvent: 'Issue' }[t] ?? t);
-      const fmtDate = (s: string) => new Date(s).toLocaleDateString(getLang() === 'id' ? 'id-ID' : 'en-US', { month: 'short', day: 'numeric' });
+      const fmtDate = (s: string) => new Date(s).toLocaleDateString(loc, { month: 'short', day: 'numeric' });
       acts!.textContent = '';
       for (const e of events) {
         const row = document.createElement('div');
@@ -264,10 +273,10 @@ function initGhActivity(): void {
   }
 }
 
-/* ---------- project filter chips ---------- */
+/* ---------- project filter ---------- */
 function initFilters(): void {
-  const chips = document.querySelectorAll<HTMLButtonElement>('.filter-chips button');
-  const cards = document.querySelectorAll<HTMLElement>('.proj-card');
+  const chips = document.querySelectorAll<HTMLButtonElement>('.filter-row button');
+  const cards = document.querySelectorAll<HTMLElement>('.ledger .row');
   if (!chips.length || !cards.length) return;
   chips.forEach((chip) => {
     chip.addEventListener('click', () => {
@@ -282,6 +291,7 @@ function initAll(): void {
   initI18n();
   initNav();
   initReveal();
+  initRail();
   initFilters();
   initPalette();
   initGhActivity();

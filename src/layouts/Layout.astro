@@ -1,4 +1,7 @@
 ---
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/space-grotesk';
+import '@fontsource/jetbrains-mono/400.css';
 import '../styles/global.css';
 
 const SITE = 'https://aryaseptian.my.id';
@@ -9,7 +12,6 @@ interface Props {
   canonical?: string;
   ogImage?: string;
   noindex?: boolean;
-  chrome?: boolean; // nav + footer chrome (false untuk 404 minimal)
 }
 
 const {
@@ -18,7 +20,6 @@ const {
   canonical,
   ogImage = `${SITE}/og-image.png`,
   noindex = false,
-  chrome = true,
 } = Astro.props;
 const url = canonical ?? SITE;
 
@@ -48,8 +49,8 @@ const jsonld = {
     <meta name="description" content={description} />
     {!noindex && <link rel="canonical" href={url} />}
     {noindex && <meta name="robots" content="noindex" />}
-    <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#78C6FF" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0F172A" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -69,16 +70,6 @@ const jsonld = {
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap.xml" />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonld)} />
-    <link rel="preload" href="/fonts/Satoshi-Variable.woff2" as="font" type="font/woff2" crossorigin />
-    <style>
-      @font-face {
-        font-family: 'Satoshi';
-        src: url('/fonts/Satoshi-Variable.woff2') format('woff2');
-        font-weight: 300 900;
-        font-display: swap;
-        font-style: normal;
-      }
-    </style>
     <!-- boot: tanda JS aktif. Tanpa JS halaman tetap terbaca penuh (reveal tidak disembunyikan). -->
     <script is:inline src="/boot.js"></script>
     <script defer src="/_vercel/insights/script.js"></script>

@@ -1,30 +1,43 @@
 # arya-site
 
-Portfolio satu halaman milik **Arya Septian Anggara** — [aryaseptian.my.id](https://aryaseptian.my.id).
-Astro static + custom CSS (Satoshi, Fontshare) + 1 serverless function, di-deploy ke Vercel.
+Portfolio **Arya Septian Anggara** — [aryaseptian.my.id](https://aryaseptian.my.id).
+Astro static, dibangun ulang dari nol di v9 ("Dossier Editorial"), di-deploy ke Vercel.
+
+## Stack
+
+- Astro (static output) + 1 serverless function (`api/contrib.js`)
+- Font self-hosted via Fontsource: Fraunces Variable (display), Space Grotesk Variable (body), JetBrains Mono (data)
+- Tanpa framework berat, tanpa tracker pihak ketiga (hanya Vercel Analytics)
 
 ## Struktur
 
-- `src/pages/index.astro` — satu halaman: hero / about (avatar SVG) / works / skills / journey / GitHub activity / contact
+- `src/pages/index.astro` — satu halaman: cover / 01 tentang / 02 proyek (ledger) / 03 keahlian / 04 perjalanan / 05 kontak (full-bleed)
+- `src/pages/kawi.astro` — halaman detail proyek Kawi (snapshot, timeline, rencana)
 - `src/pages/404.astro` — 404 kustom (noindex)
-- `src/layouts/Layout.astro` — SEO meta, OG/Twitter card, JSON-LD Person, boot script
-- `src/components/` — SiteHeader (nav `/#...`), SiteFooter
-- `src/scripts/main.ts` — nav mobile (Escape/outside-click), reveal on-scroll, command palette (Ctrl/Cmd+K), GitHub activity
-- `src/styles/global.css` — semua token & styling (satu sumber; tidak ada token system kedua)
-- `api/contrib.js` — serverless GET GitHub contribution calendar (GraphQL, `GH_TOKEN`), edge-cache 1 jam
-- `public/boot.js` — menandai `html.js` agar reveal hanya aktif saat JS jalan; tanpa JS situs tetap terbaca penuh
+- `src/data/site.ts` — data proyek/skill/journey/kawi (semua link terverifikasi)
+- `src/data/i18n.ts` — kamus ID/EN (ID = default; di-import Astro untuk render statis DAN client script untuk swap EN)
+- `src/scripts/main.ts` — nav mobile, reveal (gated `html.js`), rail-dots, command palette (Ctrl/Cmd+K), GitHub activity, filter proyek
+- `src/styles/global.css` — design system (satu sumber token)
+- `api/contrib.js` — GET GitHub contribution calendar (GraphQL, `GH_TOKEN`), edge-cache 1 jam
+- `public/boot.js` — menandai `html.js`; tanpa JS situs tetap terbaca penuh
+
+## Bahasa
+
+Default Bahasa Indonesia (di-render server-side). Tombol ID/EN di tengah topbar menukar teks client-side + localStorage, `<html lang>` ikut diubah.
 
 ## Env
 
 | Var | Dipakai oleh | Catatan |
 |---|---|---|
-| `GH_TOKEN` | `api/contrib.js` | GitHub token (read-only cukup) untuk GraphQL contributions |
+| `GH_TOKEN` | `api/contrib.js` | PAT read-only untuk GraphQL contributions |
 
-Tidak ada endpoint lain. `chat/demo/learn` dihapus dari produksi (backup: branch `backup-orphan-apis`).
+## Perintah
 
-## QA sebelum push
+```bash
+npm ci
+npm run dev      # dev server
+npm run build    # build statis ke dist/
+npm run preview  # serve dist/ (api/ tidak jalan di preview)
+```
 
-1. `npx astro check` — 0 error
-2. `npm run build`
-3. `vercel deploy --yes` (preview) → verifikasi interaksi di URL preview
-4. Push `main` = deploy produksi (selalu konfirmasi ke owner dulu)
+Deploy: CLI (`vercel deploy`) — git push tidak memicu deploy otomatis. Production release selalu melalui persetujuan owner.
