@@ -1,6 +1,8 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import { EXPERIMENTS, FINAL_RECIPE, FACTS } from '../../data/site';
+import { getSiteData } from '../../data/content';
+
+const { experiments, recipe, facts } = await getSiteData();
 
 const fmt = (v: string) => (v === '—' ? '—' : Number(v).toFixed(4));
 ---
@@ -32,7 +34,7 @@ const fmt = (v: string) => (v === '—' ? '—' : Number(v).toFixed(4));
             <tr><th>exp</th><th>change</th><th>val loss</th><th>id bpb</th><th>en bpb</th><th>code bpb</th><th>git bpb</th><th>verdict</th></tr>
           </thead>
           <tbody>
-            {EXPERIMENTS.map((e) => (
+            {experiments.map((e) => (
               <tr>
                 <td class="c-violet">{e.id}</td>
                 <td>{e.change}</td>
@@ -48,7 +50,7 @@ const fmt = (v: string) => (v === '—' ? '—' : Number(v).toFixed(4));
         </table>
       </div>
       <div class="note-amber">
-        Locked 100M recipe: <strong style="color:var(--text)">{FINAL_RECIPE}</strong>. Baseline a0 is the reference every other run is measured against.
+        Locked 100M recipe: <strong style="color:var(--text)">{recipe}</strong>. Baseline a0 is the reference every other run is measured against.
       </div>
     </div>
   </section>
@@ -56,7 +58,7 @@ const fmt = (v: string) => (v === '—' ? '—' : Number(v).toFixed(4));
   <section class="block">
     <div class="container">
       <div class="block-head"><span class="no">02 /</span><h2>What each experiment taught</h2></div>
-      {EXPERIMENTS.map((e) => (
+      {experiments.map((e) => (
         <article class="xcard">
           <span class="xid">{e.id} — {e.change}</span>
           <span class={`verdict ${e.verdict}`}>{e.verdict}</span>
@@ -79,12 +81,12 @@ const fmt = (v: string) => (v === '—' ? '—' : Number(v).toFixed(4));
       <div class="table-scroll">
         <table class="data-table">
           <tbody>
-            <tr><td>corpus size</td><td class="num"><b>{FACTS.corpusTokens}</b> tokens</td></tr>
-            <tr><td>shards / parts</td><td class="num"><b>{FACTS.shards}</b>, per-part metadata published</td></tr>
-            <tr><td>fertility (py)</td><td class="num"><b>{FACTS.fertilityPy}</b></td></tr>
-            <tr><td>special tokens</td><td class="num"><b>{FACTS.specialTokens}</b> — none, ever</td></tr>
+            <tr><td>corpus size</td><td class="num"><b>{facts.corpusTokens}</b> tokens</td></tr>
+            <tr><td>shards / parts</td><td class="num"><b>{facts.shards}</b>, per-part metadata published</td></tr>
+            <tr><td>fertility (py)</td><td class="num"><b>{facts.fertilityPy}</b></td></tr>
+            <tr><td>special tokens</td><td class="num"><b>{facts.specialTokens}</b> — none, ever</td></tr>
             <tr><td>human_eval / mbpp @ 720k steps</td><td class="num"><b class="c-red">0.0</b> — expected at this scale, kept public</td></tr>
-            <tr><td>last audit</td><td class="num">{FACTS.lastAudit}</td></tr>
+            <tr><td>last audit</td><td class="num">{facts.lastAudit}</td></tr>
           </tbody>
         </table>
       </div>

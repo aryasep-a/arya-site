@@ -1,6 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { CONTACTS } from '../data/site';
+import { getSiteData } from '../data/content';
+
+const { contacts } = await getSiteData();
 ---
 
 <Layout
@@ -19,7 +21,7 @@ import { CONTACTS } from '../data/site';
   <section class="block">
     <div class="container">
       <div class="contact-list">
-        {CONTACTS.map((c) => (
+        {contacts.map((c) => (
           <a class="contact-card" href={c.href} rel="noopener noreferrer" target="_blank">
             <span><span class="k">{c.k}</span><br /><span class="v">{c.v}</span></span>
             <span class="arr">→</span>

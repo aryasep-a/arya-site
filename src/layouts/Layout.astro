@@ -3,6 +3,24 @@ import '../styles/global.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { ClientRouter } from 'astro:transitions';
+import { getSiteData } from '../data/content';
+
+const data = await getSiteData();
+const FACTS = data.facts;
+const tickerHtml = [
+  `val bpb <b>${FACTS.valBpb}</b>`,
+  `corpus <b>${FACTS.corpusTokens} tok</b>`,
+  `fertility py <b>${FACTS.fertilityPy}</b>`,
+  `shards <b>${FACTS.shards}</b>`,
+  `special tokens <b>${FACTS.specialTokens}</b>`,
+  `a3 <b>kept</b>`,
+  `a6 <em>rejected — recorded</em>`,
+  `human_eval @20M <b>0.0</b> — honest`,
+  `uptime <b>since 2020</b>`,
+]
+  .map((f) => `<span>${f}</span>`)
+  .join('')
+  .repeat(2);
 
 export interface Props {
   title: string;
@@ -58,22 +76,11 @@ const jsonld = {
       <slot />
     </main>
     <SiteFooter />
-    <div class="ticker" aria-hidden="true"><div class="ticker-track" id="tick"></div></div>
+    <div class="ticker" aria-hidden="true"><div class="ticker-track">{tickerHtml}</div></div>
     <script>
       import { initAll } from '../scripts/v3';
-      import { FACTS } from '../data/site';
       document.addEventListener('astro:page-load', () => {
-        initAll([
-          `val bpb <b>${FACTS.valBpb}</b>`,
-          `corpus <b>${FACTS.corpusTokens} tok</b>`,
-          `fertility py <b>${FACTS.fertilityPy}</b>`,
-          `shards <b>${FACTS.shards}</b>`,
-          `special tokens <b>${FACTS.specialTokens}</b>`,
-          `a3 <b>kept</b>`,
-          `a6 <em>rejected — recorded</em>`,
-          `human_eval @20M <b>0.0</b> — honest`,
-          `uptime <b>since 2020</b>`,
-        ]);
+        initAll();
       });
     </script>
   </body>

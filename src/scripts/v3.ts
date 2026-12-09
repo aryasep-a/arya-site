@@ -125,20 +125,32 @@ function initShell(init: ShellInit = {}): void {
   });
 }
 
-// ---- facts ticker ----
-function initTicker(facts: string[]): void {
-  const track = $id('tick');
-  if (!track) return;
-  const html = facts.map((f) => `<span>${f}</span>`).join('');
-  track.innerHTML = html + html; // duplicated for seamless loop
+// ---- theme loader (KV via worker, live swap; anti-FOUC: CSS has defaults) ----
+function initTheme(): void {
+  const worker = 'https://arya-theme-worker.openfloop.workers.dev/theme';
+  fetch(worker)
+    .then((r) => (r.ok ? r.json() : null))
+    .then((t) => {
+      if (!t || !t.colors) return;
+      const s = document.documentElement.style;
+      const map: Record<string, string> = {
+        bg: '--bg', bg2: '--bg-2', bg3: '--bg-3', text: '--text', text2: '--text-2',
+        dim: '--dim', lime: '--lime', amber: '--amber', red: '--red', cyan: '--cyan',
+        violet: '--violet', magenta: '--magenta', line: '--line', line2: '--line-2',
+      };
+      for (const [k, v] of Object.entries(t.colors)) {
+        if (map[k] && typeof v === 'string' && /^#[0-9A-Fa-f]{3,8}$/.test(v)) s.setProperty(map[k], v);
+      }
+    })
+    .catch(() => {});
 }
 
-function initAll(facts: string[]): void {
+function initAll(): void {
   initNav();
   initBoot();
   initDecode();
   initUptime();
   initShell();
-  initTicker(facts);
+  initTheme();
 }
 export { initAll };

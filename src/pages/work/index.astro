@@ -1,6 +1,8 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import { PROJECTS } from '../../data/site';
+import { getSiteData } from '../../data/content';
+
+const { projects } = await getSiteData();
 ---
 
 <Layout
@@ -16,7 +18,7 @@ import { PROJECTS } from '../../data/site';
     </div>
   </section>
 
-  {PROJECTS.map((p) => (
+  {projects.map((p) => (
     <section class="block">
       <div class="container">
         <div class="block-head">

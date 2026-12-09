@@ -1,6 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { TIMELINE, FAILURES } from '../data/site';
+import { getSiteData } from '../data/content';
+
+const { timeline, failures } = await getSiteData();
 ---
 
 <Layout
@@ -22,7 +24,7 @@ import { TIMELINE, FAILURES } from '../data/site';
     <div class="container">
       <div class="block-head"><span class="no">01 /</span><h2>Timeline</h2></div>
       <ul class="timeline">
-        {TIMELINE.map((t) => (
+        {timeline.map((t) => (
           <li>
             <span class="year">{t.year}</span>
             <span class="story">
@@ -41,7 +43,7 @@ import { TIMELINE, FAILURES } from '../data/site';
       <div class="block-head"><span class="no">02 /</span><h2>Failures — kept, not deleted</h2></div>
       <p>Most portfolios would bury this section. Here it is, in full:</p>
       <ul class="fail-list">
-        {FAILURES.map((f) => <li><span>{f}</span></li>)}
+        {failures.map((f) => <li><span>{f}</span></li>)}
       </ul>
       <div class="note-amber">
         Keeping failures public is not humility — it is instrumentation. A log you can't trust when it's bad is a log that's useless when it's good.
