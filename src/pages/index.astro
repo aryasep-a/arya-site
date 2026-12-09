@@ -79,28 +79,8 @@ const journey = [
         <div class="orbit o1"></div>
         <div class="orbit o2"><span class="spark"></span></div>
         <div class="orbit o3"><span class="spark"></span></div>
-        <div class="sphere s1"></div>
-        <div class="sphere s2"></div>
       </div>
-      <div class="glass-mono" aria-hidden="true">
-        <svg viewBox="0 0 200 240" fill="none">
-          <defs>
-            <linearGradient id="gm" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#ffffff" stop-opacity=".85"/>
-              <stop offset=".45" stop-color="#cfcfd8" stop-opacity=".35"/>
-              <stop offset="1" stop-color="#8a8a96" stop-opacity=".15"/>
-            </linearGradient>
-            <linearGradient id="gm2" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#ffffff" stop-opacity=".9"/>
-              <stop offset="1" stop-color="#9a9aa6" stop-opacity=".25"/>
-            </linearGradient>
-          </defs>
-          <path d="M100 10 L178 230 L150 230 L100 92 L50 230 L22 230 Z" fill="url(#gm)" stroke="rgba(255,255,255,.35)" stroke-width="1"/>
-          <path d="M100 10 L150 230 L134 230 L96 100 Z" fill="url(#gm2)" opacity=".5"/>
-          <ellipse cx="100" cy="150" rx="88" ry="26" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1" transform="rotate(-14 100 150)"/>
-        </svg>
-        <div class="rline rainbow"></div>
-      </div>
+      <div class="hero-canvas" id="hero-canvas" aria-hidden="true"></div>
 
       <div class="hero-inner">
         <p class="avail fade"><span class="rainbow-dot" aria-hidden="true"></span>Available for new opportunities<span class="line" aria-hidden="true"></span></p>
@@ -139,12 +119,6 @@ const journey = [
           <p>I'm <b>Arya Septian Anggara</b>, an indie developer from Indonesia. I've been teaching myself to build since 2020 — native HTML, CSS and JavaScript first, then Python for bots and data, Lua for game tools, and now the whole stack behind an AI model.</p>
           <p>I learn by shipping. Every skill I have came from a real project that real people used — bots that ran for a year, game tools people paid for, and now an LLM built from a blank file. I like working on things where I own the outcome end to end.</p>
           <p>If you need a website that's fast and actually finished, a bot that stays alive, or game tools that feel right — that's my day-to-day. The AI work is the long-term obsession.</p>
-        </div>
-        <div class="about-panel gcard reveal">
-          <figure class="about-photo">
-            <img src="/avatar.svg" alt="Stylized avatar of Arya Septian Anggara" width="84" height="84" loading="lazy" />
-            <figcaption>Arya — stylized, not a photo</figcaption>
-          </figure>
           <dl class="about-facts">
             <div><dt>Name</dt><dd>Arya Septian Anggara</dd></div>
             <div><dt>Role</dt><dd>Indie Developer</dd></div>
@@ -178,11 +152,12 @@ const journey = [
       <div class="proj-grid stagger">
         {projects.map((w) => (
           <article class="proj-card gcard reveal" data-cat={w.cat}>
-            <div style="flex:1;min-width:0;">
+            <a class="ext" href={w.href} target="_blank" rel="noopener noreferrer" aria-label={`${w.name} — open in new tab`}>
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 3h7v7M13 3 6.5 9.5M11 13H3V5"/></svg>
+            </a>
+            <div class="info">
               <span class="cat">{w.catLabel}</span>
-              <h3>
-                <a href={w.href} target="_blank" rel="noopener noreferrer" style="text-decoration:none">{w.name} ↗</a>
-              </h3>
+              <h3><a href={w.href} target="_blank" rel="noopener noreferrer" style="text-decoration:none">{w.name}</a></h3>
               <p class="desc">{w.desc}</p>
               {w.case && (
                 <div class="case" hidden id="case-kawi">

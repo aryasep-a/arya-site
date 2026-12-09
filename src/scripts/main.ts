@@ -1,4 +1,6 @@
-// v4.3 — client behavior: nav, reveal, command palette, case toggle, github activity.
+// v5.1 — client behavior: nav, reveal, command palette, case toggle, project filters, three.js hero.
+import { initHero3d } from './hero3d';
+
 // Removed (owner decision, audit-driven): loader splash, canvas particles, blob bg, custom cursor.
 // Language: English only (i18n auto removed by owner decision 2026-12-09).
 
@@ -299,6 +301,8 @@ function initAll(): void {
   initFilters();
   initPalette();
   initGhActivity();
+  const heroCanvas = document.getElementById('hero-canvas');
+  if (heroCanvas) initHero3d(heroCanvas);
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initAll, { once: true });
