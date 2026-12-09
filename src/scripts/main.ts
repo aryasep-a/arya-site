@@ -1,6 +1,5 @@
-// v5.1 — client behavior: nav, reveal, command palette, case toggle, project filters, three.js hero.
-import { initHero3d } from './hero3d';
-
+// v5.2 — client behavior: nav, reveal, command palette, case toggle, project filters.
+// Hero is pure CSS + a light JS parallax (three.js/WebGL removed by owner decision).
 // Removed (owner decision, audit-driven): loader splash, canvas particles, blob bg, custom cursor.
 // Language: English only (i18n auto removed by owner decision 2026-12-09).
 
@@ -301,8 +300,15 @@ function initAll(): void {
   initFilters();
   initPalette();
   initGhActivity();
-  const heroCanvas = document.getElementById('hero-canvas');
-  if (heroCanvas) initHero3d(heroCanvas);
+  const mark = document.getElementById('hero-mark');
+  if (mark) {
+    // micro-interaction only: gentle pointer parallax, gated on fine pointers in CSS
+    window.addEventListener('pointermove', (e) => {
+      const x = (e.clientX / window.innerWidth - 0.5) * 14;
+      const y = (e.clientY / window.innerHeight - 0.5) * 10;
+      mark.style.transform = `translate(${x}px, ${y}px)`;
+    }, { passive: true });
+  }
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initAll, { once: true });
