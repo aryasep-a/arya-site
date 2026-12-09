@@ -10,7 +10,7 @@ const works = [
     tags: ['Python', 'Model training', 'NLP', 'Data engineering'],
     status: 'in progress',
     statusClass: 'wip',
-    href: 'https://huggingface.co/KawiLM',
+    href: 'https://huggingface.co/KawiLM/kawi-tiny',
     case: [
       ['The goal', 'Build a small LLM completely from scratch — not fine-tuning someone else\'s model, but understanding and constructing every layer of the stack.'],
       ['What it took', 'Months of failed runs and redesigns before the architecture clicked. Built the training corpus (kawi-corpus) from the ground up, then trained and evaluated iteratively.'],
@@ -22,24 +22,16 @@ const works = [
     desc: 'A hand-built training corpus for Kawi — collected, cleaned and structured from zero, the data foundation for the entire model.',
     tags: ['Data engineering', 'Cleaning pipelines', 'Mixed-language corpus'],
     status: 'ready',
-    statusClass: 'live',
-    href: 'https://huggingface.co/KawiLM',
+    statusClass: 'ready',
+    href: 'https://huggingface.co/datasets/KawiLM/kawi-corpus',
   },
   {
     name: 'Portfolio Website',
-    desc: 'This site — designed, built and shipped solo. One page, zero bloat, custom motion, auto i18n and a full self-review QA pass.',
+    desc: 'This site — designed, built and shipped solo. One page, static Astro build, custom motion and an honest self-review.',
     tags: ['Astro', 'CSS', 'Performance', 'A11y'],
     status: 'live',
     statusClass: 'live',
-    href: '',
-  },
-  {
-    name: 'Telegram Music Bot',
-    desc: 'A music bot for Telegram — streaming, queues, and a long-lived deployment on a VPS. Ran and maintained for over a year.',
-    tags: ['Python', 'MongoDB', 'VPS', 'Long-running ops'],
-    status: 'inactive',
-    statusClass: '',
-    href: '',
+    href: 'https://github.com/aryasep-a/arya-site',
   },
 ];
 
@@ -92,6 +84,10 @@ const journey = [
       <p class="block-kicker reveal">01 — About</p>
       <h2 class="block-title reveal" id="about-title">The person behind the work</h2>
       <div class="about-grid stagger">
+        <figure class="about-photo reveal">
+          <img src="/avatar.svg" alt="Stylized avatar of Arya Septian Anggara" width="120" height="120" loading="lazy" />
+          <figcaption>Arya — stylized, not a photo</figcaption>
+        </figure>
         <div class="reveal">
           <p>I'm <b>Arya Septian Anggara</b>, an indie developer from Indonesia. I've been teaching myself to build since 2020 — native HTML, CSS and JavaScript first, then Python for bots and data, Lua for game tools, and now the whole stack behind an AI model.</p>
           <p>I learn by shipping. Every skill I have came from a real project that real people used — bots that ran for a year, game tools people paid for, and now an LLM built from a blank file. I like working on things where I own the outcome end to end.</p>
@@ -174,7 +170,8 @@ const journey = [
       <p class="block-kicker reveal reveal-l">05 — Now</p>
       <h2 class="block-title reveal" id="activity-title">Live from GitHub</h2>
       <div class="gh-card reveal" id="gh-card">
-        <p class="gh-total" id="gh-total">Loading GitHub activity…</p>
+        <p class="gh-total" id="gh-total" aria-live="polite">Loading GitHub activity…</p>
+        <p class="gh-sum" id="gh-sum"></p>
         <div class="gh-months" id="gh-months" aria-hidden="true"></div>
         <div class="gh-cal" id="gh-cal" role="img" aria-label="Contribution heatmap for the last year"></div>
         <div class="gh-legend" aria-hidden="true">Less <span class="cell"></span><span class="cell" data-l="1"></span><span class="cell" data-l="2"></span><span class="cell" data-l="3"></span><span class="cell" data-l="4"></span> More</div>
@@ -186,14 +183,14 @@ const journey = [
     <section class="block" id="contact" aria-labelledby="contact-title">
       <p class="block-kicker reveal reveal-r">06 — Contact</p>
       <div class="contact-wrap">
-        <h2 class="big reveal">Let's build something</h2>
+        <h2 class="big reveal" id="contact-title">Let's build something</h2>
         <p class="reveal" style="color:var(--dim)">Open for web work, bot projects, game tools — or just talking shop. Fastest replies on Telegram.</p>
         <div class="contact-list reveal">
           <a href="mailto:aryasep.anggara@gmail.com"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 3a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3zm2-.5a.5.5 0 0 0-.5.5v.3l6.5 4.1L14.5 3.3V3a.5.5 0 0 0-.5-.5H2zm12.5 2.4L8.3 9a.6.6 0 0 1-.6 0L1.5 4.9V13a.5.5 0 0 0 .5.5h12a.5.5 0 0 0 .5-.5V4.9z"/></svg>Email</a>
           <a href="https://t.me/aryaseptian" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14.7 1.5 1.2 6.7c-.9.4-.9.9-.2 1.1l3.4 1.1 1.3 4c.2.5.3.6.6.6s.5-.1.8-.4l1.7-1.6 3.5 2.6c.6.3 1 .2 1.2-.6l2.3-10.9c.2-.9-.3-1.3-1.1-.9zM5 8.6l7.7-4.9c.4-.2.7-.1.5.2l-6.6 6-.3 3-1.3-4.3z"/></svg>Telegram</a>
           <a href="https://github.com/aryasep-a" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.6 0 0 3.6 0 8c0 3.5 2.3 6.5 5.5 7.6.4.1.5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7.1-.5.3-.9.5-1.1-1.8-.2-3.7-.9-3.7-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.6 7.6 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.5 1.1.2 1.9.1 2.1.5.5.8 1.2.8 2.1 0 3.1-1.9 3.8-3.7 4 .3.3.6.8.6 1.5v2.2c0 .2.1.5.5.4A8 8 0 0 0 16 8c0-4.4-3.6-8-8-8z"/></svg>GitHub</a>
           <a href="https://instagram.com/aryasptn.a" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.4c2.1 0 2.4 0 3.3.1.8 0 1.2.2 1.5.3.4.1.6.3.9.6.3.3.5.5.6.9.1.3.3.7.3 1.5.1.9.1 1.2.1 3.3s0 2.4-.1 3.3c0 .8-.2 1.2-.3 1.5-.1.4-.3.6-.6.9-.3.3-.5.5-.9.6-.3.1-.7.3-1.5.3-.9.1-1.2.1-3.3.1s-2.4 0-3.3-.1c-.8 0-1.2-.2-1.5-.3a2.5 2.5 0 0 1-.9-.6 2.5 2.5 0 0 1-.6-.9c-.1-.3-.3-.7-.3-1.5C1.4 10.4 1.4 10.1 1.4 8s0-2.4.1-3.3c0-.8.2-1.2.3-1.5.1-.4.3-.6.6-.9.3-.3.5-.5.9-.6.3-.1.7-.3 1.5-.3.9-.1 1.2-.1 3.2-.1zM8 0C5.8 0 5.5 0 4.6.1c-.9 0-1.5.2-2 .4-.5.2-1 .5-1.4 1-.5.4-.7.9-1 1.4-.2.5-.3 1.1-.4 2C0 5.5 0 5.8 0 8s0 2.5.1 3.4c0 .9.2 1.5.4 2 .2.5.5 1 1 1.4.4.5.9.7 1.4 1 .5.2 1.1.3 2 .4.9.1 1.2.1 3.4.1s2.5 0 3.4-.1c.9 0 1.5-.2 2-.4.5-.2 1-.5 1.4-1 .5-.4.7-.9 1-1.4.2-.5.3-1.1.4-2 .1-.9.1-1.2.1-3.4s0-2.5-.1-3.4c0-.9-.2-1.5-.4-2-.2-.5-.5-1-1-1.4-.4-.5-.9-.7-1.4-1-.5-.2-1.1-.3-2-.4C10.5 0 10.2 0 8 0zm0 3.9a4.1 4.1 0 1 0 0 8.2 4.1 4.1 0 0 0 0-8.2zm0 6.8a2.7 2.7 0 1 1 0-5.4 2.7 2.7 0 0 1 0 5.4zm5.2-7a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/></svg>Instagram</a>
-          <a href="https://x.com/aryaangara0" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12.6 1h2.2L10 6.6 15.7 15h-4.5l-3.5-4.6L3.6 15H1.4l5.1-5.9L1 1h4.6l3.2 4.2L12.6 1zm-.8 12.7h1.2L4.9 2.2H3.6l8.2 11.5z"/></svg>X / Twitter</a>
+          <a href="https://x.com/aryaanggara0" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12.6 1h2.2L10 6.6 15.7 15h-4.5l-3.5-4.6L3.6 15H1.4l5.1-5.9L1 1h4.6l3.2 4.2L12.6 1zm-.8 12.7h1.2L4.9 2.2H3.6l8.2 11.5z" /></svg>X / Twitter</a>
           <a href="https://discord.com/users/1577937702148513914" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 2.6A13 13 0 0 0 10.3 1.6l-.4.8a12 12 0 0 0-3.8 0l-.4-.8c-1.1.2-2.2.5-3.2 1C.6 5.3.1 7.9.3 10.5a13 13 0 0 0 3.9 2l.8-1.3c-.4-.2-.9-.4-1.3-.6l.3-.3a9.3 9.3 0 0 0 8 0l.3.3c-.4.2-.9.4-1.3.6l.8 1.3a13 13 0 0 0 3.9-2c.3-3-.5-5.6-2.2-7.9zM5.6 8.9c-.6 0-1.2-.6-1.2-1.3s.5-1.3 1.2-1.3 1.2.6 1.2 1.3-.5 1.3-1.2 1.3zm4.8 0c-.6 0-1.2-.6-1.2-1.3s.5-1.3 1.2-1.3 1.2.6 1.2 1.3-.5 1.3-1.2 1.3z"/></svg>Discord</a>
         </div>
         <p class="contact-note reveal">Not just waiting for hires — always up for building something together.</p>
@@ -202,7 +199,6 @@ const journey = [
   </main>
 
   <SiteFooter />
-  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
   <button class="palette-hint" id="palette-hint" type="button"><kbd>Ctrl</kbd> + <kbd>K</kbd> — quick nav</button>
   <div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Quick navigation">
     <div class="palette-box">

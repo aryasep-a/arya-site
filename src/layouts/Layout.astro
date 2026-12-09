@@ -10,7 +10,6 @@ interface Props {
   ogImage?: string;
   noindex?: boolean;
   chrome?: boolean; // nav + footer chrome (false untuk 404 minimal)
-  loader?: boolean;
 }
 
 const {
@@ -20,7 +19,6 @@ const {
   ogImage = `${SITE}/og-image.png`,
   noindex = false,
   chrome = true,
-  loader = true,
 } = Astro.props;
 const url = canonical ?? SITE;
 
@@ -30,12 +28,12 @@ const jsonld = {
   name: 'Arya Septian Anggara',
   url: SITE,
   jobTitle: 'Indie Developer',
-  email: 'mailto:aryasep.anggara@gmail.com',
+  email: 'aryasep.anggara@gmail.com',
   sameAs: [
     'https://github.com/aryasep-a',
     'https://t.me/aryaseptian',
     'https://instagram.com/aryasptn.a',
-    'https://x.com/aryaangara0',
+    'https://x.com/aryaanggara0',
     'https://discord.com/users/1577937702148513914',
   ],
 };
@@ -50,17 +48,22 @@ const jsonld = {
     <meta name="description" content={description} />
     {!noindex && <link rel="canonical" href={url} />}
     {noindex && <meta name="robots" content="noindex" />}
+    <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#0a0a0a" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={url} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Arya Septian Anggara — Indie Developer. From scratch." />
+    <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="twitter:site" content="@aryaangara0" />
+    <meta name="twitter:site" content="@aryaanggara0" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap.xml" />
@@ -69,19 +72,18 @@ const jsonld = {
     <style>
       @font-face {
         font-family: 'Satoshi';
-        src: url('/fonts/Satoshi-Variable.woff2') format('woff2-variations');
+        src: url('/fonts/Satoshi-Variable.woff2') format('woff2');
         font-weight: 300 900;
         font-display: swap;
         font-style: normal;
       }
     </style>
+    <!-- boot: tanda JS aktif. Tanpa JS halaman tetap terbaca penuh (reveal tidak disembunyikan). -->
+    <script is:inline src="/boot.js"></script>
     <script defer src="/_vercel/insights/script.js"></script>
   </head>
   <body>
-    {loader && <div class="loader" id="loader" aria-hidden="true"><span>ARYA</span></div>}
     <a class="skip-link" href="#main">Skip to content</a>
-    <div class="bg-anim" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
-    <canvas id="particles" aria-hidden="true"></canvas>
     <slot />
     <script src="../scripts/main.ts"></script>
   </body>

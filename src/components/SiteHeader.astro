@@ -1,21 +1,24 @@
 ---
 const links = [
-  { href: '#work', label: 'Work' },
-  { href: '#about', label: 'About' },
-  { href: '#journey', label: 'Journey' },
-  { href: '#contact', label: 'Contact' },
+  { href: '/#work', label: 'Work' },
+  { href: '/#about', label: 'About' },
+  { href: '/#journey', label: 'Journey' },
+  { href: '/#contact', label: 'Contact' },
 ];
+
+const home = Astro.url.pathname === '/';
+const href = (h: string) => (home ? h.slice(1) : h);
 ---
 
 <nav class="nav" aria-label="Main">
-  <a class="logo" href="#top" aria-label="ARYA — back to top">ARYA</a>
+  <a class="logo" href={href('/#top')} aria-label="ARYA — back to top">ARYA</a>
   <button class="nav-burger" id="nav-burger" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
     <span class="bars" aria-hidden="true"></span>
   </button>
-  <div class="nav-links" id="nav-links">
+  <ul class="nav-links" id="nav-links">
     {links.map((l) => (
-      <a href={l.href}>{l.label}</a>
+      <li><a href={href(l.href)}>{l.label}</a></li>
     ))}
-    <a class="nav-pill" href="#contact"><span class="dot" aria-hidden="true"></span>Available for work</a>
-  </div>
+    <li><a class="nav-pill" href={href('/#contact')}><span class="dot" aria-hidden="true"></span>Available for work</a></li>
+  </ul>
 </nav>

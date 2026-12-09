@@ -1,7 +1,10 @@
 // GitHub contribution calendar for the portfolio heatmap.
-// GET /api/contrib -> { total, days: [{date, count, level}] }
-// Data source: GitHub GraphQL contributionsCollection (token from env GH_TOKEN),
-// edge-cached 1h so the token budget stays tiny and page loads stay fast.
+// GET /api/contrib -> { total, last: {...}|null, days: [{date, count, level}] }
+// Data source: GitHub GraphQL contributionsCollection (token from env GH_TOKEN).
+// Node-style handler (res.json) — a Web-style `return new Response(...)` never
+// ends the Node runtime response and hangs until the platform timeout (504).
+// Success is cached 1h at the edge; errors are never cached.
+
 const QUERY = `
 query($login: String!) {
   user(login: $login) {
@@ -22,20 +25,18 @@ function level(count) {
   return 4;
 }
 
-function resp(code, obj) {
-  return new Response(JSON.stringify(obj), {
-    status: code,
-    headers: {
-      "content-type": "application/json",
-      "cache-control": "public, s-maxage=3600, stale-while-revalidate=86400",
-      "access-control-allow-origin": "https://aryaseptian.my.id",
-    },
-  });
+function json(res, code, obj, cache) {
+  res.setHeader("content-type", "application/json");
+  res.setHeader("cache-control", cache || "no-store");
+  res.setHeader("access-control-allow-origin", "https://aryaseptian.my.id");
+  res.status(code).json(obj);
 }
 
-export default async function handler() {
+export default async function handler(req, res) {
+  if (req.method !== "GET") return json(res, 405, { error: "method not allowed" });
   const token = process.env.GH_TOKEN;
-  if (!token) return resp(500, { error: "GH_TOKEN not configured" });
+  if (!token) return json(res, 500, { error: "contrib endpoint misconfigured" });
+
   let data;
   try {
     const r = await fetch("https://api.github.com/graphql", {
@@ -46,22 +47,23 @@ export default async function handler() {
         "user-agent": "arya-site",
       },
       body: JSON.stringify({ query: QUERY, variables: { login: "aryasep-a" } }),
+      signal: AbortSignal.timeout(8000),
     });
+    if (!r.ok) return json(res, 502, { error: "github unavailable" });
     data = await r.json();
   } catch {
-    return resp(502, { error: "github unavailable" });
+    return json(res, 502, { error: "github unavailable" });
   }
-  let cal;
-  try {
-    cal = data.data.user.contributionsCollection.contributionCalendar;
-  } catch {
-    return resp(502, { error: "unexpected github response" });
-  }
+
+  const cal = data?.data?.user?.contributionsCollection?.contributionCalendar;
+  if (!cal || data.errors) return json(res, 502, { error: "unexpected github response" });
+
   const days = [];
   for (const week of cal.weeks) {
     for (const d of week.contributionDays) {
       days.push({ date: d.date, count: d.contributionCount, level: level(d.contributionCount) });
     }
   }
-  return resp(200, { total: cal.totalContributions, days });
+  const last = [...days].reverse().find((d) => d.count > 0) || null;
+  json(res, 200, { total: cal.totalContributions, last, days }, "public, s-maxage=3600, stale-while-revalidate=86400");
 }
