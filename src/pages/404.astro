@@ -1,13 +1,17 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 ---
 
-<Layout title="404 — Arya Septian Anggara" description="This page does not exist." noindex={true}>
-  <section class="hero">
-    <div class="container">
-      <p class="eyebrow">404</p>
-      <h1>There's nothing at this address.</h1>
-      <p class="lede"><a href="/">← back home</a> · <a href="/work/">see the work</a></p>
+<Layout title="404 — Page not found" description="The page you are looking for does not exist." noindex loader={false}>
+  <SiteHeader />
+  <main id="main" style="min-height:70svh;display:flex;align-items:center;justify-content:center;padding:120px 22px 80px;">
+    <div style="text-align:center;">
+      <h1 style="font-size:clamp(80px,18vw,220px);font-weight:800;line-height:1;margin:0;letter-spacing:-.02em;">404</h1>
+      <p style="color:var(--dim);margin:18px 0 30px;">This page went the way of my first training runs — nowhere.</p>
+      <a class="nav-pill" href="/" style="display:inline-flex;">← Back home</a>
     </div>
-  </section>
+  </main>
+  <SiteFooter />
 </Layout>

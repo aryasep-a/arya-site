@@ -1,28 +1,19 @@
 ---
-const nav = [
-  { href: '/', label: 'Home' },
-  { href: '/work/', label: 'Work' },
-  { href: '/about/', label: 'About' },
-  { href: '/contact/', label: 'Contact' },
+const links = [
+  { href: '#work', label: 'Work', id: 'nav-work' },
+  { href: '#about', label: 'About', id: 'nav-about' },
+  { href: '#journey', label: 'Journey', id: 'nav-journey' },
+  { href: '#contact', label: 'Contact', id: 'nav-contact' },
 ];
-const path = Astro.url.pathname;
-const current = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(href)) ? 'page' : undefined;
 ---
 
-<header class="site-header">
-  <div class="container">
-    <a class="wordmark" href="/">ARYA</a>
-    <nav class="site-nav" aria-label="Main navigation">
-      {nav.map((n) => <a href={n.href} aria-current={current(n.href)}>{n.label}</a>)}
-      <a class="ext" href="https://github.com/aryasep-a" rel="noopener noreferrer" target="_blank">GitHub ↗</a>
-    </nav>
-    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Menu">
-      <svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-      <svg class="close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
-    </button>
+<nav class="nav" aria-label="Main">
+  <a class="logo" href="#top" aria-label="ARYA — back to top">ARYA</a>
+  <button class="nav-burger" id="nav-burger" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">≡</button>
+  <div class="nav-links" id="nav-links">
+    {links.map((l) => (
+      <a href={l.href} data-i18n={l.id}>{l.label}</a>
+    ))}
+    <a class="nav-pill" href="#contact"><span class="dot" aria-hidden="true"></span><span data-i18n="nav-pill">Available for work</span></a>
   </div>
-</header>
-<nav class="mobile-nav" id="mobile-nav" aria-label="Menu" hidden>
-  {nav.map((n) => <a href={n.href} aria-current={current(n.href)}>{n.label}</a>)}
-  <a class="ext" href="https://github.com/aryasep-a" rel="noopener noreferrer" target="_blank">GitHub ↗</a>
 </nav>
