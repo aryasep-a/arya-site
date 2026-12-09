@@ -1,7 +1,8 @@
 ---
 const links = [
-  { href: '/#work', label: 'Work' },
   { href: '/#about', label: 'About' },
+  { href: '/#work', label: 'Work' },
+  { href: '/#skills', label: 'Skill' },
   { href: '/#journey', label: 'Journey' },
   { href: '/#contact', label: 'Contact' },
 ];
@@ -19,6 +20,5 @@ const href = (h: string) => (home ? h.slice(1) : h);
     {links.map((l) => (
       <li><a href={href(l.href)}>{l.label}</a></li>
     ))}
-    <li><a class="nav-pill" href={href('/#contact')}><span class="dot" aria-hidden="true"></span>Available for work</a></li>
   </ul>
 </nav>

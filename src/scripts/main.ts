@@ -89,9 +89,8 @@ function initPalette(): void {
   const items = [
     { label: 'About', hint: 'section', act: () => go('#about') },
     { label: 'Work', hint: 'section', act: () => go('#work') },
-    { label: 'Skills & Technology', hint: 'section', act: () => go('#skills') },
+    { label: 'Stack & Now', hint: 'section', act: () => go('#skills') },
     { label: 'Experience & Journey', hint: 'section', act: () => go('#journey') },
-    { label: 'Now — Live from GitHub', hint: 'section', act: () => go('#activity') },
     { label: 'Contact', hint: 'section', act: () => go('#contact') },
     { label: 'Kawi — case study', hint: 'work', act: () => { go('#work'); setTimeout(openCase, 700); } },
     { label: 'GitHub profile', hint: 'link', act: () => window.open('https://github.com/aryasep-a', '_blank') },
@@ -224,8 +223,8 @@ function initGhActivity(): void {
     })
     .catch(() => { totalEl!.textContent = 'Contribution calendar unavailable right now.'; });
 
-  // 2) recent activity
-  fetch('https://api.github.com/users/aryasep-a/events/public?per_page=6')
+  // 2) recent activity — 4 terbaru saja (section digabung dengan skills)
+  fetch('https://api.github.com/users/aryasep-a/events/public?per_page=4')
     .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
     .then((events: any[]) => {
       if (!Array.isArray(events) || !events.length) { setErr('No recent public activity.'); return; }
