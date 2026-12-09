@@ -278,10 +278,25 @@ function initGhActivity(): void {
   }
 }
 
+/* ---------- project filter chips ---------- */
+function initFilters(): void {
+  const chips = document.querySelectorAll<HTMLButtonElement>('.filter-chips button');
+  const cards = document.querySelectorAll<HTMLElement>('.proj-card');
+  if (!chips.length || !cards.length) return;
+  chips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      chips.forEach((c) => c.classList.toggle('sel', c === chip));
+      const f = chip.dataset.filter;
+      cards.forEach((card) => { card.hidden = f !== 'all' && card.dataset.cat !== f; });
+    });
+  });
+}
+
 function initAll(): void {
   initNav();
   initReveal();
   initCase();
+  initFilters();
   initPalette();
   initGhActivity();
 }
