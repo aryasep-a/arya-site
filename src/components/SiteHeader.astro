@@ -12,23 +12,25 @@ const href = (h: string) => (home ? h.slice(1) : h);
 ---
 
 <nav class="nav" aria-label="Navigasi utama">
-  <a class="mono-logo" href={href('/#top')} aria-label="Arya — kembali ke atas" style="padding:0;">
-    <svg viewBox="0 0 32 32" width="18" height="18" aria-hidden="true" fill="none">
-      <path d="M16 4 L27 28 L23.5 28 L16 11 L8.5 28 L5 28 Z" fill="#06263F"/>
-    </svg>
-  </a>
-  <button class="lang-switch" id="lang-switch" type="button" aria-label="Ganti bahasa / Switch language" data-lang="id">
-    <span aria-hidden="true">ID</span><span aria-hidden="true">EN</span>
-  </button>
-  <div class="nav-right">
-    <button class="nav-burger" id="nav-burger" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
-      <span class="bars" aria-hidden="true"></span>
+  <div class="nav-inner">
+    <a class="mono-logo" href={href('/#top')} aria-label="Arya — kembali ke atas">
+      <svg viewBox="0 0 32 32" width="18" height="18" aria-hidden="true" fill="none">
+        <path d="M16 4 L27 28 L23.5 28 L16 11 L8.5 28 L5 28 Z"/>
+      </svg>
+    </a>
+    <button class="lang-switch" id="lang-switch" type="button" aria-label="Ganti bahasa / Switch language" data-lang="id">
+      <span aria-hidden="true">ID</span><span aria-hidden="true">EN</span>
     </button>
-    <ul class="nav-links" id="nav-links">
-      {links.map((l) => (
-        <li><a href={href(l.href)} data-i18n={l.key}>{l.label}</a></li>
-      ))}
-    </ul>
-    <a class="nav-status" href={href('/#contact')}><span class="dot" aria-hidden="true"></span><span data-i18n="nav.status">Open for work</span></a>
+    <div class="nav-right">
+      <button class="nav-burger" id="nav-burger" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+        <span class="bars" aria-hidden="true"></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        {links.map((l) => (
+          <li><a href={href(l.href)} data-i18n={l.key}>{l.label}</a></li>
+        ))}
+      </ul>
+      <a class="nav-status" href={href('/#contact')}><span class="dot" aria-hidden="true"></span><span data-i18n="nav.status">Open for work</span></a>
+    </div>
   </div>
 </nav>

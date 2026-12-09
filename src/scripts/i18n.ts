@@ -11,6 +11,17 @@ const dict: Record<string, Record<Lang, string>> = {
   'nav.contact':  { id: 'Kontak', en: 'Contact' },
   'nav.status':   { id: 'Open for work', en: 'Open for work' },
 
+  // hero spec rail
+  'rail.status.k': { id: 'Status', en: 'Status' },
+  'rail.status.v': { id: 'Terbuka untuk kerja', en: 'Open for work' },
+  'rail.role.k':  { id: 'Peran', en: 'Role' },
+  'rail.base.k':  { id: 'Domisili', en: 'Based in' },
+  'rail.focus.k': { id: 'Fokus', en: 'Focus' },
+  'rail.focus.v': { id: 'Website · Bot · AI', en: 'Websites · Bots · AI' },
+  'rail.now.k':   { id: 'Sedang', en: 'Now' },
+  'rail.now.v':   { id: 'Melatih Kawi', en: 'Training Kawi' },
+  'rail.since.k': { id: 'Ngoding sejak', en: 'Coding since' },
+
   // hero
   'hero.eyebrow': { id: 'Open for work — freelance &amp; kolaborasi', en: 'Open for work — freelance &amp; collaboration' },
   'hero.h1':      { id: 'Saya Arya — saya bangun <span class="grad">website, bot, dan model AI</span> dari nol.',
