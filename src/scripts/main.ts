@@ -300,15 +300,6 @@ function initAll(): void {
   initFilters();
   initPalette();
   initGhActivity();
-  const mark = document.getElementById('hero-mark');
-  if (mark) {
-    // micro-interaction only: gentle pointer parallax, gated on fine pointers in CSS
-    window.addEventListener('pointermove', (e) => {
-      const x = (e.clientX / window.innerWidth - 0.5) * 14;
-      const y = (e.clientY / window.innerHeight - 0.5) * 10;
-      mark.style.transform = `translate(${x}px, ${y}px)`;
-    }, { passive: true });
-  }
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initAll, { once: true });
