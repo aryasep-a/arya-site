@@ -3,20 +3,15 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "cleanUrls": true,
-  "functions": {
-    "api/demo.py": {
-      "maxDuration": 60
-    }
-  },
   "redirects": [
     {
       "source": "/kawi-labs/:path*",
-      "destination": "/work/kawi/",
+      "destination": "/lab/",
       "permanent": true
     },
     {
       "source": "/kawi-labs",
-      "destination": "/work/kawi/",
+      "destination": "/lab/",
       "permanent": true
     },
     {
@@ -41,42 +36,42 @@
     },
     {
       "source": "/tokenizer-lab/:path*",
-      "destination": "/work/kawi/",
+      "destination": "/lab/",
       "permanent": true
     },
     {
       "source": "/tokenizer-lab",
-      "destination": "/work/kawi/",
+      "destination": "/lab/",
       "permanent": true
     },
     {
       "source": "/aksara-lab/:path*",
-      "destination": "/work/kawi/",
+      "destination": "/lab/",
       "permanent": true
     },
     {
       "source": "/aksara-lab",
-      "destination": "/work/kawi/",
+      "destination": "/lab/",
       "permanent": true
     },
     {
       "source": "/aksara-vision/:path*",
-      "destination": "/work/kawi/",
+      "destination": "/lab/",
       "permanent": true
     },
     {
       "source": "/aksara-vision",
-      "destination": "/work/kawi/",
+      "destination": "/lab/",
       "permanent": true
     },
     {
       "source": "/kawi-tiny/:path*",
-      "destination": "/work/kawi/",
+      "destination": "/lab/",
       "permanent": true
     },
     {
       "source": "/kawi-tiny",
-      "destination": "/work/kawi/",
+      "destination": "/lab/",
       "permanent": true
     },
     {

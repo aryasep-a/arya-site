@@ -2,12 +2,25 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="404 — Arya Septian Anggara" description="This page does not exist." noindex={true}>
+<Layout
+  title="404 — not found (by design?)"
+  description="Page not found on aryaseptian.my.id."
+  noindex={true}
+>
   <section class="hero">
     <div class="container">
-      <p class="eyebrow">404</p>
-      <h1>There's nothing at this address.</h1>
-      <p class="lede"><a href="/">← back home</a> · <a href="/work/">see the work</a></p>
+      <p class="prompt">aryasep-a@my-id:<span>~</span>$ <b>cd /that/path</b></p>
+      <h1 style="min-height:0"><span class="hl">404</span> — path not found.</h1>
+      <div class="bootlog" aria-hidden="true">
+        <div class="show"><span class="ok">[ OK ]</span><span class="dots">····</span>site is fine — the path isn't</div>
+        <div class="show"><span class="ok">[ .. ]</span><span class="dots">····</span>returning you home in 5s</div>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="/">cd ~</a>
+        <a class="btn" href="/work/">ls /work</a>
+      </div>
     </div>
   </section>
 </Layout>
+
+<meta http-equiv="refresh" content="5;url=/" />

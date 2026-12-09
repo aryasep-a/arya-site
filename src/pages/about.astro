@@ -1,145 +1,64 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import SectionHeading from '../components/SectionHeading.astro';
+import { TIMELINE, FAILURES } from '../data/site';
 ---
 
 <Layout
   title="About — Arya Septian Anggara"
-  description="The full story: from HTML landing pages in 2020 to training a language model from scratch in 2026 — including the failures, plus the working principles."
+  description="The person behind the measurements: Arya Septian Anggara, independent engineer. Self-taught, practice-first, and a public list of failures."
   canonical="https://aryaseptian.my.id/about/"
 >
-  <section class="hero" style="padding-bottom: var(--s-7);">
+  <section class="hero" style="padding-bottom: var(--s-5);">
     <div class="container">
-      <p class="eyebrow">About</p>
-      <h1>Independent engineer, documented in progress.</h1>
-      <p class="lede">
-        I build, investigate, and document systems — alone, practice-first, and honestly,
-        including the parts that didn't work.
+      <p class="prompt">aryasep-a@my-id:<span>~</span>$ <b>whoami && history</b></p>
+      <h1 style="min-height:0">Started as a <span class="ghost">failure log.</span></h1>
+      <p style="margin-top:var(--s-4)">
+        I'm <strong>Arya Septian Anggara</strong> — an independent engineer from Indonesia. Self-taught, practice-first. No formal CS degree, no bootcamp certificate: I learned by rewriting other people's code line by line until I understood every part, then building my own.
       </p>
     </div>
   </section>
 
-  <section class="section" style="border-top: 0; padding-top: 0;">
+  <section class="block">
     <div class="container">
-      <SectionHeading title="2020–2026" />
+      <div class="block-head"><span class="no">01 /</span><h2>Timeline</h2></div>
       <ul class="timeline">
-        <li>
-          <span class="year">2020</span>
-          <div class="story">
-            <strong>HTML &amp; CSS</strong>
-            <p>Built simple landing pages — first contact with how the web is actually put together.</p>
-          </div>
-        </li>
-        <li>
-          <span class="year">2021</span>
-          <div class="story">
-            <strong>Practice-first JavaScript</strong>
-            <p>
-              Changed how I learn: rewrote other people's code line by line, understood every part,
-              rebuilt sites until they looked genuinely different. JavaScript started here.
-            </p>
-          </div>
-        </li>
-        <li>
-          <span class="year">2022–23</span>
-          <div class="story">
-            <strong>Python &amp; bots</strong>
-            <p>
-              Built my own Telegram bots with Pyrogram and Telethon; rewrote other people's bot
-              repos, added my own features, closed gaps the originals left open.
-            </p>
-          </div>
-        </li>
-        <li>
-          <span class="year">2023</span>
-          <div class="story">
-            <strong>Golang &amp; bot platforms</strong>
-            <p>
-              Picked up Go, and kept building bots across Telegram, Discord and WhatsApp — a
-              thread that runs from 2023 straight through 2026.
-            </p>
-          </div>
-        </li>
-        <li>
-          <span class="year">2024–25</span>
-          <div class="story">
-            <strong>Databases, servers, game engines</strong>
-            <p>
-              Went deeper on Python, VPS/hosting and cloud — especially PostgreSQL and MongoDB.
-              Picked up Node.js, then frameworks. Also spent 2024–25 on game engines: Godot,
-              and Luau scripting in Roblox, where I built tools for Roblox maps.
-            </p>
-          </div>
-        </li>
-        <li>
-          <span class="year">2025</span>
-          <div class="story">
-            <strong>Learning AI — before touching it</strong>
-            <p>
-              Started studying what AI actually is: how models train, what tokens and loss mean.
-              Theory only, no practice yet — deliberately.
-            </p>
-          </div>
-        </li>
-        <li>
-          <span class="year">2026–now</span>
-          <div class="story">
-            <strong>Kawi</strong>
-            <p>
-              Switched to the technical side and started practicing for real: building my own AI
-              model. That became Kawi — a from-scratch bilingual Indonesian–English LLM — custom
-              tokenizer, corpus with per-source quality gates, training on free GPU tiers. Still
-              in pretraining, and stated plainly.
-            </p>
-          </div>
-        </li>
+        {TIMELINE.map((t) => (
+          <li>
+            <span class="year">{t.year}</span>
+            <span class="story">
+              <strong>{t.title}</strong>
+              <p>{t.text}</p>
+            </span>
+          </li>
+        ))}
       </ul>
+      <p class="idn">— catatan: jalurnya nggak linier, dan nggak gue rapihin biar keliatan keren. ini jalur aslinya.</p>
+    </div>
+  </section>
 
-      <div class="principles reveal" style="margin-top: var(--s-7);">
-        <h3 style="font-size: var(--f-h3);">Failures, kept</h3>
-        <p style="color: var(--text-2); margin-top: var(--s-3);">
-          Kept here on purpose — this is a record, not a highlight reel.
-        </p>
-        <ul>
-          <li>
-            The first smoke-test model (kawi-tiny) scored 0.0 on HumanEval and MBPP. Expected at
-            720k training tokens, but it is the honest number, so it stays public.
-          </li>
-          <li>
-            Early site versions shipped real bugs: an invisible hero heading, a font that rendered
-            Javanese script as boxes, a mobile navbar that force-fit everything into one frame.
-            Each one was caught after deploy, not before.
-          </li>
-          <li>
-            An ablation run (a2, 25% Indonesian data) made the model worse overall — val loss
-            went up, English bpb degraded, while lowering Indonesian to 10% (a1) actually
-            improved it. The curve killed my preferred hypothesis, and that is why the default
-            mix kept 15%.
-          </li>
-          <li>
-            The first demo deployment failed four different ways (404, 500, invocation failure)
-            before a WSGI wrapper made it run. The debugging notes are kept, not deleted.
-          </li>
-          <li>
-            The seq-2048 context gate (a4) died of CUDA OOM 153 seconds in — micro-batch 16 at
-            seq length 2048 needed 3.9 GiB more than a T4 has. Fixed by cutting micro-batch to 8
-            and doubling gradient accumulation, which keeps the exact same token budget, so the
-            experiment is unchanged. The failed run and the fix are both in the docs.
-          </li>
-          <li>
-            The annealing experiment (a6) made the model worse — final val loss 3.0227 vs the
-            baseline 2.9755. Rejected, and the rejection is recorded with its numbers.
-          </li>
-        </ul>
+  <section class="block">
+    <div class="container">
+      <div class="block-head"><span class="no">02 /</span><h2>Failures — kept, not deleted</h2></div>
+      <p>Most portfolios would bury this section. Here it is, in full:</p>
+      <ul class="fail-list">
+        {FAILURES.map((f) => <li><span>{f}</span></li>)}
+      </ul>
+      <div class="note-amber">
+        Keeping failures public is not humility — it is instrumentation. A log you can't trust when it's bad is a log that's useless when it's good.
       </div>
+    </div>
+  </section>
 
-      <div class="principles reveal">
-        <h3 style="font-size: var(--f-h3);">Working principles</h3>
-        <ul>
-          <li>Understand before optimizing.</li>
-          <li>Small experiments to test assumptions.</li>
-          <li>Document decisions and limitations.</li>
-        </ul>
+  <section class="block">
+    <div class="container">
+      <div class="block-head"><span class="no">03 /</span><h2>Principles</h2></div>
+      <div class="logbox" style="max-width:100%">
+        <div><span class="ts">[p-01]</span>Measure everything. If a number can be printed, print it — including the bad ones.</div>
+        <div><span class="ts">[p-02]</span>Build from scratch when the point is understanding, buy when the point is shipping.</div>
+        <div><span class="ts">[p-03]</span>Never use third-party model APIs for Kawi — the build is the lesson.</div>
+        <div><span class="ts">[p-04]</span>Publish hypotheses that failed. The curve kills them; the record keeps them.</div>
+        <div><span class="ts">[p-05]</span>Free-tier training is a constraint worth engineering around, not an excuse.</div>
+        <div><span class="ts">[p-06]</span><span class="c-dim">— janji nggak dicoret di sini, karena nggak pernah ditulis.</span></div>
       </div>
     </div>
   </section>
