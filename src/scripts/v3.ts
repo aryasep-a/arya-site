@@ -133,21 +133,10 @@ function initTheme(): void {
   fetch(worker)
     .then((r) => (r.ok ? r.json() : null))
     .then((t) => {
-      if (!t) return;
-      // full theme switch (colors/fonts/decoration)
-      if (t.theme && THEMES.includes(t.theme)) {
+      // full theme switch only — inline color overrides would outrank theme tokens
+      if (t?.theme && THEMES.includes(t.theme)) {
         document.documentElement.dataset.theme = t.theme;
-      }
-      // optional per-color overrides on top
-      if (!t.colors) return;
-      const s = document.documentElement.style;
-      const map: Record<string, string> = {
-        bg: '--bg', bg2: '--bg-2', bg3: '--bg-3', text: '--text', text2: '--text-2',
-        dim: '--dim', lime: '--lime', amber: '--amber', red: '--red', cyan: '--cyan',
-        violet: '--violet', magenta: '--magenta', line: '--line', line2: '--line-2',
-      };
-      for (const [k, v] of Object.entries(t.colors)) {
-        if (map[k] && typeof v === 'string' && /^#[0-9A-Fa-f]{3,8}$/.test(v)) s.setProperty(map[k], v);
+        document.documentElement.style.removeProperty('--lime'); // clear any legacy inline token
       }
     })
     .catch(() => {});
