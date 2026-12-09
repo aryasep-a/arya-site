@@ -1,4 +1,5 @@
-// v4 — client behavior: loader, nav, cursor, reveal, i18n, case toggle, github activity
+// v4.1 — client behavior: loader, nav, cursor, reveal, command palette, case toggle, github activity
+// Language: English default (i18n auto removed by owner decision 2026-12-09)
 
 /* ---------- loading state ---------- */
 function initLoader(): void {
@@ -52,14 +53,12 @@ function initReveal(): void {
   reveals.forEach((el) => io.observe(el));
 }
 
-/* ---------- custom cursor (fine pointers) ---------- */
+/* ---------- custom cursor (visual only on fine pointers; CSS hides on touch) ---------- */
 function initCursor(): void {
   const dot = document.getElementById('cursor-dot');
   if (!dot) return;
-  let x = -100, y = -100;
   document.addEventListener('mousemove', (e) => {
-    x = e.clientX; y = e.clientY;
-    dot.style.transform = `translate(${x}px, ${y}px) translate(-50%,-50%)`;
+    dot.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%,-50%)`;
   }, { passive: true });
   const hoverables = 'a, button, .work-item, .skill-card';
   document.addEventListener('mouseover', (e) => {
@@ -80,39 +79,77 @@ function initCase(): void {
   });
 }
 
-/* ---------- auto i18n: bahasa sistem ID → ID, selain itu EN (tanpa toggle) ---------- */
-const ID: Record<string, string> = {
-  'nav-work': 'Karya', 'nav-about': 'Tentang', 'nav-journey': 'Perjalanan', 'nav-contact': 'Kontak',
-  'nav-pill': 'Terbuka untuk kerja',
-  'hero-b1': 'website', 'hero-b2': 'roblox tools', 'hero-b3': 'telegram bot',
-  'hero-tail': 'Sekarang mendalami pembangunan model AI dari awal.',
-  'loc': 'Berbasis di Indonesia',
-  'about-k': '01 — Tentang', 'about-t': 'Orang di balik karyanya',
-  'about-p1': 'Saya <b>Arya Septian Anggara</b>, indie developer dari Indonesia. Belajar membangun secara otodidak sejak 2020 — HTML, CSS dan JavaScript native dulu, lalu Python untuk bot dan data, Lua untuk tools game, dan sekarang seluruh stack di balik sebuah model AI.',
-  'about-p2': 'Saya belajar dengan cara mengirim karya. Setiap skill saya lahir dari proyek nyata yang dipakai orang — bot yang jalan setahun lebih, tools game yang dibeli orang, dan sekarang sebuah LLM yang dibangun dari file kosong. Saya suka mengerjakan hal di mana saya pegang hasilnya dari awal sampai akhir.',
-  'about-p3': 'Kalau lo butuh website yang cepat dan benar-benar selesai, bot yang tetap hidup, atau game tools yang terasa pas — itu pekerjaan harian saya. Kerjaan AI adalah obsesi jangka panjangnya.',
-  'f-name': 'Nama', 'f-role': 'Peran', 'f-role-v': 'Indie Developer', 'f-based': 'Domisili', 'f-based-v': 'Indonesia',
-  'f-since': 'Ngoding sejak', 'f-status': 'Status', 'f-status-v': 'Terbuka untuk kerja', 'f-now': 'Sekarang', 'f-now-v': 'Membangun Kawi',
-  'work-k': '02 — Karya', 'work-t': 'Karya terpilih',
-  'skill-k': '03 — Skill & Teknologi', 'skill-t': 'Yang benar-benar saya pakai',
-  'journey-k': '04 — Pengalaman & Perjalanan', 'journey-t': 'Enam tahun, otodidak',
-  'act-k': '05 — Sekarang', 'act-t': 'Langsung dari GitHub',
-  'ct-k': '06 — Kontak', 'ct-big': 'Mari membangun sesuatu',
-  'ct-p': 'Terbuka untuk kerjaan web, proyek bot, game tools — atau sekadar ngobrol teknis. Balasan tercepat lewat Telegram.',
-  'ct-note': 'Bukan cuma nunggu di-hire — selalu terbuka buat membangun sesuatu bareng.',
-};
-const t0 = 'Case study ↓', t1 = 'Studi kasus ↓', t2 = 'Case study ↑', t3 = 'Studi kasus ↑';
-const idLang = /^id\b/i.test(navigator.language || '');
-function initI18n(): void {
-  if (!idLang) return;
-  document.documentElement.lang = 'id';
-  for (const el of document.querySelectorAll<HTMLElement>('[data-i18n]')) {
-    const v = ID[el.dataset.i18n!];
-    if (v) el.innerHTML = v; // statis, dari kamus sendiri
+/* ---------- command palette (Ctrl/Cmd+K) ---------- */
+function initPalette(): void {
+  const palette = document.getElementById('palette');
+  const input = document.getElementById('palette-input') as HTMLInputElement | null;
+  const list = document.getElementById('palette-list');
+  const hint = document.getElementById('palette-hint');
+  if (!palette || !input || !list) return;
+
+  const items = [
+    { label: 'Work', hint: 'section', act: () => go('#work') },
+    { label: 'About', hint: 'section', act: () => go('#about') },
+    { label: 'Skills & Technology', hint: 'section', act: () => go('#skills') },
+    { label: 'Experience & Journey', hint: 'section', act: () => go('#journey') },
+    { label: 'Contact', hint: 'section', act: () => go('#contact') },
+    { label: 'Kawi — case study', hint: 'work', act: () => { go('#work'); setTimeout(openCase, 600); } },
+    { label: 'GitHub profile', hint: 'link', act: () => window.open('https://github.com/aryasep-a', '_blank') },
+    { label: 'Hugging Face — KawiLM', hint: 'link', act: () => window.open('https://huggingface.co/KawiLM', '_blank') },
+    { label: 'Telegram', hint: 'contact', act: () => window.open('https://t.me/aryaseptian', '_blank') },
+    { label: 'Email', hint: 'contact', act: () => { location.href = 'mailto:aryasep.anggara@gmail.com'; } },
+  ];
+  function go(sel: string): void {
+    document.querySelector(sel)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
-  document.title = 'Arya Septian Anggara — Indie Developer';
-  const btn = document.getElementById('case-toggle');
-  if (btn) btn.textContent = t1;
+  function openCase(): void {
+    const btn = document.getElementById('case-toggle');
+    const panel = document.getElementById('case-kawi');
+    if (btn && panel && panel.hasAttribute('hidden')) btn.click();
+  }
+
+  let sel = 0;
+  let filtered = items;
+  function render(): void {
+    list!.innerHTML = '';
+    filtered.forEach((it, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.innerHTML = `<span>${it.label}</span><small>${it.hint}</small>`;
+      if (i === sel) b.classList.add('sel');
+      b.addEventListener('click', () => { close(); it.act(); });
+      list!.appendChild(b);
+    });
+  }
+  function open(): void {
+    palette!.classList.add('open');
+    input!.value = '';
+    filtered = items; sel = 0; render();
+    input!.focus();
+  }
+  function close(): void {
+    palette!.classList.remove('open');
+  }
+  function applyFilter(): void {
+    const q = input!.value.toLowerCase().trim();
+    filtered = q ? items.filter((it) => it.label.toLowerCase().includes(q) || it.hint.includes(q)) : items;
+    sel = 0; render();
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      palette!.classList.contains('open') ? close() : open();
+    } else if (palette!.classList.contains('open')) {
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowDown') { e.preventDefault(); sel = Math.min(sel + 1, filtered.length - 1); render(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); sel = Math.max(sel - 1, 0); render(); }
+      else if (e.key === 'Enter' && filtered[sel]) { e.preventDefault(); close(); filtered[sel].act(); }
+    }
+  });
+  input.addEventListener('input', applyFilter);
+  palette.addEventListener('click', (e) => { if (e.target === palette) close(); });
+  hint?.addEventListener('click', open);
 }
 
 /* ---------- github activity ---------- */
@@ -123,14 +160,14 @@ function initGhActivity(): void {
     .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
     .then((events: any[]) => {
       if (!Array.isArray(events) || events.length === 0) {
-        box.textContent = idLang ? 'Belum ada aktivitas publik terbaru.' : 'No recent public activity.';
+        box.textContent = 'No recent public activity.';
         return;
       }
       const fmt = (e: any) => {
         const repo = (e.repo?.name || '').replace('aryasep-a/', '');
-        const d = new Date(e.created_at).toLocaleDateString(idLang ? 'id-ID' : 'en-US', { month: 'short', day: 'numeric' });
-        const map = { PushEvent: idLang ? 'push ke' : 'pushed to', CreateEvent: idLang ? 'membuat' : 'created', WatchEvent: '★', ForkEvent: idLang ? 'fork' : 'forked' };
-        return `${d} — ${map[e.type as keyof typeof map] ?? e.type} ${repo}`;
+        const d = new Date(e.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        const map: Record<string, string> = { PushEvent: 'pushed to', CreateEvent: 'created', WatchEvent: '★', ForkEvent: 'forked' };
+        return `${d} — ${map[e.type] ?? e.type} ${repo}`;
       };
       box.innerHTML = events.map((e) => `<div style="padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--dim)">${fmt(e)}</div>`).join('');
       const last = box.lastElementChild as HTMLElement;
@@ -138,22 +175,20 @@ function initGhActivity(): void {
       const more = document.createElement('a');
       more.href = 'https://github.com/aryasep-a';
       more.target = '_blank'; more.rel = 'noopener noreferrer';
-      more.textContent = idLang ? 'Lihat semua di GitHub ↗' : 'See all on GitHub ↗';
+      more.textContent = 'See all on GitHub ↗';
       more.style.cssText = 'display:inline-block;margin-top:12px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);text-decoration:none';
       box.appendChild(more);
     })
-    .catch(() => {
-      box.textContent = idLang ? 'GitHub lagi sibuk — coba lagi nanti.' : 'GitHub is rate-limiting — try again later.';
-    });
+    .catch(() => { box.textContent = 'GitHub is rate-limiting — try again later.'; });
 }
 
 function initAll(): void {
   initLoader();
   initNav();
-  initI18n();
   initReveal();
   initCursor();
   initCase();
+  initPalette();
   initGhActivity();
 }
 

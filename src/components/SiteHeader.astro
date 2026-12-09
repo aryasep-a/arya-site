@@ -1,19 +1,21 @@
 ---
 const links = [
-  { href: '#work', label: 'Work', id: 'nav-work' },
-  { href: '#about', label: 'About', id: 'nav-about' },
-  { href: '#journey', label: 'Journey', id: 'nav-journey' },
-  { href: '#contact', label: 'Contact', id: 'nav-contact' },
+  { href: '#work', label: 'Work' },
+  { href: '#about', label: 'About' },
+  { href: '#journey', label: 'Journey' },
+  { href: '#contact', label: 'Contact' },
 ];
 ---
 
 <nav class="nav" aria-label="Main">
   <a class="logo" href="#top" aria-label="ARYA — back to top">ARYA</a>
-  <button class="nav-burger" id="nav-burger" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">≡</button>
+  <button class="nav-burger" id="nav-burger" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+    <span class="bars" aria-hidden="true"></span>
+  </button>
   <div class="nav-links" id="nav-links">
     {links.map((l) => (
-      <a href={l.href} data-i18n={l.id}>{l.label}</a>
+      <a href={l.href}>{l.label}</a>
     ))}
-    <a class="nav-pill" href="#contact"><span class="dot" aria-hidden="true"></span><span data-i18n="nav-pill">Available for work</span></a>
+    <a class="nav-pill" href="#contact"><span class="dot" aria-hidden="true"></span>Available for work</a>
   </div>
 </nav>
