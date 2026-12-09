@@ -91,7 +91,7 @@ const journey = [
     <section class="block" id="about" aria-labelledby="about-title">
       <p class="block-kicker reveal">01 — About</p>
       <h2 class="block-title reveal" id="about-title">The person behind the work</h2>
-      <div class="about-grid">
+      <div class="about-grid stagger">
         <div class="reveal">
           <p>I'm <b>Arya Septian Anggara</b>, an indie developer from Indonesia. I've been teaching myself to build since 2020 — native HTML, CSS and JavaScript first, then Python for bots and data, Lua for game tools, and now the whole stack behind an AI model.</p>
           <p>I learn by shipping. Every skill I have came from a real project that real people used — bots that ran for a year, game tools people paid for, and now an LLM built from a blank file. I like working on things where I own the outcome end to end.</p>
@@ -110,9 +110,9 @@ const journey = [
 
     <!-- WORKS -->
     <section class="block" id="work" aria-labelledby="work-title">
-      <p class="block-kicker reveal">02 — Work</p>
+      <p class="block-kicker reveal reveal-l">02 — Work</p>
       <h2 class="block-title reveal" id="work-title">Selected work</h2>
-      <div class="work-list">
+      <div class="work-list stagger">
         {works.map((w) => (
           <article class="work-item reveal">
             <div style="flex:1;min-width:0;">
@@ -142,9 +142,9 @@ const journey = [
 
     <!-- SKILLS -->
     <section class="block" id="skills" aria-labelledby="skills-title">
-      <p class="block-kicker reveal">03 — Skills & Technology</p>
+      <p class="block-kicker reveal reveal-r">03 — Skills & Technology</p>
       <h2 class="block-title reveal" id="skills-title">What I actually use</h2>
-      <div class="skill-grid">
+      <div class="skill-grid stagger">
         {skills.map(([name, note]) => (
           <div class="skill-card reveal">
             <h4>{name}</h4>
@@ -156,9 +156,9 @@ const journey = [
 
     <!-- JOURNEY -->
     <section class="block" id="journey" aria-labelledby="journey-title">
-      <p class="block-kicker reveal">04 — Experience & Journey</p>
+      <p class="block-kicker reveal reveal-l">04 — Experience & Journey</p>
       <h2 class="block-title reveal" id="journey-title">Six years, self-taught</h2>
-      <ol class="timeline">
+      <ol class="timeline stagger">
         {journey.map(([year, title, body], i) => (
           <li class:list={['reveal', i === journey.length - 1 && 'hl']}>
             <time>{year}</time>
@@ -171,14 +171,20 @@ const journey = [
 
     <!-- GITHUB ACTIVITY -->
     <section class="block" id="activity" aria-labelledby="activity-title" style="padding-top:0">
-      <p class="block-kicker reveal">05 — Now</p>
+      <p class="block-kicker reveal reveal-l">05 — Now</p>
       <h2 class="block-title reveal" id="activity-title">Live from GitHub</h2>
-      <div class="skill-card reveal" id="gh-activity" style="min-height:64px">Loading GitHub activity…</div>
+      <div class="gh-card reveal" id="gh-card">
+        <p class="gh-total" id="gh-total">Loading GitHub activity…</p>
+        <div class="gh-months" id="gh-months" aria-hidden="true"></div>
+        <div class="gh-cal" id="gh-cal" role="img" aria-label="Contribution heatmap for the last year"></div>
+        <div class="gh-legend" aria-hidden="true">Less <span class="cell"></span><span class="cell" data-l="1"></span><span class="cell" data-l="2"></span><span class="cell" data-l="3"></span><span class="cell" data-l="4"></span> More</div>
+        <div class="gh-acts" id="gh-acts"></div>
+      </div>
     </section>
 
     <!-- CONTACT -->
     <section class="block" id="contact" aria-labelledby="contact-title">
-      <p class="block-kicker reveal">06 — Contact</p>
+      <p class="block-kicker reveal reveal-r">06 — Contact</p>
       <div class="contact-wrap">
         <h2 class="big reveal">Let's build something</h2>
         <p class="reveal" style="color:var(--dim)">Open for web work, bot projects, game tools — or just talking shop. Fastest replies on Telegram.</p>
