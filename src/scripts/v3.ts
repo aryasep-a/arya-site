@@ -125,13 +125,21 @@ function initShell(init: ShellInit = {}): void {
   });
 }
 
-// ---- theme loader (KV via worker, live swap; anti-FOUC: CSS has defaults) ----
+// ---- theme loader (KV via worker, live swap; anti-FOUC: CSS + build-time data-theme) ----
+const THEMES = ['noir', 'archival', 'blueprint', 'toybox', 'cartoon'];
+
 function initTheme(): void {
   const worker = 'https://arya-theme-worker.openfloop.workers.dev/theme';
   fetch(worker)
     .then((r) => (r.ok ? r.json() : null))
     .then((t) => {
-      if (!t || !t.colors) return;
+      if (!t) return;
+      // full theme switch (colors/fonts/decoration)
+      if (t.theme && THEMES.includes(t.theme)) {
+        document.documentElement.dataset.theme = t.theme;
+      }
+      // optional per-color overrides on top
+      if (!t.colors) return;
       const s = document.documentElement.style;
       const map: Record<string, string> = {
         bg: '--bg', bg2: '--bg-2', bg3: '--bg-3', text: '--text', text2: '--text-2',

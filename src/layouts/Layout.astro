@@ -3,9 +3,10 @@ import '../styles/global.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { ClientRouter } from 'astro:transitions';
-import { getSiteData } from '../data/content';
+import { getSiteData, getActiveTheme } from '../data/content';
 
 const data = await getSiteData();
+const activeTheme = await getActiveTheme();
 const FACTS = data.facts;
 const tickerHtml = [
   `val bpb <b>${FACTS.valBpb}</b>`,
@@ -44,7 +45,7 @@ const jsonld = {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme={activeTheme}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

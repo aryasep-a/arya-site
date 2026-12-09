@@ -37,6 +37,31 @@ export interface SiteData {
 
 const SECTIONS = ['facts', 'recipe', 'experiments', 'projects', 'failures', 'timeline', 'contacts'] as const;
 
+const THEME_NAMES = ['noir', 'archival', 'blueprint', 'toybox', 'cartoon'] as const;
+export type ThemeName = (typeof THEME_NAMES)[number];
+
+export function isTheme(v: string): v is ThemeName {
+  return (THEME_NAMES as readonly string[]).includes(v);
+}
+
+export async function getActiveTheme(): Promise<ThemeName> {
+  const token = import.meta.env.CF_API_TOKEN as string | undefined;
+  const account = import.meta.env.CF_ACCOUNT_ID as string | undefined;
+  const ns = import.meta.env.CF_KV_NAMESPACE_ID as string | undefined;
+  if (!token || !account || !ns) return 'noir';
+  try {
+    const res = await fetch(
+      `https://api.cloudflare.com/client/v4/accounts/${account}/storage/kv/namespaces/${ns}/values/active`,
+      { headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(8000) }
+    );
+    if (!res.ok) return 'noir';
+    const name = (await res.text()).trim();
+    return isTheme(name) ? name : 'noir';
+  } catch {
+    return 'noir';
+  }
+}
+
 async function fetchD1(section: (typeof SECTIONS)[number]): Promise<unknown | null> {
   const token = import.meta.env.CF_API_TOKEN as string | undefined;
   const account = import.meta.env.CF_ACCOUNT_ID as string | undefined;

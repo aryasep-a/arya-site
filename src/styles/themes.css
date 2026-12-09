@@ -1,0 +1,132 @@
+/* ============================================================
+   ARYA v3 — themes.css  (5 complete visual themes)
+   Switched via <html data-theme="..."> — set at build time and
+   live-swapped client-side from the theme worker. Tokens flip
+   automatically; each theme adds its own fonts & decoration.
+   ============================================================ */
+
+/* ---------- ARCHIVAL DOSSIER (paper, ink, red stamp) ---------- */
+html[data-theme='archival'] {
+  --bg: #F4F1EA; --bg-2: #ECE7DC; --bg-3: #E2DCCC;
+  --line: #D8D1C0; --line-2: #C4BBA6;
+  --text: #141310; --text-2: #3D3830; --dim: #6E685C; --dim-2: #9C9484;
+  --lime: #C2401F; --lime-soft: rgba(194, 65, 31, .1);
+  --amber: #8A6D3B; --red: #A03028; --cyan: #2E5E4E; --violet: #5B4A9E; --magenta: #A03A70;
+  --f-hero: clamp(2.1rem, 5vw, 4rem);
+}
+html[data-theme='archival'] body { font-family: Georgia, 'Times New Roman', serif; }
+html[data-theme='archival'] h1, html[data-theme='archival'] h2, html[data-theme='archival'] h3 { letter-spacing: 0; }
+html[data-theme='archival'] .crt-lines::before,
+html[data-theme='archival'] .crt-lines::after,
+html[data-theme='archival'] .flicker,
+html[data-theme='archival'] .sweep { display: none; }
+html[data-theme='archival'] .hl { text-shadow: none; }
+html[data-theme='archival'] .panel,
+html[data-theme='archival'] .term,
+html[data-theme='archival'] .xcard,
+html[data-theme='archival'] .contact-card { border-style: double; border-width: 3px; box-shadow: 3px 3px 0 rgba(20, 19, 16, .12); }
+html[data-theme='archival'] .btn.primary { box-shadow: 2px 2px 0 rgba(20, 19, 16, .25); }
+html[data-theme='archival'] .bootlog .ok { color: #2E5E4E; }
+html[data-theme='archival'] .cursor { background: #C2401F; }
+html[data-theme='archival'] ::selection { background: #C2401F; color: #F4F1EA; }
+html[data-theme='archival'] .wordmark::before { content: '§ '; }
+
+/* ---------- BLUEPRINT (CAD drawing sheet, navy grid) ---------- */
+html[data-theme='blueprint'] {
+  --bg: #0E2A47; --bg-2: #123251; --bg-3: #16405F;
+  --line: #27476B; --line-2: #38587C;
+  --text: #DCE8F5; --text-2: #A8BDD3; --dim: #6E8DAB; --dim-2: #48688A;
+  --lime: #FFD166; --lime-soft: rgba(255, 209, 102, .12);
+  --amber: #F4A259; --red: #EF767A; --cyan: #7FD4E8; --violet: #B8A7F2; --magenta: #E88ACF;
+}
+html[data-theme='blueprint'] body::before {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 21px, rgba(220, 232, 245, .06) 21px 22px),
+    repeating-linear-gradient(90deg, transparent 0 21px, rgba(220, 232, 245, .06) 21px 22px);
+}
+html[data-theme='blueprint'] .container, html[data-theme='blueprint'] .reading { position: relative; z-index: 1; }
+html[data-theme='blueprint'] h1, html[data-theme='blueprint'] h2 { text-transform: uppercase; letter-spacing: .06em; }
+html[data-theme='blueprint'] .panel,
+html[data-theme='blueprint'] .term,
+html[data-theme='blueprint'] .xcard { border: 1px solid rgba(220, 232, 245, .35); background: transparent; }
+html[data-theme='blueprint'] .panel-foot::before { content: 'SHEET — '; }
+html[data-theme='blueprint'] .dwg-index .no::before { content: 'DWG '; }
+html[data-theme='blueprint'] .dwg-index .no { font-size: 0; }
+html[data-theme='blueprint'] .dwg-index .no::before { font-size: var(--f-micro); letter-spacing: .1em; }
+html[data-theme='blueprint'] .btn { border-radius: 2px; border-style: dashed; }
+html[data-theme='blueprint'] .btn.primary { border-style: solid; }
+html[data-theme='blueprint'] .cursor { background: #FFD166; }
+
+/* ---------- TOYBOX (mainan — candy, chunky, bouncy) ---------- */
+html[data-theme='toybox'] {
+  --bg: #FFF6E9; --bg-2: #FFF0DA; --bg-3: #FFE9C9;
+  --line: #2B2140; --line-2: #2B2140;
+  --text: #2B2140; --text-2: #554968; --dim: #8A7FA3; --dim-2: #B3AAC6;
+  --lime: #FF6B6B; --lime-soft: rgba(255, 107, 107, .14);
+  --amber: #FFB84C; --red: #E84A5F; --cyan: #2EC4B6; --violet: #A78BFA; --magenta: #FF7EB6;
+}
+html[data-theme='toybox'] body { font-family: 'Trebuchet MS', 'Segoe UI', Verdana, sans-serif; font-size: 1.02rem; }
+html[data-theme='toybox'] .crt-lines::before,
+html[data-theme='toybox'] .crt-lines::after,
+html[data-theme='toybox'] .flicker,
+html[data-theme='toybox'] .sweep { display: none; }
+html[data-theme='toybox'] .panel,
+html[data-theme='toybox'] .term,
+html[data-theme='toybox'] .xcard,
+html[data-theme='toybox'] .contact-card,
+html[data-theme='toybox'] .note-amber,
+html[data-theme='toybox'] .btn,
+html[data-theme='toybox'] .term-in { border: 3px solid var(--line); border-radius: 18px; box-shadow: 5px 5px 0 var(--line); }
+html[data-theme='toybox'] .btn { border-radius: 999px; padding: 12px 26px; font-weight: 700; letter-spacing: .06em; transition: transform var(--t-fast) cubic-bezier(.3, 2.2, .6, 1), box-shadow var(--t-fast); }
+html[data-theme='toybox'] .btn:hover { transform: translate(-2px, -2px) rotate(-1deg); box-shadow: 7px 7px 0 var(--line); }
+html[data-theme='toybox'] .btn.primary { background: var(--lime); border-color: var(--line); color: var(--bg); }
+html[data-theme='toybox'] .btn.primary:hover { background: #ff8080; transform: translate(-2px, -2px) rotate(1deg); }
+html[data-theme='toybox'] h1, html[data-theme='toybox'] h2, html[data-theme='toybox'] h3 { font-weight: 800; letter-spacing: -.02em; }
+html[data-theme='toybox'] .wordmark { font-weight: 800; }
+html[data-theme='toybox'] .wordmark::before { content: '★ '; color: var(--amber); }
+html[data-theme='toybox'] .cursor { background: var(--cyan); border-radius: 40%; }
+html[data-theme='toybox'] .pulse { background: var(--cyan); border-radius: 50%; }
+html[data-theme='toybox'] .bootlog > div:hover { transform: translateX(4px); }
+html[data-theme='toybox'] .ticker-track span::after { content: ' ✦'; color: var(--magenta); }
+html[data-theme='toybox'] ::selection { background: var(--cyan); color: var(--bg); }
+
+/* ---------- CARTOON (kartun — bold outlines, flat, wiggly) ---------- */
+html[data-theme='cartoon'] {
+  --bg: #FFFDF5; --bg-2: #FFF3E0; --bg-3: #FFE8C7;
+  --line: #141414; --line-2: #141414;
+  --text: #141414; --text-2: #3D3A35; --dim: #77726A; --dim-2: #A8A399;
+  --lime: #FF6B35; --lime-soft: rgba(255, 107, 53, .12);
+  --amber: #FFC53D; --red: #E63946; --cyan: #00B8D9; --violet: #7B61FF; --magenta: #F72585;
+}
+html[data-theme='cartoon'] body {
+  font-family: 'Comic Sans MS', 'Comic Neue', 'Chalkboard SE', 'Segoe Print', cursive, sans-serif;
+  font-size: 1.02rem;
+}
+html[data-theme='cartoon'] .crt-lines::before,
+html[data-theme='cartoon'] .crt-lines::after,
+html[data-theme='cartoon'] .flicker,
+html[data-theme='cartoon'] .sweep { display: none; }
+html[data-theme='cartoon'] .panel,
+html[data-theme='cartoon'] .term,
+html[data-theme='cartoon'] .xcard,
+html[data-theme='cartoon'] .contact-card,
+html[data-theme='cartoon'] .note-amber,
+html[data-theme='cartoon'] .btn { border: 3px solid #141414; border-radius: 12px; box-shadow: 6px 6px 0 #141414; }
+html[data-theme='cartoon'] .btn { font-weight: 700; transition: transform var(--t-med); }
+html[data-theme='cartoon'] .btn:hover { transform: rotate(-2deg) scale(1.05); box-shadow: 8px 8px 0 #141414; }
+html[data-theme='cartoon'] h1, html[data-theme='cartoon'] h2 { font-weight: 700; text-shadow: 2px 2px 0 var(--amber); }
+html[data-theme='cartoon'] .wordmark { font-weight: 700; text-transform: uppercase; }
+html[data-theme='cartoon'] .wordmark::before { content: '✎ '; color: var(--red); }
+html[data-theme='cartoon'] .hl { text-shadow: 2px 2px 0 #141414; }
+html[data-theme='cartoon'] .cursor { background: var(--cyan); }
+html[data-theme='cartoon'] .bootlog .ok::after { content: ' !'; }
+html[data-theme='cartoon'] .ticker-track b { color: var(--red); }
+html[data-theme='cartoon'] .term-in input { font-family: inherit; }
+html[data-theme='cartoon'] ::selection { background: var(--amber); color: #141414; }
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme='toybox'] .btn:hover,
+  html[data-theme='cartoon'] .btn:hover,
+  html[data-theme='toybox'] .bootlog > div:hover { transform: none; }
+}
