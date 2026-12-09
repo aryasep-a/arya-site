@@ -1,5 +1,7 @@
-// v5.2 — client behavior: nav, reveal, command palette, case toggle, project filters.
-// Hero is pure CSS + a light JS parallax (three.js/WebGL removed by owner decision).
+// v7 — client behavior: nav, reveal, i18n, command palette, project filters, GitHub activity.
+// Removed by owner decision: loader/particles/blobs/cursor (audit), WebGL hero (v5.2),
+// inline case-study toggle (v7: Kawi has a dedicated /kawi page).
+import { initI18n, t, getLang, type Lang } from './i18n';
 // Removed (owner decision, audit-driven): loader splash, canvas particles, blob bg, custom cursor.
 // Language: English only (i18n auto removed by owner decision 2026-12-09).
 
@@ -64,19 +66,6 @@ function initReveal(): void {
   reveals.forEach((el) => io.observe(el));
 }
 
-/* ---------- kawi case study toggle ---------- */
-function initCase(): void {
-  const btn = document.getElementById('case-toggle');
-  const panel = document.getElementById('case-kawi');
-  if (!btn || !panel) return;
-  btn.addEventListener('click', () => {
-    const open = panel.hasAttribute('hidden');
-    if (open) panel.removeAttribute('hidden'); else panel.setAttribute('hidden', '');
-    btn.setAttribute('aria-expanded', String(open));
-    btn.textContent = open ? 'Case study ↑' : 'Case study ↓';
-  });
-}
-
 /* ---------- command palette (Ctrl/Cmd+K) ---------- */
 function initPalette(): void {
   const palette = document.getElementById('palette');
@@ -90,12 +79,12 @@ function initPalette(): void {
   if (kbd && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) kbd.textContent = '⌘';
 
   const items = [
-    { label: 'About', hint: 'section', act: () => go('#about') },
-    { label: 'Work', hint: 'section', act: () => go('#work') },
-    { label: 'Stack & Now', hint: 'section', act: () => go('#skills') },
-    { label: 'Experience & Journey', hint: 'section', act: () => go('#journey') },
-    { label: 'Contact', hint: 'section', act: () => go('#contact') },
-    { label: 'Kawi — case study', hint: 'work', act: () => { go('#work'); setTimeout(openCase, 700); } },
+    { label: () => t('nav.about'), hint: 'section', act: () => go('#about') },
+    { label: () => t('nav.work'), hint: 'section', act: () => go('#work') },
+    { label: () => t('nav.skills'), hint: 'section', act: () => go('#skills') },
+    { label: () => t('nav.journey'), hint: 'section', act: () => go('#journey') },
+    { label: () => t('nav.contact'), hint: 'section', act: () => go('#contact') },
+    { label: () => (getLang() === 'id' ? 'Kawi — perkembangan' : 'Kawi — progress'), hint: 'page', act: () => { location.href = '/kawi'; } },
     { label: 'GitHub profile', hint: 'link', act: () => window.open('https://github.com/aryasep-a', '_blank') },
     { label: 'Hugging Face — KawiLM', hint: 'link', act: () => window.open('https://huggingface.co/KawiLM', '_blank') },
     { label: 'Telegram', hint: 'contact', act: () => window.open('https://t.me/aryaseptian', '_blank') },
@@ -103,11 +92,6 @@ function initPalette(): void {
   ];
   function go(sel: string): void {
     document.querySelector(sel)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  }
-  function openCase(): void {
-    const btn = document.getElementById('case-toggle');
-    const panel = document.getElementById('case-kawi');
-    if (btn && panel && panel.hasAttribute('hidden')) btn.click();
   }
 
   let sel = 0;
@@ -118,7 +102,7 @@ function initPalette(): void {
     filtered.forEach((it, i) => {
       const b = document.createElement('button');
       b.type = 'button';
-      b.textContent = it.label;
+      b.textContent = typeof it.label === 'function' ? it.label() : it.label;
       const tag = document.createElement('small');
       tag.textContent = it.hint;
       b.appendChild(tag);
@@ -140,7 +124,7 @@ function initPalette(): void {
   }
   function applyFilter(): void {
     const q = input!.value.toLowerCase().trim();
-    filtered = q ? items.filter((it) => it.label.toLowerCase().includes(q) || it.hint.includes(q)) : items;
+    filtered = q ? items.filter((it) => (typeof it.label === 'function' ? it.label() : it.label).toLowerCase().includes(q) || it.hint.includes(q)) : items;
     sel = 0; render();
   }
 
@@ -179,12 +163,13 @@ function initGhActivity(): void {
     .then((data: any) => {
       const days: { date: string; count: number; level: number }[] = data?.days ?? [];
       if (!days.length) throw new Error('empty');
+      const loc = getLang() === 'id' ? 'id-ID' : 'en-US';
       const b = document.createElement('b');
       b.textContent = String(data.total ?? '…');
-      totalEl!.textContent = ' contributions in the last year';
+      totalEl!.textContent = ` ${t('gh.contribs')}`;
       totalEl!.prepend(b);
       if (sumEl && data.last) {
-        sumEl.textContent = `Last active ${new Date(data.last.date + 'T00:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric' })} — ${data.last.count} contributions.`;
+        sumEl.textContent = `${t('gh.last')} ${new Date(data.last.date + 'T00:00:00').toLocaleDateString(loc, { month: 'long', day: 'numeric' })} — ${data.last.count} ${getLang() === 'id' ? 'kontribusi.' : 'contributions.'}`;
       }
       // kolom per minggu (7 hari), mulai hari Minggu sesuai data API
       const cols: typeof days[] = [];
@@ -212,7 +197,7 @@ function initGhActivity(): void {
         if (d && m !== lastM) {
           const sp = document.createElement('span');
           sp.style.left = `${c * 13}px`;
-          sp.textContent = new Date(d + 'T00:00:00').toLocaleString('en-US', { month: 'short' });
+          sp.textContent = new Date(d + 'T00:00:00').toLocaleString(getLang() === 'id' ? 'id-ID' : 'en-US', { month: 'short' });
           monthsEl!.appendChild(sp);
           lastM = m;
           placed = true;
@@ -224,7 +209,7 @@ function initGhActivity(): void {
         monthsEl!.appendChild(sp);
       }
     })
-    .catch(() => { totalEl!.textContent = 'Contribution calendar unavailable right now.'; });
+    .catch(() => { totalEl!.textContent = t('gh.unavailable'); });
 
   // 2) recent activity — 4 terbaru saja (section digabung dengan skills)
   fetch('https://api.github.com/users/aryasep-a/events/public?per_page=4')
@@ -233,7 +218,7 @@ function initGhActivity(): void {
       if (!Array.isArray(events) || !events.length) { setErr('No recent public activity.'); return; }
       const icon = (t: string) => ({ PushEvent: '↑', CreateEvent: '+', WatchEvent: '★', ForkEvent: '⑂', PullRequestEvent: '⇄', IssuesEvent: '!' }[t] ?? '•');
       const label = (t: string) => ({ PushEvent: 'Pushed to', CreateEvent: 'Created', WatchEvent: 'Starred', ForkEvent: 'Forked', PullRequestEvent: 'Pull request', IssuesEvent: 'Issue' }[t] ?? t);
-      const fmtDate = (s: string) => new Date(s).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      const fmtDate = (s: string) => new Date(s).toLocaleDateString(getLang() === 'id' ? 'id-ID' : 'en-US', { month: 'short', day: 'numeric' });
       acts!.textContent = '';
       for (const e of events) {
         const row = document.createElement('div');
@@ -268,7 +253,7 @@ function initGhActivity(): void {
         acts!.appendChild(row);
       }
     })
-    .catch(() => setErr('Recent activity is unavailable right now.'));
+    .catch(() => setErr(t('gh.acts.unavailable')));
 
   function setErr(msg: string): void {
     acts!.textContent = '';
@@ -294,9 +279,9 @@ function initFilters(): void {
 }
 
 function initAll(): void {
+  initI18n();
   initNav();
   initReveal();
-  initCase();
   initFilters();
   initPalette();
   initGhActivity();

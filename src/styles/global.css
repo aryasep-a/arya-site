@@ -56,7 +56,7 @@ a{color:inherit;}
 .nav-links a:hover{color:var(--fg); background:var(--a5);}
 .nav-status{display:flex; align-items:center; gap:9px; font-size:12px; font-weight:600; color:var(--fg); text-decoration:none;
   background:rgba(255,255,255,.72); border:1px solid rgba(255,255,255,.85); border-radius:999px; padding:9px 16px;
-  backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); box-shadow:var(--shadow-sm);}
+  backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); box-shadow:var(--shadow-sm); white-space:nowrap;}
 .nav-status .dot{width:8px; height:8px; border-radius:50%; background:var(--a1);
   box-shadow:0 0 0 3px rgba(120,198,255,.25);}
 .nav-status:hover{color:#2E86D6;}
@@ -358,4 +358,83 @@ section.block{max-width:var(--max); margin:0 auto; padding:110px 48px;}
   .about-facts div{font-size:12.5px;}
   .about-card p{font-size:15px;}
   .footer{padding-top:16px; padding-bottom:16px; font-size:12px;}
+}
+
+/* ============================================================
+   v7 — full redesign: ID default + lang switch, Kawi detail page,
+   skills grid, live badges. Base "Soft Azure" tetap.
+   ============================================================ */
+.visually-hidden{position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;}
+
+/* nav: 3 kolom — logo | switch | links+status */
+.nav{display:grid; grid-template-columns:1fr auto 1fr; gap:12px; max-width:var(--max); margin:0 auto; padding:14px 28px;}
+.nav > .mono-logo{justify-self:start;}
+.nav-right{display:flex; justify-content:flex-end; align-items:center; gap:10px;}
+.lang-switch{display:inline-flex; align-items:center; background:rgba(255,255,255,.72); border:1px solid rgba(255,255,255,.9);
+  border-radius:999px; padding:4px; box-shadow:var(--shadow-sm); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  cursor:pointer; font-family:inherit; position:relative;}
+.lang-switch::before{content:''; position:absolute; top:4px; bottom:4px; width:calc(50% - 4px); border-radius:999px;
+  background:var(--grad); transition:left .25s cubic-bezier(.2,.6,.3,1); left:4px;}
+.lang-switch[data-lang="en"]::before{left:50%;}
+.lang-switch span{position:relative; z-index:1; width:44px; text-align:center; font-size:12px; font-weight:800; padding:6px 0;
+  color:var(--dim); transition:color .2s;}
+.lang-switch[data-lang="id"] span:first-child, .lang-switch[data-lang="en"] span:last-child{color:#06263F;}
+
+/* live badge di kartu proyek */
+.live-badge{display:inline-flex; align-items:center; gap:7px; position:absolute; top:18px; left:26px; font-size:11px; font-weight:800;
+  letter-spacing:.06em; text-transform:uppercase; color:#06263F; background:var(--grad); border-radius:999px; padding:5px 12px;
+  box-shadow:var(--shadow-sm);}
+.live-badge::before{content:''; width:6px; height:6px; border-radius:50%; background:#06263F; opacity:.75;}
+
+/* skills grid */
+.skills-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:22px;}
+.skill-group{padding:24px;}
+.skill-group .sg-ico{width:26px; height:26px; color:#2E86D6; margin-bottom:14px;}
+.skill-group h3{margin:0 0 8px; font-size:17px; font-weight:800; letter-spacing:-.01em;}
+.skill-group p{margin:0; color:var(--dim); font-size:13.5px; line-height:1.7;}
+
+/* stats hero: kolom teks saja */
+.stats > div{flex-direction:column; align-items:flex-start; gap:2px;}
+
+/* ---------- halaman /kawi ---------- */
+.page-hero{max-width:var(--max); margin:0 auto; padding:150px 48px 40px;}
+.page-hero-inner{max-width:760px;}
+.back-link{display:inline-block; font-size:13px; font-weight:700; color:#2E86D6; text-decoration:none; margin-bottom:22px;}
+.back-link:hover{text-decoration:underline;}
+.page-hero h1{font-size:clamp(34px,4.8vw,60px); font-weight:800; letter-spacing:-.03em; line-height:1.08; margin:0 0 18px;}
+.page-hero-sub{color:var(--dim); font-size:16px; line-height:1.75; max-width:600px; margin:0;}
+.snap-block{padding-top:40px;}
+.snap-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+.snap{padding:22px 24px; display:flex; flex-direction:column; gap:6px;}
+.snap .num{font-size:24px; font-weight:800; letter-spacing:-.02em;}
+.snap .num .of{font-size:15px; color:var(--dim-2); font-weight:600;}
+.snap .lbl{font-size:12.5px; color:var(--dim); font-weight:600;}
+.snap-honest .num{color:#C2410C;}
+.snap-honest{border-color:rgba(194,65,12,.25);}
+.snap-note{color:var(--dim-2); font-size:12.5px; margin:14px 0 0;}
+.next-list{list-style:none; margin:0; padding:0; max-width:680px;}
+.next-list li{display:flex; align-items:center; gap:16px; padding:18px 22px; margin-bottom:12px;}
+.next-list .step{flex:none; width:34px; height:34px; border-radius:50%; background:var(--grad); color:#06263F;
+  display:flex; align-items:center; justify-content:center; font-weight:800; font-size:14px;}
+.kawi-links{display:grid; grid-template-columns:1fr 1fr; gap:16px; max-width:720px;}
+.klink{display:flex; flex-direction:column; gap:6px; padding:24px; text-decoration:none; transition:transform .2s, box-shadow .2s;}
+.klink:hover{transform:translateY(-3px); box-shadow:var(--shadow);}
+.kbadge{font-size:12px; font-weight:700; color:#2E86D6;}
+.kname{font-size:18px; font-weight:800; letter-spacing:-.01em; color:var(--fg);}
+.kdesc{font-size:13px; color:var(--dim);}
+
+@media (max-width:1020px){.skills-grid{grid-template-columns:1fr 1fr;}}
+@media (max-width:860px){
+  .page-hero{padding:120px 20px 24px;}
+  .snap-grid{grid-template-columns:1fr 1fr;}
+  .kawi-links{grid-template-columns:1fr;}
+  /* nav mobile: logo kiri, switch tengah, burger kanan */
+  .nav{grid-template-columns:auto auto 1fr;}
+  .nav-right{justify-self:end;}
+  .lang-switch span{width:36px;}
+}
+@media (max-width:560px){
+  .skills-grid{grid-template-columns:1fr;}
+  .snap-grid{grid-template-columns:1fr;}
+  .snap{padding:16px 18px;}
 }
