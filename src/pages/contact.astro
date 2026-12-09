@@ -1,37 +1,35 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import SectionHeading from '../components/SectionHeading.astro';
+import { CONTACTS } from '../data/site';
 ---
 
 <Layout
   title="Contact — Arya Septian Anggara"
-  description="How to reach Arya Septian Anggara: email and Telegram."
+  description="Reach Arya Septian Anggara: fastest on Telegram. Open to engineering collaboration, frontend work and honest technical discussion."
   canonical="https://aryaseptian.my.id/contact/"
 >
-  <section class="hero" style="padding-bottom: var(--s-7);">
+  <section class="hero" style="padding-bottom: var(--s-5);">
     <div class="container">
-      <p class="eyebrow">Contact</p>
-      <h1>Say hi.</h1>
-      <p class="lede">Fastest reply is Telegram; email works for anything longer.</p>
+      <p class="prompt">aryasep-a@my-id:<span>~</span>$ <b>open sockets --list</b></p>
+      <h1 style="min-height:0">Open channels.</h1>
+      <p style="margin-top:var(--s-4)">Fastest reply is Telegram. Open to engineering collaboration, frontend work, and honest technical discussion — including disagreements.</p>
     </div>
   </section>
 
-  <section class="section" style="border-top: 0; padding-top: 0;">
+  <section class="block">
     <div class="container">
       <div class="contact-list">
-        <a class="contact-card" href="https://github.com/aryasep-a/Kawi/issues" rel="noopener noreferrer" target="_blank">
-          <div class="k">Email (via GitHub Issues)</div>
-          <div class="v">github.com/aryasep-a/Kawi/issues</div>
-        </a>
-        <a class="contact-card" href="https://t.me/aryaseptian" rel="noopener noreferrer" target="_blank">
-          <div class="k">Telegram</div>
-          <div class="v">t.me/aryaseptian</div>
-        </a>
-        <a class="contact-card" href="https://instagram.com/aryasptn.a" rel="noopener noreferrer" target="_blank">
-          <div class="k">Instagram</div>
-          <div class="v">@aryasptn.a</div>
-        </a>
+        {CONTACTS.map((c) => (
+          <a class="contact-card" href={c.href} rel="noopener noreferrer" target="_blank">
+            <span><span class="k">{c.k}</span><br /><span class="v">{c.v}</span></span>
+            <span class="arr">→</span>
+          </a>
+        ))}
       </div>
+      <div class="note-amber">
+        No contact forms, no scheduling links, no "book a call" funnels. If you write, I answer — usually within a day.
+      </div>
+      <p class="idn">— catatan: channel-nya dikit, tapi semua jalan. lebih baik dua jalur yang aktif daripada delapan yang mati.</p>
     </div>
   </section>
 </Layout>
