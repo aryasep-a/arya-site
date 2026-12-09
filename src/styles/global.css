@@ -21,9 +21,9 @@ a{color:inherit;}
 
 /* ---------- nav ---------- */
 .nav{position:fixed; inset:0 0 auto 0; z-index:50; display:flex; justify-content:space-between; align-items:center;
-  padding:18px 34px; background:linear-gradient(to bottom, rgba(10,10,10,.92), rgba(10,10,10,.78) 70%, transparent);}
-.logo{font-weight:800; letter-spacing:.08em; font-size:15px; text-decoration:none;}
-.nav-links{display:flex; gap:26px; align-items:center; font-size:12px; letter-spacing:.14em; color:var(--dim); text-transform:uppercase; list-style:none; margin:0; padding:0;}
+  padding:14px 28px; background:linear-gradient(to bottom, rgba(10,10,10,.92), rgba(10,10,10,.78) 70%, transparent);}
+.logo{font-weight:800; letter-spacing:.08em; font-size:13.5px; text-decoration:none;}
+.nav-links{display:flex; gap:20px; align-items:center; font-size:11px; letter-spacing:.1em; color:var(--dim); text-transform:uppercase; list-style:none; margin:0; padding:0;}
 .nav-links li{display:flex;}
 .nav-links a{text-decoration:none; transition:color .2s;}
 .nav-links a:hover{color:var(--fg);}
@@ -52,12 +52,14 @@ a{color:inherit;}
 @media (max-width:700px){.palette-hint{display:none;}}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
 .nav-burger{display:none; background:none; border:none; cursor:pointer; padding:12px; margin:-6px; position:relative; width:44px; height:36px;}
-/* minimalist: 2 garis */
-.nav-burger .bars, .nav-burger .bars::before{display:block; width:20px; height:1.5px; background:var(--fg); border-radius:2px; transition:transform .25s ease, opacity .25s ease;}
+.nav-burger .bars, .nav-burger .bars::before, .nav-burger .bars::after{display:block; width:20px; height:1.5px; background:var(--fg); border-radius:2px; transition:transform .25s ease, opacity .25s ease;}
 .nav-burger .bars{position:relative; margin:auto;}
-.nav-burger .bars::before{content:''; position:absolute; left:0; top:6px;}
+.nav-burger .bars::before, .nav-burger .bars::after{content:''; position:absolute; left:0;}
+.nav-burger .bars::before{top:-6px;}
+.nav-burger .bars::after{top:6px;}
 .nav-burger[aria-expanded="true"] .bars{transform:rotate(45deg);}
-.nav-burger[aria-expanded="true"] .bars::before{transform:translateY(-6px) rotate(-90deg);}
+.nav-burger[aria-expanded="true"] .bars::before{transform:translateY(6px) rotate(-90deg);}
+.nav-burger[aria-expanded="true"] .bars::after{opacity:0;}
 @media (max-width:860px){
   .nav-burger{display:block;}
   .nav-links{display:none; position:fixed; top:64px; right:16px; left:16px; flex-direction:column; align-items:stretch; gap:0;
@@ -204,13 +206,44 @@ section.block{max-width:var(--max); margin:0 auto; padding:110px 40px;}
 .footer a.gh svg{width:16px; height:16px; fill:var(--dim); transition:fill .2s;}
 .footer a.gh:hover svg{fill:var(--fg);}
 .footer a.gh:hover{color:var(--fg);}
+/* mobile scale-down: judul, kartu, chip, tombol lebih kecil */
 @media (max-width:560px){
-  section.block{padding:80px 22px;}
-  .hero{padding:110px 22px 60px;}
+  section.block{padding:60px 20px;}
+  .hero{padding:96px 20px 48px;}
   .about-grid{grid-template-columns:1fr;}
-  .nav{padding-left:22px; padding-right:22px;}
-  .footer{padding-left:22px; padding-right:22px;}
+  .nav{padding-left:20px; padding-right:20px;}
+  .footer{padding-left:20px; padding-right:20px;}
   .footer .gh-name{display:none;}
+  .block-title{font-size:26px; margin-bottom:26px;}
+  .block-kicker{font-size:10.5px; margin-bottom:10px;}
+  .hero-sub p{font-size:14px;}
+  .status-text{font-size:11px;}
+  .cta{padding:10px 18px; font-size:12px;}
+  .cta-row{gap:8px;}
+  .work-item{padding:16px 16px; gap:10px;}
+  .work-item h3{font-size:16px;}
+  .work-item p{font-size:13px;}
+  .work-tags{margin-top:8px; gap:6px;}
+  .tag{font-size:11px; padding:2px 9px; letter-spacing:.04em;}
+  .case{font-size:13px;}
+  .case-btn{font-size:11px;}
+  .skill-chip{font-size:12px; padding:6px 12px; gap:7px;}
+  .skill-chip svg{width:13px; height:13px;}
+  .marquee{padding:10px 0; margin-bottom:20px;}
+  .gh-card{padding:16px;}
+  .gh-total{font-size:12.5px; margin-bottom:12px;}
+  .gh-act{font-size:12.5px; gap:10px;}
+  .gh-act .ico{width:22px; height:22px; font-size:11px;}
+  .gh-acts{margin-top:14px; padding-top:10px;}
+  .contact-list a{padding:10px 12px; font-size:12px;}
+  .contact-wrap .big{font-size:26px;}
+  .contact-list{margin-top:24px;}
+  .timeline p{font-size:13.5px;}
+  .about-facts{padding:18px;}
+  .about-facts div{font-size:12.5px;}
+  .about-grid p{font-size:15px;}
+  .footer{padding-top:16px; padding-bottom:16px; font-size:12px;}
+  .scroll-hint{display:none;}
 }
 /* work item: status pindah ke bawah di layar sempit */
 @media (max-width:700px){

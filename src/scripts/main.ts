@@ -7,13 +7,15 @@ function initNav(): void {
   const burger = document.getElementById('nav-burger');
   const links = document.getElementById('nav-links');
   if (!burger || !links) return;
-  const setOpen = (open: boolean): void => {
+  const setOpen = (open: boolean, viaKeyboard = false): void => {
     links.classList.toggle('open', open);
     burger.setAttribute('aria-expanded', String(open));
-    if (open) (links.querySelector('a') as HTMLElement | null)?.focus();
-    else burger.focus();
+    if (open && viaKeyboard) (links.querySelector('a') as HTMLElement | null)?.focus();
+    else if (!open) burger.focus();
   };
-  burger.addEventListener('click', () => setOpen(!links.classList.contains('open')));
+  burger.addEventListener('click', (e) => {
+    setOpen(!links.classList.contains('open'), e.detail === 0);
+  });
   links.addEventListener('click', (e) => {
     if ((e.target as HTMLElement).tagName === 'A') {
       links.classList.remove('open');
