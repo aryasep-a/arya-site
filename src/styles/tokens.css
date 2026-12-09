@@ -1,41 +1,28 @@
 /* ============================================================
-   ARYA v3 — tokens.css  (terminal noir, expanded palette)
-   Every color has a role: syntax-highlighting semantics.
+   ARYA — tokens.css  (blueprint v1.1 §4)
+   Lightning-neutral base + scarce green accent · radius 0
    ============================================================ */
 :root {
-  /* surfaces */
-  --bg: #070808;
-  --bg-2: #0A0C0B;
-  --bg-3: #121513;
-  --line: #1C211D;
-  --line-2: #26302A;
-
-  /* text */
-  --text: #E9EDE9;
+  /* palette */
+  --bg: #0A0C0B;
+  --surface: #121513;
+  --raised: #1A1E1B;
+  --border: #2A322C;
+  --text: #E8EEE8;
   --text-2: #A0AEA4;
-  --dim: #5F6A61;
-  --dim-2: #39413B;
-
-  /* accent roles (syntax semantics) */
-  --lime: #C0EF78;      /* measured / positive / primary action */
-  --amber: #D7A76A;     /* notes, warnings, honesty callouts */
-  --red: #E58A83;       /* failures, rejected, errors */
-  --cyan: #7FD4E8;      /* technical data, systems, infra */
-  --violet: #B8A7F2;    /* experiments, lab, hypotheses */
-  --magenta: #E88ACF;   /* rare highlight — personal, meta */
-
-  --lime-soft: rgba(192, 239, 120, .14);
-  --amber-soft: rgba(215, 167, 106, .12);
-  --red-soft: rgba(229, 138, 131, .1);
-  --cyan-soft: rgba(127, 212, 232, .1);
-  --violet-soft: rgba(184, 167, 242, .1);
+  --muted: #8A978C;
+  --accent: #C0EF78;
+  --warm: #D7A76A;
+  --error: #E58A83;
+  --success: #A9D58B;
 
   /* type */
+  --sans: 'Satoshi', -apple-system, 'Segoe UI', Inter, Roboto, sans-serif;
   --mono: 'JetBrains Mono Variable', ui-monospace, Menlo, Consolas, monospace;
-  --f-hero: clamp(2.2rem, 5.4vw, 4.4rem);
-  --f-h1: clamp(2rem, 4.5vw, 3.2rem);
-  --f-h2: clamp(1.5rem, 3vw, 2.1rem);
-  --f-h3: clamp(1.15rem, 1.1rem + .4vw, 1.4rem);
+  --f-hero: clamp(2.8rem, 6vw, 4.6rem);
+  --f-h1: clamp(2.2rem, 4.5vw, 3.4rem);
+  --f-h2: clamp(1.6rem, 3vw, 2.2rem);
+  --f-h3: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
   --f-body: 1rem;
   --f-body-lg: 1.125rem;
   --f-small: 0.875rem;
@@ -46,17 +33,17 @@
   --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 88px; --s-10: 112px;
 
   /* layout */
-  --w-main: 1100px;
+  --w-main: 1140px;
   --w-read: 720px;
-  --gutter: clamp(20px, 4vw, 44px);
+  --gutter: clamp(18px, 4vw, 32px);
 
   /* motion */
   --t-fast: 150ms;
   --t-med: 220ms;
-  --t-slow: 420ms;
+  --t-reveal: 420ms;
   --ease: cubic-bezier(0.3, 0.7, 0.4, 1);
 
+  /* layers */
   --z-header: 40;
   --z-menu: 50;
-  --z-crt: 60;
 }

@@ -1,68 +1,172 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
 
-const headline = "Everything I claim here, |I measured first.| Most of it |started as a failure.|";
+const SITE = 'https://aryaseptian.my.id';
+const ghKawi = 'https://github.com/aryasep-a/Kawi';
 ---
 
 <Layout
   title="Arya Septian Anggara — Independent Engineer"
-  description="Arya Septian Anggara — independent engineer. Building, investigating, documenting systems, with every number measured. Current focus: Kawi, a from-scratch bilingual language model."
-  canonical="https://aryaseptian.my.id/"
+  description="Arya Septian Anggara — independent engineer. Building, investigating, and documenting systems. Current focus: Kawi, a from-scratch bilingual language model."
+  canonical={SITE}
 >
+  <!-- hero -->
   <section class="hero">
     <div class="container">
-      <p class="prompt">aryasep-a@my-id:<span>~</span>$ <b>cat /var/log/owner.log</b></p>
-      <h1 id="headline" data-type={headline}></h1>
-      <div class="bootlog" aria-hidden="true">
-        <div><span class="ok">[ OK ]</span><span class="dots">····</span>mounted corpus — 11.73B tokens, 12 shards</div>
-        <div><span class="ok">[ OK ]</span><span class="dots">····</span>quality gates loaded — 12/12 verifiable</div>
-        <div><span class="ok">[ OK ]</span><span class="dots">····</span>honesty module — <em>human_eval 0.0 kept public</em></div>
-        <div><span class="ok">[ .. ]</span><span class="dots">····</span>promise module — <span class="nf">not found (by design)</span></div>
-      </div>
-      <div class="logbox">
-        <div><span class="ts">[2026-12-07]</span><span class="glitch">kawi :: recipe locked — <span class="c-lime">every gate measured</span>, two hypotheses killed</span></div>
-        <div><span class="ts">[2026-12-06]</span><span class="glitch">corpus :: val bpb <span class="c-lime">1.1043</span> <span class="meter">█████████░</span> fertility py 0.2983</span></div>
-        <div><span class="ts">[2026-1?-??]</span><span class="decode" data-reveal="a2: 25% indonesian made it worse — published anyway. honesty beats highlight reels.">████ ██████████ ███ ████████ ████ ██████ ███ █████████ — hover to declassify</span></div>
-      </div>
-      <div class="actions">
-        <a class="btn primary" href="/lab/">cd /lab/</a>
-        <a class="btn" href="/about/">whoami</a>
-        <a class="btn" href="/work/">ls /work</a>
-        <span class="hint">[ this terminal is real — type below ]</span>
-      </div>
-      <p class="up"><span class="pulse"></span>site uptime <b id="up">00:00:00</b> · measured since you arrived</p>
-      <p class="idn">— catatan: di sini nggak ada jualan janji. ada log, angka, dan sisa-sisa eksperimen.</p>
-      <div class="term">
-        <div class="term-head"><span><span class="dot">●</span> guest shell</span><span>limited commands</span></div>
-        <div class="term-out" id="tout"><div>type <span class="ok">help</span> to list commands.</div></div>
-        <div class="term-in"><span>$</span><input id="tin" type="text" autocomplete="off" spellcheck="false" aria-label="terminal input" maxlength="60" /></div>
+      <p class="eyebrow">Independent engineering</p>
+      <h1>I explore how software and computing systems work, then turn that curiosity into projects and notes.</h1>
+      <p class="lede">
+        I'm Arya. I work alone, practice-first: rewrite the thing, understand every part, then build
+        my own version. My current focus is <strong>Kawi</strong> — a language model trained
+        100% from scratch.
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="/work/">Explore work</a>
+        <a class="btn" href="/about/">About</a>
+        <a class="btn" href="https://github.com/aryasep-a" rel="noopener noreferrer" target="_blank">GitHub ↗</a>
       </div>
     </div>
   </section>
 
-  <section class="block">
+  <!-- current focus -->
+  <section class="section">
     <div class="container">
-      <div class="block-head"><span class="no">01 /</span><h2>Selected work</h2></div>
-      <div class="dwg-index">
-        <a href="/work/"><span class="no">DWG 02</span><span class="name">Kawi — LLM from a blank file</span><span class="st dev">in development</span><span class="arr">→</span></a>
-        <a href="https://huggingface.co/datasets/KawiLM/kawi-corpus" rel="noopener noreferrer" target="_blank"><span class="no">DWG 03</span><span class="name">kawi-corpus — 11.73B tokens, gated</span><span class="st pub">public · 2026</span><span class="arr">→</span></a>
-        <a href="/about/"><span class="no">DWG 04</span><span class="name">About — the person &amp; the failures</span><span class="st">kept, not deleted</span><span class="arr">→</span></a>
-        <a href="/contact/"><span class="no">DWG 05</span><span class="name">Contact — fast replies on Telegram</span><span class="st">open</span><span class="arr">→</span></a>
+      <SectionHeading index="01" title="Current focus" />
+      <div class="focus-block reveal">
+        <div>
+          <h3>Kawi</h3>
+          <p class="objective">
+            A bilingual Indonesian–English language model built from a blank file — no pretrained
+            weights, no distillation, no third-party model APIs. F3 complete — the recipe is
+            locked from measured ablations (a3 mix, FIM 0.5, seq 1024, no annealing). Next:
+            kawi-100m pretraining.
+          </p>
+          <p class="meta">
+            <span class="status"><span class="dot" aria-hidden="true"></span> In development</span>
+            · updated 2026-12-07 · <a href="/work/kawi/">project detail →</a>
+          </p>
+        </div>
       </div>
-      <p class="idn">— catatan: semua entri nulis status asli, termasuk yang belum kelar. itu poinnya.</p>
     </div>
   </section>
 
-  <section class="block">
+  <!-- selected work -->
+  <section class="section">
     <div class="container">
-      <div class="block-head"><span class="no">02 /</span><h2>Interests</h2></div>
-      <div class="logbox" style="max-width:100%">
-        <div><span class="ts">[stack]</span>AI / LLM systems — from-scratch training, tokenizers, eval <span class="c-dim">(see Kawi)</span></div>
-        <div><span class="ts">[stack]</span>Python tooling — data pipelines, automation, testing</div>
-        <div><span class="ts">[stack]</span>Bots &amp; automation — <span class="c-cyan">Pyrogram, Telethon, scrapers</span></div>
-        <div><span class="ts">[stack]</span>Databases — <span class="c-cyan">PostgreSQL, MongoDB</span></div>
-        <div><span class="ts">[stack]</span>Servers &amp; cloud — <span class="c-cyan">VPS administration, CI/CD</span></div>
-        <div><span class="ts">[stack]</span>Web — HTML/CSS/JS roots, <span class="c-violet">Astro for this site</span></div>
+      <SectionHeading index="02" title="Selected work" />
+      <div class="feature reveal">
+        <span class="status"><span class="dot" aria-hidden="true"></span> In development</span>
+        <h3>Kawi</h3>
+        <p>
+          From-scratch LLM: custom BPE tokenizer, an 11.73B-token bilingual corpus with per-source
+          quality gates, resumable training on free GPU tiers, and an ablation harness. Everything
+          measured and published — the corpus card shows the fertility numbers, not a promise.
+        </p>
+        <div class="meta">
+          <span>Python · PyTorch · GitHub Actions · Hugging Face</span>
+          <a href="/work/kawi/">details →</a>
+          <a href={ghKawi} rel="noopener noreferrer" target="_blank">repo ↗</a>
+        </div>
+      </div>
+      <div class="work-list">
+        <div class="work-item reveal">
+          <div>
+            <h3>kawi-corpus</h3>
+            <p>12-shard bilingual corpus with published per-part metadata and verifiable quality gates.</p>
+          </div>
+          <div class="meta">
+            dataset · public
+            <a href="https://huggingface.co/datasets/KawiLM/kawi-corpus" rel="noopener noreferrer" target="_blank">Hugging Face ↗</a>
+          </div>
+        </div>
+        <div class="work-item reveal">
+          <div>
+            <h3>Telegram bots</h3>
+            <p>Personal bots built with Pyrogram and Telethon — rewritten other people's repos, added features, closed gaps.</p>
+          </div>
+          <div class="meta">Python · 2022–23</div>
+        </div>
+        <div class="work-item reveal">
+          <div>
+            <h3>Training infrastructure</h3>
+            <p>CI-dispatched kernels, auto-resuming checkpoints, ablation fairness controls — the machinery behind Kawi.</p>
+          </div>
+          <div class="meta">GitHub Actions · Python</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- interests -->
+  <section class="section">
+    <div class="container">
+      <SectionHeading index="03" title="Technical interests" />
+      <div class="interests reveal">
+        <div><div class="k">AI / LLM systems</div><div class="v">from-scratch training, tokenizers, eval — see Kawi</div></div>
+        <div><div class="k">Python tooling</div><div class="v">data pipelines, automation, testing</div></div>
+        <div><div class="k">Bots & automation</div><div class="v">Pyrogram, Telethon, scrapers</div></div>
+        <div><div class="k">Databases</div><div class="v">PostgreSQL, MongoDB</div></div>
+        <div><div class="k">Servers & cloud</div><div class="v">VPS administration, CI/CD</div></div>
+        <div><div class="k">Web</div><div class="v">HTML/CSS/JS roots, Astro for this site</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- console + demo -->
+  <section class="section">
+    <div class="container">
+      <SectionHeading index="04" title="Interact" />
+      <div class="explain">
+        <p>
+          Two live things on this page. The concierge is a small AI assistant that answers
+          questions about my work — it is not Kawi. The demo below runs the actual 20M Kawi
+          checkpoint on this server: give it a prompt and it continues the text, mistakes
+          included. If it gets something wrong, send a correction — those become training samples.
+        </p>
+      </div>
+
+      <div class="panel reveal" style="margin-bottom: var(--s-7);">
+        <div class="console-out" id="out" role="log" aria-live="polite"></div>
+        <div class="console-in">
+          <span>&gt;</span>
+          <input id="in" type="text" placeholder="ask about the work…" autocomplete="off" maxlength="500" aria-label="Ask a question about Kawi" />
+          <button id="send" class="send" type="button" aria-label="Send message">→</button>
+        </div>
+        <div class="panel-foot">AI-generated answers — may be wrong. Usage: 10 questions per 5 minutes. Questions are forwarded to third-party AI providers (Groq, Gemini, PlugSky) to be answered — don't send personal data.</div>
+      </div>
+
+      <p class="demo-note">Kawi at 20M — small, unfiltered, continues whatever you start.</p>
+      <div class="panel reveal">
+        <div class="demo-out mono" id="demo-out" role="log" aria-live="polite" aria-label="Kawi output"><span style="color:var(--muted)">type a prompt and run — Kawi continues the text.</span></div>
+        <div class="console-in">
+          <span>&gt;</span>
+          <input id="demo-prompt" type="text" placeholder="prompt…" maxlength="300" aria-label="Prompt for Kawi" />
+          <button id="demo-go" class="send" type="button">run →</button>
+        </div>
+        <div class="demo-actions" id="demo-actions" hidden>
+          <p class="demo-q">Wrong? Fix it — your correction (plus this prompt and Kawi's output) gets stored in the project's private training-data repo for manual review. Nothing is public.</p>
+          <textarea id="demo-fix" rows="2" maxlength="1000" placeholder="the corrected continuation…" aria-label="Correction for Kawi"></textarea>
+          <button id="demo-send-fix" class="btn primary" type="button">support kawi</button>
+        </div>
+        <div class="panel-foot">Real weights, numpy on this server — no AI API involved. Output cap ~64 tokens. Up to 30 runs / 5 min; up to 5 corrections / hour. Deletion requests: /contact.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- about preview -->
+  <section class="section">
+    <div class="container">
+      <SectionHeading index="05" title="About" />
+      <div class="reading">
+        <p>
+          Started with HTML/CSS in 2020, learned JavaScript by rewriting other people's code line
+          by line, spent 2022–23 building Telegram bots in Python, then databases, servers and
+          cloud — and since 2026, training my own AI model from scratch.
+        </p>
+        <p style="margin-top: var(--s-4);">
+          <a href="/about/">Full story and principles →</a>
+        </p>
       </div>
     </div>
   </section>

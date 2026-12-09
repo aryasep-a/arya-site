@@ -1,12 +1,16 @@
 ---
 const year = new Date().getFullYear();
-const sha = ((import.meta.env.VERCEL_GIT_COMMIT_SHA as string | undefined) || '').slice(0, 7);
+// Build version: injected by Vercel at build time; falls back to "dev" locally.
+const sha = (import.meta.env.VERCEL_GIT_COMMIT_SHA as string | undefined || '').slice(0, 7);
 ---
 
 <footer class="site-footer">
   <div class="container">
-    <span>© {year} aryaseptian.my.id{sha ? ` · build ${sha}` : ''}</span>
-    <span style="font-style:italic">— catatan: angka-angka di sini bukan buat pamer, tapi karena kejujuran itu lebih menarik daripada janji.</span>
-    <span><a href="https://github.com/aryasep-a" rel="noopener noreferrer" target="_blank">github ↗</a></span>
+    <div class="idline">© {year} Arya Septian Anggara · independent engineering, documented in progress{sha ? ` · build ${sha}` : ''}</div>
+    <nav aria-label="Footer navigation">
+      <a href="https://github.com/aryasep-a" rel="noopener noreferrer" target="_blank">GitHub</a>
+      <a href="https://t.me/aryaseptian" rel="noopener noreferrer" target="_blank">Telegram</a>
+      <a href="https://instagram.com/aryasptn.a" rel="noopener noreferrer" target="_blank">Instagram</a>
+    </nav>
   </div>
 </footer>

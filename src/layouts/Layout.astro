@@ -2,36 +2,18 @@
 import '../styles/global.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import { ClientRouter } from 'astro:transitions';
-import { getSiteData, getActiveTheme } from '../data/content';
 
-const data = await getSiteData();
-const activeTheme = await getActiveTheme();
-const FACTS = data.facts;
-const tickerHtml = [
-  `val bpb <b>${FACTS.valBpb}</b>`,
-  `corpus <b>${FACTS.corpusTokens} tok</b>`,
-  `fertility py <b>${FACTS.fertilityPy}</b>`,
-  `shards <b>${FACTS.shards}</b>`,
-  `special tokens <b>${FACTS.specialTokens}</b>`,
-  `a3 <b>kept</b>`,
-  `a6 <em>rejected — recorded</em>`,
-  `human_eval @20M <b>0.0</b> — honest`,
-  `uptime <b>since 2020</b>`,
-]
-  .map((f) => `<span>${f}</span>`)
-  .join('')
-  .repeat(2);
+const SITE = 'https://aryaseptian.my.id';
 
-export interface Props {
+interface Props {
   title: string;
   description: string;
   canonical?: string;
+  ogImage?: string;
   noindex?: boolean;
 }
 
-const SITE = 'https://aryaseptian.my.id';
-const { title, description, canonical, noindex = false } = Astro.props;
+const { title, description, canonical, ogImage = `${SITE}/og-image.png`, noindex = false } = Astro.props;
 const url = canonical ?? SITE;
 
 const jsonld = {
@@ -40,12 +22,16 @@ const jsonld = {
   name: 'Arya Septian Anggara',
   url: SITE,
   jobTitle: 'Independent Engineer',
-  sameAs: ['https://github.com/aryasep-a', 'https://t.me/aryaseptian', 'https://instagram.com/aryasptn.a'],
+  sameAs: [
+    'https://github.com/aryasep-a',
+    'https://t.me/aryaseptian',
+    'https://instagram.com/aryasptn.a',
+  ],
 };
 ---
 
 <!doctype html>
-<html lang="en" data-theme={activeTheme}>
+<html lang="en" class="no-js">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -55,34 +41,34 @@ const jsonld = {
     {noindex && <meta name="robots" content="noindex" />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:site_name" content="Arya Septian Anggara" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={url} />
-    <meta property="og:image" content={`${SITE}/og-image.png`} />
+    <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={`${SITE}/og-image.png`} />
+    <meta name="twitter:image" content={ogImage} />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="sitemap" href="/sitemap.xml" />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonld)} />
-    <ClientRouter />
+    <link rel="preload" href="/fonts/Satoshi-Variable.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      @font-face {
+        font-family: 'Satoshi';
+        src: url('/fonts/Satoshi-Variable.woff2') format('woff2-variations');
+        font-weight: 300 900;
+        font-display: swap;
+        font-style: normal;
+      }
+    </style>
   </head>
-  <body class="crt-lines">
-    <div class="flicker" aria-hidden="true"></div>
-    <div class="sweep" aria-hidden="true"></div>
+  <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <SiteHeader />
     <main id="main">
       <slot />
     </main>
     <SiteFooter />
-    <div class="ticker" aria-hidden="true"><div class="ticker-track" set:html={tickerHtml}></div></div>
-    <script>
-      import { initAll } from '../scripts/v3';
-      document.addEventListener('astro:page-load', () => {
-        initAll();
-      });
-    </script>
+    <script src="../scripts/main.ts"></script>
   </body>
 </html>
