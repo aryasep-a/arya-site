@@ -7,7 +7,7 @@ const links = [
   { href: '#contact', key: 'nav.contact', id: 'contact' },
 ];
 
-const onHome = Astro.url.pathname.replace(/\\/+$/, '') === '';
+const onHome = Astro.url.pathname === '/';
 const to = (hash: string) => (onHome ? hash : `/${hash}`);
 ---
 
