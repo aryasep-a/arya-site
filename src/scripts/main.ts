@@ -17,7 +17,7 @@ function initNav(): void {
 function initReveal():void{const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;const items=document.querySelectorAll<HTMLElement>('.reveal');if(reduced||!('IntersectionObserver'in window)){items.forEach(el=>el.classList.add('in'));return}const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){(entry.target as HTMLElement).classList.add('in');observer.unobserve(entry.target)}}),{threshold:.08,rootMargin:'0px 0px -5% 0px'});items.forEach(el=>observer.observe(el))}
 function initEmailCopy():void{
  const buttons=document.querySelectorAll<HTMLButtonElement>('[data-copy-email]');
- const address=String.fromCharCode(97,114,121,97,115,101,112,46,97,110,103,103,97,114,97,64,103,109,97,105,108,46,99,111,109);
+ const address=atob('YXJ5YXNlcC5hbmdnYXJhQGdtYWlsLmNvbQ==');
  const copyFallback=():boolean=>{
   const field=document.createElement('textarea');field.value=address;field.setAttribute('readonly','');field.style.position='fixed';field.style.opacity='0';document.body.append(field);field.select();
   let copied=false;try{copied=document.execCommand('copy')}catch{/* clipboard fallback unavailable */}field.remove();return copied;
