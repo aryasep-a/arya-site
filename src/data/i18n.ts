@@ -19,22 +19,19 @@ export const dict: Record<string, Entry> = {
   'cat.other':    { id: 'Lainnya', en: 'Others' },
 
   // hero
-  'hero.eyebrow': { id: 'Open for work — freelance & kolaborasi', en: 'Open for work — freelance & collaboration' },
-  'hero.h1':      { id: 'Saya membangun hal digital <em>dari nol.</em>',
-                    en: 'I build digital things <em>from zero.</em>' },
-  'hero.sub':     { id: 'Website, tools, bot, dan sistem yang benar-benar berjalan. Sekarang saya juga membangun <b>Kawi</b>, model bahasa yang dilatih dari nol.',
-                    en: 'Websites, tools, bots, and systems that actually run. I am also building <b>Kawi</b>, a language model trained from scratch.' },
-  'hero.cta1':    { id: 'Lihat proyek ↓', en: 'See my work ↓' },
-  'hero.cta2':    { id: 'Perkembangan Kawi →', en: 'Kawi\'s progress →' },
+  'hero.eyebrow': { id: 'OPEN UNTUK PROYEK TERPILIH — FREELANCE & KOLABORASI', en: 'OPEN FOR SELECT PROJECTS — FREELANCE & COLLABORATION' },
+  'hero.h1': { id: 'Saya membangun ide menjadi <em>sesuatu yang nyata.</em>', en: 'I turn ideas into <em>things that work.</em>' },
+  'hero.sub': { id: 'Saya developer independen dari Indonesia. Saya merancang dan membangun website, tools, bot, dan software. Saat ini fokus mengembangkan <b>Kawi</b>, model bahasa bilingual yang dilatih dari nol.', en: 'Independent developer from Indonesia. I design and build websites, tools, bots, and software. Currently focused on <b>Kawi</b>, a bilingual language model trained from scratch.' },
+  'hero.cta1': { id: 'Jelajahi proyek', en: 'Explore projects' },
+  'hero.cta2': { id: 'Lihat studi Kawi', en: 'Explore Kawi' },
   'hero.stat1':   { id: 'Tahun ngoding', en: 'Years coding' },
   'hero.stat2':   { id: 'Proyek terjual', en: 'Projects sold' },
   'hero.stat3':   { id: 'Model AI aktif', en: 'Active AI model' },
 
   // about
   'about.kicker': { id: 'Tentang', en: 'About' },
-  'about.title':  { id: 'Siapa di balik karya ini', en: 'Who\'s behind this work' },
-  'about.short':  { id: 'Nama saya <b>Arya Septian Anggara</b>, indie developer dari Indonesia. Sejak 2020 belajar bikin sendiri — dari HTML, CSS, dan JavaScript, Python untuk bot dan data, Lua untuk tools game, sampai seluruh stack di balik sebuah model AI. Saya belajar dengan cara shipping, dan suka pekerjaan yang tanggung jawabnya saya pegang dari awal sampai akhir.',
-                    en: 'My name is <b>Arya Septian Anggara</b>, an indie developer from Indonesia. Since 2020 I\'ve taught myself to build — HTML, CSS and JavaScript, Python for bots and data, Lua for game tools, and now the whole stack behind an AI model. I learn by shipping, and I like work where I own the outcome end to end.' },
+  'about.title': { id: 'Mengenal pembuatnya.', en: 'A bit about the builder.' },
+  'about.short': { id: 'Saya <b>Arya Septian Anggara</b>, developer independen dari Indonesia. Saya belajar dengan membangun: mulai dari website, bot dan backend, tools game, sampai bereksperimen dengan machine learning. Saya suka memahami sistem sampai ke dasarnya, lalu mengubahnya menjadi sesuatu yang bisa dipakai orang.', en: 'I am <b>Arya Septian Anggara</b>, an independent developer from Indonesia. I learn by building: from websites, bots and backends, to game tools and machine learning experiments. I like understanding systems at their foundations, then turning them into things people can actually use.' },
   'about.p1':     { id: 'Nama saya <b>Arya Septian Anggara</b>. Sejak 2020 saya belajar bikin sendiri: mulai dari HTML, CSS, dan JavaScript native, lanjut Python untuk bot dan data, Lua untuk tools game, dan sekarang seluruh stack di balik sebuah model AI. Saya belajar dengan cara shipping — semua skill saya lahir dari proyek nyata yang dipakai orang nyata, dan saya suka pekerjaan yang tanggung jawabnya saya pegang dari awal sampai akhir.',
                     en: 'My name is <b>Arya Septian Anggara</b>. Since 2020 I\'ve been teaching myself to build: native HTML, CSS and JavaScript first, then Python for bots and data, Lua for game tools, and now the whole stack behind an AI model. I learn by shipping — every skill I have came from a real project that real people used, and I like work where I own the outcome end to end.' },
   'about.f.role': { id: 'Peran', en: 'Role' },
@@ -45,9 +42,8 @@ export const dict: Record<string, Entry> = {
 
   // work
   'work.kicker':  { id: 'Proyek', en: 'Work' },
-  'work.title':   { id: 'Proyek yang aktif', en: 'Active work' },
-  'work.sub':     { id: 'Bukan showcase lama — ini yang sedang berjalan dan hasilnya bisa kamu cek langsung.',
-                    en: 'Not an old showcase — these are live, and you can verify every result yourself.' },
+  'work.title': { id: 'Hal yang saya bangun.', en: 'Things I have built.' },
+  'work.sub': { id: 'Proyek nyata, proses terbuka, dan hasil yang bisa diperiksa.', en: 'Real projects, open process, and work you can inspect.' },
   'work.kawi.desc': { id: 'LLM 100M parameter yang saya bangun dan latih sendiri dari nol — arsitektur, tokenizer, training loop. Bukan fine-tune model orang lain.',
                     en: 'A 100M-parameter LLM I\'m building and training from scratch — architecture, tokenizer, training loop. Not a fine-tune of someone else\'s model.' },
   'work.kawi.status': { id: 'Aktif · training', en: 'Active · training' },
@@ -71,9 +67,8 @@ export const dict: Record<string, Entry> = {
 
   // skills
   'skills.kicker': { id: 'Keahlian', en: 'Skills' },
-  'skills.title': { id: 'Bisa apa? Ini buktinya.', en: 'What can I do? Here\'s the proof.' },
-  'skills.sub':   { id: 'Tiap keahlian di bawah ini pernah dipakai di proyek nyata — bukan cuma nama di daftar.',
-                    en: 'Every skill below has shipped in a real project — not just a name on a list.' },
+  'skills.title': { id: 'Kemampuan, lewat pekerjaan nyata.', en: 'Capabilities, proven through real work.' },
+  'skills.sub': { id: 'Bukan daftar buzzword. Ini area yang pernah saya kerjakan langsung.', en: 'Not a buzzword list. These are areas I have worked on directly.' },
   'skills.web.t': { id: 'Website', en: 'Websites' },
   'skills.web.d': { id: 'Butuh website yang cepat dan benar-benar selesai? Saya bangun statis dengan HTML/CSS/JS dan Astro — seperti website ini.',
                     en: 'Need a website that\'s fast and actually finished? I build static with HTML/CSS/JS and Astro — like this site.' },
@@ -89,7 +84,7 @@ export const dict: Record<string, Entry> = {
 
   // journey
   'journey.kicker': { id: 'Perjalanan', en: 'Journey' },
-  'journey.title': { id: 'Enam tahun, otodidak', en: 'Six years, self-taught' },
+  'journey.title': { id: 'Belajar dengan cara membangun.', en: 'Learning by building.' },
   'journey.2020.t': { id: 'Baris kode pertama', en: 'First lines of code' },
   'journey.2020.b': { id: 'Mulai belajar bikin website dengan HTML & CSS polos, dan gak pernah berhenti bangun.',
                     en: 'Started building websites with plain HTML & CSS — and never really stopped.' },
@@ -108,13 +103,11 @@ export const dict: Record<string, Entry> = {
 
   // contact
   'contact.kicker': { id: 'Kontak', en: 'Contact' },
-  'contact.title': { id: 'Punya proyek di kepala? <em>Ceritakan.</em>', en: 'Got a project in mind? <em>Tell me.</em>' },
-  'contact.lead': { id: 'Terbuka untuk website, bot, tools game — atau cuma ngobrol soal AI. Balasan tercepat lewat Telegram.',
-                    en: 'Open for websites, bots, game tools — or just talking shop about AI. Fastest replies on Telegram.' },
+  'contact.title': { id: 'Ada sesuatu yang ingin <em>dibangun?</em>', en: 'Have something worth <em>building?</em>' },
+  'contact.lead': { id: 'Terbuka untuk proyek website, tools, bot, software, atau kolaborasi. Telegram adalah jalur tercepat untuk menghubungi saya.', en: 'Open to website, tool, bot, software, and collaboration projects. Telegram is the quickest way to reach me.' },
   'contact.copy': { id: 'Salin alamat email', en: 'Copy email address' },
   'contact.copy.hint': { id: 'Alamat email disalin ke clipboard.', en: 'Email address copied to clipboard.' },
-  'contact.note': { id: 'Bukan cuma nunggu di-hire — saya juga selalu terbuka buat bikin sesuatu bareng.',
-                    en: 'Not just waiting to be hired — always up for building something together.' },
+  'contact.note': { id: 'Suka ide yang jelas, komunikasi langsung, dan pekerjaan yang benar-benar selesai.', en: 'I value clear ideas, direct communication, and work that gets finished.' },
 
   // github panel
   'gh.loading':   { id: 'Memuat aktivitas GitHub…', en: 'Loading GitHub activity…' },
