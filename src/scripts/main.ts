@@ -41,6 +41,7 @@ const sectionNames: Record<string, { id: string; en: string }> = {
   timeline: { id: 'LINIMASA', en: 'TIMELINE' },
   next: { id: 'BERIKUTNYA', en: 'NEXT' },
   resources: { id: 'REFERENSI', en: 'RESOURCES' },
+  notfound: { id: 'TIDAK ADA', en: 'NOT FOUND' },
 };
 
 function initStatusHub(): void {
@@ -70,7 +71,7 @@ function initStatusHub(): void {
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     const progress = Math.min(100, Math.max(0, Math.round((window.scrollY / maxScroll) * 100)));
     const marker = window.scrollY + Math.max(96, document.querySelector('.site-header')?.getBoundingClientRect().height ?? 72) + 36;
-    let active = sections[0]?.id ?? (isKawi ? 'progress' : 'top');
+    let active = sections[0]?.id ?? (isHome ? 'top' : isKawi ? 'progress' : 'notfound');
     for (const section of sections) {
       if (section.offsetTop <= marker) active = section.id;
     }
