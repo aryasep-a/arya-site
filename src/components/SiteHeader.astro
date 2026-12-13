@@ -7,75 +7,49 @@ const links = [
   { href: '/#journey', label: 'Journey', key: 'nav.journey', section: 'journey' },
   { href: '/#contact', label: 'Contact', key: 'nav.contact', section: 'contact' },
 ];
-
-const home = Astro.url.pathname === '/';
 const BASE = import.meta.env.BASE_URL;
+const basePath = BASE.replace(/\/+$/, '');
+const routePath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const home = routePath === '/' || routePath === basePath;
 const href = (value: string) => {
-  if (value.startsWith('/#')) return home ? value.slice(1) : BASE + value.slice(2);
+  if (value.startsWith('/#')) return home ? value.slice(1) : BASE + value.slice(1);
   if (value.startsWith('/')) return BASE + value.slice(1);
   return value;
 };
 ---
-
 <header class="app-toolbar" data-page={home ? 'arya' : 'kawi'}>
   <div class="toolbar-left">
-    <button class="lang-switch" id="lang-switch" type="button" data-lang="id" aria-label="Switch language between Indonesian and English">
-      <span>ID</span><span>EN</span>
-    </button>
+    <button class="lang-switch" id="lang-switch" type="button" data-lang="id" aria-label="Language"><span>ID</span><span>EN</span></button>
   </div>
-
   <div class="toolbar-center">
+    <a class="toolbar-brand" href={href('/#top')} aria-label="Arya home">
+      <span class="brand-symbol" aria-hidden="true">A<span>.</span></span><span class="brand-word">ARYA</span>
+    </a>
     <div class="island-wrap">
-      <button class="island-context" id="island-toggle" type="button" aria-expanded="false" aria-controls="island-panel" aria-label="Open interactive status hub">
-        <span class="island-indicator" aria-hidden="true"></span>
-        <span class="island-status" id="island-status" aria-live="off">INTRO</span>
-        <span class="island-chevron" aria-hidden="true">⌄</span>
+      <button class="island-context" id="island-toggle" type="button" aria-expanded="false" aria-controls="island-panel" aria-label="Open page status details">
+        <span class="island-indicator" aria-hidden="true"></span><span class="island-status" id="island-status" aria-live="off">INTRO</span><span class="island-chevron" aria-hidden="true">⌄</span>
       </button>
       <div class="island-panel" id="island-panel" hidden>
         <span class="island-panel-kicker">LIVE PAGE CONTEXT</span>
         <strong id="island-panel-section">Introduction</strong>
         <p id="island-panel-detail">You are at the beginning of the page.</p>
         <div class="island-panel-meta"><span id="island-panel-progress">SCROLL 0%</span><span>WEB · SYSTEMS · AI</span></div>
-        <a href={href('/#contact')}>LET'S CONNECT <span aria-hidden="true">↗</span></a>
+        <a href={href('/#contact')}><span>LET'S CONNECT</span><span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </div>
-
   <div class="toolbar-right">
     <nav class="desktop-nav" aria-label="Main navigation">
-      <a href={href('/#work')} data-i18n="nav.work">Projects</a>
-      <a href={href('/#about')} data-i18n="nav.about">About</a>
-      <a href={href('/#skills')} data-i18n="nav.skills">Capabilities</a>
-      <a href={href('/#journey')} data-i18n="nav.journey">Journey</a>
-      <a href={href('/#contact')} data-i18n="nav.contact">Contact</a>
+      <a href={href('/#work')} data-i18n="nav.work">Projects</a><a href={href('/#about')} data-i18n="nav.about">About</a><a href={href('/#skills')} data-i18n="nav.skills">Capabilities</a><a href={href('/#journey')} data-i18n="nav.journey">Journey</a><a href={href('/#contact')} data-i18n="nav.contact">Contact</a>
     </nav>
-    <button class="menu-trigger" id="nav-burger" type="button" aria-haspopup="dialog" aria-controls="mobile-nav" aria-expanded="false" aria-label="Open navigation">
-      <span class="menu-glyph" aria-hidden="true"><i></i><i></i></span>
-      <span class="menu-word">MENU</span>
-    </button>
+    <button class="menu-trigger" id="nav-burger" type="button" aria-haspopup="dialog" aria-controls="mobile-nav" aria-expanded="false" aria-label="Open navigation"><span class="menu-glyph" aria-hidden="true"><i></i><i></i></span><span class="menu-word">MENU</span></button>
   </div>
-
   <dialog class="mobile-nav" id="mobile-nav" aria-label="Main navigation">
     <div class="nav-sheet-grabber" aria-hidden="true"></div>
-    <div class="nav-sheet-head">
-      <div>
-        <span class="nav-sheet-kicker">ARYA SEPTIAN ANGGARA</span>
-        <strong class="nav-sheet-title">Navigate</strong>
-      </div>
-      <button class="menu-close" id="nav-close" type="button" aria-label="Close navigation">×</button>
-    </div>
+    <div class="nav-sheet-head"><div><span class="nav-sheet-kicker">ARYA SEPTIAN ANGGARA</span><strong class="nav-sheet-title">Navigate</strong></div><button class="menu-close" id="nav-close" type="button" aria-label="Close navigation">×</button></div>
     <nav class="mobile-nav-links" aria-label="Page sections">
-      {links.map((link, index) => (
-        <a href={href(link.href)} data-section-link={link.section}>
-          <span class="nav-number">{String(index + 1).padStart(2, '0')}</span>
-          <span data-i18n={link.key}>{link.label}</span>
-          <span class="nav-arrow" aria-hidden="true">↗</span>
-        </a>
-      ))}
+      {links.map((link, index) => (<a href={href(link.href)} data-section-link={link.section}><span class="nav-number">{String(index + 1).padStart(2, '0')}</span><span data-i18n={link.key}>{link.label}</span><span class="nav-arrow" aria-hidden="true">↗</span></a>))}
     </nav>
-    <div class="nav-sheet-foot">
-      <span>INDEPENDENT DEVELOPER</span>
-      <a href="https://github.com/aryasep-a" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
-    </div>
+    <div class="nav-sheet-foot"><span>INDEPENDENT DEVELOPER</span><a href="https://github.com/aryasep-a" target="_blank" rel="noopener noreferrer">GITHUB ↗</a></div>
   </dialog>
 </header>

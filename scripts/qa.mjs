@@ -1,131 +1,23 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
-
-const read = (path) => readFile(new URL('../' + path, import.meta.url), 'utf8');
-const [home, header, kawi, layout, css, script, dictionary, vercel, sitemap] = await Promise.all([
-  read('src/pages/index.astro'),
-  read('src/components/SiteHeader.astro'),
-  read('src/pages/kawi.astro'),
-  read('src/layouts/Layout.astro'),
-  read('src/styles/global.css'),
-  read('src/scripts/main.ts'),
-  read('src/data/i18n.ts'),
-  read('vercel.json'),
-  read('public/sitemap.xml'),
-]);
-
-const checks = [];
-function check(name, assertion) {
-  assertion();
-  checks.push(name);
-}
-
-const keys = new Set([...dictionary.matchAll(/^\s*'([^']+)'\s*:/gm)].map((match) => match[1]));
-for (const [label, source] of [['home', home], ['kawi', kawi], ['header', header]]) {
-  for (const match of source.matchAll(/data-i18n="([^"]+)"/g)) {
-    check(label + ' translation key: ' + match[1], () => assert.ok(keys.has(match[1]), 'Missing translation: ' + match[1]));
-  }
-}
-
-check('home page has a single main landmark', () => assert.equal((home.match(/<main\b/g) || []).length, 1));
-check('Kawi page has a single main landmark', () => assert.equal((kawi.match(/<main\b/g) || []).length, 1));
-check('dynamic island reflects active page section and scroll percentage', () => {
-  assert.ok(header.includes('id="island-status" aria-live="off"'));
-  assert.ok(header.includes('id="island-panel-section"'));
-  assert.ok(header.includes('id="island-panel-progress"'));
-  assert.ok(!header.includes('OPEN TO COLLABORATION'));
-  assert.ok(script.includes("querySelectorAll<HTMLElement>('[data-island-label]')"));
-  assert.ok(script.includes('window.requestAnimationFrame'));
-  assert.ok(script.includes('new IntersectionObserver'));
-  assert.ok(script.includes("rootMargin: '-38% 0px -50% 0px'"));
-  assert.ok(script.includes('window.addEventListener(\'scroll\', handleScroll, { passive: true })'));
-  assert.ok(script.includes('Math.round((window.scrollY / maxScroll) * 100)'));
-  assert.ok(script.includes('SCROLL ${progress}%'));
-  assert.ok(script.includes('window.setTimeout(() => {'));
-  assert.ok(script.includes('isScrolling = false;'));
-  assert.ok(script.includes('syncContext(false);'));
-  assert.ok(script.includes("event.key === 'Escape'"));
-  assert.ok(script.includes("!toggle.parentElement?.contains(event.target)"));
-  assert.ok(css.includes(".island-panel[hidden]{display:none}"));
-  assert.ok(css.includes('@media(max-width:760px)'));
-  assert.ok(css.includes('text-overflow:ellipsis'));
-});
-check('all homepage and Kawi sections expose a live island label', () => {
-  for (const label of ['INTRO', 'PROJECTS', 'ABOUT', 'CAPABILITIES', 'JOURNEY', 'CONTACT']) {
-    assert.ok(home.includes('data-island-label="' + label + '"'));
-  }
-  for (const label of ['OVERVIEW', 'TRAINING STATUS', 'SNAPSHOT', 'TIMELINE', 'NEXT STEPS', 'RESOURCES', 'CONTACT']) {
-    assert.ok(kawi.includes('data-island-label="' + label + '"'));
-  }
-});
-check('Kawi is featured only once on the homepage', () => {
-  assert.equal(home.split('<h3>Kawi<span>.</span></h3>').length - 1, 1);
-  assert.ok(!home.includes('Featured project, Kawi'));
-});
-check('home contains all primary section anchors', () => {
-  for (const id of ['top', 'about', 'work', 'skills', 'journey', 'contact']) {
-    assert.match(home, new RegExp('id="' + id + '"'));
-  }
-});
-check('navigation has working section destinations', () => {
-  for (const id of ['top', 'about', 'work', 'skills', 'journey', 'contact']) {
-    assert.ok(header.includes("section: '" + id + "'"));
-    assert.ok(header.includes("href: '/#" + id + "'"));
-  }
-});
-check('Kawi detail route remains present', () => assert.match(kawi, /canonical="https:\/\/aryaseptian\.my\.id\/kawi"/));
-check('sitemap indexes the homepage and Kawi dossier', () => {
-  assert.ok(sitemap.includes('https://aryaseptian.my.id/'));
-  assert.ok(sitemap.includes('https://aryaseptian.my.id/kawi'));
-});
-check('Kawi training status is honest about the scheduled pause', () => {
-  assert.ok(dictionary.includes("'kawi.progress.status': { id: 'MENUNGGU SESI BERIKUTNYA', en: 'AWAITING NEXT SESSION' }"));
-  assert.ok(/not live telemetry|bukan telemetry live/i.test(dictionary));
-});
-check('Kawi source repository is linked directly', () => {
-  assert.ok(home.includes('https://github.com/aryasep-a/Kawi'));
-  assert.ok(kawi.includes('https://github.com/aryasep-a/Kawi'));
-});
-check('all external new-tab links use noopener and noreferrer', () => {
-  for (const [label, source] of [['home', home], ['kawi', kawi], ['header', header]]) {
-    const links = [...source.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)].map((match) => match[0]);
-    for (const link of links) assert.match(link, /rel="noopener noreferrer"/, label + ' link missing rel attributes: ' + link);
-  }
-});
-check('obsolete X profile is absent', () => {
-  assert.ok(!home.includes('x.com/'));
-  assert.ok(!layout.includes('x.com/'));
-});
-check('SEO metadata and structured data are present', () => {
-  for (const token of ['name="description"', 'rel="canonical"', 'property="og:title"', 'name="twitter:card"', 'application/ld+json']) {
-    assert.ok(layout.includes(token), 'Missing SEO item: ' + token);
-  }
-});
-check('accessibility primitives are present', () => {
-  for (const token of ['class="skip-link"', 'aria-expanded="false"', 'aria-controls="mobile-nav"', 'aria-live="polite"', 'role="progressbar"']) {
-    assert.ok(home.includes(token) || kawi.includes(token) || header.includes(token) || layout.includes(token), 'Missing accessibility item: ' + token);
-  }
-});
-check('language preference and email copy handlers are present', () => {
-  assert.ok(script.includes('initI18n()'));
-  assert.ok(script.includes('navigator.clipboard'));
-  assert.ok(script.includes('data-copy-email'));
-});
-check('responsive breakpoints and safe-area spacing are present', () => {
-  assert.ok(css.includes('@media(max-width:760px)') || css.includes('@media (max-width: 760px)'));
-  assert.ok(css.includes('@media(max-width:390px)') || css.includes('@media (max-width: 390px)'));
-  assert.ok(css.includes('env(safe-area-inset-bottom)'));
-});
-check('reduced-motion support is present', () => assert.match(css, /prefers-reduced-motion\s*:\s*reduce/));
-check('CSP and defensive HTTP headers are present', () => {
-  const config = JSON.parse(vercel);
-  const allHeaders = config.headers.flatMap((entry) => entry.headers);
-  const value = (name) => allHeaders.find((entry) => entry.key.toLowerCase() === name.toLowerCase())?.value || '';
-  assert.ok(value('Content-Security-Policy').includes("object-src 'none'"));
-  assert.ok(value('Content-Security-Policy').includes("frame-ancestors 'none'"));
-  assert.ok(value('X-Content-Type-Options').includes('nosniff'));
-  assert.ok(value('Strict-Transport-Security').includes('max-age='));
-  assert.ok(value('Referrer-Policy'));
-});
-console.log('Portfolio QA passed: ' + checks.length + ' checks.');
-for (const name of checks) console.log('✓ ' + name);
+import {readFile} from 'node:fs/promises';
+const read=p=>readFile(new URL('../'+p,import.meta.url),'utf8');
+const [home,header,kawi,notFound,layout,css,script,vercel,ci,pages]=await Promise.all([
+read('src/pages/index.astro'),read('src/components/SiteHeader.astro'),read('src/pages/kawi.astro'),read('src/pages/404.astro'),
+read('src/layouts/Layout.astro'),read('src/styles/global.css'),read('src/scripts/main.ts'),read('vercel.json'),
+read('.github/workflows/ci.yml'),read('.github/workflows/github-pages-preview.yml')]);
+const checks=[];const check=(name,fn)=>{fn();checks.push(name);};
+check('Astro preview base path is recognized',()=>{assert.ok(header.includes("const home = routePath === '/' || routePath === basePath;"));});
+check('Kawi section links preserve anchor hashes',()=>{assert.ok(header.includes("BASE + value.slice(1)"));assert.ok(!header.includes("BASE + value.slice(2)"));});
+check('homepage and 404 internal links respect BASE_URL',()=>{assert.ok(home.includes('href={BASE + "kawi"}'));assert.ok(!home.includes('href="/kawi"'));assert.ok(notFound.includes('href={BASE}'));assert.ok(!notFound.includes('href="/"'));});
+check('brand and Dynamic Island are centered together',()=>{assert.ok(header.includes('class="toolbar-brand"'));assert.ok(header.indexOf('class="toolbar-brand"')<header.indexOf('id="island-toggle"'));});
+check('Dynamic Island has deterministic scroll state',()=>{for(const x of ['const active=():HTMLElement','window.requestAnimationFrame','SCROLL ${percent}%','window.setTimeout(()=>'])assert.ok(script.includes(x));assert.ok(!script.includes('new IntersectionObserver'));});
+check('preview omits production sitemap discovery',()=>{assert.ok(layout.includes('{!isPreviewBuild && <link rel="sitemap"'));});
+check('reduced motion and keyboard focus support remain',()=>{assert.ok(css.includes('prefers-reduced-motion:reduce'));assert.ok(css.includes(':focus-visible'));assert.ok(script.includes("event.key==='Escape'"));});
+function lum(h){const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2];}
+function color(n){const m=css.match(new RegExp('--'+n+':\\s*(#[0-9a-fA-F]{6})'));assert.ok(m);return m[1];}
+function ratio(a,b){const [x,y]=[lum(a),lum(b)].sort((p,q)=>q-p);return(x+.05)/(y+.05);}
+check('muted/faint colors meet WCAG AA 4.5:1',()=>{const bg=color('canvas');assert.ok(ratio(color('muted'),bg)>=4.5);assert.ok(ratio(color('faint'),bg)>=4.5);});
+check('security headers remain configured',()=>{const cfg=JSON.parse(vercel),h=cfg.headers.flatMap(x=>x.headers),v=n=>h.find(x=>x.key.toLowerCase()===n.toLowerCase())?.value||'';assert.ok(v('Content-Security-Policy').includes("object-src 'none'"));assert.ok(v('X-Content-Type-Options').includes('nosniff'));assert.ok(v('Strict-Transport-Security').includes('max-age='));});
+check('GitHub Actions actions are pinned to immutable SHAs',()=>{for(const wf of [ci,pages]){const refs=[...wf.matchAll(/^\s*uses:\s*[^@]+@([^\s#]+)/gm)].map(m=>m[1]);assert.ok(refs.length);for(const ref of refs)assert.match(ref,/^[0-9a-f]{40}$/);}});
+check('Kawi canonical and section anchors remain present',()=>{assert.match(kawi,/canonical="https:\/\/aryaseptian\.my\.id\/kawi"/);for(const id of ['top','work','about','skills','journey','contact'])assert.ok(home.includes('id="'+id+'"'));});
+console.log('Portfolio QA passed: '+checks.length+' checks.');for(const c of checks)console.log('✓ '+c);

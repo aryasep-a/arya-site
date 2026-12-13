@@ -84,7 +84,7 @@ const BASE = import.meta.env.BASE_URL;
           <h3>Kawi<span>.</span></h3>
           <p data-i18n="work.kawi.desc" set:html={D('work.kawi.desc')} />
           <div class="featured-links">
-            <a href="/kawi"><span data-i18n="work.case">{D('work.case')}</span><b>↗</b></a>
+            <a href={BASE + "kawi"}><span data-i18n="work.case">{D('work.case')}</span><b>↗</b></a>
             <a href="https://github.com/aryasep-a/Kawi" target="_blank" rel="noopener noreferrer">Source repository <b>↗</b></a>
             <a href="https://huggingface.co/KawiLM/kawi-tiny" target="_blank" rel="noopener noreferrer">Model page <b>↗</b></a>
           </div>

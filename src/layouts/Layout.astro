@@ -23,7 +23,9 @@ const {
   noindex = isPreviewBuild,
 } = Astro.props;
 
-const pageUrl = canonical ?? new URL(Astro.url.pathname, SITE_URL).toString();
+const basePrefix=BASE==='/'?'':BASE.replace(/\/$/,'');
+const routePath=basePrefix&&Astro.url.pathname.startsWith(basePrefix)?Astro.url.pathname.slice(basePrefix.length)||'/':Astro.url.pathname;
+const pageUrl=canonical??new URL(routePath.startsWith('/')?routePath:'/'+routePath,SITE_URL).toString();
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -72,7 +74,7 @@ const jsonLd = {
 
     <link rel="icon" href={BASE + "favicon.ico"} sizes="32x32" />
     <link rel="icon" href={BASE + "favicon.svg"} type="image/svg+xml" />
-    <link rel="sitemap" href={BASE + "sitemap.xml"} />
+    {!isPreviewBuild && <link rel="sitemap" href={BASE + "sitemap.xml"} />}
     <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <script is:inline src={BASE + "boot.js"}></script>
     {!isPreviewBuild && <script defer src="/_vercel/insights/script.js"></script>}

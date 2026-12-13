@@ -18,8 +18,13 @@ function initNavigation(): void {
     if (dialog.open) dialog.close();
   };
 
-  trigger.addEventListener('click', () => dialog.open ? close() : open());
-  closeButton.addEventListener('click', close);
+  const syncTriggerLabel=():void=>{
+    const en=document.documentElement.lang==='en';
+    trigger.setAttribute('aria-label',dialog.open?(en?'Close navigation':'Tutup navigasi'):(en?'Open navigation':'Buka navigasi'));
+  };
+  trigger.addEventListener('click',()=>dialog.open?close():open());
+  closeButton.addEventListener('click',close);
+  document.addEventListener('langchange',syncTriggerLabel);
 
   dialog.addEventListener('click', (event) => {
     const target = event.target;
@@ -33,114 +38,62 @@ function initNavigation(): void {
 }
 
 function initStatusHub(): void {
-  const toggle = document.getElementById('island-toggle') as HTMLButtonElement | null;
-  const panel = document.getElementById('island-panel');
-  const status = document.getElementById('island-status');
-  const panelSection = document.getElementById('island-panel-section');
-  const panelDetail = document.getElementById('island-panel-detail');
-  const panelProgress = document.getElementById('island-panel-progress');
-  if (!toggle || !panel || !status || !panelSection || !panelDetail || !panelProgress) return;
-
-  const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-island-label]'));
-  if (!sections.length) return;
-
-  let activeSection = sections[0];
-  let scrollTimer = 0;
-  let frame = 0;
-  let isScrolling = false;
-  const intersecting = new Set<HTMLElement>();
-
-  const getProgress = (): number => {
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    if (maxScroll <= 0) return 0;
-    return Math.max(0, Math.min(100, Math.round((window.scrollY / maxScroll) * 100)));
+  const toggle=document.getElementById('island-toggle') as HTMLButtonElement|null;
+  const panel=document.getElementById('island-panel');
+  const status=document.getElementById('island-status');
+  const panelSection=document.getElementById('island-panel-section');
+  const panelDetail=document.getElementById('island-panel-detail');
+  const panelProgress=document.getElementById('island-panel-progress');
+  if(!toggle||!panel||!status||!panelSection||!panelDetail||!panelProgress)return;
+  const sections=Array.from(document.querySelectorAll<HTMLElement>('[data-island-label]'));
+  if(!sections.length)return;
+  const names:Record<string,{id:string;en:string}>={
+    INTRO:{id:'BERANDA',en:'INTRO'},PROJECTS:{id:'PROYEK',en:'PROJECTS'},ABOUT:{id:'TENTANG',en:'ABOUT'},
+    CAPABILITIES:{id:'KEMAMPUAN',en:'CAPABILITIES'},JOURNEY:{id:'PERJALANAN',en:'JOURNEY'},CONTACT:{id:'KONTAK',en:'CONTACT'},
+    OVERVIEW:{id:'RINGKASAN',en:'OVERVIEW'},'TRAINING STATUS':{id:'STATUS TRAINING',en:'TRAINING STATUS'},
+    SNAPSHOT:{id:'SNAPSHOT',en:'SNAPSHOT'},TIMELINE:{id:'LINIMASA',en:'TIMELINE'},
+    'NEXT STEPS':{id:'LANGKAH LANJUT',en:'NEXT STEPS'},RESOURCES:{id:'SUMBER',en:'RESOURCES'}
   };
-
-  const getActiveSectionFallback = (): HTMLElement => {
-    const anchor = window.innerHeight * 0.44;
-    let active = sections[0];
-    for (const section of sections) {
-      if (section.getBoundingClientRect().top <= anchor) active = section;
-      else break;
-    }
-    return active;
+  let timer=0,frame=0,scrolling=false;
+  const lang=(): 'id'|'en'=>document.documentElement.lang==='en'?'en':'id';
+  const progress=():number=>{
+    const max=document.documentElement.scrollHeight-window.innerHeight;
+    return max<=0?0:Math.max(0,Math.min(100,Math.round(window.scrollY/max*100)));
   };
-
-  const syncContext = (scrolling = false): void => {
-    const label = activeSection.dataset.islandLabel || 'PAGE';
-    const progress = getProgress();
-    const sectionName = label.replace(/-/g, ' ').toLowerCase();
-    status.textContent = scrolling ? `SCROLL ${progress}%` : label;
-    panelSection.textContent = label;
-    panelDetail.textContent = scrolling
-      ? `Moving through ${sectionName}. The page is ${progress}% complete.`
-      : `Currently viewing ${sectionName}.`;
-    panelProgress.textContent = `SCROLL ${progress}%`;
-    toggle.setAttribute('aria-label', `Current section ${label}, scroll progress ${progress} percent. Open page status details`);
+  const active=():HTMLElement=>{
+    const anchor=window.innerHeight*.42;let current=sections[0];
+    for(const section of sections){if(section.getBoundingClientRect().top<=anchor)current=section;else break;}
+    return current;
   };
-
-  const setOpen = (open: boolean): void => {
-    toggle.setAttribute('aria-expanded', String(open));
-    panel.hidden = !open;
-    toggle.classList.toggle('island-open', open);
+  const sync=(moving=false):void=>{
+    const language=lang(),raw=active().dataset.islandLabel||'PAGE';
+    const label=names[raw]?.[language]||raw,percent=progress(),lower=label.toLowerCase();
+    status.textContent=moving?`SCROLL ${percent}%`:label;
+    panelSection.textContent=label;
+    panelDetail.textContent=moving
+      ?(language==='en'?`Moving through ${lower}. The page is ${percent}% complete.`:`Sedang melewati bagian ${lower}. Halaman sudah ${percent}%.`)
+      :(language==='en'?`Currently viewing ${lower}.`:`Sedang melihat bagian ${lower}.`);
+    panelProgress.textContent=`SCROLL ${percent}%`;
+    toggle.setAttribute('aria-label',language==='en'?`Current section ${label}, scroll progress ${percent} percent`:`Bagian ${label}, progres scroll ${percent} persen`);
   };
-
-  const handleScroll = (): void => {
-    if (frame) return;
-    frame = window.requestAnimationFrame(() => {
-      frame = 0;
-      isScrolling = true;
-      if (!('IntersectionObserver' in window)) activeSection = getActiveSectionFallback();
-      syncContext(true);
-      window.clearTimeout(scrollTimer);
-      scrollTimer = window.setTimeout(() => {
-        isScrolling = false;
-        syncContext(false);
-      }, 850);
+  const setOpen=(open:boolean):void=>{toggle.setAttribute('aria-expanded',String(open));panel.hidden=!open;toggle.classList.toggle('island-open',open);};
+  const onScroll=():void=>{
+    if(frame)return;
+    frame=window.requestAnimationFrame(()=>{
+      frame=0;scrolling=true;sync(true);window.clearTimeout(timer);
+      timer=window.setTimeout(()=>{scrolling=false;sync(false);},850);
     });
   };
-
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        const section = entry.target as HTMLElement;
-        if (entry.isIntersecting) intersecting.add(section);
-        else intersecting.delete(section);
-      });
-
-      const anchor = window.innerHeight * 0.44;
-      const visibleSections = Array.from(intersecting);
-      if (visibleSections.length) {
-        activeSection = visibleSections.reduce((closest, section) => {
-          const closestCenter = closest.getBoundingClientRect().top + closest.getBoundingClientRect().height / 2;
-          const sectionCenter = section.getBoundingClientRect().top + section.getBoundingClientRect().height / 2;
-          return Math.abs(sectionCenter - anchor) < Math.abs(closestCenter - anchor) ? section : closest;
-        });
-        syncContext(isScrolling);
-      }
-    }, { rootMargin: '-38% 0px -50% 0px', threshold: 0 });
-
-    sections.forEach((section) => observer.observe(section));
-  }
-
-  toggle.addEventListener('click', () => {
-    setOpen(toggle.getAttribute('aria-expanded') !== 'true');
-  });
-
-  document.addEventListener('click', (event) => {
-    if (event.target instanceof Node && !toggle.parentElement?.contains(event.target)) setOpen(false);
-  });
-
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') setOpen(false);
-  });
-
-  panel.querySelector('a')?.addEventListener('click', () => setOpen(false));
-  window.addEventListener('scroll', handleScroll, { passive: true });
-  window.addEventListener('resize', () => syncContext(false), { passive: true });
-  window.addEventListener('hashchange', () => syncContext(false));
-  syncContext(false);
+  toggle.addEventListener('click',()=>setOpen(toggle.getAttribute('aria-expanded')!=='true'));
+  document.addEventListener('click',event=>{if(event.target instanceof Node&&!toggle.parentElement?.contains(event.target))setOpen(false);});
+  document.addEventListener('keydown',event=>{if(event.key==='Escape')setOpen(false);});
+  panel.querySelector('a')?.addEventListener('click',()=>setOpen(false));
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',()=>sync(false),{passive:true});
+  window.addEventListener('hashchange',()=>sync(false));
+  sync(false);
 }
+
 function initReveal(): void {
   const items = Array.from(document.querySelectorAll<HTMLElement>('.reveal'));
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -164,6 +117,7 @@ function initReveal(): void {
 }
 
 function copyFallback(value: string): boolean {
+  const previousFocus=document.activeElement instanceof HTMLElement?document.activeElement:null;
   const field = document.createElement('textarea');
   field.value = value;
   field.setAttribute('readonly', '');
@@ -182,6 +136,7 @@ function copyFallback(value: string): boolean {
   }
 
   field.remove();
+  previousFocus?.focus();
   return copied;
 }
 
