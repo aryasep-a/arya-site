@@ -715,8 +715,8 @@ button { color: inherit; font: inherit; }
   backdrop-filter: blur(18px);
 }
 .progress-header { display: flex; justify-content: space-between; align-items: center; gap: 15px; }
-.kawi-live { display: inline-flex; align-items: center; gap: 8px; color: var(--green); font: 8px var(--mono); letter-spacing: .12em; }
-.kawi-live i { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(59,145,106,.12); }
+.kawi-live { display: inline-flex; align-items: center; gap: 8px; color: #b96f2f; font: 8px var(--mono); letter-spacing: .12em; }
+.kawi-live i { width: 7px; height: 7px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 4px rgba(233,155,93,.16); }
 .progress-date { color: var(--faint); font: 8px var(--mono); letter-spacing: .1em; }
 .progress-main { display: grid; grid-template-columns: minmax(200px, .8fr) minmax(0, 1.2fr); align-items: end; gap: 35px; margin: 38px 0 28px; }
 .progress-number { color: var(--red); font-size: clamp(78px, 12vw, 140px); line-height: .8; font-weight: 650; letter-spacing: -.11em; }
