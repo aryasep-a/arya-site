@@ -126,11 +126,7 @@ body{background:radial-gradient(ellipse at 8% 8%,rgba(111,143,255,.24),transpare
 @keyframes livePulse{50%{box-shadow:0 0 0 7px rgba(49,183,107,.15)}}
 @media(prefers-reduced-motion:reduce){.hero-title,.hero-art:before,.art-ring,.art-node,.kawi-live i{animation:none!important}}
 
-@media(max-width:700px){
-  .app-toolbar::after{content:"●  ARYA / LIVE";position:absolute;left:50%;top:17px;transform:translateX(-50%);height:30px;min-width:112px;padding:0 13px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:linear-gradient(120deg,#14172a,#25294a);color:#f7f8ff;font:8px var(--mono);letter-spacing:.1em;box-shadow:0 5px 18px rgba(25,30,67,.2),inset 0 1px rgba(255,255,255,.16);pointer-events:none}
-  .app-toolbar::after{ text-shadow:0 0 12px rgba(126,160,255,.5) }
-}
-@media(max-width:350px){.app-toolbar::after{display:none}}
+
 
 /* v4 — monochrome canvas, animated light, restrained signal colors */
 :root{--bg:#f6f5f1;--surface:rgba(255,255,255,.78);--surface-2:#eeede8;--ink:#171716;--muted:#77756f;--line:rgba(30,29,26,.12);--blue:#f15a3b;--blue-2:#cf3f27;--blue-soft:#fff0e9;--glass:rgba(250,249,246,.76);--accent:#f15a3b;--accent-2:#ff9a52;--signal-green:#38a875;--signal-red:#e34b42}
