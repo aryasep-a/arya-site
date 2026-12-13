@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
 const read = (path) => readFile(new URL('../' + path, import.meta.url), 'utf8');
-const [home, header, kawi, layout, css, script, dictionary, vercel] = await Promise.all([
+const [home, header, kawi, layout, css, script, dictionary, vercel, sitemap] = await Promise.all([
   read('src/pages/index.astro'),
   read('src/components/SiteHeader.astro'),
   read('src/pages/kawi.astro'),
@@ -11,6 +11,7 @@ const [home, header, kawi, layout, css, script, dictionary, vercel] = await Prom
   read('src/scripts/main.ts'),
   read('src/data/i18n.ts'),
   read('vercel.json'),
+  read('public/sitemap.xml'),
 ]);
 
 const checks = [];
@@ -40,6 +41,10 @@ check('navigation has working section destinations', () => {
   }
 });
 check('Kawi detail route remains present', () => assert.match(kawi, /canonical="https:\/\/aryaseptian\.my\.id\/kawi"/));
+check('sitemap indexes the homepage and Kawi dossier', () => {
+  assert.ok(sitemap.includes('https://aryaseptian.my.id/'));
+  assert.ok(sitemap.includes('https://aryaseptian.my.id/kawi'));
+});
 check('Kawi training status is honest about the scheduled pause', () => {
   assert.ok(dictionary.includes("'kawi.progress.status': { id: 'MENUNGGU SESI BERIKUTNYA', en: 'AWAITING NEXT SESSION' }"));
   assert.ok(/not live telemetry|bukan telemetry live/i.test(dictionary));
