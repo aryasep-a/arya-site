@@ -32,61 +32,31 @@ function initNavigation(): void {
   });
 }
 
-function initPageContext(): void {
-  const pageNode = document.getElementById('island-page');
-  const sectionNode = document.getElementById('island-section');
-  const toolbar = document.querySelector<HTMLElement>('.app-toolbar');
+function initStatusHub(): void {
+  const toggle = document.getElementById('island-toggle') as HTMLButtonElement | null;
+  const panel = document.getElementById('island-panel');
+  if (!toggle || !panel) return;
 
-  if (!pageNode || !sectionNode || !toolbar) return;
-
-  const isKawi = toolbar.dataset.page === 'kawi';
-  pageNode.textContent = isKawi ? 'KAWI' : 'ARYA';
-
-  const sections = Array.from(document.querySelectorAll<HTMLElement>('main section[id]'));
-  const fallbackLabels: Record<string, string> = {
-    top: 'OVERVIEW',
-    about: 'ABOUT',
-    work: 'PROJECTS',
-    skills: 'CAPABILITIES',
-    journey: 'JOURNEY',
-    contact: 'CONTACT',
-    'kawi-progress': 'TRAINING STATUS',
-    snapshot: 'SNAPSHOT',
-    timeline: 'TIMELINE',
-    next: 'NEXT STEPS',
-    resources: 'RESOURCES',
+  const setOpen = (open: boolean): void => {
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close interactive status hub' : 'Open interactive status hub');
+    panel.hidden = !open;
+    toggle.classList.toggle('island-open', open);
   };
 
-  const labelOf = (section: HTMLElement): string =>
-    section.dataset.islandLabel || fallbackLabels[section.id] || section.id.replace(/[-_]/g, ' ').toUpperCase();
-
-  if (!('IntersectionObserver' in window) || sections.length === 0) {
-    sectionNode.textContent = isKawi ? 'PROJECT' : 'OVERVIEW';
-    return;
-  }
-
-  const visible = new Map<HTMLElement, number>();
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      const element = entry.target as HTMLElement;
-      if (entry.isIntersecting) visible.set(element, entry.intersectionRatio);
-      else visible.delete(element);
-    }
-
-    const active = [...visible.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
-    if (active) sectionNode.textContent = labelOf(active);
-  }, {
-    rootMargin: '-22% 0px -58% 0px',
-    threshold: [0, 0.1, 0.25, 0.5, 0.75],
+  toggle.addEventListener('click', () => {
+    setOpen(toggle.getAttribute('aria-expanded') !== 'true');
   });
 
-  sections.forEach((section) => observer.observe(section));
+  document.addEventListener('click', (event) => {
+    if (event.target instanceof Node && !toggle.parentElement?.contains(event.target)) setOpen(false);
+  });
 
-  if (location.hash) {
-    const target = document.querySelector<HTMLElement>(location.hash);
-    const section = target?.closest<HTMLElement>('section[id]');
-    if (section) sectionNode.textContent = labelOf(section);
-  }
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') setOpen(false);
+  });
+
+  panel.querySelector('a')?.addEventListener('click', () => setOpen(false));
 }
 
 function initReveal(): void {
@@ -173,7 +143,7 @@ function initEmailCopy(): void {
 function initAll(): void {
   initI18n();
   initNavigation();
-  initPageContext();
+  initStatusHub();
   initReveal();
   initEmailCopy();
 }
