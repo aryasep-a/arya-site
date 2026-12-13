@@ -36,6 +36,8 @@ check('dynamic island reflects active page section and scroll percentage', () =>
   assert.ok(!header.includes('OPEN TO COLLABORATION'));
   assert.ok(script.includes("querySelectorAll<HTMLElement>('[data-island-label]')"));
   assert.ok(script.includes('window.requestAnimationFrame'));
+  assert.ok(script.includes('new IntersectionObserver'));
+  assert.ok(script.includes("rootMargin: '-38% 0px -50% 0px'"));
   assert.ok(script.includes('window.addEventListener(\'scroll\', handleScroll, { passive: true })'));
   assert.ok(script.includes('Math.round((window.scrollY / maxScroll) * 100)'));
   assert.ok(script.includes('SCROLL ${progress}%'));
