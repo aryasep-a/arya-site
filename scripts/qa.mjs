@@ -40,6 +40,10 @@ check('navigation has working section destinations', () => {
   }
 });
 check('Kawi detail route remains present', () => assert.match(kawi, /canonical="https:\/\/aryaseptian\.my\.id\/kawi"/));
+check('Kawi training status is honest about the scheduled pause', () => {
+  assert.ok(dictionary.includes("'kawi.progress.status': { id: 'MENUNGGU SESI BERIKUTNYA', en: 'AWAITING NEXT SESSION' }"));
+  assert.ok(dictionary.includes('not telemetry live') || dictionary.includes('not live telemetry'));
+});
 check('Kawi source repository is linked directly', () => {
   assert.ok(home.includes('https://github.com/aryasep-a/Kawi'));
   assert.ok(kawi.includes('https://github.com/aryasep-a/Kawi'));
@@ -61,7 +65,7 @@ check('SEO metadata and structured data are present', () => {
 });
 check('accessibility primitives are present', () => {
   for (const token of ['class="skip-link"', 'aria-expanded="false"', 'aria-controls="mobile-nav"', 'aria-live="polite"', 'role="progressbar"']) {
-    assert.ok(home.includes(token) || kawi.includes(token) || header.includes(token), 'Missing accessibility item: ' + token);
+    assert.ok(home.includes(token) || kawi.includes(token) || header.includes(token) || layout.includes(token), 'Missing accessibility item: ' + token);
   }
 });
 check('language preference and email copy handlers are present', () => {
