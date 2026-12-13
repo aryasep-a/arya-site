@@ -20,11 +20,19 @@ const href = (value: string) => home ? value.replace('/#', '#') : value;
   </div>
 
   <div class="toolbar-center">
-    <div class="island-context" id="island-context" aria-label="Current page and section">
-      <span class="island-indicator" aria-hidden="true"></span>
-      <span class="island-page" id="island-page">{home ? 'ARYA' : 'KAWI'}</span>
-      <span class="island-separator" aria-hidden="true">/</span>
-      <span class="island-section" id="island-section">OVERVIEW</span>
+    <div class="island-wrap">
+      <button class="island-context" id="island-toggle" type="button" aria-expanded="false" aria-controls="island-panel" aria-label="Open interactive status hub">
+        <span class="island-indicator" aria-hidden="true"></span>
+        <span class="island-status">OPEN TO COLLABORATION</span>
+        <span class="island-chevron" aria-hidden="true">⌄</span>
+      </button>
+      <div class="island-panel" id="island-panel" hidden>
+        <span class="island-panel-kicker">CURRENT STATUS</span>
+        <strong>Building independently.</strong>
+        <p>Open to meaningful projects, ideas, and collaborations.</p>
+        <div class="island-panel-meta"><span>BASED IN TANGERANG</span><span>WEB · SYSTEMS · AI</span></div>
+        <a href={href('/#contact')}>LET'S CONNECT <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
   </div>
 
