@@ -26,8 +26,8 @@ for (const [label, source] of [['home', home], ['kawi', kawi], ['header', header
   }
 }
 
-check('home page has a single main landmark', () => assert.equal((home.match(/<main\\b/g) || []).length, 1));
-check('Kawi page has a single main landmark', () => assert.equal((kawi.match(/<main\\b/g) || []).length, 1));
+check('home page has a single main landmark', () => assert.equal((home.match(/<main\b/g) || []).length, 1));
+check('Kawi page has a single main landmark', () => assert.equal((kawi.match(/<main\b/g) || []).length, 1));
 check('home contains all primary section anchors', () => {
   for (const id of ['top', 'about', 'work', 'skills', 'journey', 'contact']) {
     assert.match(home, new RegExp('id="' + id + '"'));
@@ -46,7 +46,7 @@ check('Kawi source repository is linked directly', () => {
 });
 check('all external new-tab links use noopener and noreferrer', () => {
   for (const [label, source] of [['home', home], ['kawi', kawi], ['header', header]]) {
-    const links = [...source.matchAll(/<a\\b[^>]*target="_blank"[^>]*>/g)].map((match) => match[0]);
+    const links = [...source.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)].map((match) => match[0]);
     for (const link of links) assert.match(link, /rel="noopener noreferrer"/, label + ' link missing rel attributes: ' + link);
   }
 });
@@ -70,8 +70,8 @@ check('language preference and email copy handlers are present', () => {
   assert.ok(script.includes('data-copy-email'));
 });
 check('responsive breakpoints and safe-area spacing are present', () => {
-  assert.match(css, /@media \\(max-width: 760px\\)/);
-  assert.match(css, /@media \\(max-width: 390px\\)/);
+  assert.match(css, /@media \(max-width: 760px\)/);
+  assert.match(css, /@media \(max-width: 390px\)/);
   assert.ok(css.includes('env(safe-area-inset-bottom)'));
 });
 check('reduced-motion support is present', () => assert.match(css, /prefers-reduced-motion: reduce/));
