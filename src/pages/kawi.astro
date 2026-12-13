@@ -6,6 +6,7 @@ import { kawiSnapshot, kawiTimeline } from '../data/site';
 import { dict } from '../data/i18n';
 
 const D = (key: string) => dict[key]?.id ?? '';
+const BASE = import.meta.env.BASE_URL;
 ---
 
 <Layout
@@ -17,7 +18,7 @@ const D = (key: string) => dict[key]?.id ?? '';
 
   <main id="main" class="site-main kawi-page">
     <section class="page-intro wrap" id="top" data-island-label="OVERVIEW" aria-labelledby="kawi-title">
-      <a class="back-link" href="/">← <span data-i18n="kawi.back">{D('kawi.back')}</span></a>
+      <a class="back-link" href={BASE}>← <span data-i18n="kawi.back">{D('kawi.back')}</span></a>
       <div class="page-intro-meta"><span>PROJECT DOSSIER / 001</span><span>OPEN DEVELOPMENT</span></div>
       <h1 class="page-title reveal" id="kawi-title" data-i18n="kawi.h1" set:html={D('kawi.h1')} />
       <p class="page-lead reveal" data-i18n="kawi.sub">{D('kawi.sub')}</p>
