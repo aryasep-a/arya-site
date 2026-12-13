@@ -13,14 +13,18 @@ const href = (h: string) => (home ? h.replace('/#', '#') : h);
   <div class="toolbar-left">
     <a class="brand" href={href('/#top')} aria-label="Arya Septian Anggara homepage">arya<span>.</span></a>
     <div class="window-controls" aria-hidden="true"><i></i><i></i><i></i></div>
+    <button class="lang-switch" id="lang-switch" type="button" aria-label="Switch language" data-lang="id"><span>ID</span><span>EN</span></button>
   </div>
   <div class="toolbar-title"><span class="toolbar-activity"></span>{home ? 'Portfolio' : 'Kawi / Project detail'}</div>
   <nav class="desktop-nav" aria-label="Main navigation">
     {links.slice(1).map((l) => <a href={href(l.href)} data-i18n={l.key}>{l.label}</a>)}
   </nav>
   <div class="toolbar-actions">
-    <button class="lang-switch" id="lang-switch" type="button" aria-label="Switch language" data-lang="id"><span>ID</span><span>EN</span></button>
-    <button class="menu-btn" id="nav-burger" type="button" aria-haspopup="dialog" aria-controls="mobile-nav" aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button>
+    <button class="island-trigger" id="nav-burger" type="button" aria-haspopup="dialog" aria-controls="mobile-nav" aria-expanded="false" aria-label="Open navigation">
+      <span class="island-mark" aria-hidden="true">AS<span>.</span></span>
+      <span class="island-indicator" aria-hidden="true"></span>
+      <span class="island-hint">EXPLORE</span>
+    </button>
   </div>
   <dialog class="mobile-nav" id="mobile-nav" aria-label="Main navigation">
     <div class="sheet-grabber" aria-hidden="true"></div>
@@ -32,9 +36,4 @@ const href = (h: string) => (home ? h.replace('/#', '#') : h);
     <p class="nav-footer"><span>INDEPENDENT DEVELOPER</span><span>TANGERANG · ID</span></p>
   </dialog>
 </header>
-<nav class="mobile-tabbar" aria-label="Quick navigation">
-  <a href={href('/#top')}><span class="tab-icon">⌂</span><span>Home</span></a>
-  <a href={href('/#work')}><span class="tab-icon">▦</span><span>Projects</span></a>
-  <a href={href('/#skills')}><span class="tab-icon">✳</span><span>Skills</span></a>
-  <a href={href('/#contact')}><span class="tab-icon">↗</span><span>Contact</span></a>
-</nav>
+<!-- Mobile navigation is opened from the Dynamic Island identity control. -->
