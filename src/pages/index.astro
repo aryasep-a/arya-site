@@ -111,7 +111,7 @@ const D = (key: string) => dict[key]?.id ?? '';
       </div>
 
       <div class="project-grid">
-        {projects.map((project, index) => (
+        {projects.map((project) => (
           <article class:list={['project-card', 'project-card--' + project.key, 'reveal']}>
             <div class="project-card-top">
               <span>{project.no} / {project.cat.toUpperCase()}</span>
