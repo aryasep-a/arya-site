@@ -44,9 +44,11 @@ function initStatusHub(): void {
   const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-island-label]'));
   if (!sections.length) return;
 
-  let activeLabel = sections[0].dataset.islandLabel || 'INTRO';
+  let activeSection = sections[0];
   let scrollTimer = 0;
   let frame = 0;
+  let isScrolling = false;
+  const intersecting = new Set<HTMLElement>();
 
   const getProgress = (): number => {
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
@@ -54,8 +56,8 @@ function initStatusHub(): void {
     return Math.max(0, Math.min(100, Math.round((window.scrollY / maxScroll) * 100)));
   };
 
-  const getActiveSection = (): HTMLElement => {
-    const anchor = window.innerHeight * 0.38;
+  const getActiveSectionFallback = (): HTMLElement => {
+    const anchor = window.innerHeight * 0.44;
     let active = sections[0];
     for (const section of sections) {
       if (section.getBoundingClientRect().top <= anchor) active = section;
@@ -65,17 +67,16 @@ function initStatusHub(): void {
   };
 
   const syncContext = (scrolling = false): void => {
-    const section = getActiveSection();
-    activeLabel = section.dataset.islandLabel || 'PAGE';
+    const label = activeSection.dataset.islandLabel || 'PAGE';
     const progress = getProgress();
-    const sectionName = activeLabel.replace(/-/g, ' ').toLowerCase();
-    status.textContent = scrolling ? `SCROLL ${progress}%` : activeLabel;
-    panelSection.textContent = activeLabel;
+    const sectionName = label.replace(/-/g, ' ').toLowerCase();
+    status.textContent = scrolling ? `SCROLL ${progress}%` : label;
+    panelSection.textContent = label;
     panelDetail.textContent = scrolling
       ? `Moving through ${sectionName}. The page is ${progress}% complete.`
       : `Currently viewing ${sectionName}.`;
     panelProgress.textContent = `SCROLL ${progress}%`;
-    toggle.setAttribute('aria-label', `Current section ${activeLabel}, scroll progress ${progress} percent. Open page status details`);
+    toggle.setAttribute('aria-label', `Current section ${label}, scroll progress ${progress} percent. Open page status details`);
   };
 
   const setOpen = (open: boolean): void => {
@@ -88,11 +89,39 @@ function initStatusHub(): void {
     if (frame) return;
     frame = window.requestAnimationFrame(() => {
       frame = 0;
+      isScrolling = true;
+      if (!('IntersectionObserver' in window)) activeSection = getActiveSectionFallback();
       syncContext(true);
       window.clearTimeout(scrollTimer);
-      scrollTimer = window.setTimeout(() => syncContext(false), 850);
+      scrollTimer = window.setTimeout(() => {
+        isScrolling = false;
+        syncContext(false);
+      }, 850);
     });
   };
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const section = entry.target as HTMLElement;
+        if (entry.isIntersecting) intersecting.add(section);
+        else intersecting.delete(section);
+      });
+
+      const anchor = window.innerHeight * 0.44;
+      const visibleSections = Array.from(intersecting);
+      if (visibleSections.length) {
+        activeSection = visibleSections.reduce((closest, section) => {
+          const closestCenter = closest.getBoundingClientRect().top + closest.getBoundingClientRect().height / 2;
+          const sectionCenter = section.getBoundingClientRect().top + section.getBoundingClientRect().height / 2;
+          return Math.abs(sectionCenter - anchor) < Math.abs(closestCenter - anchor) ? section : closest;
+        });
+        syncContext(isScrolling);
+      }
+    }, { rootMargin: '-38% 0px -50% 0px', threshold: 0 });
+
+    sections.forEach((section) => observer.observe(section));
+  }
 
   toggle.addEventListener('click', () => {
     setOpen(toggle.getAttribute('aria-expanded') !== 'true');
