@@ -42,7 +42,7 @@ check('navigation has working section destinations', () => {
 check('Kawi detail route remains present', () => assert.match(kawi, /canonical="https:\/\/aryaseptian\.my\.id\/kawi"/));
 check('Kawi training status is honest about the scheduled pause', () => {
   assert.ok(dictionary.includes("'kawi.progress.status': { id: 'MENUNGGU SESI BERIKUTNYA', en: 'AWAITING NEXT SESSION' }"));
-  assert.ok(dictionary.includes('not telemetry live') || dictionary.includes('not live telemetry'));
+  assert.ok(/not live telemetry|bukan telemetry live/i.test(dictionary));
 });
 check('Kawi source repository is linked directly', () => {
   assert.ok(home.includes('https://github.com/aryasep-a/Kawi'));
