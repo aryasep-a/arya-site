@@ -79,8 +79,8 @@ check('language preference and email copy handlers are present', () => {
   assert.ok(script.includes('data-copy-email'));
 });
 check('responsive breakpoints and safe-area spacing are present', () => {
-  assert.match(css, /@media \(max-width: 760px\)/);
-  assert.match(css, /@media \(max-width: 390px\)/);
+  assert.match(css, /@media\\s*\\(max-width:\\s*760px\\)/);
+  assert.match(css, /@media\\s*\\(max-width:\\s*390px\\)/);
   assert.ok(css.includes('env(safe-area-inset-bottom)'));
 });
 check('reduced-motion support is present', () => assert.match(css, /prefers-reduced-motion: reduce/));
