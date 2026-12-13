@@ -129,7 +129,7 @@ export const dict: Record<string, Entry> = {
   'kawi.h1':      { id: 'Kawi — model bahasa yang saya bangun <em>dari nol</em>.', en: 'Kawi — a language model built <em>from scratch</em>.' },
   'kawi.sub':     { id: 'Bukan fine-tune model orang lain. Arsitektur, tokenizer, corpus, dan training loop — semuanya saya bangun dan pahami sendiri, level demi level.',
                     en: 'Not a fine-tune of someone else\'s model. Architecture, tokenizer, corpus and training loop — I build and understand every layer myself.' },
-  'kawi.progress.status': { id: 'PRETRAINING BERJALAN', en: 'PRETRAINING IN PROGRESS' },
+  'kawi.progress.status': { id: 'MENUNGGU SESI BERIKUTNYA', en: 'AWAITING NEXT SESSION' },
   'kawi.progress.heading': { id: 'Hampir selesai.', en: 'Almost there.' },
   'kawi.progress.body': { id: '8.406 dari 10.000 langkah training selesai. Tersisa 1.594 langkah.', en: '8,406 of 10,000 training steps completed. 1,594 steps remain.' },
   'kawi.progress.tokens': { id: '4,41B / 5,24B TOKEN', en: '4.41B / 5.24B TOKENS' },
