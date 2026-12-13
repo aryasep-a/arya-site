@@ -1,68 +1,42 @@
-// v10 — client behavior: nav, reveal, i18n swap. Sengaja minimal —
-// no palette, no filters, no heatmap (owner: minimalis, jangan banyak macam).
 import { initI18n } from '../data/i18n';
 
-/* ---------- mobile nav ---------- */
 function initNav(): void {
-  const burger = document.getElementById('nav-burger');
-  const links = document.getElementById('nav-links');
-  if (!burger || !links) return;
-  const setOpen = (open: boolean, viaKeyboard = false): void => {
-    links.classList.toggle('open', open);
-    burger.setAttribute('aria-expanded', String(open));
-    if (open && viaKeyboard) (links.querySelector('a') as HTMLElement | null)?.focus();
-    else if (!open) burger.focus();
+  const trigger = document.getElementById('nav-burger') as HTMLButtonElement | null;
+  const dialog = document.getElementById('mobile-nav') as HTMLDialogElement | null;
+  const close = document.getElementById('nav-close') as HTMLButtonElement | null;
+  if (!trigger || !dialog || !close) return;
+  const mobile = window.matchMedia('(max-width: 760px)');
+  const sync = (): void => { trigger.hidden = !mobile.matches; if (!mobile.matches && dialog.open) dialog.close(); };
+  const open = (): void => {
+    if (!mobile.matches || dialog.open) return;
+    dialog.showModal();
+    trigger.setAttribute('aria-expanded', 'true');
+    trigger.setAttribute('aria-label', 'Tutup menu');
+    document.body.classList.add('nav-dialog-open');
   };
-  burger.addEventListener('click', (e) => {
-    setOpen(!links.classList.contains('open'), e.detail === 0);
+  const shut = (): void => { if (dialog.open) dialog.close(); };
+  trigger.addEventListener('click', () => dialog.open ? shut() : open());
+  close.addEventListener('click', shut);
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog || (event.target instanceof Element && event.target.closest('a'))) shut();
   });
-  links.addEventListener('click', (e) => {
-    if ((e.target as HTMLElement).tagName === 'A') {
-      links.classList.remove('open');
-      burger.setAttribute('aria-expanded', 'false');
-    }
+  dialog.addEventListener('close', () => {
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.setAttribute('aria-label', 'Buka menu');
+    document.body.classList.remove('nav-dialog-open');
   });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && links.classList.contains('open')) setOpen(false);
-  });
-  document.addEventListener('click', (e) => {
-    if (links.classList.contains('open') && !links.contains(e.target as Node) && e.target !== burger) {
-      links.classList.remove('open');
-      burger.setAttribute('aria-expanded', 'false');
-    }
-  });
+  mobile.addEventListener('change', sync);
+  sync();
 }
-
-/* ---------- reveal ---------- */
 function initReveal(): void {
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const heroEls = document.querySelectorAll('.hero .fade');
-  const reveals = document.querySelectorAll('.reveal');
-  if (reduced) {
-    reveals.forEach((el) => el.classList.add('in'));
-    heroEls.forEach((el) => el.classList.add('in'));
-    return;
-  }
-  requestAnimationFrame(() => heroEls.forEach((el) => el.classList.add('in')));
-  const io = new IntersectionObserver(
-    (entries) => {
-      for (const e of entries) {
-        if (e.isIntersecting) {
-          (e.target as HTMLElement).classList.add('in');
-          io.unobserve(e.target);
-        }
-      }
-    },
-    { rootMargin: '0px 0px -6% 0px' }
-  );
-  reveals.forEach((el) => io.observe(el));
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const items = document.querySelectorAll<HTMLElement>('.reveal');
+  if (reduced || !('IntersectionObserver' in window)) { items.forEach((el) => el.classList.add('in')); return; }
+  const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+    if (entry.isIntersecting) { (entry.target as HTMLElement).classList.add('in'); observer.unobserve(entry.target); }
+  }), { threshold: 0.08, rootMargin: '0px 0px -5% 0px' });
+  items.forEach((el) => observer.observe(el));
 }
-
-function initAll(): void {
-  initI18n();
-  initNav();
-  initReveal();
-}
-
+function initAll(): void { initI18n(); initNav(); initReveal(); }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initAll, { once: true });
 else initAll();
