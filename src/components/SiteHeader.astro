@@ -1,28 +1,70 @@
 ---
 const links = [
-  { href: '/#work', label: 'Proyek', key: 'nav.work' },
-  { href: '/#skills', label: 'Keahlian', key: 'nav.skills' },
-  { href: '/#journey', label: 'Perjalanan', key: 'nav.journey' },
-  { href: '/#contact', label: 'Kontak', key: 'nav.contact' },
+  { href: '/#top', label: 'Home', key: 'nav.home', section: 'top' },
+  { href: '/#about', label: 'About', key: 'nav.about', section: 'about' },
+  { href: '/#work', label: 'Projects', key: 'nav.work', section: 'work' },
+  { href: '/#skills', label: 'Skills', key: 'nav.skills', section: 'skills' },
+  { href: '/#journey', label: 'Journey', key: 'nav.journey', section: 'journey' },
+  { href: '/#contact', label: 'Contact', key: 'nav.contact', section: 'contact' },
 ];
 
 const home = Astro.url.pathname === '/';
-const href = (h: string) => (home ? h.slice(1) : h);
+const href = (value: string) => home ? value.replace('/#', '#') : value;
 ---
 
-<header class="topbar">
-  <div class="topbar-inner">
-    <a class="brand" href={href('/#top')}>arya</a>
-    <button class="lang-switch" id="lang-switch" type="button" aria-label="Ganti bahasa / Switch language" data-lang="id">
-      <span aria-hidden="true">ID</span><span aria-hidden="true">EN</span>
+<header class="app-toolbar" data-page={home ? 'arya' : 'kawi'}>
+  <div class="toolbar-left">
+    <button class="lang-switch" id="lang-switch" type="button" data-lang="id" aria-label="Switch language between Indonesian and English">
+      <span>ID</span><span>EN</span>
     </button>
-    <button class="menu-btn" id="nav-burger" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
-      <span aria-hidden="true"></span><span aria-hidden="true"></span>
-    </button>
-    <ul class="nav-links" id="nav-links">
-      {links.map((l) => (
-        <li><a href={href(l.href)} data-i18n={l.key}>{l.label}</a></li>
-      ))}
-    </ul>
   </div>
+
+  <div class="toolbar-center">
+    <a class="brand-mark" href={href('/#top')} aria-label="Arya Septian Anggara, home">AS<span>.</span></a>
+    <div class="island-context" id="island-context" aria-label="Current page and section">
+      <span class="island-indicator" aria-hidden="true"></span>
+      <span class="island-page" id="island-page">{home ? 'ARYA' : 'KAWI'}</span>
+      <span class="island-separator" aria-hidden="true">/</span>
+      <span class="island-section" id="island-section">OVERVIEW</span>
+    </div>
+  </div>
+
+  <div class="toolbar-right">
+    <button
+      class="menu-trigger"
+      id="nav-burger"
+      type="button"
+      aria-haspopup="dialog"
+      aria-controls="mobile-nav"
+      aria-expanded="false"
+      aria-label="Open navigation"
+    >
+      <span class="menu-glyph" aria-hidden="true"><i></i><i></i></span>
+      <span class="menu-word">MENU</span>
+    </button>
+  </div>
+
+  <dialog class="mobile-nav" id="mobile-nav" aria-label="Main navigation">
+    <div class="nav-sheet-grabber" aria-hidden="true"></div>
+    <div class="nav-sheet-head">
+      <div>
+        <span class="nav-sheet-kicker">ARYA SEPTIAN ANGGARA</span>
+        <strong class="nav-sheet-title">Navigate</strong>
+      </div>
+      <button class="menu-close" id="nav-close" type="button" aria-label="Close navigation">×</button>
+    </div>
+    <nav class="mobile-nav-links" aria-label="Page sections">
+      {links.map((link, index) => (
+        <a href={href(link.href)} data-section-link={link.section}>
+          <span class="nav-number">{String(index + 1).padStart(2, '0')}</span>
+          <span data-i18n={link.key}>{link.label}</span>
+          <span class="nav-arrow" aria-hidden="true">↗</span>
+        </a>
+      ))}
+    </nav>
+    <div class="nav-sheet-foot">
+      <span>INDEPENDENT DEVELOPER</span>
+      <a href="https://github.com/aryasep-a" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+    </div>
+  </dialog>
 </header>

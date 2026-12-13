@@ -1,16 +1,16 @@
 {
-  "name": "v9",
+  "name": "arya-site",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "private": true,
+  "description": "Personal portfolio of Arya Septian Anggara, built with Astro.",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "check": "astro check",
+    "qa": "node scripts/qa.mjs",
+    "test": "npm run check && npm run qa",
+    "build": "npm run test && astro build",
     "preview": "astro preview"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "dependencies": {
     "@astrojs/check": "^0.9.12",
     "@fontsource-variable/space-grotesk": "^5.3.1",

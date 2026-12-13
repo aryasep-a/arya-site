@@ -66,26 +66,24 @@ export const journey = [
 
 export const kawiSnapshot = [
   { num: '100M', numOf: '', labelKey: 'kawi.s.params' },
-  { num: '2.111', numOf: '/10.000', labelKey: 'kawi.s.step' },
-  { num: '1.0159', numOf: '', labelKey: 'kawi.s.bpb' },
+  { num: '8,406', numOf: '/10,000', labelKey: 'kawi.s.step' },
+  { num: '4.41B', numOf: '/5.24B', labelKey: 'kawi.s.tokens' },
+  { num: '2.3231', numOf: '', labelKey: 'kawi.s.val' },
   { num: '0.0', numOf: '', labelKey: 'kawi.s.v.he', honest: true },
-  { num: 'kawi-corpus', numOf: '', labelKey: 'kawi.s.v.corpus' },
-  { num: '2.000', numOf: '', labelKey: 'kawi.s.v.sft' },
+  { num: '11.67B', numOf: '', labelKey: 'kawi.s.v.corpus' },
 ];
 
 export const kawiTimeline = [
   { time: '2025', titleKey: 'kawi.t1.t', bodyKey: 'kawi.t1.b', hl: false },
   { time: '2026', titleKey: 'kawi.t2.t', bodyKey: 'kawi.t2.b', hl: false },
   { time: '2026', titleKey: 'kawi.t3.t', bodyKey: 'kawi.t3.b', hl: false },
-  { time: '2026', titleKey: 'kawi.t4.t', bodyKey: 'kawi.t4.b', hl: false },
-  { time: 'now', titleKey: 'kawi.t5.t', bodyKey: 'kawi.t5.b', hl: true },
+  { time: 'Des 2026', titleKey: 'kawi.t4.t', bodyKey: 'kawi.t4.b', hl: false },
+  { time: '14 Des 2026', titleKey: 'kawi.t5.t', bodyKey: 'kawi.t5.b', hl: true },
 ];
 
 export const contacts = [
-  { name: 'Email', href: 'mailto:aryasep.anggara@gmail.com', icon: 'mail' },
   { name: 'Telegram', href: 'https://t.me/aryaseptian', icon: 'tg' },
   { name: 'GitHub', href: 'https://github.com/aryasep-a', icon: 'gh' },
   { name: 'Instagram', href: 'https://instagram.com/aryasptn.a', icon: 'ig' },
-  { name: 'X / Twitter', href: 'https://x.com/aryaanggara0', icon: 'x' },
   { name: 'Discord', href: 'https://discord.com/users/1577937702148513914', icon: 'dc' },
 ];

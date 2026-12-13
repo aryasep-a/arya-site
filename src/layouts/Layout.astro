@@ -3,7 +3,7 @@ import '@fontsource-variable/space-grotesk';
 import '@fontsource/jetbrains-mono/400.css';
 import '../styles/global.css';
 
-const SITE = 'https://aryaseptian.my.id';
+const SITE_URL = 'https://aryaseptian.my.id';
 
 interface Props {
   title: string;
@@ -17,23 +17,22 @@ const {
   title,
   description,
   canonical,
-  ogImage = `${SITE}/og-image.png`,
+  ogImage = SITE_URL + '/og-image.png',
   noindex = false,
 } = Astro.props;
-const url = canonical ?? SITE;
 
-const jsonld = {
+const pageUrl = canonical ?? new URL(Astro.url.pathname, SITE_URL).toString();
+const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Arya Septian Anggara',
-  url: SITE,
-  jobTitle: 'Indie Developer',
-  email: 'aryasep.anggara@gmail.com',
+  url: SITE_URL,
+  jobTitle: 'Independent Developer',
+  knowsAbout: ['Web development', 'Python', 'Automation', 'Game tools', 'Language models'],
   sameAs: [
     'https://github.com/aryasep-a',
     'https://t.me/aryaseptian',
     'https://instagram.com/aryasptn.a',
-    'https://x.com/aryaanggara0',
     'https://discord.com/users/1577937702148513914',
   ],
 };
@@ -43,33 +42,36 @@ const jsonld = {
 <html lang="id">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f5f3ee" />
+    <meta name="author" content="Arya Septian Anggara" />
     <meta name="description" content={description} />
-    {!noindex && <link rel="canonical" href={url} />}
-    {noindex && <meta name="robots" content="noindex" />}
-    <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#0F172A" />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
+    <title>{title}</title>
+    {!noindex && <link rel="canonical" href={pageUrl} />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Arya Septian Anggara" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={url} />
+    <meta property="og:url" content={pageUrl} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Arya Septian Anggara — Indie Developer. From scratch." />
+    <meta property="og:image:alt" content="Arya Septian Anggara — Independent Developer" />
     <meta property="og:locale" content="id_ID" />
     <meta property="og:locale:alternate" content="en_US" />
+
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="twitter:site" content="@aryaanggara0" />
+
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap.xml" />
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonld)} />
-    <!-- boot: tanda JS aktif. Tanpa JS halaman tetap terbaca penuh (reveal tidak disembunyikan). -->
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <script is:inline src="/boot.js"></script>
     <script defer src="/_vercel/insights/script.js"></script>
   </head>
