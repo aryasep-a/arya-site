@@ -3,14 +3,12 @@ import Layout from '../layouts/Layout.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 ---
 
-<Layout title="404 — Page not found" description="The page you are looking for does not exist." noindex>
-  <main id="main" style="min-height:100svh;display:flex;align-items:center;padding:100px 0 60px;">
-    <div class="wrap">
-      <p style="font-family:var(--mono);font-size:12px;color:var(--dim);letter-spacing:.14em;text-transform:uppercase;margin:0 0 8px;">Error — page not found</p>
-      <h1 style="font-family:var(--sans);font-size:clamp(90px,20vw,220px);font-weight:350;font-style:italic;line-height:1;margin:0;color:transparent;background:linear-gradient(180deg,#78C6FF 20%,#3B82F6);-webkit-background-clip:text;background-clip:text;">404</h1>
-      <p style="color:var(--dim);margin:16px 0 30px;max-width:440px;">Halaman ini lenyap — sama kayak beberapa training run pertama saya.</p>
-      <a href="/" style="font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--sky);text-decoration:none;border-bottom:2px solid var(--sky);padding-bottom:8px;">← Kembali ke beranda</a>
-    </div>
+<Layout title="404 — Page not found | Arya Septian Anggara" description="The page you are looking for does not exist." noindex>
+  <main id="main" class="not-found wrap">
+    <span class="not-found-kicker">ERROR / 404</span>
+    <h1>404</h1>
+    <p>Halaman ini belum ada. Beberapa ide memang sebaiknya tetap jadi draft.</p>
+    <a href="/">← Kembali ke beranda</a>
   </main>
-  <div class="wrap"><SiteFooter /></div>
+  <SiteFooter />
 </Layout>
