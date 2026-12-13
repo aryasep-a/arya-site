@@ -273,3 +273,7 @@ body::before{background:radial-gradient(ellipse at 12% 8%,rgba(229,72,63,.13),tr
 }
 @media(max-width:360px){.app-toolbar{padding-inline:9px}.island-context{width:112px;padding-inline:8px}.brand-mark{width:31px;height:31px}.menu-trigger{width:36px;height:36px}.lang-switch span{padding-inline:5px}}
 @media(prefers-reduced-motion:reduce){body::before,.hero-title,.art-ring,.art-node,.mobile-nav,.menu-trigger span{animation:none!important;transition:none!important}}
+
+/* Remove the legacy pseudo-island; the real centered identity/context is now semantic markup. */
+.app-toolbar::after{content:none!important;display:none!important}
+@media(max-width:700px){.app-toolbar::after{content:none!important;display:none!important}}
