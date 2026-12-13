@@ -33,6 +33,7 @@ check('header keeps language, navigation, and live status controls', () => {
   assert.ok(header.includes('aria-expanded="false"'));
   assert.ok(script.includes("event.key === 'Escape'") || script.includes("dialog.addEventListener('close'"));
   assert.ok(script.includes('requestAnimationFrame'));
+  assert.ok(script.includes("notfound: { id: 'TIDAK ADA', en: 'NOT FOUND' }"));
   assert.ok(script.includes('window.addEventListener(\'scroll\''));
 });
 check('email copy remains available without a public email link', () => {
@@ -44,6 +45,7 @@ check('mobile and desktop motion respects reduced-motion preferences', () => {
   assert.ok(css.includes('prefers-reduced-motion: reduce'));
   assert.ok(css.includes(':focus-visible'));
   assert.ok(css.includes('ambient-drift'));
+  assert.equal((css.match(/:root \\{/g) || []).length, 1, 'single source of design tokens');
 });
 function lum(hex) {
   const channels = [1, 3, 5].map((index) => parseInt(hex.slice(index, index + 2), 16) / 255);
@@ -63,9 +65,9 @@ check('core text colors meet WCAG AA contrast', () => {
   const paper = color('paper');
   const ink = color('ink');
   assert.ok(ratio(ink, paper) >= 4.5);
-  assert.ok(ratio(color('moss'), paper) >= 4.5);
+  assert.ok(ratio(color('accent'), paper) >= 4.5);
   assert.ok(ratio(color('muted'), paper) >= 4.5);
-  assert.ok(ratio(color('moss-lite'), ink) >= 4.5);
+  assert.ok(ratio(color('accent-soft'), ink) >= 4.5);
 });
 check('security headers remain configured', () => {
   const config = JSON.parse(vercel);
