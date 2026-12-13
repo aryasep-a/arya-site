@@ -82,10 +82,8 @@ export const kawiTimeline = [
 ];
 
 export const contacts = [
-  { name: 'Email', href: 'mailto:aryasep.anggara@gmail.com', icon: 'mail' },
   { name: 'Telegram', href: 'https://t.me/aryaseptian', icon: 'tg' },
   { name: 'GitHub', href: 'https://github.com/aryasep-a', icon: 'gh' },
   { name: 'Instagram', href: 'https://instagram.com/aryasptn.a', icon: 'ig' },
-  { name: 'X / Twitter', href: 'https://x.com/aryaanggara0', icon: 'x' },
   { name: 'Discord', href: 'https://discord.com/users/1577937702148513914', icon: 'dc' },
 ];
