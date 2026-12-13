@@ -45,7 +45,7 @@ check('mobile and desktop motion respects reduced-motion preferences', () => {
   assert.ok(css.includes('prefers-reduced-motion: reduce'));
   assert.ok(css.includes(':focus-visible'));
   assert.ok(css.includes('ambient-drift'));
-  assert.equal((css.match(/:root \\{/g) || []).length, 1, 'single source of design tokens');
+  assert.equal(css.split(':root {').length - 1, 1, 'single source of design tokens');
 });
 function lum(hex) {
   const channels = [1, 3, 5].map((index) => parseInt(hex.slice(index, index + 2), 16) / 255);
