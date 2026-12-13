@@ -1,9 +1,9 @@
 ---
 const links = [
   { href: '/#top', label: 'Home', key: 'nav.home', section: 'top' },
-  { href: '/#about', label: 'About', key: 'nav.about', section: 'about' },
   { href: '/#work', label: 'Projects', key: 'nav.work', section: 'work' },
-  { href: '/#skills', label: 'Skills', key: 'nav.skills', section: 'skills' },
+  { href: '/#about', label: 'About', key: 'nav.about', section: 'about' },
+  { href: '/#skills', label: 'Capabilities', key: 'nav.skills', section: 'skills' },
   { href: '/#journey', label: 'Journey', key: 'nav.journey', section: 'journey' },
   { href: '/#contact', label: 'Contact', key: 'nav.contact', section: 'contact' },
 ];
@@ -20,7 +20,6 @@ const href = (value: string) => home ? value.replace('/#', '#') : value;
   </div>
 
   <div class="toolbar-center">
-    <a class="brand-mark" href={href('/#top')} aria-label="Arya Septian Anggara, home">AS<span>.</span></a>
     <div class="island-context" id="island-context" aria-label="Current page and section">
       <span class="island-indicator" aria-hidden="true"></span>
       <span class="island-page" id="island-page">{home ? 'ARYA' : 'KAWI'}</span>
@@ -30,15 +29,7 @@ const href = (value: string) => home ? value.replace('/#', '#') : value;
   </div>
 
   <div class="toolbar-right">
-    <button
-      class="menu-trigger"
-      id="nav-burger"
-      type="button"
-      aria-haspopup="dialog"
-      aria-controls="mobile-nav"
-      aria-expanded="false"
-      aria-label="Open navigation"
-    >
+    <button class="menu-trigger" id="nav-burger" type="button" aria-haspopup="dialog" aria-controls="mobile-nav" aria-expanded="false" aria-label="Open navigation">
       <span class="menu-glyph" aria-hidden="true"><i></i><i></i></span>
       <span class="menu-word">MENU</span>
     </button>
