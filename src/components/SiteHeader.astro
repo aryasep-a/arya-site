@@ -29,6 +29,13 @@ const href = (value: string) => home ? value.replace('/#', '#') : value;
   </div>
 
   <div class="toolbar-right">
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href={href('/#work')}>Work</a>
+      <a href={href('/#about')}>About</a>
+      <a href={href('/#skills')}>Skills</a>
+      <a href={href('/#journey')}>Journey</a>
+      <a href={href('/#contact')}>Contact</a>
+    </nav>
     <button class="menu-trigger" id="nav-burger" type="button" aria-haspopup="dialog" aria-controls="mobile-nav" aria-expanded="false" aria-label="Open navigation">
       <span class="menu-glyph" aria-hidden="true"><i></i><i></i></span>
       <span class="menu-word">MENU</span>
