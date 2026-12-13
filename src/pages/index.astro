@@ -17,9 +17,7 @@ const D = (k: string) => dict[k]?.id ?? '';
     <section class="hero wrap" aria-label="Intro">
       <p class="hero-meta fade">arya septian anggara · indie developer · <span class="live" data-i18n="nav.status">Open for work</span></p>
       <h1 class="fade" style="transition-delay:.08s" data-i18n="hero.h1" set:html={D('hero.h1')} />
-      <p class="hero-sub fade" style="transition-delay:.16s">
-        6+ tahun belajar lewat shipping. Sekarang fokus ke satu hal: <b>Kawi</b> — model bahasa yang saya latih sendiri, dibuka semua prosesnya.
-      </p>
+      <p class="hero-sub fade" style="transition-delay:.16s" data-i18n="hero.sub" set:html={D('hero.sub')} />
       <div class="hero-cta fade" style="transition-delay:.24s">
         <a href="#work" data-i18n="hero.cta1">Lihat proyek ↓</a>
         <a href="/kawi" data-i18n="hero.cta2">Perkembangan Kawi →</a>
