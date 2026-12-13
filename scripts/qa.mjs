@@ -29,6 +29,13 @@ for (const [label, source] of [['home', home], ['kawi', kawi], ['header', header
 
 check('home page has a single main landmark', () => assert.equal((home.match(/<main\b/g) || []).length, 1));
 check('Kawi page has a single main landmark', () => assert.equal((kawi.match(/<main\b/g) || []).length, 1));
+check('interactive status hub has accessible toggle and panel', () => {
+  assert.ok(header.includes('id="island-toggle"'));
+  assert.ok(header.includes('aria-controls="island-panel"'));
+  assert.ok(header.includes('id="island-panel"'));
+  assert.ok(script.includes('function initStatusHub()'));
+  assert.ok(script.includes("event.key === 'Escape'"));
+});
 check('Kawi is featured only once on the homepage', () => {
   assert.equal(home.split('<h3>Kawi<span>.</span></h3>').length - 1, 1);
   assert.ok(!home.includes('Featured project, Kawi'));
