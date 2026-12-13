@@ -169,7 +169,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .status-hub {
   position: relative;
   display: flex;
-  width: clamp(126px, 25vw, 224px);
+  width: clamp(118px, 25vw, 224px);
   min-width: 0;
   height: 32px;
   align-items: center;
@@ -258,7 +258,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   text-decoration: none;
   transition: color .18s ease, padding .18s ease;
 }
-.nav-dialog nav a:hover { padding-left: 7px; color: var(--accent); }
+.nav-dialog nav a:hover, .nav-dialog nav a[aria-current="location"] { padding-left: 7px; color: var(--accent); }
 .nav-no { font-size: .7rem; }
 .nav-arrow { color: var(--accent); font-family: var(--sans); font-size: 1rem; }
 
@@ -541,7 +541,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .brand-name { font-size: 1rem; }
   .mark { width: 23px; height: 23px; }
   .header-center { gap: 7px; }
-  .status-hub { width: 126px; gap: 5px; padding-inline: 8px; font-size: 7px; }
+  .status-hub { width: 118px; gap: 5px; padding-inline: 8px; font-size: 7px; }
   .status-track { right: 8px; left: 8px; }
   .menu-btn { width: 40px; min-width: 40px; padding: 0; }
   .menu-text { display: none; }
