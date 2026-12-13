@@ -20,7 +20,7 @@ const {
   ogImage = `${SITE}/og-image.png`,
   noindex = false,
 } = Astro.props;
-const url = canonical ?? SITE;
+const url = canonical ?? new URL(Astro.url.pathname, SITE).toString();
 
 const jsonld = {
   '@context': 'https://schema.org',
