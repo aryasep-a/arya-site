@@ -77,7 +77,7 @@ export const kawiTimeline = [
   { time: '2025', titleKey: 'kawi.t1.t', bodyKey: 'kawi.t1.b', hl: false },
   { time: '2026', titleKey: 'kawi.t2.t', bodyKey: 'kawi.t2.b', hl: false },
   { time: '2026', titleKey: 'kawi.t3.t', bodyKey: 'kawi.t3.b', hl: false },
-  { time: 'Nov 2026', titleKey: 'kawi.t4.t', bodyKey: 'kawi.t4.b', hl: false },
+  { time: 'Des 2026', titleKey: 'kawi.t4.t', bodyKey: 'kawi.t4.b', hl: false },
   { time: '14 Des 2026', titleKey: 'kawi.t5.t', bodyKey: 'kawi.t5.b', hl: true },
 ];
 
