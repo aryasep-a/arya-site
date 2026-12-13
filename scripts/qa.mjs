@@ -41,7 +41,9 @@ check('dynamic island reflects active page section and scroll percentage', () =>
   assert.ok(script.includes('window.addEventListener(\'scroll\', handleScroll, { passive: true })'));
   assert.ok(script.includes('Math.round((window.scrollY / maxScroll) * 100)'));
   assert.ok(script.includes('SCROLL ${progress}%'));
-  assert.ok(script.includes('window.setTimeout(() => syncContext(false), 850)'));
+  assert.ok(script.includes('window.setTimeout(() => {'));
+  assert.ok(script.includes('isScrolling = false;'));
+  assert.ok(script.includes('syncContext(false);'));
   assert.ok(script.includes("event.key === 'Escape'"));
   assert.ok(script.includes("!toggle.parentElement?.contains(event.target)"));
   assert.ok(css.includes(".island-panel[hidden]{display:none}"));
