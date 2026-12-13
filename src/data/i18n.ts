@@ -102,8 +102,8 @@ export const dict: Record<string, Entry> = {
   'journey.2025.b': { id: 'Pindah ke Roblox & Lua. Bikin dan JUAL map tools — music UI, emote UI, settings, home & loading screen.',
                     en: 'Moved to Roblox & Lua. Built and SOLD map tools — music UI, emote UI, settings, home & loading screens.' },
   'journey.2026.t': { id: 'Gagal. Gagal. Gagal. Kawi.', en: 'Fail. Fail. Fail. Kawi.' },
-  'journey.2026.b': { id: 'Awal 2026 saya putuskan: bangun model AI sendiri. Gagal berulang sepanjang tahun — sampai November 2026, Kawi akhirnya mulai ada.',
-                    en: 'Early 2026 I set the goal: build my own AI model. Failed over and over across the year — until November 2026, when Kawi finally started to exist.' },
+  'journey.2026.b': { id: 'Awal 2026 saya putuskan: bangun model AI sendiri. Gagal berulang sepanjang tahun — sampai Desember 2026, Kawi akhirnya mulai muncul dan berjalan.',
+                    en: 'Early 2026 I set the goal: build my own AI model. Failed over and over across the year — until December 2026, when Kawi first appeared and began running.' },
 
   // contact
   'contact.kicker': { id: 'Kontak', en: 'Contact' },
@@ -149,9 +149,9 @@ export const dict: Record<string, Entry> = {
   'kawi.t3.t':    { id: 'Mid–akhir 2026 — Arsitektur klik', en: 'Mid–late 2026 — The architecture clicked' },
   'kawi.t3.b':    { id: 'Desain model akhirnya konsisten. Corpus kawi-corpus dibangun dari nol sebagai fondasi data.',
                     en: 'The model design finally held. The kawi-corpus was built from zero as the data foundation.' },
-  'kawi.t4.t':    { id: 'November 2026 — Kawi mulai ada', en: 'November 2026 — Kawi starts to exist' },
-  'kawi.t4.b':    { id: 'Checkpoint training Kawi-100M disimpan di repo Hugging Face privat. Sesi pretraining berjalan bertahap dan dapat dilanjutkan dari checkpoint.',
-                    en: 'The Kawi-100M training checkpoint is stored in a private Hugging Face repository. Pretraining runs in sessions and resumes from checkpoints.' },
+  'kawi.t4.t':    { id: 'Desember 2026 — Kawi mulai muncul dan berjalan', en: 'December 2026 — Kawi first appears and begins running' },
+  'kawi.t4.b':    { id: 'Kawi mulai muncul dan berjalan pada Desember 2026. Checkpoint training Kawi-100M disimpan di repo Hugging Face privat; sesi pretraining berjalan bertahap dan dapat dilanjutkan dari checkpoint.',
+                    en: 'Kawi first appeared and began running in December 2026. The Kawi-100M training checkpoint is stored in a private Hugging Face repository; pretraining runs in sessions and resumes from checkpoints.' },
   'kawi.t5.t':    { id: 'Sesi 4 selesai — 8.406 / 10.000 langkah (84%)', en: 'Session 4 complete — 8,406 / 10,000 steps (84%)' },
   'kawi.t5.b':    { id: 'Total 4,41B dari 5,24B token telah diproses. Validation loss 2.3231 menjadi yang terbaik sejauh ini. Sesi berhenti normal karena time budget setelah kuota GPU mingguan Kaggle habis, bukan karena error. Tersisa 1.594 langkah (±9,3 jam GPU); sesi terakhir direncanakan setelah reset kuota 20 Desember 2026.',
                     en: 'A total of 4.41B of 5.24B tokens have been processed. Validation loss 2.3231 is the best so far. The session stopped normally at its time budget after the weekly Kaggle GPU quota ran out, not because of an error. 1,594 steps remain (about 9.3 GPU hours); the final session is planned after the 20 December 2026 quota reset.' },
