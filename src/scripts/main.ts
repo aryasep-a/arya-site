@@ -123,7 +123,8 @@ function copyFallback(value: string): boolean {
 
   let copied = false;
   try {
-    copied = document.execCommand('copy');
+    const legacyExec = (document as unknown as { execCommand: (commandId: string) => boolean }).execCommand;
+    copied = legacyExec.call(document, 'copy');
   } catch {
     copied = false;
   }
