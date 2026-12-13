@@ -19,7 +19,7 @@ export const dict: Record<string, Entry> = {
   'cat.other':    { id: 'Lainnya', en: 'Others' },
 
   // hero
-  'hero.eyebrow': { id: 'Open for work — freelance &amp; kolaborasi', en: 'Open for work — freelance &amp; collaboration' },
+  'hero.eyebrow': { id: 'Open for work — freelance & kolaborasi', en: 'Open for work — freelance & collaboration' },
   'hero.h1':      { id: 'Saya membangun hal digital <em>dari nol.</em>',
                     en: 'I build digital things <em>from zero.</em>' },
   'hero.sub':     { id: 'Website, tools, bot, dan sistem yang benar-benar berjalan. Sekarang saya juga membangun <b>Kawi</b>, model bahasa yang dilatih dari nol.',
@@ -77,7 +77,7 @@ export const dict: Record<string, Entry> = {
   'skills.web.t': { id: 'Website', en: 'Websites' },
   'skills.web.d': { id: 'Butuh website yang cepat dan benar-benar selesai? Saya bangun statis dengan HTML/CSS/JS dan Astro — seperti website ini.',
                     en: 'Need a website that\'s fast and actually finished? I build static with HTML/CSS/JS and Astro — like this site.' },
-  'skills.bot.t': { id: 'Bot &amp; Backend', en: 'Bots &amp; Backend' },
+  'skills.bot.t': { id: 'Bot & Backend', en: 'Bots & Backend' },
   'skills.bot.d': { id: 'Butuh bot yang tetap hidup? Bot musik Telegram saya jalan ~2 tahun dengan Python, MongoDB, PostgreSQL dan VPS.',
                     en: 'Need a bot that stays alive? My Telegram music bot ran ~2 years on Python, MongoDB, PostgreSQL and VPS.' },
   'skills.game.t': { id: 'Tools game', en: 'Game tools' },
