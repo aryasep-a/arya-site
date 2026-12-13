@@ -29,17 +29,29 @@ for (const [label, source] of [['home', home], ['kawi', kawi], ['header', header
 
 check('home page has a single main landmark', () => assert.equal((home.match(/<main\b/g) || []).length, 1));
 check('Kawi page has a single main landmark', () => assert.equal((kawi.match(/<main\b/g) || []).length, 1));
-check('interactive status hub has accessible toggle and panel', () => {
-  assert.ok(header.includes('id="island-toggle"'));
-  assert.ok(header.includes('aria-controls="island-panel"'));
-  assert.ok(header.includes('id="island-panel"'));
-  assert.ok(script.includes('function initStatusHub()'));
+check('dynamic island reflects active page section and scroll percentage', () => {
+  assert.ok(header.includes('id="island-status"'));
+  assert.ok(header.includes('id="island-panel-section"'));
+  assert.ok(header.includes('id="island-panel-progress"'));
+  assert.ok(script.includes("querySelectorAll<HTMLElement>('[data-island-label]')"));
+  assert.ok(script.includes('window.requestAnimationFrame'));
+  assert.ok(script.includes('window.addEventListener(\'scroll\', handleScroll, { passive: true })'));
+  assert.ok(script.includes('Math.round((window.scrollY / maxScroll) * 100)'));
+  assert.ok(script.includes('SCROLL ${progress}%'));
+  assert.ok(script.includes('window.setTimeout(() => syncContext(false), 850)'));
   assert.ok(script.includes("event.key === 'Escape'"));
   assert.ok(script.includes("!toggle.parentElement?.contains(event.target)"));
-  assert.ok(header.includes("OPEN TO COLLABORATION"));
-  assert.ok(header.includes("LET'S CONNECT"));
   assert.ok(css.includes(".island-panel[hidden]{display:none}"));
-  assert.ok(css.includes("@media"));
+  assert.ok(css.includes('@media(max-width:760px)'));
+  assert.ok(css.includes('text-overflow:ellipsis'));
+});
+check('all homepage and Kawi sections expose a live island label', () => {
+  for (const label of ['INTRO', 'PROJECTS', 'ABOUT', 'CAPABILITIES', 'JOURNEY', 'CONTACT']) {
+    assert.ok(home.includes('data-island-label="' + label + '"'));
+  }
+  for (const label of ['OVERVIEW', 'TRAINING STATUS', 'SNAPSHOT', 'TIMELINE', 'NEXT STEPS', 'RESOURCES', 'CONTACT']) {
+    assert.ok(kawi.includes('data-island-label="' + label + '"'));
+  }
 });
 check('Kawi is featured only once on the homepage', () => {
   assert.equal(home.split('<h3>Kawi<span>.</span></h3>').length - 1, 1);
