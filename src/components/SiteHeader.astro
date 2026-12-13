@@ -5,24 +5,23 @@ const links = [
   { href: '/#journey', label: 'Perjalanan', key: 'nav.journey' },
   { href: '/#contact', label: 'Kontak', key: 'nav.contact' },
 ];
-
 const home = Astro.url.pathname === '/';
 const href = (h: string) => (home ? h.slice(1) : h);
 ---
-
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href={href('/#top')} aria-label="Arya Septian Anggara homepage">AS<span>.</span></a>
     <button class="lang-switch" id="lang-switch" type="button" aria-label="Ganti bahasa / Switch language" data-lang="id">
       <span aria-hidden="true">ID</span><span aria-hidden="true">EN</span>
     </button>
-    <button class="menu-btn" id="nav-burger" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+    <button class="menu-btn" id="nav-burger" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Buka menu" aria-haspopup="true">
       <span aria-hidden="true"></span><span aria-hidden="true"></span>
     </button>
-    <ul class="nav-links" id="nav-links">
-      {links.map((l) => (
-        <li><a href={href(l.href)} data-i18n={l.key}>{l.label}</a></li>
-      ))}
-    </ul>
+    <nav class="nav-links" id="nav-links" aria-label="Navigasi utama">
+      <ul>
+        {links.map((l) => (<li><a href={href(l.href)} data-i18n={l.key}>{l.label}</a></li>))}
+      </ul>
+      <p class="nav-signoff"><span>AS / 001</span><span>INDEPENDENT DEVELOPER · INDONESIA</span></p>
+    </nav>
   </div>
 </header>
