@@ -1,39 +1,40 @@
 ---
 const links = [
-  { href: '/#top', label: 'Home', key: 'nav.home' },
-  { href: '/#work', label: 'Projects', key: 'nav.work' },
-  { href: '/#skills', label: 'Skills', key: 'nav.skills' },
-  { href: '/#journey', label: 'Journey', key: 'nav.journey' },
-  { href: '/#contact', label: 'Contact', key: 'nav.contact' },
+  { href: '/#top', label: 'Home', key: 'nav.home', section: 'top' },
+  { href: '/#about', label: 'About', key: 'nav.about', section: 'about' },
+  { href: '/#work', label: 'Projects', key: 'nav.work', section: 'work' },
+  { href: '/#skills', label: 'Skills', key: 'nav.skills', section: 'skills' },
+  { href: '/#journey', label: 'Journey', key: 'nav.journey', section: 'journey' },
+  { href: '/#contact', label: 'Contact', key: 'nav.contact', section: 'contact' },
 ];
 const home = Astro.url.pathname === '/';
 const href = (h: string) => (home ? h.replace('/#', '#') : h);
 ---
-<header class="app-toolbar">
+<header class="app-toolbar" data-page={home ? 'home' : 'kawi'}>
   <div class="toolbar-left">
-    <a class="brand" href={href('/#top')} aria-label="Arya Septian Anggara homepage">arya<span>.</span></a>
-    <div class="window-controls" aria-hidden="true"><i></i><i></i><i></i></div>
     <button class="lang-switch" id="lang-switch" type="button" aria-label="Switch language" data-lang="id"><span>ID</span><span>EN</span></button>
   </div>
-  <div class="toolbar-title"><span class="toolbar-activity"></span>{home ? 'Portfolio' : 'Kawi / Project detail'}</div>
-  <nav class="desktop-nav" aria-label="Main navigation">
-    {links.slice(1).map((l) => <a href={href(l.href)} data-i18n={l.key}>{l.label}</a>)}
-  </nav>
+  <div class="toolbar-center">
+    <a class="brand-mark" href={href('/#top')} aria-label="Arya Septian Anggara, home">AS<span>.</span></a>
+    <div class="island-context" id="island-context" aria-live="polite" aria-atomic="true">
+      <span class="island-context-dot"></span>
+      <span class="island-page" id="island-page">{home ? 'HOME' : 'KAWI'}</span>
+      <span class="island-separator">/</span>
+      <span class="island-section" id="island-section">{home ? 'OVERVIEW' : 'PROJECT'}</span>
+    </div>
+  </div>
   <div class="toolbar-actions">
-    <button class="island-trigger" id="nav-burger" type="button" aria-haspopup="dialog" aria-controls="mobile-nav" aria-expanded="false" aria-label="Open navigation">
-      <span class="island-mark" aria-hidden="true">AS<span>.</span></span>
-      <span class="island-indicator" aria-hidden="true"></span>
-      <span class="island-hint">EXPLORE</span>
+    <button class="menu-trigger" id="nav-burger" type="button" aria-haspopup="dialog" aria-controls="mobile-nav" aria-expanded="false" aria-label="Open navigation">
+      <span></span><span></span>
     </button>
   </div>
   <dialog class="mobile-nav" id="mobile-nav" aria-label="Main navigation">
     <div class="sheet-grabber" aria-hidden="true"></div>
     <div class="mobile-nav-head"><span class="sheet-title">Navigate</span><button class="menu-close" id="nav-close" type="button" aria-label="Close navigation">×</button></div>
-    <p class="nav-overline">YOUR SPACE / 001</p>
+    <p class="nav-overline">ARYA SEPTIAN ANG GARA / PORTFOLIO</p>
     <div class="mobile-nav-links">
-      {links.map((l, i) => <a href={href(l.href)}><span class="nav-number">0{i + 1}</span><span data-i18n={l.key}>{l.label}</span><span class="nav-arrow">↗</span></a>)}
+      {links.map((l, i) => <a href={href(l.href)} data-section-link={l.section}><span class="nav-number">0{i + 1}</span><span data-i18n={l.key}>{l.label}</span><span class="nav-arrow">↗</span></a>)}
     </div>
     <p class="nav-footer"><span>INDEPENDENT DEVELOPER</span><span>TANGERANG · ID</span></p>
   </dialog>
 </header>
-<!-- Mobile navigation is opened from the Dynamic Island identity control. -->
