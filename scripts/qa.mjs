@@ -83,7 +83,7 @@ check('responsive breakpoints and safe-area spacing are present', () => {
   assert.ok(css.includes('@media(max-width:390px)') || css.includes('@media (max-width: 390px)'));
   assert.ok(css.includes('env(safe-area-inset-bottom)'));
 });
-check('reduced-motion support is present', () => assert.match(css, /prefers-reduced-motion: reduce/));
+check('reduced-motion support is present', () => assert.match(css, /prefers-reduced-motion\\s*:\\s*reduce/));
 check('CSP and defensive HTTP headers are present', () => {
   const config = JSON.parse(vercel);
   const allHeaders = config.headers.flatMap((entry) => entry.headers);
