@@ -30,9 +30,10 @@ for (const [label, source] of [['home', home], ['kawi', kawi], ['header', header
 check('home page has a single main landmark', () => assert.equal((home.match(/<main\b/g) || []).length, 1));
 check('Kawi page has a single main landmark', () => assert.equal((kawi.match(/<main\b/g) || []).length, 1));
 check('dynamic island reflects active page section and scroll percentage', () => {
-  assert.ok(header.includes('id="island-status"'));
+  assert.ok(header.includes('id="island-status" aria-live="off"'));
   assert.ok(header.includes('id="island-panel-section"'));
   assert.ok(header.includes('id="island-panel-progress"'));
+  assert.ok(!header.includes('OPEN TO COLLABORATION'));
   assert.ok(script.includes("querySelectorAll<HTMLElement>('[data-island-label]')"));
   assert.ok(script.includes('window.requestAnimationFrame'));
   assert.ok(script.includes('window.addEventListener(\'scroll\', handleScroll, { passive: true })'));
