@@ -504,3 +504,5 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;op
  .hero--experimental{padding-top:124px;}
 }
 @media(prefers-reduced-motion:reduce){.menu-btn,.menu-btn span,.nav-links,.hero-cta .button--light{transition:none!important;}}
+
+@media(min-width:681px){.menu-btn{display:none;}}
