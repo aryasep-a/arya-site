@@ -4,6 +4,7 @@ export type Lang = 'id' | 'en';
 export interface Entry { id: string; en: string }
 export const dict: Record<string, Entry> = {
   // nav
+  'nav.home':    { id: 'Beranda', en: 'Home' },
   'nav.about':    { id: 'Tentang', en: 'About' },
   'nav.work':     { id: 'Proyek', en: 'Work' },
   'nav.skills':   { id: 'Keahlian', en: 'Skills' },
