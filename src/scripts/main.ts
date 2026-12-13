@@ -87,6 +87,7 @@ function initStatusHub(): void {
   toggle.addEventListener('click',()=>setOpen(toggle.getAttribute('aria-expanded')!=='true'));
   document.addEventListener('click',event=>{if(event.target instanceof Node&&!toggle.parentElement?.contains(event.target))setOpen(false);});
   document.addEventListener('keydown',event=>{if(event.key==='Escape')setOpen(false);});
+  document.addEventListener('langchange',()=>sync(scrolling));
   panel.querySelector('a')?.addEventListener('click',()=>setOpen(false));
   window.addEventListener('scroll',onScroll,{passive:true});
   window.addEventListener('resize',()=>sync(false),{passive:true});

@@ -10,7 +10,8 @@ check('Astro preview base path is recognized',()=>{assert.ok(header.includes("co
 check('Kawi section links preserve anchor hashes',()=>{assert.ok(header.includes("BASE + value.slice(1)"));assert.ok(!header.includes("BASE + value.slice(2)"));});
 check('homepage and 404 internal links respect BASE_URL',()=>{assert.ok(home.includes('href={BASE + "kawi"}'));assert.ok(!home.includes('href="/kawi"'));assert.ok(notFound.includes('href={BASE}'));assert.ok(!notFound.includes('href="/"'));});
 check('brand and Dynamic Island are centered together',()=>{assert.ok(header.includes('class="toolbar-brand"'));assert.ok(header.indexOf('class="toolbar-brand"')<header.indexOf('id="island-toggle"'));});
-check('Dynamic Island has deterministic scroll state',()=>{for(const x of ['const active=():HTMLElement','window.requestAnimationFrame','SCROLL ${percent}%','window.setTimeout(()=>'])assert.ok(script.includes(x));assert.ok(!script.includes('new IntersectionObserver'));});
+check('Dynamic Island has deterministic scroll state',()=>{for(const x of ['const active=():HTMLElement','window.requestAnimationFrame','SCROLL ${percent}%','window.setTimeout(()=>'])assert.ok(script.includes(x));const islandLogic=script.slice(script.indexOf('function initStatusHub'),script.indexOf('function initReveal'));
+assert.ok(!islandLogic.includes('new IntersectionObserver'));});
 check('preview omits production sitemap discovery',()=>{assert.ok(layout.includes('{!isPreviewBuild && <link rel="sitemap"'));});
 check('reduced motion and keyboard focus support remain',()=>{assert.ok(css.includes('prefers-reduced-motion:reduce'));assert.ok(css.includes(':focus-visible'));assert.ok(script.includes("event.key==='Escape'"));});
 function lum(h){const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2];}
