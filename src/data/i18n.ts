@@ -155,7 +155,7 @@ export const dict: Record<string, Entry> = {
   'kawi.links.title': { id: 'Cek sendiri', en: 'Verify it yourself' },
   'kawi.links.sub': { id: 'Artefak publik dapat diperiksa di Hugging Face dan GitHub. Checkpoint training aktif tetap privat.',
                     en: 'Public artifacts can be inspected on Hugging Face and GitHub. The active training checkpoint remains private.' },
-  'kawi.link.model': { id: 'Lihat model di Hugging Face', en: 'View the model on Hugging Face' },
+  'kawi.link.model': { id: 'Checkpoint tiny untuk validasi pipeline; bukan bobot Kawi-100M aktif.', en: 'Tiny checkpoint for pipeline validation; not the active Kawi-100M weights.' },
   'kawi.link.data':  { id: 'Lihat dataset kawi-corpus', en: 'View the kawi-corpus dataset' },
   'kawi.cta.title': { id: 'Mau ikuti perkembangannya?', en: 'Want to follow along?' },
   'kawi.cta.sub':  { id: 'Saya posting update saat ada langkah penting — atau ngobrol soalnya langsung sama saya.',
