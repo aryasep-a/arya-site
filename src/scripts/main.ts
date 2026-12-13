@@ -35,13 +35,63 @@ function initNavigation(): void {
 function initStatusHub(): void {
   const toggle = document.getElementById('island-toggle') as HTMLButtonElement | null;
   const panel = document.getElementById('island-panel');
-  if (!toggle || !panel) return;
+  const status = document.getElementById('island-status');
+  const panelSection = document.getElementById('island-panel-section');
+  const panelDetail = document.getElementById('island-panel-detail');
+  const panelProgress = document.getElementById('island-panel-progress');
+  if (!toggle || !panel || !status || !panelSection || !panelDetail || !panelProgress) return;
+
+  const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-island-label]'));
+  if (!sections.length) return;
+
+  let activeLabel = sections[0].dataset.islandLabel || 'INTRO';
+  let scrollTimer = 0;
+  let frame = 0;
+
+  const getProgress = (): number => {
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    if (maxScroll <= 0) return 0;
+    return Math.max(0, Math.min(100, Math.round((window.scrollY / maxScroll) * 100)));
+  };
+
+  const getActiveSection = (): HTMLElement => {
+    const anchor = window.innerHeight * 0.38;
+    let active = sections[0];
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= anchor) active = section;
+      else break;
+    }
+    return active;
+  };
+
+  const syncContext = (scrolling = false): void => {
+    const section = getActiveSection();
+    activeLabel = section.dataset.islandLabel || 'PAGE';
+    const progress = getProgress();
+    const sectionName = activeLabel.replace(/-/g, ' ').toLowerCase();
+    status.textContent = scrolling ? `SCROLL ${progress}%` : activeLabel;
+    panelSection.textContent = activeLabel;
+    panelDetail.textContent = scrolling
+      ? `Moving through ${sectionName}. The page is ${progress}% complete.`
+      : `Currently viewing ${sectionName}.`;
+    panelProgress.textContent = `SCROLL ${progress}%`;
+    toggle.setAttribute('aria-label', `Current section ${activeLabel}, scroll progress ${progress} percent. Open page status details`);
+  };
 
   const setOpen = (open: boolean): void => {
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Close interactive status hub' : 'Open interactive status hub');
     panel.hidden = !open;
     toggle.classList.toggle('island-open', open);
+  };
+
+  const handleScroll = (): void => {
+    if (frame) return;
+    frame = window.requestAnimationFrame(() => {
+      frame = 0;
+      syncContext(true);
+      window.clearTimeout(scrollTimer);
+      scrollTimer = window.setTimeout(() => syncContext(false), 850);
+    });
   };
 
   toggle.addEventListener('click', () => {
@@ -57,8 +107,11 @@ function initStatusHub(): void {
   });
 
   panel.querySelector('a')?.addEventListener('click', () => setOpen(false));
+  window.addEventListener('scroll', handleScroll, { passive: true });
+  window.addEventListener('resize', () => syncContext(false), { passive: true });
+  window.addEventListener('hashchange', () => syncContext(false));
+  syncContext(false);
 }
-
 function initReveal(): void {
   const items = Array.from(document.querySelectorAll<HTMLElement>('.reveal'));
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
