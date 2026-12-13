@@ -111,6 +111,8 @@ export const dict: Record<string, Entry> = {
   'contact.title': { id: 'Punya proyek di kepala? <em>Ceritakan.</em>', en: 'Got a project in mind? <em>Tell me.</em>' },
   'contact.lead': { id: 'Terbuka untuk website, bot, tools game — atau cuma ngobrol soal AI. Balasan tercepat lewat Telegram.',
                     en: 'Open for websites, bots, game tools — or just talking shop about AI. Fastest replies on Telegram.' },
+  'contact.copy': { id: 'Salin alamat email', en: 'Copy email address' },
+  'contact.copy.hint': { id: 'Alamat email disalin ke clipboard.', en: 'Email address copied to clipboard.' },
   'contact.note': { id: 'Bukan cuma nunggu di-hire — saya juga selalu terbuka buat bikin sesuatu bareng.',
                     en: 'Not just waiting to be hired — always up for building something together.' },
 
