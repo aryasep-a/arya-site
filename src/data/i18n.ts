@@ -19,8 +19,8 @@ export const dict: Record<string, Entry> = {
 
   // hero
   'hero.eyebrow': { id: 'Open for work — freelance &amp; kolaborasi', en: 'Open for work — freelance &amp; collaboration' },
-  'hero.h1':      { id: 'Website, bot, dan <em>model AI</em> — dibangun dari nol.',
-                    en: 'Websites, bots, and <em>AI models</em> — built from scratch.' },
+  'hero.h1':      { id: 'Saya membangun hal digital <em>dari nol.</em>',
+                    en: 'I build digital things <em>from zero.</em>' },
   'hero.sub':     { id: '6+ tahun belajar lewat shipping. Sekarang fokus ke satu hal: <b>Kawi</b> — model bahasa yang saya latih sendiri, dibuka semua prosesnya.',
                     en: '6+ years of learning by shipping. Now focused on one thing: <b>Kawi</b> — a language model I\'m training myself, with the whole process in the open.' },
   'hero.cta1':    { id: 'Lihat proyek ↓', en: 'See my work ↓' },
@@ -59,6 +59,9 @@ export const dict: Record<string, Entry> = {
   'work.more.desc': { id: 'Eksperimen, kode bot, dan tools game lainnya — semua terbuka di GitHub.',
                     en: 'Experiments, bot code and other game tools — all public on GitHub.' },
   'work.view':    { id: 'Buka ↗', en: 'View ↗' },
+  'work.case': { id: 'Studi proyek', en: 'Project details' },
+  'work.proof': { id: 'Lihat bukti', en: 'View proof' },
+  'work.source': { id: 'Hugging Face', en: 'Hugging Face' },
   'work.f.all':   { id: 'Semua', en: 'All' },
   'work.f.ai':    { id: 'AI / LLM', en: 'AI / LLM' },
   'work.f.web':   { id: 'Web', en: 'Web' },
