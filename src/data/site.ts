@@ -1,43 +1,53 @@
-// Data terverifikasi — semua link dicek langsung (HF API / GitHub API / curl 200).
-// Jangan tambah klaim/fakta baru tanpa verifikasi.
+// Data terverifikasi. Jangan menambah klaim tanpa sumber yang bisa dicek.
 
 export interface Project {
   key: string;
   no: string;
   name: string;
-  cat: string;        // untuk filter
   catLabelKey: string;
-  active: boolean;
   descKey: string;
-  href: string;       // link bukti eksternal
-  detail?: string;    // halaman detail internal
+  href: string;
+  linkKey: string;
+  detail?: string;
 }
 
 export const projects: Project[] = [
   {
-    key: 'kawi', no: '01', name: 'Kawi', cat: 'ai', catLabelKey: 'cat.ai',
-    active: true,
+    key: 'kawi',
+    no: '01',
+    name: 'Kawi',
+    catLabelKey: 'cat.ai',
     descKey: 'work.kawi.desc',
     href: 'https://huggingface.co/KawiLM/kawi-tiny',
+    linkKey: 'work.open.model',
     detail: '/kawi',
   },
   {
-    key: 'corpus', no: '02', name: 'kawi-corpus', cat: 'ai', catLabelKey: 'cat.data',
-    active: true,
+    key: 'corpus',
+    no: '02',
+    name: 'kawi-corpus',
+    catLabelKey: 'cat.data',
     descKey: 'work.corpus.desc',
     href: 'https://huggingface.co/datasets/KawiLM/kawi-corpus',
+    linkKey: 'work.open.dataset',
   },
   {
-    key: 'site', no: '03', name: 'Portfolio Website', cat: 'web', catLabelKey: 'cat.web',
-    active: false,
+    key: 'site',
+    no: '03',
+    name: 'Portfolio',
+    catLabelKey: 'cat.web',
     descKey: 'work.site.desc',
     href: 'https://github.com/aryasep-a/arya-site',
+    linkKey: 'work.open.source',
   },
   {
-    key: 'more', no: '04', name: 'GitHub', cat: 'other', catLabelKey: 'cat.other',
-    active: false,
+    key: 'more',
+    no: '04',
+    name: 'GitHub',
+    catLabelKey: 'cat.other',
     descKey: 'work.more.desc',
     href: 'https://github.com/aryasep-a',
+    linkKey: 'work.open.profile',
   },
 ];
 
@@ -46,14 +56,14 @@ export interface SkillRow {
   no: string;
   titleKey: string;
   descKey: string;
-  proof: string; // bukti singkat, bahasa netral (nama proyek, bukan klaim baru)
+  proof: string;
 }
 
 export const skills: SkillRow[] = [
-  { key: 'web',  no: '01', titleKey: 'skills.web.t',  descKey: 'skills.web.d',  proof: 'aryaseptian.my.id' },
-  { key: 'bot',  no: '02', titleKey: 'skills.bot.t',  descKey: 'skills.bot.d',  proof: 'Telegram · Python · MongoDB' },
-  { key: 'game', no: '03', titleKey: 'skills.game.t', descKey: 'skills.game.d', proof: 'Roblox · Lua · sold' },
-  { key: 'ai',   no: '04', titleKey: 'skills.ai.t',   descKey: 'skills.ai.d',   proof: 'KawiLM/kawi-tiny' },
+  { key: 'web', no: '01', titleKey: 'skills.web.t', descKey: 'skills.web.d', proof: 'aryaseptian.my.id' },
+  { key: 'bot', no: '02', titleKey: 'skills.bot.t', descKey: 'skills.bot.d', proof: 'Telegram · Python · MongoDB' },
+  { key: 'game', no: '03', titleKey: 'skills.game.t', descKey: 'skills.game.d', proof: 'Roblox · Lua' },
+  { key: 'ai', no: '04', titleKey: 'skills.ai.t', descKey: 'skills.ai.d', proof: 'KawiLM/kawi-tiny' },
 ];
 
 export const journey = [
@@ -82,8 +92,8 @@ export const kawiTimeline = [
 ];
 
 export const contacts = [
-  { name: 'Telegram', href: 'https://t.me/aryaseptian', icon: 'tg' },
-  { name: 'GitHub', href: 'https://github.com/aryasep-a', icon: 'gh' },
-  { name: 'Instagram', href: 'https://instagram.com/aryasptn.a', icon: 'ig' },
-  { name: 'Discord', href: 'https://discord.com/users/1577937702148513914', icon: 'dc' },
+  { name: 'Telegram', href: 'https://t.me/aryaseptian' },
+  { name: 'GitHub', href: 'https://github.com/aryasep-a' },
+  { name: 'Instagram', href: 'https://instagram.com/aryasptn.a' },
+  { name: 'Discord', href: 'https://discord.com/users/1577937702148513914' },
 ];

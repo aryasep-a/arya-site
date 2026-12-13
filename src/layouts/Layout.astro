@@ -1,11 +1,10 @@
 ---
+import '@fontsource-variable/fraunces';
 import '@fontsource-variable/space-grotesk';
 import '@fontsource/jetbrains-mono/400.css';
 import '../styles/global.css';
 
 const SITE_URL = 'https://aryaseptian.my.id';
-const BASE = import.meta.env.BASE_URL;
-const isPreviewBuild = BASE !== '/';
 
 interface Props {
   title: string;
@@ -20,18 +19,21 @@ const {
   description,
   canonical,
   ogImage = SITE_URL + '/og-image.png',
-  noindex = isPreviewBuild,
+  noindex = false,
 } = Astro.props;
 
-const basePrefix=BASE==='/'?'':BASE.replace(/\/$/,'');
-const routePath=basePrefix&&Astro.url.pathname.startsWith(basePrefix)?Astro.url.pathname.slice(basePrefix.length)||'/':Astro.url.pathname;
-const pageUrl=canonical??new URL(routePath.startsWith('/')?routePath:'/'+routePath,SITE_URL).toString();
+const pageUrl = canonical ?? new URL(Astro.url.pathname, SITE_URL).toString();
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Arya Septian Anggara',
   url: SITE_URL,
   jobTitle: 'Independent Developer',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Tangerang',
+    addressCountry: 'ID',
+  },
   knowsAbout: ['Web development', 'Python', 'Automation', 'Game tools', 'Language models'],
   sameAs: [
     'https://github.com/aryasep-a',
@@ -48,7 +50,7 @@ const jsonLd = {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#f5f3ee" />
+    <meta name="theme-color" content="#F6F5F1" />
     <meta name="author" content="Arya Septian Anggara" />
     <meta name="description" content={description} />
     <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
@@ -72,15 +74,15 @@ const jsonLd = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <link rel="icon" href={BASE + "favicon.ico"} sizes="32x32" />
-    <link rel="icon" href={BASE + "favicon.svg"} type="image/svg+xml" />
-    {!isPreviewBuild && <link rel="sitemap" href={BASE + "sitemap.xml"} />}
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {!noindex && <link rel="sitemap" href="/sitemap.xml" />}
     <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-    <script is:inline src={BASE + "boot.js"}></script>
-    {!isPreviewBuild && <script defer src="/_vercel/insights/script.js"></script>}
+    <script is:inline src="/boot.js"></script>
+    <script defer src="/_vercel/insights/script.js"></script>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip" href="#main">Skip to content</a>
     <slot />
     <script src="../scripts/main.ts"></script>
   </body>

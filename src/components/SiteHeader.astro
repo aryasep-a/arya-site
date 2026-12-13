@@ -1,55 +1,61 @@
 ---
 const links = [
-  { href: '/#top', label: 'Home', key: 'nav.home', section: 'top' },
-  { href: '/#work', label: 'Projects', key: 'nav.work', section: 'work' },
-  { href: '/#about', label: 'About', key: 'nav.about', section: 'about' },
-  { href: '/#skills', label: 'Capabilities', key: 'nav.skills', section: 'skills' },
-  { href: '/#journey', label: 'Journey', key: 'nav.journey', section: 'journey' },
-  { href: '/#contact', label: 'Contact', key: 'nav.contact', section: 'contact' },
+  { href: '#work', key: 'nav.work', id: 'work' },
+  { href: '#about', key: 'nav.about', id: 'about' },
+  { href: '#skills', key: 'nav.skills', id: 'skills' },
+  { href: '#journey', key: 'nav.journey', id: 'journey' },
+  { href: '#contact', key: 'nav.contact', id: 'contact' },
 ];
-const BASE = import.meta.env.BASE_URL;
-const basePath = BASE.replace(/\/+$/, '');
-const routePath = Astro.url.pathname.replace(/\/+$/, '') || '/';
-const home = routePath === '/' || routePath === basePath;
-const href = (value: string) => {
-  if (value.startsWith('/#')) return home ? value.slice(1) : BASE + value.slice(1);
-  if (value.startsWith('/')) return BASE + value.slice(1);
-  return value;
-};
+
+const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const onHome = path === '/';
+const to = (hash: string) => (onHome ? hash : `/${hash}`);
 ---
-<header class="app-toolbar" data-page={home ? 'arya' : 'kawi'}>
-  <div class="toolbar-left">
-    <button class="lang-switch" id="lang-switch" type="button" data-lang="id" aria-label="Language"><span>ID</span><span>EN</span></button>
+
+<header class="site-header">
+  <a class="brand" href={onHome ? '#top' : '/'} aria-label="Arya Septian Anggara">
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+      <rect width="32" height="32" rx="7" fill="currentColor"></rect>
+      <path d="M9 23.5 16 8.5 23 23.5" fill="none" stroke="#F6F5F1" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+      <circle cx="23" cy="23.5" r="1.35" fill="#F6F5F1"></circle>
+    </svg>
+    <span class="brand-name">Arya</span>
+  </a>
+
+  <nav class="desktop-nav" aria-label="Main">
+    {links.map((link) => (
+      <a href={to(link.href)} data-spy={link.id} data-i18n={link.key}>
+        {link.key === 'nav.work' ? 'Proyek' : link.key === 'nav.about' ? 'Tentang' : link.key === 'nav.skills' ? 'Keahlian' : link.key === 'nav.journey' ? 'Perjalanan' : 'Kontak'}
+      </a>
+    ))}
+  </nav>
+
+  <div class="header-tools">
+    <button class="lang" id="lang-switch" type="button" data-lang="id" data-label-id="Ganti bahasa" data-label-en="Switch language" aria-label="Ganti bahasa">
+      <span>ID</span>
+      <span>EN</span>
+    </button>
+    <button class="menu-btn" id="nav-open" type="button" aria-haspopup="dialog" aria-controls="mobile-nav" aria-expanded="false" data-label-id="Buka menu" data-label-en="Open menu" aria-label="Buka menu">
+      <span data-i18n="nav.menu">Menu</span>
+    </button>
   </div>
-  <div class="toolbar-center">
-    <a class="toolbar-brand" href={href('/#top')} aria-label="Arya home">
-      <span class="brand-symbol" aria-hidden="true">A<span>.</span></span><span class="brand-word">ARYA</span>
-    </a>
-    <div class="island-wrap">
-      <button class="island-context" id="island-toggle" type="button" aria-expanded="false" aria-controls="island-panel" aria-label="Open page status details">
-        <span class="island-indicator" aria-hidden="true"></span><span class="island-status" id="island-status" aria-live="off">INTRO</span><span class="island-chevron" aria-hidden="true">⌄</span>
-      </button>
-      <div class="island-panel" id="island-panel" hidden>
-        <span class="island-panel-kicker">LIVE PAGE CONTEXT</span>
-        <strong id="island-panel-section">Introduction</strong>
-        <p id="island-panel-detail">You are at the beginning of the page.</p>
-        <div class="island-panel-meta"><span id="island-panel-progress">SCROLL 0%</span><span>WEB · SYSTEMS · AI</span></div>
-        <a href={href('/#contact')}><span>LET'S CONNECT</span><span aria-hidden="true">↗</span></a>
-      </div>
-    </div>
-  </div>
-  <div class="toolbar-right">
-    <nav class="desktop-nav" aria-label="Main navigation">
-      <a href={href('/#work')} data-i18n="nav.work">Projects</a><a href={href('/#about')} data-i18n="nav.about">About</a><a href={href('/#skills')} data-i18n="nav.skills">Capabilities</a><a href={href('/#journey')} data-i18n="nav.journey">Journey</a><a href={href('/#contact')} data-i18n="nav.contact">Contact</a>
-    </nav>
-    <button class="menu-trigger" id="nav-burger" type="button" aria-haspopup="dialog" aria-controls="mobile-nav" aria-expanded="false" aria-label="Open navigation"><span class="menu-glyph" aria-hidden="true"><i></i><i></i></span><span class="menu-word">MENU</span></button>
-  </div>
-  <dialog class="mobile-nav" id="mobile-nav" aria-label="Main navigation">
-    <div class="nav-sheet-grabber" aria-hidden="true"></div>
-    <div class="nav-sheet-head"><div><span class="nav-sheet-kicker">ARYA SEPTIAN ANGGARA</span><strong class="nav-sheet-title">Navigate</strong></div><button class="menu-close" id="nav-close" type="button" aria-label="Close navigation">×</button></div>
-    <nav class="mobile-nav-links" aria-label="Page sections">
-      {links.map((link, index) => (<a href={href(link.href)} data-section-link={link.section}><span class="nav-number">{String(index + 1).padStart(2, '0')}</span><span data-i18n={link.key}>{link.label}</span><span class="nav-arrow" aria-hidden="true">↗</span></a>))}
-    </nav>
-    <div class="nav-sheet-foot"><span>INDEPENDENT DEVELOPER</span><a href="https://github.com/aryasep-a" target="_blank" rel="noopener noreferrer">GITHUB ↗</a></div>
-  </dialog>
 </header>
+
+<dialog class="nav-dialog" id="mobile-nav" aria-label="Menu">
+  <div class="nav-dialog-bar">
+    <span class="nav-dialog-kicker">Arya Septian Anggara</span>
+    <button class="menu-btn" id="nav-close" type="button" data-label-id="Tutup menu" data-label-en="Close menu" aria-label="Tutup menu">
+      <span data-i18n="nav.close">Tutup</span>
+    </button>
+  </div>
+  <nav>
+    {links.map((link, index) => (
+      <a href={to(link.href)} data-spy={link.id}>
+        <span class="nav-no">{String(index + 1).padStart(2, '0')}</span>
+        <span data-i18n={link.key}>
+          {link.key === 'nav.work' ? 'Proyek' : link.key === 'nav.about' ? 'Tentang' : link.key === 'nav.skills' ? 'Keahlian' : link.key === 'nav.journey' ? 'Perjalanan' : 'Kontak'}
+        </span>
+      </a>
+    ))}
+  </nav>
+</dialog>

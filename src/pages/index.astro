@@ -2,12 +2,18 @@
 import Layout from '../layouts/Layout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import SectionHead from '../components/SectionHead.astro';
 import { projects, skills, journey, contacts } from '../data/site';
 import { dict } from '../data/i18n';
 
 const D = (key: string) => dict[key]?.id ?? '';
-const supportingProjects = projects.filter((project) => project.key !== 'kawi');
-const BASE = import.meta.env.BASE_URL;
+const supporting = projects.filter((project) => project.key !== 'kawi');
+const aboutFacts = [
+  ['about.role.l', 'about.role.v'],
+  ['about.based.l', 'about.based.v'],
+  ['about.work.l', 'about.work.v'],
+  ['fact.status', 'fact.status.v'],
+];
 ---
 
 <Layout
@@ -16,193 +22,175 @@ const BASE = import.meta.env.BASE_URL;
 >
   <SiteHeader />
 
-  <main id="main" class="site-main">
-    <section class="intro-band wrap" id="top" data-island-label="INTRO" aria-labelledby="hero-title">
-      <div class="intro-meta">
-        <span>INDEPENDENT DEVELOPER</span>
-        <span>TANGERANG, INDONESIA</span>
-        <span>PORTFOLIO / 2026</span>
+  <main id="main">
+    <section class="hero wrap" id="top" aria-labelledby="hero-title">
+      <p class="kicker"><span data-i18n="hero.role">{D('hero.role')}</span> · <span data-i18n="hero.place">{D('hero.place')}</span></p>
+      <h1 id="hero-title" data-i18n="hero.h1" set:html={D('hero.h1')} />
+      <p class="lead" data-i18n="hero.sub" set:html={D('hero.sub')} />
+      <div class="actions">
+        <a class="btn" href="#work"><span data-i18n="hero.cta1">{D('hero.cta1')}</span></a>
+        <a class="btn btn-ghost" href="/kawi"><span data-i18n="hero.cta2">{D('hero.cta2')}</span></a>
       </div>
-
-      <div class="intro-composition">
-        <div class="intro-copy">
-          <p class="hero-eyebrow"><span class="eyebrow-mark"></span><span data-i18n="hero.eyebrow">{D('hero.eyebrow')}</span></p>
-          <h1 class="hero-title" id="hero-title" data-i18n="hero.h1" set:html={D('hero.h1')} />
-          <p class="hero-description" data-i18n="hero.sub" set:html={D('hero.sub')} />
-
-          <div class="hero-actions">
-            <a class="action-primary" href="#work"><span data-i18n="hero.cta1">{D('hero.cta1')}</span><b aria-hidden="true">↗</b></a>
-            <a class="action-secondary" href={BASE + "kawi"}><span data-i18n="hero.cta2">{D('hero.cta2')}</span><b aria-hidden="true">↗</b></a>
-          </div>
+      <dl class="facts">
+        <div>
+          <dt data-i18n="fact.since">{D('fact.since')}</dt>
+          <dd data-i18n="fact.since.v">{D('fact.since.v')}</dd>
         </div>
-
-        <aside class="focus-brief focus-brief--profile" aria-label="Working approach">
-          <div class="focus-brief-head">
-            <span>WORKING MODE / 2026</span>
-            <span class="focus-state"><i></i> OPEN TO COLLABORATION</span>
-          </div>
-          <div class="focus-brief-title">
-            <span class="focus-kicker">INDEPENDENT BY DEFAULT</span>
-            <h2>Build<span>.</span> Learn<span>.</span> Repeat.</h2>
-            <p>Turning curious questions into practical software, one iteration at a time.</p>
-          </div>
-          <div class="profile-principles">
-            <div><strong>01</strong><span>START WITH THE PROBLEM</span></div>
-            <div><strong>02</strong><span>MAKE IT USEFUL</span></div>
-            <div><strong>03</strong><span>KEEP IMPROVING</span></div>
-          </div>
-          <div class="focus-brief-foot">
-            <span>WEB · SYSTEMS · AI</span>
-            <span>MADE IN TANGERANG</span>
-          </div>
-        </aside>
-      </div>
-
-      <div class="intro-baseline">
-        <span>BUILD / SHIP / LEARN</span>
-        <span>WEB · SYSTEMS · AI</span>
-        <span>LEARNING SINCE 2020</span>
-      </div>
+        <div>
+          <dt data-i18n="fact.focus">{D('fact.focus')}</dt>
+          <dd data-i18n="fact.focus.v">{D('fact.focus.v')}</dd>
+        </div>
+        <div>
+          <dt data-i18n="fact.status">{D('fact.status')}</dt>
+          <dd data-i18n="fact.status.v">{D('fact.status.v')}</dd>
+        </div>
+      </dl>
     </section>
 
-    <section class="content-section wrap" id="work" data-island-label="PROJECTS" aria-labelledby="work-title">
-      <div class="section-heading">
-        <div class="section-heading-main">
-          <span class="section-index">01 — SELECTED WORK</span>
-          <h2 id="work-title" data-i18n="work.title">{D('work.title')}</h2>
-        </div>
-        <p class="section-side-note" data-i18n="work.sub">{D('work.sub')}</p>
-      </div>
+    <section class="section wrap" id="work" aria-labelledby="work-title">
+      <SectionHead
+        indexKey="sec.work"
+        index={D('sec.work')}
+        titleKey="work.title"
+        title={D('work.title')}
+        noteKey="work.sub"
+        note={D('work.sub')}
+        headingId="work-title"
+      />
 
-      <article class="featured-project reveal">
-        <div class="featured-project-copy">
-          <div class="featured-project-meta">
-            <span>FEATURED / AI &amp; RESEARCH</span>
-            <span class="project-live"><i></i><span data-i18n="work.badge.active">Active</span></span>
-          </div>
-          <span class="featured-project-index">01</span>
-          <h3>Kawi<span>.</span></h3>
-          <p data-i18n="work.kawi.desc" set:html={D('work.kawi.desc')} />
-          <div class="featured-links">
-            <a href={BASE + "kawi"}><span data-i18n="work.case">{D('work.case')}</span><b>↗</b></a>
-            <a href="https://github.com/aryasep-a/Kawi" target="_blank" rel="noopener noreferrer">Source repository <b>↗</b></a>
-            <a href="https://huggingface.co/KawiLM/kawi-tiny" target="_blank" rel="noopener noreferrer">Model page <b>↗</b></a>
+      <article class="feature">
+        <div class="feature-copy">
+          <p class="kicker"><span data-i18n="cat.ai">{D('cat.ai')}</span> · <span data-i18n="work.badge.active">{D('work.badge.active')}</span></p>
+          <h3>Kawi</h3>
+          <p data-i18n="work.kawi.desc">{D('work.kawi.desc')}</p>
+          <div class="text-links">
+            <a href="/kawi"><span data-i18n="work.case">{D('work.case')}</span> ↗</a>
+            <a href="https://github.com/aryasep-a/Kawi" target="_blank" rel="noopener noreferrer"><span data-i18n="work.open.repo">{D('work.open.repo')}</span> ↗</a>
+            <a href="https://huggingface.co/KawiLM/kawi-tiny" target="_blank" rel="noopener noreferrer"><span data-i18n="work.open.model">{D('work.open.model')}</span> ↗</a>
           </div>
         </div>
-        <div class="featured-project-data" aria-label="Kawi training report metrics">
-          <div class="data-label"><span>PRETRAINING REPORT</span><span>14 / 12 / 2026</span></div>
-          <div class="data-number">84<span>.06</span><small>%</small></div>
-          <div class="data-track"><span></span></div>
-          <div class="data-metrics">
-            <div><strong>8,406</strong><span>OF 10,000 STEPS</span></div>
-            <div><strong>4.41B</strong><span>OF 5.24B TOKENS</span></div>
+        <div class="meter" aria-label="Kawi pretraining snapshot">
+          <div class="meter-top">
+            <span data-i18n="work.reportLabel">{D('work.reportLabel')}</span>
+            <span data-i18n="work.reportDate">{D('work.reportDate')}</span>
           </div>
-          <p>Recorded session snapshot. Not live telemetry.</p>
+          <p class="meter-num">84.06<span>%</span></p>
+          <div class="meter-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="84" aria-valuetext="84.06 percent">
+            <span class="meter-fill"></span>
+          </div>
+          <dl>
+            <div><dt>8,406</dt><dd data-i18n="work.stepsLabel">{D('work.stepsLabel')}</dd></div>
+            <div><dt>4.41B</dt><dd data-i18n="work.tokensLabel">{D('work.tokensLabel')}</dd></div>
+          </dl>
+          <p class="meter-note" data-i18n="work.snapshotNote">{D('work.snapshotNote')}</p>
         </div>
       </article>
 
-      <div class="project-list" aria-label="Other projects">
-        {supportingProjects.map((project) => (
-          <article class="project-row reveal">
-            <span class="project-row-no">{project.no}</span>
-            <div class="project-row-main">
-              <span class="project-category" data-i18n={project.catLabelKey}>{D(project.catLabelKey)}</span>
+      <div class="rows">
+        {supporting.map((project) => (
+          <article class="row">
+            <span class="row-no">{project.no}</span>
+            <div>
+              <p class="kicker" data-i18n={project.catLabelKey}>{D(project.catLabelKey)}</p>
               <h3>{project.name}</h3>
-              <p data-i18n={project.descKey} set:html={D(project.descKey)} />
+              <p data-i18n={project.descKey}>{D(project.descKey)}</p>
             </div>
-            <a class="project-row-link" href={project.href} target="_blank" rel="noopener noreferrer" aria-label={'Open ' + project.name}>
-              <span>{project.key === 'corpus' ? 'DATASET' : project.key === 'site' ? 'SOURCE' : 'PROFILE'}</span><b>↗</b>
+            <a href={project.href} target="_blank" rel="noopener noreferrer">
+              <span data-i18n={project.linkKey}>{D(project.linkKey)}</span> ↗
             </a>
           </article>
         ))}
       </div>
     </section>
 
-    <section class="content-section wrap" id="about" data-island-label="ABOUT" aria-labelledby="about-title">
-      <div class="section-heading">
-        <div class="section-heading-main">
-          <span class="section-index">02 — THE PERSON</span>
-          <h2 id="about-title" data-i18n="about.title">{D('about.title')}</h2>
-        </div>
-        <p class="section-side-note">A little context behind the work.</p>
-      </div>
-
-      <div class="about-layout">
+    <section class="section wrap" id="about" aria-labelledby="about-title">
+      <SectionHead
+        indexKey="sec.about"
+        index={D('sec.about')}
+        titleKey="about.title"
+        title={D('about.title')}
+        noteKey="about.side"
+        note={D('about.side')}
+        headingId="about-title"
+      />
+      <div class="about">
         <p class="about-lead" data-i18n="about.short" set:html={D('about.short')} />
-        <div class="about-facts">
-          <div><span>ROLE</span><strong>Independent developer</strong></div>
-          <div><span>BASED IN</span><strong>Tangerang, Indonesia</strong></div>
-          <div><span>WORKING ON</span><strong>Software · AI · Web</strong></div>
-          <div><span>AVAILABILITY</span><strong class="availability"><i></i> Open for work</strong></div>
-        </div>
+        <dl class="about-facts">
+          {aboutFacts.map(([label, value]) => (
+            <div>
+              <dt data-i18n={label}>{D(label)}</dt>
+              <dd data-i18n={value}>{D(value)}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
 
-    <section class="content-section wrap" id="skills" data-island-label="CAPABILITIES" aria-labelledby="skills-title">
-      <div class="section-heading">
-        <div class="section-heading-main">
-          <span class="section-index">03 — CAPABILITIES</span>
-          <h2 id="skills-title" data-i18n="skills.title">{D('skills.title')}</h2>
-        </div>
-        <p class="section-side-note" data-i18n="skills.sub">{D('skills.sub')}</p>
-      </div>
-
-      <div class="capability-grid">
+    <section class="section wrap" id="skills" aria-labelledby="skills-title">
+      <SectionHead
+        indexKey="sec.skills"
+        index={D('sec.skills')}
+        titleKey="skills.title"
+        title={D('skills.title')}
+        noteKey="skills.sub"
+        note={D('skills.sub')}
+        headingId="skills-title"
+      />
+      <div class="caps">
         {skills.map((skill) => (
-          <article class="capability-card reveal">
-            <span class="capability-no">{skill.no}</span>
-            <h3 data-i18n={skill.titleKey} set:html={D(skill.titleKey)} />
-            <p data-i18n={skill.descKey} set:html={D(skill.descKey)} />
-            <span class="capability-proof">{skill.proof}</span>
+          <article class="cap">
+            <span class="row-no">{skill.no}</span>
+            <h3 data-i18n={skill.titleKey}>{D(skill.titleKey)}</h3>
+            <p data-i18n={skill.descKey}>{D(skill.descKey)}</p>
+            <p class="proof">{skill.proof}</p>
           </article>
         ))}
       </div>
     </section>
 
-    <section class="content-section wrap" id="journey" data-island-label="JOURNEY" aria-labelledby="journey-title">
-      <div class="section-heading">
-        <div class="section-heading-main">
-          <span class="section-index">04 — THE PROCESS</span>
-          <h2 id="journey-title" data-i18n="journey.title">{D('journey.title')}</h2>
-        </div>
-        <p class="section-side-note">A record of what got built, what broke, and what came next.</p>
-      </div>
-
-      <div class="timeline-list">
-        {journey.map((item, index) => (
-          <article class:list={['timeline-item', item.hl && 'timeline-item--current', 'reveal']}>
+    <section class="section wrap" id="journey" aria-labelledby="journey-title">
+      <SectionHead
+        indexKey="sec.journey"
+        index={D('sec.journey')}
+        titleKey="journey.title"
+        title={D('journey.title')}
+        noteKey="journey.side"
+        note={D('journey.side')}
+        headingId="journey-title"
+      />
+      <ol class="timeline">
+        {journey.map((item) => (
+          <li class:list={['tl', item.hl && 'tl-now']}>
             <time>{item.year}</time>
-            <span class="timeline-index">{String(index + 1).padStart(2, '0')}</span>
             <div>
-              <h3 data-i18n={item.titleKey} set:html={D(item.titleKey)} />
+              <h3 data-i18n={item.titleKey}>{D(item.titleKey)}</h3>
               <p data-i18n={item.bodyKey}>{D(item.bodyKey)}</p>
             </div>
-          </article>
+          </li>
         ))}
-      </div>
+      </ol>
     </section>
 
-    <section class="content-section wrap" id="contact" data-island-label="CONTACT" aria-labelledby="contact-title">
-      <div class="contact-panel">
-        <div class="contact-panel-top"><span>05 — OPEN CHANNEL</span><span>LET'S BUILD SOMETHING</span></div>
-        <div class="contact-panel-main">
-          <div class="contact-intro">
-            <span class="eyebrow-label" data-i18n="contact.kicker">{D('contact.kicker')}</span>
-            <h2 id="contact-title" data-i18n="contact.title" set:html={D('contact.title')} />
-            <p data-i18n="contact.lead">{D('contact.lead')}</p>
-            <p class="contact-note" data-i18n="contact.note">{D('contact.note')}</p>
-          </div>
-          <div class="contact-actions">
-            <button class="contact-copy" type="button" data-copy-email>
-              <span class="contact-number">01</span><span data-i18n="contact.copy">{D('contact.copy')}</span><b aria-hidden="true">⧉</b>
-            </button>
-            {contacts.map((contact, index) => (
-              <a href={contact.href} target="_blank" rel="noopener noreferrer">
-                <span class="contact-number">{String(index + 2).padStart(2, '0')}</span><span>{contact.name}</span><b aria-hidden="true">↗</b>
-              </a>
-            ))}
-            <p class="copy-feedback" data-copy-feedback role="status" aria-live="polite"></p>
-          </div>
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-grid">
+        <div>
+          <p class="kicker" data-i18n="sec.contact">{D('sec.contact')}</p>
+          <h2 id="contact-title" data-i18n="contact.title" set:html={D('contact.title')} />
+          <p data-i18n="contact.lead">{D('contact.lead')}</p>
+          <p class="contact-note" data-i18n="contact.note">{D('contact.note')}</p>
+        </div>
+        <div class="contact-links">
+          <button type="button" data-copy-email>
+            <span data-i18n="contact.copy">{D('contact.copy')}</span>
+            <b aria-hidden="true">⧉</b>
+          </button>
+          {contacts.map((contact) => (
+            <a href={contact.href} target="_blank" rel="noopener noreferrer">
+              <span>{contact.name}</span>
+              <b aria-hidden="true">↗</b>
+            </a>
+          ))}
+          <p class="copy-feedback" data-copy-feedback role="status" aria-live="polite"></p>
         </div>
       </div>
     </section>
