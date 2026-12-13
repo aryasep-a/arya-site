@@ -23,14 +23,14 @@ const href = (value: string) => home ? value.replace('/#', '#') : value;
     <div class="island-wrap">
       <button class="island-context" id="island-toggle" type="button" aria-expanded="false" aria-controls="island-panel" aria-label="Open interactive status hub">
         <span class="island-indicator" aria-hidden="true"></span>
-        <span class="island-status">OPEN TO COLLABORATION</span>
+        <span class="island-status" id="island-status" aria-live="polite">INTRO</span>
         <span class="island-chevron" aria-hidden="true">⌄</span>
       </button>
       <div class="island-panel" id="island-panel" hidden>
-        <span class="island-panel-kicker">CURRENT STATUS</span>
-        <strong>Building independently.</strong>
-        <p>Open to meaningful projects, ideas, and collaborations.</p>
-        <div class="island-panel-meta"><span>BASED IN TANGERANG</span><span>WEB · SYSTEMS · AI</span></div>
+        <span class="island-panel-kicker">LIVE PAGE CONTEXT</span>
+        <strong id="island-panel-section">Introduction</strong>
+        <p id="island-panel-detail">You are at the beginning of the page.</p>
+        <div class="island-panel-meta"><span id="island-panel-progress">SCROLL 0%</span><span>WEB · SYSTEMS · AI</span></div>
         <a href={href('/#contact')}>LET'S CONNECT <span aria-hidden="true">↗</span></a>
       </div>
     </div>
