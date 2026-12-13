@@ -15,5 +15,22 @@ function initNav(): void {
  mobile.addEventListener('change',sync);sync();
 }
 function initReveal():void{const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;const items=document.querySelectorAll<HTMLElement>('.reveal');if(reduced||!('IntersectionObserver'in window)){items.forEach(el=>el.classList.add('in'));return}const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){(entry.target as HTMLElement).classList.add('in');observer.unobserve(entry.target)}}),{threshold:.08,rootMargin:'0px 0px -5% 0px'});items.forEach(el=>observer.observe(el))}
-function initAll():void{initI18n();initNav();initReveal()}
+function initEmailCopy():void{
+ const buttons=document.querySelectorAll<HTMLButtonElement>('[data-copy-email]');
+ const feedback=document.querySelector<HTMLElement>('[data-copy-feedback]');
+ const address=['aryasep','anggara'].join('.')+'@'+'gmail.com';
+ const copyFallback=():boolean=>{
+  const field=document.createElement('textarea');field.value=address;field.setAttribute('readonly','');field.style.position='fixed';field.style.opacity='0';document.body.append(field);field.select();
+  let copied=false;try{copied=document.execCommand('copy')}catch{/* clipboard fallback unavailable */}field.remove();return copied;
+ };
+ buttons.forEach(button=>button.addEventListener('click',async()=>{
+  let copied=false;
+  try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(address);copied=true}else copied=copyFallback()}catch{copied=copyFallback()}
+  const label=copied?'Email copied':'Copy failed';
+  button.setAttribute('aria-label',label);
+  if(feedback)feedback.textContent=copied?'Alamat email berhasil disalin.':'Clipboard tidak tersedia. Coba browser yang mendukung salin teks.';
+  button.classList.toggle('is-copied',copied);
+ }));
+}
+function initAll():void{initI18n();initNav();initReveal();initEmailCopy()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initAll,{once:true});else initAll();
