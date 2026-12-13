@@ -1,35 +1,40 @@
 ---
 const links = [
-  { href: '/#work', label: 'Proyek', key: 'nav.work' },
-  { href: '/#skills', label: 'Keahlian', key: 'nav.skills' },
-  { href: '/#journey', label: 'Perjalanan', key: 'nav.journey' },
-  { href: '/#contact', label: 'Kontak', key: 'nav.contact' },
+  { href: '/#top', label: 'Home', key: 'nav.home' },
+  { href: '/#work', label: 'Projects', key: 'nav.work' },
+  { href: '/#skills', label: 'Skills', key: 'nav.skills' },
+  { href: '/#journey', label: 'Journey', key: 'nav.journey' },
+  { href: '/#contact', label: 'Contact', key: 'nav.contact' },
 ];
 const home = Astro.url.pathname === '/';
-const href = (h: string) => (home ? h.slice(1) : h);
+const href = (h: string) => (home ? h.replace('/#', '#') : h);
 ---
-<header class="topbar">
-  <div class="topbar-inner">
-    <a class="brand" href={href('/#top')} aria-label="Arya Septian Anggara homepage">AS<span>.</span></a>
-    <button class="lang-switch" id="lang-switch" type="button" aria-label="Ganti bahasa / Switch language" data-lang="id">
-      <span aria-hidden="true">ID</span><span aria-hidden="true">EN</span>
-    </button>
-    <nav class="desktop-nav" aria-label="Navigasi utama">
-      {links.map((l) => <a href={href(l.href)} data-i18n={l.key}>{l.label}</a>)}
-    </nav>
-    <button class="menu-btn" id="nav-burger" type="button" aria-haspopup="dialog" aria-controls="mobile-nav" aria-expanded="false" aria-label="Buka menu">
-      <span></span><span></span>
-    </button>
+<header class="app-toolbar">
+  <div class="toolbar-left">
+    <a class="brand" href={href('/#top')} aria-label="Arya Septian Anggara homepage">arya<span>.</span></a>
+    <div class="window-controls" aria-hidden="true"><i></i><i></i><i></i></div>
   </div>
-  <dialog class="mobile-nav" id="mobile-nav" aria-label="Navigasi utama">
-    <div class="mobile-nav-head">
-      <a class="brand" href={href('/#top')} aria-label="Arya Septian Anggara homepage">AS<span>.</span></a>
-      <button class="menu-close" id="nav-close" type="button" aria-label="Tutup menu">×</button>
-    </div>
-    <p class="nav-overline">NAVIGATION / 001</p>
+  <div class="toolbar-title"><span class="toolbar-activity"></span>{home ? 'Portfolio' : 'Kawi / Project detail'}</div>
+  <nav class="desktop-nav" aria-label="Main navigation">
+    {links.slice(1).map((l) => <a href={href(l.href)} data-i18n={l.key}>{l.label}</a>)}
+  </nav>
+  <div class="toolbar-actions">
+    <button class="lang-switch" id="lang-switch" type="button" aria-label="Switch language" data-lang="id"><span>ID</span><span>EN</span></button>
+    <button class="menu-btn" id="nav-burger" type="button" aria-haspopup="dialog" aria-controls="mobile-nav" aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button>
+  </div>
+  <dialog class="mobile-nav" id="mobile-nav" aria-label="Main navigation">
+    <div class="sheet-grabber" aria-hidden="true"></div>
+    <div class="mobile-nav-head"><span class="sheet-title">Navigate</span><button class="menu-close" id="nav-close" type="button" aria-label="Close navigation">×</button></div>
+    <p class="nav-overline">YOUR SPACE / 001</p>
     <div class="mobile-nav-links">
       {links.map((l, i) => <a href={href(l.href)}><span class="nav-number">0{i + 1}</span><span data-i18n={l.key}>{l.label}</span><span class="nav-arrow">↗</span></a>)}
     </div>
-    <p class="nav-footer"><span>INDEPENDENT DEVELOPER</span><span>TANGERANG · INDONESIA</span></p>
+    <p class="nav-footer"><span>INDEPENDENT DEVELOPER</span><span>TANGERANG · ID</span></p>
   </dialog>
 </header>
+<nav class="mobile-tabbar" aria-label="Quick navigation">
+  <a href={href('/#top')}><span class="tab-icon">⌂</span><span>Home</span></a>
+  <a href={href('/#work')}><span class="tab-icon">▦</span><span>Projects</span></a>
+  <a href={href('/#skills')}><span class="tab-icon">✳</span><span>Skills</span></a>
+  <a href={href('/#contact')}><span class="tab-icon">↗</span><span>Contact</span></a>
+</nav>
