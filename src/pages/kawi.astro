@@ -21,7 +21,7 @@ const D = (k: string) => dict[k]?.id ?? '';
       <p class="sub reveal" data-i18n="kawi.sub">{D('kawi.sub')}</p>
     </section>
 
-    <section class="kawi-progress wrap" aria-label="Training progress">
+    <section class="kawi-progress wrap" id="kawi-progress" aria-label="Training progress">
       <div class="kawi-progress-top"><span class="kawi-live"><i></i><span data-i18n="kawi.progress.status">PRETRAINING IN PROGRESS</span></span><span class="kawi-progress-date">SESSION 04 · 14 DEC 2026</span></div>
       <div class="kawi-progress-main"><strong>84.06<span>%</span></strong><div><h2 data-i18n="kawi.progress.heading">Hampir selesai.</h2><p data-i18n="kawi.progress.body">8.406 dari 10.000 langkah training selesai. Tersisa 1.594 langkah.</p></div></div>
       <div class="kawi-track" role="progressbar" aria-label="Training completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="84.06"><span></span></div>
@@ -29,7 +29,7 @@ const D = (k: string) => dict[k]?.id ?? '';
       <p class="kawi-progress-note" data-i18n="kawi.progress.note">Sesi 4 berhenti normal karena batas waktu setelah kuota GPU mingguan Kaggle habis. Tersisa sekitar 9,3 jam GPU; sesi berikutnya direncanakan setelah reset kuota 20 Desember 2026. Ini snapshot laporan, bukan telemetry live.</p>
     </section>
 
-    <section class="sec wrap" aria-labelledby="snap-title">
+    <section class="sec wrap" id="snapshot" aria-labelledby="snap-title">
       <div class="sec-head reveal">
         <span class="sec-no">01</span>
         <h2 class="sec-title" id="snap-title" data-i18n="kawi.snap.title">{D('kawi.snap.title')}</h2>
@@ -45,7 +45,7 @@ const D = (k: string) => dict[k]?.id ?? '';
       <p class="snap-note reveal" data-i18n="kawi.snap.note">{D('kawi.snap.note')}</p>
     </section>
 
-    <section class="sec wrap" aria-labelledby="kawi-tl-title">
+    <section class="sec wrap" id="timeline" aria-labelledby="kawi-tl-title">
       <div class="sec-head reveal">
         <span class="sec-no">02</span>
         <h2 class="sec-title" id="kawi-tl-title" data-i18n="kawi.timeline.title">{D('kawi.timeline.title')}</h2>
@@ -63,7 +63,7 @@ const D = (k: string) => dict[k]?.id ?? '';
       </div>
     </section>
 
-    <section class="sec wrap" aria-labelledby="kawi-next-title">
+    <section class="sec wrap" id="next" aria-labelledby="kawi-next-title">
       <div class="sec-head reveal">
         <span class="sec-no">03</span>
         <h2 class="sec-title" id="kawi-next-title" data-i18n="kawi.next.title">{D('kawi.next.title')}</h2>
@@ -78,7 +78,7 @@ const D = (k: string) => dict[k]?.id ?? '';
       </div>
     </section>
 
-    <section class="sec wrap" aria-labelledby="kawi-links-title">
+    <section class="sec wrap" id="resources" aria-labelledby="kawi-links-title">
       <div class="sec-head reveal">
         <span class="sec-no">04</span>
         <h2 class="sec-title" id="kawi-links-title" data-i18n="kawi.links.title">{D('kawi.links.title')}</h2>
