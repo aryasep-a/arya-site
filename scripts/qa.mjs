@@ -29,6 +29,10 @@ for (const [label, source] of [['home', home], ['kawi', kawi], ['header', header
 
 check('home page has a single main landmark', () => assert.equal((home.match(/<main\b/g) || []).length, 1));
 check('Kawi page has a single main landmark', () => assert.equal((kawi.match(/<main\b/g) || []).length, 1));
+check('Kawi is featured only once on the homepage', () => {
+  assert.equal((home.match(/<h3>Kawi<span>\\.<\\/span><\\/h3>/g) || []).length, 1);
+  assert.ok(!home.includes('Featured project, Kawi'));
+});
 check('home contains all primary section anchors', () => {
   for (const id of ['top', 'about', 'work', 'skills', 'journey', 'contact']) {
     assert.match(home, new RegExp('id="' + id + '"'));
