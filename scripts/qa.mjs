@@ -35,6 +35,11 @@ check('interactive status hub has accessible toggle and panel', () => {
   assert.ok(header.includes('id="island-panel"'));
   assert.ok(script.includes('function initStatusHub()'));
   assert.ok(script.includes("event.key === 'Escape'"));
+  assert.ok(script.includes("!toggle.parentElement?.contains(event.target)"));
+  assert.ok(header.includes("OPEN TO COLLABORATION"));
+  assert.ok(header.includes("LET'S CONNECT"));
+  assert.ok(css.includes(".island-panel[hidden]{display:none}"));
+  assert.ok(css.includes("@media"));
 });
 check('Kawi is featured only once on the homepage', () => {
   assert.equal(home.split('<h3>Kawi<span>.</span></h3>').length - 1, 1);
