@@ -34,7 +34,7 @@ Portfolio sebagai ruang kerja seorang independent builder. Fokusnya bukan dashbo
 ## Layout and interaction rules
 - Urutan: Hero, Karya Terpilih, Stack & Cara Kerja, Jasa, Tentang, Kontak, Footer.
 - Nomor section, path proyek dan metadata menggunakan mono.
-- Project rows punya hover state dan transisi singkat; reveal dan transisi menghormati prefers-reduced-motion.
+- Project rows memakai hover transition singkat dan navigasi anchor yang smooth; semuanya mengikuti prefers-reduced-motion. Motion hanya dimuat secara lazy saat command palette dibuka.
 - Konten inti dirender statis/server-side. Hanya kontrol interaktif yang membutuhkan JavaScript.
 - Semua kontrol punya focus state terlihat, accessible name, semantic HTML dan navigasi keyboard.
 - Mobile-first dari 360px sampai layar lebar. Tidak boleh ada horizontal overflow.
