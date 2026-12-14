@@ -92,10 +92,15 @@ test("muted and accent text colors meet WCAG AA on both themes", async ({ page }
 test("theme toggle stays in sync with command palette", async ({ page }) => {
   await page.goto("/");
   const toggle = page.getByRole("button", { name: /Aktifkan mode/ });
-  const initialLabel = await toggle.getAttribute("aria-label");
+  const initialTheme = await page.locator("html").getAttribute("data-theme");
+  const initialLabel = initialTheme === "light" ? "Aktifkan mode gelap" : "Aktifkan mode terang";
+  await expect(toggle).toHaveAttribute("aria-label", initialLabel);
   await page.keyboard.press("Control+k");
   await page.getByRole("option", { name: /Ganti tema/ }).click();
-  await expect(toggle).not.toHaveAttribute("aria-label", initialLabel ?? "");
+  const nextTheme = initialTheme === "light" ? "dark" : "light";
+  const nextLabel = nextTheme === "light" ? "Aktifkan mode gelap" : "Aktifkan mode terang";
+  await expect(page.locator("html")).toHaveAttribute("data-theme", nextTheme);
+  await expect(toggle).toHaveAttribute("aria-label", nextLabel);
 });
 
 test("custom not-found route returns 404", async ({ page }) => {
