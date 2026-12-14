@@ -5,9 +5,8 @@ import { ProjectCase } from "@/components/project-case";
 import { StatusPanel } from "@/components/status-panel";
 import { TerminalPanel } from "@/components/terminal-panel";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { Reveal } from "@/components/reveal";
-import { kawiLink, labEntries, projects } from "@/content/projects";
-import { navigation, servicePackages, serviceProcess, site, skills } from "@/content/site";
+import { labEntries, projects } from "@/content/projects";
+import { navigation, servicePackages, serviceProcess, site, skills, socialLinks } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Developer & Builder",
@@ -22,7 +21,7 @@ const jsonLd = {
   email: site.email,
   address: { "@type": "PostalAddress", addressLocality: "Tangerang", addressCountry: "ID" },
   jobTitle: "Independent Developer",
-  sameAs: [site.github, site.telegram],
+  sameAs: [site.github, site.telegram, site.instagram, site.discord],
 };
 
 export default function HomePage() {
@@ -58,22 +57,14 @@ export default function HomePage() {
         <section className="section-wrap work-section" id="work">
           <div className="section-heading">
             <p className="section-index">01 / SELECTED WORK</p>
-            <div><h2>Yang saya <em>bangun.</em></h2><p className="section-intro">Case file dari aplikasi AI, platform bot, eksperimen model, sampai contoh website bisnis.</p></div>
+            <div><h2>Yang saya <em>bangun.</em></h2><p className="section-intro">Catatan proyek dan eksperimen yang memang pernah saya kerjakan: model bahasa, dataset, bot Telegram, tools Roblox, dan website.</p></div>
           </div>
           <div className="case-list">
-            <ProjectCase project={projects[0]} variant="feature" />
-            <ProjectCase project={projects[1]} variant="standard" />
-            <ProjectCase project={projects[2]} variant="reverse" />
-            <ProjectCase project={projects[3]} variant="compact" />
-            <ProjectCase project={projects[4]} variant="warm" />
+            {projects.map((project, index) => {
+              const variants = ["feature", "standard", "reverse", "compact", "warm"] as const;
+              return <ProjectCase project={project} variant={variants[index % variants.length]} key={project.id} />;
+            })}
           </div>
-
-          <Reveal>
-            <div className="kawi-link">
-              <div><p className="mono">SIDE PROJECT / MODEL ARTIFACT</p><h3>{kawiLink.name}</h3><p>{kawiLink.description}</p></div>
-              <a href={kawiLink.href} target="_blank" rel="noopener noreferrer">{kawiLink.label} ↗</a>
-            </div>
-          </Reveal>
 
           <div className="lab-log">
             <div className="lab-heading"><span className="mono">06 / LAB LOG</span><h3>Eksperimen kecil.</h3></div>
@@ -128,8 +119,7 @@ export default function HomePage() {
             <div><p className="section-index">05 / CONTACT</p><h2>Ada yang perlu <em>dibangun?</em></h2><p>Sampaikan kebutuhan dan konteksnya. Kita mulai dari obrolan singkat, lalu tentukan apakah proyeknya cocok.</p></div>
             <div className="contact-links">
               <a href={`mailto:${site.email}`}><span className="mono">EMAIL</span><strong>{site.email}</strong><b>↗</b></a>
-              <a href={site.telegram} target="_blank" rel="noopener noreferrer"><span className="mono">TELEGRAM</span><strong>@aryaseptian</strong><b>↗</b></a>
-              <div className="contact-todo"><span className="mono">WHATSAPP</span><strong>TODO / NOMOR BELUM DIISI</strong></div>
+              {socialLinks.map((item) => <a href={item.href} target="_blank" rel="noopener noreferrer" key={item.name}><span className="mono">{item.name.toUpperCase()}</span><strong>{item.handle}</strong><b>↗</b></a>)}
             </div>
           </div>
         </section>
