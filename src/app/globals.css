@@ -56,7 +56,7 @@ button { cursor: pointer; }
 .hero-layout { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(300px, .88fr); gap: clamp(28px, 6vw, 92px); align-items: end; padding: clamp(38px, 6vw, 90px) 0 46px; }
 .eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 20px; color: var(--muted); font-size: 10px; letter-spacing: .12em; }
 .eyebrow i, .terminal-state i, .status-row strong i, .case-status i { display: inline-block; width: 7px; height: 7px; background: var(--accent); }
-.hero h1 { margin: 0; font-family: var(--font-display); font-size: clamp(3.7rem, 9.2vw, 9.8rem); font-weight: 800; line-height: .78; letter-spacing: -.095em; }
+.hero h1 { margin: 0; font-family: Arial, Helvetica, sans-serif; font-size: clamp(3.7rem, 9.2vw, 9.8rem); font-weight: 800; line-height: .78; letter-spacing: -.095em; }
 .hero h1 em { color: var(--accent); font-style: normal; }
 .hero-lead { max-width: 510px; margin: 28px 0 20px; color: var(--muted); font-size: clamp(15px, 1.5vw, 19px); line-height: 1.7; }
 .text-link { display: inline-flex; gap: 18px; align-items: center; border-bottom: 1px solid var(--accent); padding: 0 0 7px; color: var(--ink); font: 10px var(--font-mono); letter-spacing: .06em; }
