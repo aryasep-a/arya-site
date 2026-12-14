@@ -7,8 +7,9 @@ A personal operator console for an independent builder who ships AI applications
 - Dark-first warm graphite: canvas `#0E0E0C`, panel `#161614`, line `#2A2A26`, primary text `#EDEAE2`, secondary text `#8F8B80`.
 - One accent only: orange `#FF5B1F`. Reserve it for active links, small status indicators, a single emphasized word and the terminal cursor.
 - Light mode is warm paper: canvas `#F2EEE6`, ink `#14130F`, panels derived from paper, same orange accent.
+- For readable small accent text in light mode, `--accent-text` uses a darker shade of the same orange hue (`#A83A12`). The accent itself remains `#FF5B1F` for markers, borders and decorative details. This is a contrast adjustment, not a second accent color.
 - Follow `prefers-color-scheme` on first visit; persist explicit user choice. Avoid gradients, glass, glow, decorative blobs and shadows as a default.
-- Thin rules, square corners, compact tags and deliberate whitespace. Use 12-column composition at wide widths and break the grid selectively.
+- Thin rules, square corners, compact tags and deliberate whitespace. Use a 12-column composition at wide widths and break the grid selectively.
 
 ## Typography
 - Display: Bricolage Grotesque for the name and large headings.

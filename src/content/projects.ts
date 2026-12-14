@@ -104,9 +104,9 @@ export const projects: Project[] = [
 
 export const kawiLink = {
   name: "Kawi",
-  description: "Proyek model bahasa yang pernah saya dokumentasikan. Lihat artefak publik di Hugging Face.",
-  href: "https://huggingface.co/KawiLM/kawi-tiny",
-  label: "Model tiny di Hugging Face",
+  description: "Proyek model bahasa mandiri. Satu pintu ke repositori dan dokumentasi publiknya.",
+  href: "https://github.com/aryasep-a/Kawi",
+  label: "Buka repositori Kawi",
 };
 
 export const labEntries = [
