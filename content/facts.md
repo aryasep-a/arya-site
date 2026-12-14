@@ -167,7 +167,7 @@ A recursive Git tree and the latest six commits were inspected for all 14 branch
 - The current rebuild branch is Next.js App Router: it contains next.config.ts, src/app/page.tsx, src/app/layout.tsx, typed content modules under src/content, React components, Playwright tests and Vercel configuration.
 - The current rebuild tree was recursively inspected. Its selected-work source is src/content/projects.ts; its identity/contact/skills/service source is src/content/site.ts; its i18n base is src/content/i18n.ts.
 - The GitHub Pages preview workflow appears in redesign/arya-ios-macos-v3 only. It is not carried into current rebuild. The current rebuild root contains a single CI workflow and vercel.json, with no GitHub Pages or Astro config.
-- The current rebuild branch head after this audit/content correction is 8786c423dd3d3e23e383cb56e7c8357a853e0211. The production main head remains db8fd8370fc372710f1e81b95084376f0bd5a77b.
+- The rebuild branch head at the time this branch-inventory snapshot was collected was 8786c423dd3d3e23e383cb56e7c8357a853e0211. Subsequent content, accessibility and performance refinements are recorded in the branch commit history. The production main head at that snapshot was db8fd8370fc372710f1e81b95084376f0bd5a77b.
 
 ### Additional code-level Kawi evidence
 - pyproject.toml declares the Kawi CLI and runtime dependencies: NumPy, PyYAML, safetensors, tokenizers and PyTorch; optional groups include Hugging Face Hub/datasets and development/test/evaluation packages.
@@ -177,3 +177,49 @@ A recursive Git tree and the latest six commits were inspected for all 14 branch
 - docs/architecture.md documents RMSNorm, RoPE, SwiGLU, GQA, tied embeddings, tokenizer format, data mix and the dated 100M training snapshot.
 - docs/experiments/f2-ablation.md records rejected experiments and methodology caveats. Do not flatten those experimental results into a claim that every configuration worked.
 - Hugging Face dataset card README was read in full; the model card README for kawi-tiny was also read in full. HF metadata and file listing were checked separately.
+
+
+## Additional Kawi audit: public artifacts, experiments and production route
+
+### Public Hugging Face model artifacts
+- Public 20M baseline: https://huggingface.co/KawiLM/kawi-20m-ckpt-a0.
+  - Hub metadata checked 15 December 2026: public, Apache-2.0, revision SHA 2c4dd546c7bc148a0939cf63b2a87e7915bf98f2, last modified 8 December 2026.
+  - Model card identifies a 21.7M-parameter decoder-only Llama-style model built entirely from scratch: RMSNorm, RoPE, SwiGLU, GQA and tied embeddings.
+  - This is the F2 a0 baseline, not the active 100M model and not an Instruct/chat model. The card says it continues text, has weak factual reliability and has no SFT.
+  - Reported baseline metrics dated 6 December 2026: validation loss 2.9755, overall bits-per-byte 1.1283, HumanEval/MBPP pass@1 0.0. These are model-card measurements, not current 100M metrics.
+  - The model card says the live inference demo uses these exact public 20M weights. Do not describe this checkpoint as the 100M release.
+- Public tiny pipeline checkpoint: https://huggingface.co/KawiLM/kawi-tiny.
+  - Hub metadata checked 15 December 2026: public, Apache-2.0, revision SHA b6ecfbf1b0477275fb7a46a901b024f99a9d64ac, last modified 8 December 2026.
+  - Model card explicitly says it is a 2,146,624-parameter pipeline-validation checkpoint, not a usable language model. It validates corpus → tokenizer → DDP training → evaluation → export.
+  - Its 60-step smoke test saw about 720k training tokens; HumanEval/MBPP pass@1 0.0 is expected at that scale.
+- The portfolio Kawi case file should link the 20M public baseline first, then kawi-tiny as pipeline evidence, and the corpus dataset. Neither is the active 100M checkpoint.
+
+### Kawi training recipe and experiment evidence
+- The current Kawi README, release runbook and PR #17 say the active 100M recipe is locked: a3 data mix (technical data 25%), FIM 0.5, sequence length 1024, no data annealing.
+- F2 ablation report: a3 recorded validation loss 2.8965 and overall bpb 1.1043, with improved Indonesian, code, git and technical-source bpb relative to baseline; a2 (Indonesian 25%) and a6 (late English/Python annealing) were rejected. The sequence-2048 experiment a4 was rejected after a CUDA OOM and worse per-source results. Keep these as methodology/decision evidence, not as current 100M results.
+- Methodology caveat in docs/experiments/f2-ablation.md: historical aggregate validation-loss comparisons across different data mixes were not apple-to-apple; per-source bpb was used for ablation decisions, and runs had n=1 without repeated seeds. Avoid overstating statistical certainty.
+- Latest public docs say SFT converter v3 exists for six sources, but final SFT dataset assembly/preprocessing, fine-tuning and Instruct evaluation are not complete/verified.
+
+### Kawi repository workflow and PR history
+- Kawi main head at audit time: 99f3de55e7e9f36eb8fe0f33d4e9e37eab414505, documentation sync for session 4.
+- Kawi PR #17, https://github.com/aryasep-a/Kawi/pull/17, “docs: sync Kawi status after pretraining session 4”, was merged 14 December 2026. It changed seven documentation files, added 35 lines and removed 22; it did not change model code, training configuration, checkpoints or run a training job.
+- PR #17 is the authoritative update for the 14 December session-4 snapshot: 8,406/10,000 steps (84.06%), approximately 4.41B/5.24B tokens, validation loss 2.3231; session stopped normally at its time budget after weekly Kaggle GPU quota exhaustion, with the next session planned after the 20 December reset.
+- Kawi main has CI, CodeQL, prepare-data, pretrain and release GitHub Actions workflows. The release runbook documents checkpoint resume, checkpoint uploads, eval gates and model export. This supports skills in CI automation, training orchestration and model evaluation.
+- Kawi source and docs inspected include README.md, CHANGELOG.md, pyproject.toml, docs/architecture.md, docs/release-runbook.md, docs/experiments/f2-ablation.md, src/kawi/model/config.py, src/kawi/tokenizer.py, src/kawi/data/sources.py, src/kawi/train.py, evaluation modules, scripts/export_onnx.py and tests/.
+
+### Additional historical skill timeline from redesign-terminal-v3
+This branch contains a more detailed first-person learning timeline. Treat it as historical biography, not a claim that all these products are still maintained:
+- 2020: HTML and CSS; simple landing pages.
+- 2021: JavaScript practice and rebuilding websites by understanding existing code.
+- 2022–2023: Python and Telegram bot development using Pyrogram and Telethon.
+- 2023 onward: Go and bot automation across messaging platforms.
+- 2024–2025: PostgreSQL, MongoDB, VPS/hosting, Godot and Lua/Luau scripting for Roblox tools/UI.
+- 2025: study of AI/model-training concepts before beginning hands-on model work.
+- 2026 onward: Kawi model, tokenizer, corpus and training pipeline.
+- These details support historical capabilities in Go, Python automation, Pyrogram/Telethon, PostgreSQL, MongoDB, VPS operations, Godot and Lua/Luau. Do not turn the old bot or Roblox tools into active project cards.
+
+### Production route migration warning
+- The current production deployment on main is still the Astro site. Both https://aryaseptian.my.id/ and https://aryaseptian.my.id/kawi returned HTTP 200 at audit time.
+- The production /kawi route is a separate Kawi dossier page with the dated session-4 progress snapshot and links to GitHub/Hugging Face artifacts.
+- The Kawi README describes a live demo at the portfolio domain using the public Kawi-20M baseline weights and a site learning endpoint. The static page HTML confirms the /kawi dossier route, but does not expose enough information to independently verify the interactive inference endpoint's exact path.
+- The Next.js rebuild branch currently has no /kawi route. A production cutover would therefore replace the existing /kawi route unless it is deliberately migrated or retired. Do not silently claim it has been preserved. This is a release decision/TODO for the owner before promoting rebuild to production.
