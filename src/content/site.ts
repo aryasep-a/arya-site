@@ -27,11 +27,13 @@ export const navigation = [
 ] as const;
 
 export const skills = [
-  { group: "WEB ENGINEERING", items: ["HTML", "CSS", "JavaScript", "React", "Next.js", "TypeScript", "Tailwind CSS", "Astro (pengalaman sebelumnya)"] },
-  { group: "PYTHON & BACKEND", items: ["Python", "API integration", "MongoDB (pengalaman sebelumnya)", "PostgreSQL (pengalaman sebelumnya)", "Linux VPS (pengalaman sebelumnya)"] },
-  { group: "ML / LANGUAGE MODELS", items: ["PyTorch", "Decoder-only Transformer", "BPE tokenization", "Pretraining pipeline", "Data preparation", "Model evaluation", "ONNX export"] },
-  { group: "ENGINEERING PRACTICE", items: ["Prompt engineering", "AI coding-agent orchestration", "System decomposition", "Git", "Automated testing", "Technical documentation"] },
+  { group: "WEB ENGINEERING", items: ["Responsive interface development", "Component-based frontend architecture", "Semantic HTML & accessible interaction", "SEO and metadata implementation", "Cross-viewport browser testing"] },
+  { group: "BACKEND & AUTOMATION", items: ["Python scripting", "API integration", "Database integration (historical projects)", "Linux service operation (historical projects)"] },
+  { group: "LANGUAGE-MODEL ENGINEERING", items: ["Decoder-only Transformer implementation", "BPE tokenizer design", "Pretraining pipeline orchestration", "Dataset curation and deduplication", "Model evaluation and checkpoint validation", "ONNX model export"] },
+  { group: "ENGINEERING PRACTICE", items: ["System decomposition", "Prompt engineering", "AI coding-agent orchestration", "Git-based development", "Automated testing", "Technical documentation"] },
 ] as const;
+
+export const toolchain = ["Next.js", "React", "TypeScript", "Tailwind CSS", "Python", "PyTorch", "Hugging Face", "ONNX", "Playwright", "Git", "Vercel"] as const;
 
 export const servicePackages = [
   { no: "01", name: "Landing page", detail: "Halaman promosi satu tujuan, informasi inti, dan CTA yang jelas." },
