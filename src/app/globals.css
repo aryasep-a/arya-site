@@ -344,6 +344,18 @@ main > section:not(.hero) {
 .command-foot { display: flex; justify-content: space-between; gap: 12px; padding: 11px 14px; border-top: 1px solid var(--line); color: var(--muted); font: 8px var(--font-mono); }
 
 /* CSS-only boot toast: first visit only, keyboard-skippable, reduced-motion safe. */
+.boot-screen {
+  inset: auto;
+  top: auto;
+  left: auto;
+  right: 12px;
+  bottom: 12px;
+  display: block;
+  width: min(260px, calc(100vw - 24px));
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
 html[data-boot="skip"] .boot-screen,
 .boot-skip-toggle:checked + .boot-screen {
   display: none;
