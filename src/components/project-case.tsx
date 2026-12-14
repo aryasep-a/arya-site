@@ -2,7 +2,7 @@ import { ArchitectureDiagram } from "@/components/architecture-diagram";
 import { Reveal } from "@/components/reveal";
 import type { Project } from "@/content/projects";
 
-export function ProjectCase({ project, variant = "standard" }: { project: Project; variant?: "feature" | "standard" | "reverse" | "compact" | "warm" }) {
+export function ProjectCase({ project, variant = "standard" }: { project: Project; variant?: "feature" | "standard" | "reverse" }) {
   return (
     <Reveal>
       <article className={`case case--${variant}`} id={project.id}>
@@ -20,11 +20,12 @@ export function ProjectCase({ project, variant = "standard" }: { project: Projec
               <div><dt>MASALAH</dt><dd>{project.problem}</dd></div>
               <div><dt>KEPUTUSAN TEKNIS</dt><dd>{project.decision}</dd></div>
             </dl>
-            <div className="stack-tags" aria-label="Teknologi yang digunakan">
+            <div className="stack-tags" aria-label="Teknologi dan metode yang digunakan">
               {project.stack.map((item) => <span key={item}>{item}</span>)}
             </div>
-            {project.link ? <a className="case-link" href={project.link.href} target="_blank" rel="noopener noreferrer">{project.link.label} <span aria-hidden="true">↗</span></a> : <span className="case-no-link">SOURCE LINK / BELUM TERSEDIA</span>}{project.extraLinks?.map((item) => <a className="case-link" href={item.href} target="_blank" rel="noopener noreferrer" key={item.href}>{item.label} <span aria-hidden="true">↗</span></a>)}
-            {project.evidenceNote ? <p className="evidence-note">{project.evidenceNote}</p> : null}
+            <a className="case-link" href={project.link.href} target="_blank" rel="noopener noreferrer">{project.link.label} <span aria-hidden="true">↗</span></a>
+            {project.extraLinks?.map((item) => <a className="case-link" href={item.href} target="_blank" rel="noopener noreferrer" key={item.href}>{item.label} <span aria-hidden="true">↗</span></a>)}
+            <p className="evidence-note">{project.evidenceNote}</p>
           </div>
           <ArchitectureDiagram kind={project.diagram} label={project.name} />
         </div>
