@@ -47,3 +47,11 @@ export const serviceProcess = [
   { no: "02", title: "Rancang & bangun", detail: "Saya susun struktur, tampilan, lalu implementasi website yang responsif." },
   { no: "03", title: "Uji & serahkan", detail: "Cek tampilan di perangkat, rapikan detail, lalu siapkan deployment." },
 ] as const;
+
+export const terminalLines = [
+  `whoami → ${site.name}`,
+  `location → ${site.location}`,
+  `stack → ${toolchain.slice(0, 4).join(" / ")}`,
+  "focus → Kawi / corpus / web systems",
+  `availability → ${site.availability.toLowerCase()}`,
+] as const;
