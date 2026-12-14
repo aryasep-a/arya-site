@@ -11,7 +11,7 @@ export function TerminalPanel() {
     <div className="terminal" role="region" aria-label="Terminal profil Arya">
       <div className="terminal-top"><span>SESSION / PROFILE</span><span className="terminal-state"><i /> LOCAL</span></div>
       <div className="terminal-body" aria-hidden="true">
-        <p className="terminal-command"><b>arya@console</b>:~$ ./whoami</p>
+        <p className="terminal-command"><span><b>arya@console</b>:~$ ./whoami</span></p>
         {lines.map((line, index) => (
           <p className={`terminal-line terminal-line--${index + 1}`} key={line}>
             <span>{line}{index === lines.length - 1 ? <i className="cursor" aria-hidden="true" /> : null}</span>
