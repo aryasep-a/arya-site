@@ -25,6 +25,7 @@ export function CommandPalette() {
     document.documentElement.dataset.theme = themeRequest;
     document.documentElement.style.colorScheme = themeRequest;
     try { localStorage.setItem("arya-theme", themeRequest); } catch {}
+    window.dispatchEvent(new Event("arya-theme-change"));
   }, [themeRequest]);
 
   const commands: Command[] = [

@@ -88,3 +88,12 @@ test("muted and accent text colors meet WCAG AA on both themes", async ({ page }
     expect(ratios.accent, `accent contrast in ${theme} mode`).toBeGreaterThanOrEqual(4.5);
   }
 });
+
+test("theme toggle stays in sync with command palette", async ({ page }) => {
+  await page.goto("/");
+  const toggle = page.getByRole("button", { name: /Aktifkan mode/ });
+  const initialLabel = await toggle.getAttribute("aria-label");
+  await page.keyboard.press("Control+k");
+  await page.getByRole("option", { name: /Ganti tema/ }).click();
+  await expect(toggle).not.toHaveAttribute("aria-label", initialLabel ?? "");
+});
