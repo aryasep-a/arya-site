@@ -65,51 +65,14 @@ const themeInit = `(() => {
     root.dataset.boot = "skip";
   }
 
-  const syncThemeControl = () => {
-    const button = document.querySelector("[data-theme-toggle]");
-    if (!button) return;
-    const isLight = root.dataset.theme === "light";
-    button.setAttribute("aria-label", isLight ? "Aktifkan mode gelap" : "Aktifkan mode terang");
-    const label = button.querySelector("[data-theme-label]");
-    if (label) label.textContent = isLight ? "DARK" : "LIGHT";
-  };
-
   document.addEventListener("click", (event) => {
     const target = event.target;
-    if (!(target instanceof Element)) return;
-    if (!target.closest("[data-theme-toggle]")) return;
+    if (!(target instanceof Element) || !target.closest("[data-theme-toggle]")) return;
     const next = root.dataset.theme === "light" ? "dark" : "light";
     setTheme(next);
     try { localStorage.setItem("arya-theme", next); } catch {}
-    syncThemeControl();
     window.dispatchEvent(new Event("arya-theme-change"));
   });
-  window.addEventListener("arya-theme-change", syncThemeControl);
-
-  const startClock = () => {
-    const clock = document.querySelector("[data-local-time]");
-    if (!clock) return;
-    const formatter = new Intl.DateTimeFormat("id-ID", {
-      timeZone: "Asia/Jakarta",
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      hourCycle: "h23",
-    });
-    const update = () => { clock.textContent = formatter.format(new Date()) + " WIB"; };
-    update();
-    window.setInterval(update, 1000);
-  };
-
-  const onReady = () => {
-    syncThemeControl();
-    startClock();
-  };
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", onReady, { once: true });
-  } else {
-    onReady();
-  }
 })();`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
