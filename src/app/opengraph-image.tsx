@@ -12,7 +12,7 @@ export default function OpenGraphImage() {
         <span>ARYA SEPTIAN</span>
         <span style={{ color: "#FF5B1F" }}>ANGGARA.</span>
       </div>
-      <div style={{ display: "flex", fontSize: 22, color: "#8F8B80" }}>AI SYSTEMS / BOTS / BACKEND / WEB · TANGERANG, ID</div>
+      <div style={{ display: "flex", fontSize: 22, color: "#8F8B80" }}>MODEL SYSTEMS / DATA / WEB · TANGERANG, ID</div>
     </div>,
     size,
   );
