@@ -106,7 +106,7 @@ export default function HomePage() {
           <div className="about-grid">
             <p className="about-lead">Saya Arya, builder independen dari Kota Tangerang. Saya belajar dengan cara membangun: menulis kode, menghubungkan bagian-bagian sistem, menjalankan aplikasi, lalu memperbaiki bagian yang belum beres.</p>
             <div className="about-copy">
-              <p>Perjalanan saya mencakup website, bot dan backend, tools berbasis Lua, sampai eksperimen machine learning. Sekarang fokus utama saya adalah Kawi dan sistem pendukungnya. Pengalaman lama tetap menjadi bagian dari proses belajar, tetapi tidak saya tampilkan seolah-olah semuanya masih aktif.</p>
+              <p>Di 2022–2023 saya banyak bereksperimen dengan bot Telegram menggunakan Python, Pyrogram dan Telethon, lalu Go. Pada 2024–2025 saya mendalami PostgreSQL, MongoDB, VPS, Godot, dan Lua/Luau untuk tools game. Itu pengalaman historis, bukan produk yang masih saya operasikan. Sejak 2026 fokus utama saya bergeser ke Kawi: model bahasa, corpus, dan pipeline training-nya.</p>
               <p>Saya suka memahami alur dari ujung ke ujung: masalah apa yang diselesaikan, bagaimana data bergerak, di mana sistem dijalankan, dan bagaimana hasilnya diuji.</p>
               <a href={site.github} target="_blank" rel="noopener noreferrer" className="text-link">GITHUB / ARYASEP-A ↗</a>
             </div>
