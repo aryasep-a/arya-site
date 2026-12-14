@@ -4,12 +4,12 @@ import { CommandPaletteLoader } from "@/components/command-palette-loader";
 import { StatusPanel } from "@/components/status-panel";
 import { TerminalPanel } from "@/components/terminal-panel";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { labEntries, projects } from "@/content/projects";
+import { projects } from "@/content/projects";
 import { navigation, servicePackages, serviceProcess, site, skills, socialLinks } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Developer & Builder",
-  description: "Arya Septian Anggara membangun aplikasi AI, bot, backend, dan website untuk bisnis kecil dari Tangerang, Indonesia.",
+  title: "Arya Septian Anggara — Independent Developer",
+  description: "Arya Septian Anggara, developer independen dari Kota Tangerang. Membangun website, sistem backend, dan eksperimen model bahasa dari nol.",
 };
 
 const jsonLd = {
@@ -18,7 +18,7 @@ const jsonLd = {
   name: "Arya Septian Anggara",
   url: site.domain,
   email: site.email,
-  address: { "@type": "PostalAddress", addressLocality: "Tangerang", addressCountry: "ID" },
+  address: { "@type": "PostalAddress", addressLocality: "Kota Tangerang", addressRegion: "Banten", addressCountry: "ID" },
   jobTitle: "Independent Developer",
   sameAs: [site.github, site.telegram, site.instagram, site.discord],
 };
@@ -50,47 +50,37 @@ export default function HomePage() {
             <div className="hero-title-wrap">
               <p className="eyebrow"><i /> SYSTEMS / AI / WEB</p>
               <h1>ARYA<br />SEPTIAN<br /><em>ANGGARA</em></h1>
-              <p className="hero-lead">Saya membangun aplikasi AI, bot, backend, dan website bisnis kecil. Dari rancangan sampai sistemnya berjalan di server.</p>
+              <p className="hero-lead">Saya membangun sistem web dan software dari rancangan sampai berjalan. Saat ini fokus pada Kawi, corpus pelatihannya, dan website ini sendiri.</p>
               <a className="text-link" href="#work">JELAJAHI KARYA <span>↓</span></a>
             </div>
-            <div className="hero-side">
-              <TerminalPanel />
-              <StatusPanel />
-            </div>
+            <div className="hero-side"><TerminalPanel /><StatusPanel /></div>
           </div>
-          <div className="hero-baseline"><span>BUILD / DEPLOY / MAINTAIN</span><span>TANGERANG, INDONESIA</span><span>SCROLL TO INSPECT ↓</span></div>
+          <div className="hero-baseline"><span>BUILD / TEST / DEPLOY</span><span>TANGERANG, INDONESIA</span><span>SCROLL TO INSPECT ↓</span></div>
         </section>
 
         <section className="section-wrap work-section" id="work">
           <div className="section-heading">
             <p className="section-index">01 / SELECTED WORK</p>
-            <div><h2>Yang saya <em>bangun.</em></h2><p className="section-intro">Catatan proyek dan eksperimen yang memang pernah saya kerjakan: model bahasa, dataset, bot Telegram, tools Roblox, dan website.</p></div>
+            <div><h2>Yang saya <em>bangun.</em></h2><p className="section-intro">Tiga proyek yang sedang saya kerjakan dan bisa diperiksa langsung: model bahasa Kawi, corpus pretraining-nya, dan website portfolio ini.</p></div>
           </div>
           <div className="case-list">
             {projects.map((project, index) => {
-              const variants = ["feature", "standard", "reverse", "compact", "warm"] as const;
-              return <ProjectCase project={project} variant={variants[index % variants.length]} key={project.id} />;
+              const variants = ["feature", "standard", "reverse"] as const;
+              return <ProjectCase project={project} variant={variants[index]} key={project.id} />;
             })}
-          </div>
-
-          <div className="lab-log">
-            <div className="lab-heading"><span className="mono">06 / LAB LOG</span><h3>Eksperimen kecil.</h3></div>
-            <div className="lab-entries">
-              {labEntries.map((entry, index) => <div className="lab-entry" key={entry.name}><span className="mono">{String(index + 1).padStart(2, "0")}</span><strong>{entry.name}</strong><p>{entry.detail}</p><small>{entry.status}</small></div>)}
-            </div>
           </div>
         </section>
 
         <section className="section-wrap stack-section" id="stack">
           <div className="section-heading">
             <p className="section-index">02 / TOOLCHAIN</p>
-            <div><h2>Perangkat <em>kerja.</em></h2><p className="section-intro">Bukan daftar semua teknologi yang pernah saya dengar. Ini alat yang saya gunakan dalam proyek-proyek di atas.</p></div>
+            <div><h2>Kemampuan dan <em>cara kerja.</em></h2><p className="section-intro">Skill ditulis sebagai kemampuan yang terlihat dari pekerjaan. Nama layanan API bukan skill, jadi tidak saya campur ke daftar ini.</p></div>
           </div>
           <div className="stack-terminal">
             <div className="stack-terminal-head"><span>~/operator/stack.config</span><span>READ ONLY</span></div>
             {skills.map((group) => <div className="stack-row" key={group.group}><span className="mono">{group.group}</span><div>{group.items.map((item) => <code key={item}>{item}</code>)}</div></div>)}
           </div>
-          <div className="method-note"><span className="mono">METHOD / 01</span><p>Saya mulai dari masalah dan batasan sistem. Setelah itu pilih stack secukupnya, bangun alur yang bisa diuji, deploy, lalu rawat sendiri. AI code agent membantu mempercepat implementasi, tetapi keputusan arsitektur dan hasil akhirnya tetap saya periksa.</p></div>
+          <div className="method-note"><span className="mono">METHOD / 01</span><p>Saya mulai dari masalah dan batasan sistem. Setelah itu pecah kebutuhan menjadi alur yang bisa diuji, pilih teknologi secukupnya, bangun, lalu periksa hasilnya. Prompt dan AI coding agent membantu mempercepat pekerjaan, tetapi keputusan teknis dan hasil akhir tetap saya evaluasi.</p></div>
         </section>
 
         <section className="section-wrap services-section" id="services">
@@ -111,13 +101,14 @@ export default function HomePage() {
         </section>
 
         <section className="section-wrap about-section" id="about">
-          <div className="section-heading">
-            <p className="section-index">04 / OPERATOR</p>
-            <div><h2>Orang di balik <em>terminal.</em></h2></div>
-          </div>
+          <div className="section-heading"><p className="section-index">04 / OPERATOR</p><div><h2>Orang di balik <em>terminal.</em></h2></div></div>
           <div className="about-grid">
-            <p className="about-lead">Saya Arya, builder independen dari Tangerang. Saya belajar dengan cara membangun: menulis kode, menghubungkan layanan, menjalankan aplikasi di server, lalu memperbaiki bagian yang belum beres.</p>
-            <div className="about-copy"><p>Saya tertarik pada sistem yang benar-benar dipakai: aplikasi AI, bot Telegram, backend, dan website untuk bisnis kecil. Saya juga merancang prompt dan mengarahkan AI code agent untuk membantu membangun software, bukan sekadar meminta AI menghasilkan potongan kode lalu berharap semuanya ajaib.</p><p>Fokus saya adalah memahami alur dari ujung ke ujung: apa masalahnya, bagaimana data bergerak, di mana sistem dijalankan, dan bagaimana orang menggunakannya.</p><a href={site.github} target="_blank" rel="noopener noreferrer" className="text-link">GITHUB / ARYASEP-A ↗</a></div>
+            <p className="about-lead">Saya Arya, builder independen dari Kota Tangerang. Saya belajar dengan cara membangun: menulis kode, menghubungkan bagian-bagian sistem, menjalankan aplikasi, lalu memperbaiki bagian yang belum beres.</p>
+            <div className="about-copy">
+              <p>Perjalanan saya mencakup website, bot dan backend, tools berbasis Lua, sampai eksperimen machine learning. Sekarang fokus utama saya adalah Kawi dan sistem pendukungnya. Pengalaman lama tetap menjadi bagian dari proses belajar, tetapi tidak saya tampilkan seolah-olah semuanya masih aktif.</p>
+              <p>Saya suka memahami alur dari ujung ke ujung: masalah apa yang diselesaikan, bagaimana data bergerak, di mana sistem dijalankan, dan bagaimana hasilnya diuji.</p>
+              <a href={site.github} target="_blank" rel="noopener noreferrer" className="text-link">GITHUB / ARYASEP-A ↗</a>
+            </div>
           </div>
         </section>
 
