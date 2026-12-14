@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Arya Septian Anggara",
     short_name: "Arya",
-    description: "Operator Console — AI systems, bots, backend and web.",
+    description: "Operator Console — model systems, data engineering and web.",
     start_url: "/",
     display: "standalone",
     background_color: "#0E0E0C",
