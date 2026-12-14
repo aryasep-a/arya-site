@@ -7,8 +7,6 @@ import {
   Instrument_Serif,
 } from "next/font/google";
 import "./globals.css";
-import "./contrast.css";
-import "./contrast-mobile.css";
 
 const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display", display: "swap" });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap", preload: false });
