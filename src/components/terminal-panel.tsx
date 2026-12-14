@@ -1,9 +1,9 @@
 const lines = [
   "whoami → Arya Septian Anggara",
-  "location → Tangerang, Indonesia",
-  "stack → Next.js / TypeScript / Python",
-  "focus → AI systems / bots / backend / web",
-  "availability → open for web projects",
+  "location → Kota Tangerang, Indonesia",
+  "stack → Next.js / TypeScript / Python / PyTorch",
+  "focus → Kawi / corpus / web systems",
+  "availability → open for website inquiries",
 ];
 
 export function TerminalPanel() {
@@ -18,7 +18,9 @@ export function TerminalPanel() {
           </p>
         ))}
       </div>
-      <div className="sr-only">{lines.map((line) => <p key={line}>{line}</p>)}</div>
+      <div className="sr-only" aria-label="Informasi terminal">
+        {lines.map((line) => <p key={line}>{line}</p>)}
+      </div>
       <div className="terminal-bottom"><span>PROFILE.DAT</span><span>READ ONLY</span></div>
     </div>
   );
