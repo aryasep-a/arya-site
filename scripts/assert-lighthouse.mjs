@@ -37,6 +37,8 @@ const summary = {
   lcpMs: Math.round(lcpMs),
   lcpSeconds: Number((lcpMs / 1000).toFixed(2)),
   diagnostics,
+  lcpElementRaw: report.audits?.["largest-contentful-paint-element"]?.details?.items?.slice(0, 3),
+  lcpBreakdownRaw: report.audits?.["lcp-breakdown-insight"]?.details?.items?.slice(0, 3),
 };
 console.log("LIGHTHOUSE_RESULT " + JSON.stringify(summary));
 
