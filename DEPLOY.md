@@ -47,6 +47,6 @@ Jika deployment production baru bermasalah, buka Vercel → Deployments dan prom
 - [ ] Lighthouse: seluruh kategori minimal 95 dan LCP di bawah 2 detik.
 - [ ] Periksa title, metadata, Open Graph, sitemap, robots dan JSON-LD.
 - [ ] Pastikan link proyek dan kontak benar.
-- [ ] Konfirmasi harga paket dan WhatsApp sebelum menghapus TODO.
+- [ ] Isi harga paket sebelum menghapus TODO. WhatsApp sengaja tidak disediakan.
 - [ ] Pastikan domain utama saja yang diarahkan ke production.
 - [ ] Pastikan `ai.aryaseptian.my.id` tidak berubah.
