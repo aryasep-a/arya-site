@@ -6,11 +6,11 @@ import { projects } from "@/content/projects";
 
 type Command = { id: string; label: string; detail: string };
 
-export function CommandPalette() {
+export function CommandPalette({ hideTrigger = false, initialOpen = false }: { hideTrigger?: boolean; initialOpen?: boolean }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(initialOpen);
   const [activeIndex, setActiveIndex] = useState(0);
   const [themeRequest, setThemeRequest] = useState<"dark" | "light" | null>(null);
 
@@ -63,6 +63,12 @@ export function CommandPalette() {
   };
 
   useEffect(() => {
+    const onExternalOpen = () => setOpen(true);
+    window.addEventListener("arya-open-command", onExternalOpen);
+    return () => window.removeEventListener("arya-open-command", onExternalOpen);
+  }, []);
+
+  useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
@@ -103,9 +109,9 @@ export function CommandPalette() {
 
   return (
     <>
-      <button className="command-trigger" type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" aria-expanded={open}>
+      {!hideTrigger ? <button className="command-trigger" type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" aria-expanded={open}>
         <span>COMMAND</span><kbd>⌘ K</kbd>
-      </button>
+      </button> : null}
       <dialog ref={dialogRef} className="command-dialog" aria-label="Command palette" onClose={() => setOpen(false)} onClick={(event) => { if (event.target === dialogRef.current) close(); }}>
         <div className="command-box">
           <label className="sr-only" htmlFor="command-search">Cari perintah</label>
