@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ProjectCase } from "@/components/project-case";
+import { CommandPaletteLoader } from "@/components/command-palette-loader";
 import { StatusPanel } from "@/components/status-panel";
 import { TerminalPanel } from "@/components/terminal-panel";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -39,7 +40,7 @@ export default function HomePage() {
         <nav aria-label="Navigasi utama" className="main-nav">
           {navigation.map((item) => <a href={`#${item.id}`} key={item.id}>{item.label}</a>)}
         </nav>
-        <div className="header-tools"><ThemeToggle /><a className="command-trigger" href="#contact"><span>CONTACT</span><kbd>↗</kbd></a></div>
+        <div className="header-tools"><ThemeToggle /><CommandPaletteLoader /></div>
       </header>
 
       <main id="top">
