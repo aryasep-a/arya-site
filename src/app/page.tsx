@@ -121,6 +121,7 @@ export default function HomePage() {
               <a href={site.telegram} target="_blank" rel="noopener noreferrer"><span className="mono">TELEGRAM</span><strong>@aryaseptian</strong><b>↗</b></a>
               <a href={`mailto:${site.email}`}><span className="mono">EMAIL</span><strong>{site.email}</strong><b>↗</b></a>
               {socialLinks.filter((item) => item.name !== "Telegram").map((item) => <a href={item.href} target="_blank" rel="noopener noreferrer" key={item.name}><span className="mono">{item.name.toUpperCase()}</span><strong>{item.handle}</strong><b>↗</b></a>)}
+              <div className="contact-todo"><span className="mono">X / TWITTER</span><strong>TODO / HANDLE PERLU DIKONFIRMASI</strong></div>
             </div>
           </div>
         </section>
