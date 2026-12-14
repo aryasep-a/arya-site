@@ -318,7 +318,6 @@ button { cursor: pointer; }
 .not-found-accent { color: var(--accent-text); }
 
 @media (max-width: 980px) {
-  .case--compact .case-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 
