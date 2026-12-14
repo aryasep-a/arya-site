@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 const lines = [
   "whoami       → Arya Septian Anggara",
   "location     → Tangerang, Indonesia",
-  "focus        → AI systems / bots / backend / web",
+  "stack        → Next.js / TypeScript / Python / MongoDB / Docker",
   "web projects → open for inquiry",
 ];
 

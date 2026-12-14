@@ -56,3 +56,35 @@ test("command palette opens with Ctrl+K and closes with Escape", async ({ page }
   await page.keyboard.press("Escape");
   await expect(dialog).not.toBeVisible();
 });
+
+test("muted and accent text colors meet WCAG AA on both themes", async ({ page }) => {
+  await page.goto("/");
+  for (const theme of ["dark", "light"]) {
+    const ratios = await page.evaluate((selectedTheme) => {
+      document.documentElement.dataset.theme = selectedTheme;
+      const style = getComputedStyle(document.documentElement);
+      const parse = (value: string) => {
+        const hex = value.trim();
+        if (hex.startsWith("#")) return [1, 3, 5].map((index) => parseInt(hex.slice(index, index + 2), 16));
+        return hex.match(/\d+/g)?.slice(0, 3).map(Number) ?? [0, 0, 0];
+      };
+      const luminance = (rgb: number[]) => {
+        const [r, g, b] = rgb.map((channel) => {
+          const value = channel / 255;
+          return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+        });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      const contrast = (foreground: string, background: string) => {
+        const [lighter, darker] = [luminance(parse(foreground)), luminance(parse(background))].sort((a, b) => b - a);
+        return (lighter + 0.05) / (darker + 0.05);
+      };
+      return {
+        muted: contrast(style.getPropertyValue("--muted"), style.getPropertyValue("--canvas")),
+        accent: contrast(style.getPropertyValue("--accent-text"), style.getPropertyValue("--canvas")),
+      };
+    }, theme);
+    expect(ratios.muted, `muted contrast in ${theme} mode`).toBeGreaterThanOrEqual(4.5);
+    expect(ratios.accent, `accent contrast in ${theme} mode`).toBeGreaterThanOrEqual(4.5);
+  }
+});

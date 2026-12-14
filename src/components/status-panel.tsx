@@ -14,9 +14,9 @@ export function StatusPanel() {
       hourCycle: "h23",
     });
     const update = () => setTime(formatter.format(new Date()));
-    update();
+    const initial = window.setTimeout(update, 0);
     const interval = window.setInterval(update, 1000);
-    return () => window.clearInterval(interval);
+    return () => { window.clearTimeout(initial); window.clearInterval(interval); };
   }, []);
 
   return (

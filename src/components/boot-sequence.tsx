@@ -12,12 +12,12 @@ export function BootSequence() {
         localStorage.setItem(key, "1");
         return;
       }
-      setShow(true);
+      const frame = window.requestAnimationFrame(() => setShow(true));
       const timer = window.setTimeout(() => {
         setShow(false);
         localStorage.setItem(key, "1");
       }, 920);
-      return () => window.clearTimeout(timer);
+      return () => { window.cancelAnimationFrame(frame); window.clearTimeout(timer); };
     } catch {
       return;
     }

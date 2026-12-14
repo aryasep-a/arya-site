@@ -2,7 +2,7 @@ import { ArchitectureDiagram } from "@/components/architecture-diagram";
 import { Reveal } from "@/components/reveal";
 import type { Project } from "@/content/projects";
 
-export function ProjectCase({ project, variant = "standard" }: { project: Project; variant?: "feature" | "standard" | "warm" }) {
+export function ProjectCase({ project, variant = "standard" }: { project: Project; variant?: "feature" | "standard" | "reverse" | "compact" | "warm" }) {
   return (
     <Reveal>
       <article className={`case case--${variant}`} id={project.id}>

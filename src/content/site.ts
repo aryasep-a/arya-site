@@ -23,6 +23,12 @@ export const skills = [
   { group: "AI SYSTEMS", items: ["Gemini API", "Groq API", "Prompt engineering", "Orkestrasi AI code agent"] },
 ] as const;
 
+export const servicePackages = [
+  { no: "01", name: "Landing page", detail: "Halaman promosi satu tujuan, informasi inti, dan CTA yang jelas." },
+  { no: "02", name: "Profil bisnis", detail: "Identitas usaha, layanan, cerita, informasi operasional, dan kontak." },
+  { no: "03", name: "Katalog produk", detail: "Daftar produk, kategori, detail singkat, dan jalur tanya/pesan." },
+] as const;
+
 export const serviceProcess = [
   { no: "01", title: "Pahami kebutuhan", detail: "Kita rapikan tujuan, halaman, konten, dan fitur yang memang dibutuhkan." },
   { no: "02", title: "Rancang & bangun", detail: "Saya susun struktur, tampilan, lalu implementasi website yang responsif." },

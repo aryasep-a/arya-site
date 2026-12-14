@@ -7,7 +7,7 @@ import { TerminalPanel } from "@/components/terminal-panel";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Reveal } from "@/components/reveal";
 import { kawiLink, labEntries, projects } from "@/content/projects";
-import { navigation, serviceProcess, site, skills } from "@/content/site";
+import { navigation, servicePackages, serviceProcess, site, skills } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Developer & Builder",
@@ -63,8 +63,8 @@ export default function HomePage() {
           <div className="case-list">
             <ProjectCase project={projects[0]} variant="feature" />
             <ProjectCase project={projects[1]} variant="standard" />
-            <ProjectCase project={projects[2]} variant="standard" />
-            <ProjectCase project={projects[3]} variant="standard" />
+            <ProjectCase project={projects[2]} variant="reverse" />
+            <ProjectCase project={projects[3]} variant="compact" />
             <ProjectCase project={projects[4]} variant="warm" />
           </div>
 
@@ -102,7 +102,10 @@ export default function HomePage() {
           </div>
           <div className="service-intro">
             <div><span className="mono">SERVICE / WEB BUILD</span><h3>Mulai dari kebutuhan bisnis, bukan dari efek visual.</h3></div>
-            <div><p>Landing page, profil usaha, halaman produk, dan website informatif. Ruang lingkup dan harga disepakati setelah kebutuhan jelas.</p><p className="price-note">PAKET & HARGA: <strong>TODO / MENUNGGU DETAIL</strong></p></div>
+            <div><p>Ruang lingkup dan harga disepakati setelah kebutuhan jelas. Paket berikut adalah titik awal, bukan harga final.</p></div>
+          </div>
+          <div className="service-packages">
+            {servicePackages.map((item) => <article key={item.no}><span className="mono">PACKAGE / {item.no}</span><h4>{item.name}</h4><p>{item.detail}</p><strong>HARGA: TODO</strong></article>)}
           </div>
           <div className="process-list">
             {serviceProcess.map((step) => <div className="process-step" key={step.no}><span className="mono">{step.no}</span><h4>{step.title}</h4><p>{step.detail}</p></div>)}

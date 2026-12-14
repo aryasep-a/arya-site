@@ -5,7 +5,8 @@ import { useEffect, useState } from "react";
 export function ThemeToggle() {
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   useEffect(() => {
-    setTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark");
+    const frame = window.requestAnimationFrame(() => setTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark"));
+    return () => window.cancelAnimationFrame(frame);
   }, []);
   const toggle = () => {
     const next = theme === "dark" ? "light" : "dark";
