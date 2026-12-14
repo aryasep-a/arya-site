@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CommandPalette } from "@/components/command-palette";
+import { CommandPaletteLoader } from "@/components/command-palette-loader";
 import { BootSequence } from "@/components/boot-sequence";
 import { ProjectCase } from "@/components/project-case";
 import { StatusPanel } from "@/components/status-panel";
@@ -33,7 +33,7 @@ export default function HomePage() {
         <nav aria-label="Navigasi utama" className="main-nav">
           {navigation.map((item) => <a href={`#${item.id}`} key={item.id}>{item.label}</a>)}
         </nav>
-        <div className="header-tools"><ThemeToggle /><CommandPalette /></div>
+        <div className="header-tools"><ThemeToggle /><CommandPaletteLoader /></div>
       </header>
 
       <main id="top">
@@ -118,8 +118,9 @@ export default function HomePage() {
           <div className="section-wrap contact-inner">
             <div><p className="section-index">05 / CONTACT</p><h2>Ada yang perlu <em>dibangun?</em></h2><p>Sampaikan kebutuhan dan konteksnya. Kita mulai dari obrolan singkat, lalu tentukan apakah proyeknya cocok.</p></div>
             <div className="contact-links">
+              <a href={site.telegram} target="_blank" rel="noopener noreferrer"><span className="mono">TELEGRAM</span><strong>@aryaseptian</strong><b>↗</b></a>
               <a href={`mailto:${site.email}`}><span className="mono">EMAIL</span><strong>{site.email}</strong><b>↗</b></a>
-              {socialLinks.map((item) => <a href={item.href} target="_blank" rel="noopener noreferrer" key={item.name}><span className="mono">{item.name.toUpperCase()}</span><strong>{item.handle}</strong><b>↗</b></a>)}
+              {socialLinks.filter((item) => item.name !== "Telegram").map((item) => <a href={item.href} target="_blank" rel="noopener noreferrer" key={item.name}><span className="mono">{item.name.toUpperCase()}</span><strong>{item.handle}</strong><b>↗</b></a>)}
             </div>
           </div>
         </section>
