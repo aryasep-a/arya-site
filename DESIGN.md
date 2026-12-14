@@ -16,11 +16,12 @@ A personal operator console for an independent builder who ships AI applications
 - UI, labels, paths, indices and code: Geist Mono.
 - Body: Instrument Sans.
 - Italic accent: Instrument Serif, used sparingly for one or two words in large headings.
-- Fonts load through `next/font/google`, which self-hosts selected font files in the build output.
+- Fonts load through `next/font/google`, which self-hosts selected font files in the build output. Only display and body fonts are preloaded; mono and serif load when needed.
 - Fluid sizing uses `clamp()`; avoid tiny labels that become unreadable on 360px screens.
 
 ## Signature patterns
-- Hero with oversized uppercase name and a terminal panel. Terminal content is factual: identity, location, real stack areas and project availability. Boot animation finishes within 1.2 seconds, is skipped after first visit and is skipped for reduced motion.
+- Hero with oversized uppercase name and a terminal panel. Terminal content is factual: identity, location, real stack areas and project availability. Terminal text is server-rendered and typed with CSS, so reduced-motion users see complete lines without animation.
+- Boot sequence is a compact, non-blocking status toast. It finishes within 420 ms, is skipped after first visit and is skipped for reduced motion.
 - Command palette opens with Ctrl/Cmd+K and a visible touch-accessible button. It supports section/project navigation, theme switching and copying the email. Native dialog provides focus containment; arrow keys and Enter operate results.
 - Project case files use varied editorial layouts and inline SVG architecture diagrams. Diagrams describe only the supplied components, not invented scale or metrics.
 - Status panel contains availability, location and local Tangerang time. No uptime or user-count counters.
@@ -31,12 +32,16 @@ A personal operator console for an independent builder who ships AI applications
 ## Layout and interaction rules
 - Sections: Hero, Selected Work, Stack & Method, Services, About, Contact, Footer.
 - Navigation and section numbering use mono labels. Project layouts vary in composition.
-- Motion handles short reveal transitions; CSS handles simple transitions and cursor blink. Respect `prefers-reduced-motion`; no parallax.
+- Motion handles short reveal transitions through lazy-loaded animation features; CSS handles simple transitions and cursor blink. Respect `prefers-reduced-motion`; no parallax.
 - Static content remains visible without client JavaScript. Only interactive controls are client components.
 - All controls have visible focus, accessible names and keyboard operation. No icon-only social strip.
 - Mobile-first at 360px; no horizontal overflow. SVG diagrams scale to their container.
 
-## Design decisions
+## Performance decision
+- The page is a single, static-first portfolio with a small global stylesheet. Next.js experimental `inlineCss` is enabled to avoid an extra render-blocking CSS request on first visit. This is a deliberate trade-off: the CSS is inlined into HTML rather than cached as a separate stylesheet. Recheck this flag when upgrading Next.js because it is experimental.
+- CI runs Lighthouse in mobile mode and gates all four categories at 95+, with LCP below 2 seconds. Keep the measured report in the CI log; do not replace real measurements with estimates.
+
+## Other decisions
 - Framework: Next.js App Router, TypeScript, Tailwind CSS and Motion.
 - Content lives in typed modules under `src/content`; Indonesian is the default, with English dictionary structure prepared.
 - Native SVG avoids adding a chart/diagram dependency.

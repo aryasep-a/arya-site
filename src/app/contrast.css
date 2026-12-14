@@ -92,3 +92,22 @@
 @media (prefers-reduced-motion: reduce) {
   .terminal-line > span { animation: none; clip-path: none; }
 }
+
+/* Non-blocking boot toast: keep the hero visible during the short init sequence. */
+.boot-screen {
+  inset: auto;
+  top: auto;
+  left: auto;
+  right: 12px;
+  bottom: 12px;
+  display: block;
+  width: min(260px, calc(100% - 24px));
+  padding: 13px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  animation: boot-out .12s ease .28s forwards;
+}
+.boot-inner { width: 100%; }
+.boot-inner p { margin: 8px 0; font-size: 12px; }
+.boot-inner small { margin-top: 8px; }
+.boot-track i { animation-duration: .24s; }

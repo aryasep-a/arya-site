@@ -16,7 +16,7 @@ export function BootSequence() {
       const timer = window.setTimeout(() => {
         setShow(false);
         localStorage.setItem(key, "1");
-      }, 920);
+      }, 420);
       return () => { window.cancelAnimationFrame(frame); window.clearTimeout(timer); };
     } catch {
       return;
