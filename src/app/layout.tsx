@@ -15,21 +15,21 @@ const serif = Instrument_Serif({ subsets: ["latin"], weight: ["400"], style: ["n
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://aryaseptian.my.id"),
-  title: { default: "Arya Septian Anggara — Developer & Builder", template: "%s — Arya Septian Anggara" },
-  description: "Arya Septian Anggara membangun aplikasi AI, bot, backend, dan website untuk bisnis kecil.",
+  title: { default: "Arya Septian Anggara — Independent Developer", template: "%s — Arya Septian Anggara" },
+  description: "Portfolio Arya Septian Anggara: membangun model bahasa Kawi, pipeline dataset, dan website dengan pendekatan yang bisa diperiksa.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "id_ID",
     url: "https://aryaseptian.my.id",
     siteName: "Arya Septian Anggara",
-    title: "Arya Septian Anggara — Developer & Builder",
-    description: "Membangun aplikasi AI, bot, backend, dan website untuk bisnis kecil.",
+    title: "Arya Septian Anggara — Independent Developer",
+    description: "Tiga case file nyata: Kawi, kawi-corpus, dan website portfolio.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Arya Septian Anggara — Developer & Builder",
-    description: "Membangun aplikasi AI, bot, backend, dan website untuk bisnis kecil.",
+    title: "Arya Septian Anggara — Independent Developer",
+    description: "Kawi, kawi-corpus, dan website portfolio. Proses dan status ditulis apa adanya.",
   },
   robots: { index: true, follow: true },
 };
