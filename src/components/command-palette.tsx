@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent }
 import { site } from "@/content/site";
 import { projects } from "@/content/projects";
 
-type Command = { label: string; detail: string; run: () => void };
+type Command = { id: string; label: string; detail: string };
 
 export function CommandPalette() {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -12,6 +12,7 @@ export function CommandPalette() {
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [themeRequest, setThemeRequest] = useState<"dark" | "light" | null>(null);
 
   const close = () => {
     dialogRef.current?.close();
@@ -19,40 +20,47 @@ export function CommandPalette() {
     setQuery("");
     setActiveIndex(0);
   };
-  const go = (id: string) => {
-    close();
-    window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }), 30);
-  };
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(site.email);
-      close();
-    } catch {
-      window.location.href = `mailto:${site.email}`;
-      close();
-    }
-  };
-  const toggleTheme = () => {
-    const current = document.documentElement.dataset.theme === "light" ? "light" : "dark";
-    const next = current === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
-    document.documentElement.style.colorScheme = next;
-    try { localStorage.setItem("arya-theme", next); } catch {}
-    close();
-  };
+
+  useEffect(() => {
+    if (!themeRequest) return;
+    document.documentElement.dataset.theme = themeRequest;
+    document.documentElement.style.colorScheme = themeRequest;
+    try { localStorage.setItem("arya-theme", themeRequest); } catch {}
+  }, [themeRequest]);
 
   const commands: Command[] = [
-    { label: "Beranda", detail: "Navigasi / hero", run: () => go("top") },
-    { label: "Karya terpilih", detail: "Navigasi / projects", run: () => go("work") },
-    { label: "Stack & cara kerja", detail: "Navigasi / stack", run: () => go("stack") },
-    { label: "Jasa website", detail: "Navigasi / services", run: () => go("services") },
-    { label: "Tentang", detail: "Navigasi / about", run: () => go("about") },
-    { label: "Kontak", detail: "Navigasi / contact", run: () => go("contact") },
-    ...projects.map((project) => ({ label: project.name, detail: project.path, run: () => go(project.id) })),
-    { label: "Ganti tema", detail: "Appearance / light ↔ dark", run: toggleTheme },
-    { label: "Salin email", detail: site.email, run: copyEmail },
+    { id: "top", label: "Beranda", detail: "Navigasi / hero" },
+    { id: "work", label: "Karya terpilih", detail: "Navigasi / projects" },
+    { id: "stack", label: "Stack & cara kerja", detail: "Navigasi / stack" },
+    { id: "services", label: "Jasa website", detail: "Navigasi / services" },
+    { id: "about", label: "Tentang", detail: "Navigasi / about" },
+    { id: "contact", label: "Kontak", detail: "Navigasi / contact" },
+    ...projects.map((project) => ({ id: project.id, label: project.name, detail: project.path })),
+    { id: "theme", label: "Ganti tema", detail: "Appearance / light ↔ dark" },
+    { id: "copy-email", label: "Salin email", detail: site.email },
   ];
   const filtered = commands.filter((item) => `${item.label} ${item.detail}`.toLowerCase().includes(query.toLowerCase()));
+
+  const runCommand = async (command: Command) => {
+    if (command.id === "theme") {
+      const current = document.documentElement.dataset.theme === "light" ? "light" : "dark";
+      setThemeRequest(current === "dark" ? "light" : "dark");
+      close();
+      return;
+    }
+    if (command.id === "copy-email") {
+      try {
+        await navigator.clipboard.writeText(site.email);
+        close();
+      } catch {
+        window.location.assign(`mailto:${site.email}`);
+        close();
+      }
+      return;
+    }
+    close();
+    window.setTimeout(() => document.getElementById(command.id)?.scrollIntoView({ behavior: "smooth" }), 30);
+  };
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -81,13 +89,13 @@ export function CommandPalette() {
   const onInputKeyDown = (event: ReactKeyboardEvent<HTMLInputElement>) => {
     if (event.key === "ArrowDown") {
       event.preventDefault();
-      setActiveIndex((current) => Math.min(current + 1, filtered.length - 1));
+      setActiveIndex((current) => Math.min(current + 1, Math.max(filtered.length - 1, 0)));
     } else if (event.key === "ArrowUp") {
       event.preventDefault();
       setActiveIndex((current) => Math.max(current - 1, 0));
     } else if (event.key === "Enter" && filtered[activeIndex]) {
       event.preventDefault();
-      filtered[activeIndex].run();
+      void runCommand(filtered[activeIndex]);
     }
   };
 
@@ -102,7 +110,7 @@ export function CommandPalette() {
           <input id="command-search" ref={inputRef} value={query} onChange={(event) => { setQuery(event.target.value); setActiveIndex(0); }} onKeyDown={onInputKeyDown} aria-controls="command-results" aria-activedescendant={filtered[activeIndex] ? `command-${activeIndex}` : undefined} placeholder="Ketik perintah atau nama proyek..." />
           <div className="command-results" id="command-results" role="listbox" aria-label="Hasil perintah">
             {filtered.length ? filtered.map((item, index) => (
-              <button type="button" role="option" aria-selected={index === activeIndex} id={`command-${index}`} className={index === activeIndex ? "is-active" : ""} key={item.label} onMouseEnter={() => setActiveIndex(index)} onClick={item.run}>
+              <button type="button" role="option" aria-selected={index === activeIndex} id={`command-${index}`} className={index === activeIndex ? "is-active" : ""} key={item.id} onMouseEnter={() => setActiveIndex(index)} onClick={() => void runCommand(item)}>
                 <span>{item.label}</span><small>{item.detail}</small>
               </button>
             )) : <p className="command-empty">Tidak ada perintah yang cocok.</p>}

@@ -13,8 +13,8 @@ export function TerminalPanel() {
   const [visible, setVisible] = useState<string[]>([]);
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setVisible(lines);
-      return;
+      const timer = window.setTimeout(() => setVisible(lines), 0);
+      return () => window.clearTimeout(timer);
     }
     let line = 0;
     let char = 0;
