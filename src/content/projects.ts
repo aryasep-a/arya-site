@@ -32,7 +32,7 @@ export const projects: Project[] = [
     role: "Riset dan pengembangan model: memahami arsitektur, tokenizer, corpus, dan proses training.",
     problem: "Membangun pemahaman dan pipeline model bahasa dari fondasi, sambil mendokumentasikan kegagalan dan perkembangan secara terbuka.",
     decision: "Memisahkan model, corpus, dan catatan eksperimen agar artefak publik dapat diperiksa. Snapshot training lama tidak ditampilkan sebagai status terkini.",
-    stack: ["LLM", "Python", "Tokenizer", "Pretraining", "Hugging Face"],
+    stack: ["LLM", "Python", "PyTorch", "GitHub Actions", "Tokenizer", "Pretraining", "Hugging Face"],
     diagram: "llm",
     link: { label: "Repositori Kawi", href: "https://github.com/aryasep-a/Kawi" },
     extraLinks: [
@@ -70,7 +70,7 @@ export const projects: Project[] = [
     role: "Pengembangan bot, backend, database, dan pengelolaan layanan di VPS.",
     problem: "Menjaga bot Telegram tetap berjalan dan mengelola kebutuhan fitur serta data pengguna.",
     decision: "Menggunakan Python, MongoDB, PostgreSQL, dan VPS sesuai catatan pengalaman pada portfolio lama.",
-    stack: ["Python", "Telegram", "MongoDB", "PostgreSQL", "Linux VPS"],
+    stack: ["Python", "Pyrogram", "Telethon", "Telegram", "MongoDB", "PostgreSQL", "Linux VPS"],
     diagram: "telegram",
     evidenceNote: "Proyek dan rentang pengalaman disebutkan pada deskripsi keahlian versi lama. Tidak ada tautan publik yang terverifikasi.",
   },
