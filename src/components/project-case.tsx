@@ -1,11 +1,9 @@
 import { ArchitectureDiagram } from "@/components/architecture-diagram";
-import { Reveal } from "@/components/reveal";
 import type { Project } from "@/content/projects";
 
 export function ProjectCase({ project, variant = "standard" }: { project: Project; variant?: "feature" | "standard" | "reverse" }) {
   return (
-    <Reveal>
-      <article className={`case case--${variant}`} id={project.id}>
+    <article className={`case case--${variant}`} id={project.id}>
         <div className="case-top">
           <span>{project.index} / {project.category}</span>
           <span className={`case-status case-status--${project.statusTone}`}><i />{project.status}</span>
@@ -29,7 +27,6 @@ export function ProjectCase({ project, variant = "standard" }: { project: Projec
           </div>
           <ArchitectureDiagram kind={project.diagram} label={project.name} />
         </div>
-      </article>
-    </Reveal>
+    </article>
   );
 }
