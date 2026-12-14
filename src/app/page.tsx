@@ -5,7 +5,7 @@ import { StatusPanel } from "@/components/status-panel";
 import { TerminalPanel } from "@/components/terminal-panel";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { projects } from "@/content/projects";
-import { navigation, servicePackages, serviceProcess, site, skills, socialLinks } from "@/content/site";
+import { navigation, servicePackages, serviceProcess, site, skills, socialLinks, toolchain } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Arya Septian Anggara — Independent Developer",
@@ -79,6 +79,7 @@ export default function HomePage() {
           <div className="stack-terminal">
             <div className="stack-terminal-head"><span>~/operator/stack.config</span><span>READ ONLY</span></div>
             {skills.map((group) => <div className="stack-row" key={group.group}><span className="mono">{group.group}</span><div>{group.items.map((item) => <code key={item}>{item}</code>)}</div></div>)}
+            <div className="stack-row"><span className="mono">TOOLS / CURRENT STACK</span><div>{toolchain.map((item) => <code key={item}>{item}</code>)}</div></div>
           </div>
           <div className="method-note"><span className="mono">METHOD / 01</span><p>Saya mulai dari masalah dan batasan sistem. Setelah itu pecah kebutuhan menjadi alur yang bisa diuji, pilih teknologi secukupnya, bangun, lalu periksa hasilnya. Prompt dan AI coding agent membantu mempercepat pekerjaan, tetapi keputusan teknis dan hasil akhir tetap saya evaluasi.</p></div>
         </section>
