@@ -27,10 +27,11 @@ export const navigation = [
 ] as const;
 
 export const skills = [
-  { group: "WEB ENGINEERING", items: ["Responsive interface development", "Component-based frontend architecture", "Semantic HTML & accessible interaction", "SEO and metadata implementation", "Cross-viewport browser testing"] },
-  { group: "BACKEND & AUTOMATION", items: ["Python scripting", "API integration", "Database integration (historical projects)", "Linux service operation (historical projects)"] },
-  { group: "LANGUAGE-MODEL ENGINEERING", items: ["Decoder-only Transformer implementation", "BPE tokenizer design", "Pretraining pipeline orchestration", "Dataset curation and deduplication", "Model evaluation and checkpoint validation", "ONNX model export"] },
-  { group: "ENGINEERING PRACTICE", items: ["System decomposition", "Prompt engineering", "AI coding-agent orchestration", "Git-based development", "Automated testing", "Technical documentation"] },
+  { group: "WEB ENGINEERING", items: ["Pembuatan antarmuka responsif", "Arsitektur frontend berbasis komponen", "HTML semantik dan interaksi aksesibel", "Implementasi SEO dan metadata", "Pengujian lintas ukuran layar"] },
+  { group: "BACKEND & AUTOMATION", items: ["Scripting Python dan Go", "Integrasi API", "Otomasi bot Telegram (pengalaman lama)", "Integrasi PostgreSQL dan MongoDB (pengalaman lama)", "Operasional Linux dan VPS (pengalaman lama)"] },
+  { group: "LANGUAGE-MODEL ENGINEERING", items: ["Implementasi Transformer decoder-only", "Perancangan tokenizer BPE", "Orkestrasi pipeline pretraining", "Kurasi, filtering dan deduplikasi dataset", "Evaluasi model dan validasi checkpoint", "Ekspor model ONNX"] },
+  { group: "GAME TOOLING / HISTORICAL", items: ["Scripting Lua dan Luau", "Pembuatan UI dan tools Roblox", "Prototyping dengan Godot"] },
+  { group: "ENGINEERING PRACTICE", items: ["Dekomposisi sistem", "Prompt engineering", "Orkestrasi AI coding-agent", "Workflow Git dan GitHub Actions", "Pengujian otomatis", "Dokumentasi teknis"] },
 ] as const;
 
 export const toolchain = ["Next.js", "React", "TypeScript", "Tailwind CSS", "Python", "PyTorch", "Hugging Face", "ONNX", "Playwright", "Git", "Vercel"] as const;
