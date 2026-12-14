@@ -74,3 +74,67 @@ These details are supplied by Arya. They may be used as editorial starting point
 
 ## Data that must not be fabricated
 - Uptime, user counts, traffic, revenue, client count, testimonials, project outcomes, performance numbers, service prices, WhatsApp number, project repository URLs, screenshots, and any live status not independently checked.
+
+
+## Branch audit and provenance (2026-12-15)
+
+### Branches inspected
+The repository branch search returned these 14 branches:
+- `main`
+- `backup-orphan-apis`
+- `content/sync-kawi-session-4-2026-12-14`
+- `fix/nav-cta-accent-accessibility-2026-12-14`
+- `maintenance/vercel-single-source`
+- `quiet-v10`
+- `rebuild`
+- `rebuild-v9`
+- `redesign/arya-ios-macos-v3`
+- `redesign/arya-portfolio-clean`
+- `redesign/portfolio-v2-dec-2026`
+- `redesign-terminal-v3`
+- `redesign-v4`
+- `redesign-v8`
+
+The latest commit found on `main` is `db8fd837` (13 Dec 2026). The current `rebuild` preview is based on commit `541f7e5` (14 Dec 2026).
+
+### Facts with branch-level sources
+
+| Fact | Source branch and file | Resolution |
+|---|---|---|
+| Name: Arya Septian Anggara | `main`, `rebuild-v9`, `redesign/arya-ios-macos-v3`, `rebuild` READMEs and content files | Consistent. |
+| Location: Tangerang, Indonesia | `main/src/data/i18n.ts`; `rebuild/src/content/site.ts` | Use the current precise wording: Kota Tangerang, Indonesia. |
+| Self-taught / learning by building since 2020 | `main/src/data/i18n.ts`; `rebuild-v9/src/data/site.ts`; `redesign-terminal-v3/src/data/site.ts` | Historical background, not a claim of professional tenure. |
+| Kawi model | `main/src/data/site.ts`, `main/src/pages/kawi.astro`; `rebuild-v9/src/data/site.ts`; `redesign-terminal-v3/src/data/site.ts`; `backup-orphan-apis/README.md` | Public Kawi source repository and Hugging Face artifacts are linked below. |
+| Kawi dataset | `main/src/data/site.ts`; `rebuild-v9/src/data/site.ts`; `redesign-terminal-v3/src/data/site.ts` | Separate public dataset artifact. |
+| Telegram bot work | `main/src/data/i18n.ts`; `redesign-terminal-v3/src/data/site.ts` | Historical/private work; no verified public source link. |
+| Roblox tools | `main/src/data/i18n.ts`; `main/src/data/site.ts`; `rebuild-v9/src/data/site.ts` | Historical work; no verified public source link. |
+| Kawi training infrastructure | `redesign-terminal-v3/src/data/site.ts` | Treat as part of Kawi's internal tooling, not a separate public product. |
+| Email and social channels | `rebuild/src/content/site.ts`; `main/src/data/site.ts`; `fix/nav-cta-accent-accessibility-2026-12-14/src/data/site.ts`; `main/src/pages/kawi.astro` | Email, Telegram, GitHub, Instagram and Discord have direct source evidence. |
+| X/Twitter handle | `fix/nav-cta-accent-accessibility-2026-12-14/src/data/site.ts`; `rebuild-v9/src/data/site.ts` | Present in those branches but absent from the latest `main/src/data/site.ts`; leave unpublished until reconfirmed. |
+
+### Public links supported by the branch audit
+- Kawi source: https://github.com/aryasep-a/Kawi — `main/src/pages/kawi.astro`.
+- Kawi model artifact: https://huggingface.co/KawiLM/kawi-tiny — `main/src/data/site.ts` and `main/src/pages/kawi.astro`.
+- Kawi dataset: https://huggingface.co/datasets/KawiLM/kawi-corpus — `main/src/data/site.ts` and `main/src/pages/kawi.astro`.
+- Portfolio source: https://github.com/aryasep-a/arya-site — repository metadata and multiple branch READMEs.
+- GitHub profile: https://github.com/aryasep-a — `main/src/data/site.ts`.
+- Telegram: https://t.me/aryaseptian — `main/src/data/site.ts` and `main/src/pages/kawi.astro`.
+- Instagram: https://instagram.com/aryasptn.a — `main/src/data/site.ts`.
+- Discord: https://discord.com/users/1577937702148513914 — `main/src/data/site.ts`.
+- Email: aryasep.anggara@gmail.com — `rebuild/src/content/site.ts`, `fix/nav-cta-accent-accessibility-2026-12-14/src/data/site.ts`, and older Kawi page source.
+
+### Conflicting / historical Kawi measurements
+Do not present these as current live metrics:
+- `main/src/data/site.ts` and `main/src/pages/kawi.astro` record the later 14 Dec 2026 snapshot: 8,406 / 10,000 steps, 4.41B / 5.24B tokens, 2.3231 validation value, HumanEval 0.0 and corpus 11.67B.
+- `rebuild-v9/src/data/site.ts` and `redesign-v8/src/pages/kawi.astro` record an earlier snapshot: 2,111 / 10,000 steps, 1.0159 bpb, and 2,000 SFT samples.
+- `redesign-terminal-v3/src/data/site.ts` records a 7 Dec 2026 audit with corpus 11.73B, Python fertility 0.2983, 12 shards and 1.1043 bpb.
+- `backup-orphan-apis/README.md` describes the separate Kawi 20M baseline checkpoint (21.7M parameters, 3.3B training tokens). It is not the same artifact as the 100M experiment.
+- The latest main branch snapshot takes precedence for chronology, but the new portfolio intentionally avoids dynamic training counters and stale numerical claims.
+
+### Old branches and retired implementation details
+- `backup-orphan-apis` contains historical API experiments (`chat`, `demo`, `learn`) and older serverless behavior. Later `main` and `content/sync-kawi-session-4-2026-12-14` documentation state these endpoints were removed from production. Do not restore them as portfolio features.
+- `maintenance/vercel-single-source`, `quiet-v10`, `rebuild-v9`, and the redesign branches document earlier Astro implementations and design experiments. They are historical evidence only; the new application is Next.js App Router on Vercel.
+- `content/sync-kawi-session-4-2026-12-14` and `quiet-v10` document a single Vercel production host. The current `rebuild/DEPLOY.md` confirms Vercel-only deployment and warns not to change `ai.aryaseptian.my.id`.
+
+### Additional notes already present in this file
+The NEXORA AI, VelonUbot, Lauca, website-ai and Sambal Nusa descriptions above are retained as owner-supplied notes from a previous rebuild brief, not facts independently found in the older portfolio branches. They are deliberately not added to the selected-work list without stronger source/link confirmation.
