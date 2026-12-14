@@ -20,7 +20,7 @@ export function Reveal({ children, className }: { children: ReactNode; className
           setMotionReveal(() => module.MotionReveal);
         });
       }
-    }, { rootMargin: "0px 0px 12% 0px", threshold: 0.01 });
+    }, { rootMargin: "0px", threshold: 0.15 });
 
     observer.observe(element);
     return () => observer.disconnect();
