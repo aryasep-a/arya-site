@@ -283,18 +283,11 @@ button { cursor: pointer; }
 }
 .service-packages article > strong { margin-top: auto; }
 
-.terminal-line { overflow: hidden; white-space: nowrap; overflow-wrap: normal; }
-.terminal-line > span {
+.terminal-command > span {
   display: inline-block;
-  max-width: 100%;
   clip-path: inset(0 100% 0 0);
-  animation: terminal-type .12s steps(24, end) forwards;
+  animation: terminal-type .16s steps(18, end) .12s forwards;
 }
-.terminal-line--1 > span { animation-delay: .04s; }
-.terminal-line--2 > span { animation-delay: .10s; }
-.terminal-line--3 > span { animation-delay: .16s; }
-.terminal-line--4 > span { animation-delay: .22s; }
-.terminal-line--5 > span { animation-delay: .28s; }
 @keyframes terminal-type { to { clip-path: inset(0 0 0 0); } }
 
 @media (max-width: 980px) {
@@ -308,7 +301,7 @@ button { cursor: pointer; }
   .service-packages article { min-height: 175px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .terminal-line > span { animation: none; clip-path: none; }
+  .terminal-command > span { animation: none; clip-path: none; }
 }
 
 /* Non-blocking boot toast: keep the hero visible during the short init sequence. */
