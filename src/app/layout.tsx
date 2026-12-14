@@ -41,25 +41,74 @@ export const viewport: Viewport = {
 };
 
 const themeInit = `(() => {
+  const root = document.documentElement;
+  const setTheme = (theme) => {
+    root.dataset.theme = theme;
+    root.style.colorScheme = theme;
+  };
   try {
     const saved = localStorage.getItem("arya-theme");
     const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const theme = saved === "light" || saved === "dark" ? saved : (prefersDark ? "dark" : "light");
-    document.documentElement.dataset.theme = theme;
-    document.documentElement.style.colorScheme = theme;
+    setTheme(saved === "light" || saved === "dark" ? saved : (prefersDark ? "dark" : "light"));
 
     const bootKey = "arya-console-booted";
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const hasBooted = localStorage.getItem(bootKey) === "1";
     if (reducedMotion || hasBooted) {
-      document.documentElement.dataset.boot = "skip";
+      root.dataset.boot = "skip";
     } else {
-      document.documentElement.dataset.boot = "show";
+      root.dataset.boot = "show";
       localStorage.setItem(bootKey, "1");
     }
   } catch {
-    document.documentElement.dataset.theme = "dark";
-    document.documentElement.dataset.boot = "skip";
+    root.dataset.theme = "dark";
+    root.dataset.boot = "skip";
+  }
+
+  const syncThemeControl = () => {
+    const button = document.querySelector("[data-theme-toggle]");
+    if (!button) return;
+    const isLight = root.dataset.theme === "light";
+    button.setAttribute("aria-label", isLight ? "Aktifkan mode gelap" : "Aktifkan mode terang");
+    const label = button.querySelector("[data-theme-label]");
+    if (label) label.textContent = isLight ? "DARK" : "LIGHT";
+  };
+
+  document.addEventListener("click", (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    if (!target.closest("[data-theme-toggle]")) return;
+    const next = root.dataset.theme === "light" ? "dark" : "light";
+    setTheme(next);
+    try { localStorage.setItem("arya-theme", next); } catch {}
+    syncThemeControl();
+    window.dispatchEvent(new Event("arya-theme-change"));
+  });
+  window.addEventListener("arya-theme-change", syncThemeControl);
+
+  const startClock = () => {
+    const clock = document.querySelector("[data-local-time]");
+    if (!clock) return;
+    const formatter = new Intl.DateTimeFormat("id-ID", {
+      timeZone: "Asia/Jakarta",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hourCycle: "h23",
+    });
+    const update = () => { clock.textContent = formatter.format(new Date()) + " WIB"; };
+    update();
+    window.setInterval(update, 1000);
+  };
+
+  const onReady = () => {
+    syncThemeControl();
+    startClock();
+  };
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", onReady, { once: true });
+  } else {
+    onReady();
   }
 })();`;
 
