@@ -47,8 +47,19 @@ const themeInit = `(() => {
     const theme = saved === "light" || saved === "dark" ? saved : (prefersDark ? "dark" : "light");
     document.documentElement.dataset.theme = theme;
     document.documentElement.style.colorScheme = theme;
+
+    const bootKey = "arya-console-booted";
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const hasBooted = localStorage.getItem(bootKey) === "1";
+    if (reducedMotion || hasBooted) {
+      document.documentElement.dataset.boot = "skip";
+    } else {
+      document.documentElement.dataset.boot = "show";
+      localStorage.setItem(bootKey, "1");
+    }
   } catch {
     document.documentElement.dataset.theme = "dark";
+    document.documentElement.dataset.boot = "skip";
   }
 })();`;
 
