@@ -49,8 +49,13 @@ test("interactive controls have accessible names and keyboard focus", async ({ p
 
 test("command palette opens with Ctrl+K and closes with Escape", async ({ page }) => {
   await page.goto("/");
-  await page.keyboard.press("Control+k");
   const dialog = page.getByRole("dialog", { name: "Command palette" });
+  const trigger = page.getByRole("button", { name: /COMMAND/ });
+  await trigger.click();
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).not.toBeVisible();
+  await page.keyboard.press("Control+k");
   await expect(dialog).toBeVisible();
   await expect(page.getByLabel("Cari perintah")).toBeFocused();
   await page.keyboard.press("Escape");
