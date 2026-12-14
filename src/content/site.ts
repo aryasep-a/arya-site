@@ -1,0 +1,30 @@
+export const site = {
+  name: "Arya Septian Anggara",
+  shortName: "Arya",
+  location: "Kota Tangerang, Indonesia",
+  email: "aryasep.anggara@gmail.com",
+  telegram: "https://t.me/aryaseptian",
+  github: "https://github.com/aryasep-a",
+  availability: "Terbuka untuk pertanyaan proyek website",
+  domain: "https://aryaseptian.my.id",
+} as const;
+
+export const navigation = [
+  { id: "work", label: "Karya" },
+  { id: "stack", label: "Stack & cara kerja" },
+  { id: "services", label: "Jasa" },
+  { id: "about", label: "Tentang" },
+  { id: "contact", label: "Kontak" },
+] as const;
+
+export const skills = [
+  { group: "WEB", items: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"] },
+  { group: "BACKEND & INFRA", items: ["Python", "MongoDB", "Docker", "Nginx", "Linux VPS"] },
+  { group: "AI SYSTEMS", items: ["Gemini API", "Groq API", "Prompt engineering", "Orkestrasi AI code agent"] },
+] as const;
+
+export const serviceProcess = [
+  { no: "01", title: "Pahami kebutuhan", detail: "Kita rapikan tujuan, halaman, konten, dan fitur yang memang dibutuhkan." },
+  { no: "02", title: "Rancang & bangun", detail: "Saya susun struktur, tampilan, lalu implementasi website yang responsif." },
+  { no: "03", title: "Uji & serahkan", detail: "Cek tampilan di perangkat, rapikan detail, lalu siapkan deployment." },
+] as const;
