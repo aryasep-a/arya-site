@@ -1,0 +1,3 @@
+@media (max-width: 980px) {
+  .case--compact .case-grid { grid-template-columns: minmax(0, 1fr); }
+}
