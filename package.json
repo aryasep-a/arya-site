@@ -1,23 +1,29 @@
 {
-  "name": "arya-site",
-  "version": "1.0.0",
+  "name": "arya-operator-console",
+  "version": "2.0.0",
   "private": true,
-  "description": "Personal portfolio of Arya Septian Anggara, built with Astro.",
+  "description": "Portfolio pribadi Arya Septian Anggara",
   "scripts": {
-    "dev": "astro dev",
-    "check": "astro check",
-    "qa": "node scripts/qa.mjs",
-    "test": "npm run check && npm run qa",
-    "build": "npm run test && astro build",
-    "preview": "astro preview"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@astrojs/check": "^0.9.12",
-    "@fontsource-variable/fraunces": "^5.3.2",
-    "@fontsource-variable/space-grotesk": "^5.3.1",
-    "@fontsource/jetbrains-mono": "^5.3.1",
-    "astro": "^7.4.14",
-    "typescript": "^6.0.3"
+    "motion": "^12.23.24",
+    "next": "^16.1.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
   },
-  "type": "module"
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.17",
+    "@types/node": "^22.19.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "eslint": "^9.39.0",
+    "eslint-config-next": "^16.1.0",
+    "tailwindcss": "^4.1.17",
+    "typescript": "^5.9.3"
+  }
 }

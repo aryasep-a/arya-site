@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --canvas: #0E0E0C;
+  --panel: #161614;
+  --panel-raised: #1C1C19;
+  --line: #2A2A26;
+  --ink: #EDEAE2;
+  --muted: #8F8B80;
+  --accent: #FF5B1F;
+  --gutter: clamp(20px, 4vw, 64px);
+  --content: 1440px;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --canvas: #F2EEE6;
+  --panel: #EAE5DB;
+  --panel-raised: #E3DDD1;
+  --line: #C9C1B4;
+  --ink: #14130F;
+  --muted: #625E55;
+  --accent: #FF5B1F;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-panel: var(--panel);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-instrument), Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+button { font: inherit; }
+::selection { color: var(--canvas); background: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
