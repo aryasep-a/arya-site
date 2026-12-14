@@ -92,13 +92,18 @@ test("muted and accent text colors meet WCAG AA on both themes", async ({ page }
 test("theme toggle stays in sync with command palette", async ({ page }) => {
   await page.goto("/");
   const toggle = page.getByRole("button", { name: /Aktifkan mode/ });
+  await expect.poll(async () => {
+    const currentTheme = await page.locator("html").getAttribute("data-theme");
+    const currentLabel = await toggle.getAttribute("aria-label");
+    return currentTheme === "light"
+      ? currentLabel === "Aktifkan mode gelap"
+      : currentTheme === "dark" && currentLabel === "Aktifkan mode terang";
+  }).toBe(true);
   const initialTheme = await page.locator("html").getAttribute("data-theme");
-  const initialLabel = initialTheme === "light" ? "Aktifkan mode gelap" : "Aktifkan mode terang";
-  await expect(toggle).toHaveAttribute("aria-label", initialLabel);
-  await page.keyboard.press("Control+k");
-  await page.getByRole("option", { name: /Ganti tema/ }).click();
   const nextTheme = initialTheme === "light" ? "dark" : "light";
   const nextLabel = nextTheme === "light" ? "Aktifkan mode gelap" : "Aktifkan mode terang";
+  await page.keyboard.press("Control+k");
+  await page.getByRole("option", { name: /Ganti tema/ }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", nextTheme);
   await expect(toggle).toHaveAttribute("aria-label", nextLabel);
 });
