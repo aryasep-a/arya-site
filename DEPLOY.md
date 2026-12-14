@@ -5,17 +5,17 @@
 - Project ID: `prj_Vj7hpYUe5GHQGazX5DOYHbMpk0PQ`.
 - Team ID: `team_CEUVzIKwpSD80Hj3DMcUjDZE`.
 - Domain `aryaseptian.my.id` sudah tercatat pada project Vercel.
-- Framework project lama tercatat sebagai Astro dan perlu disetel ke Next.js.
+- Framework preset sudah disetel ke Next.js, Node 22.x, build command `npm run build`, dan output directory mengikuti default Next.js.
 - Branch kerja rebuild: `rebuild`. Jangan jadikan branch ini production sebelum preview dan pemeriksaan selesai.
 
 ## Preview deployment
 1. Pastikan project Vercel terhubung ke repository `aryasep-a/arya-site`.
-2. Set framework preset ke **Next.js**.
+2. Framework preset: **Next.js**.
 3. Root Directory: repository root.
-4. Install Command: default Vercel (npm install).
-5. Build Command: default Next.js atau `npm run build`.
+4. Install Command: default Vercel (`npm install`).
+5. Build Command: `npm run build`.
 6. Node.js: 22.x.
-7. Push/ pilih branch `rebuild` untuk preview. Pastikan targetnya Preview, bukan Production.
+7. Push/pilih branch `rebuild` untuk preview. Pastikan targetnya Preview, bukan Production.
 8. Uji preview di desktop dan perangkat mobile sebelum promosi.
 
 ## Production
@@ -44,6 +44,7 @@ Jika deployment production baru bermasalah, buka Vercel → Deployments dan prom
 - [ ] Preview branch `rebuild` berstatus Ready.
 - [ ] Cek viewport 360, 768, 1280 px.
 - [ ] Jalankan lint, typecheck, build dan Playwright.
+- [ ] Lighthouse: seluruh kategori minimal 95 dan LCP di bawah 2 detik.
 - [ ] Periksa title, metadata, Open Graph, sitemap, robots dan JSON-LD.
 - [ ] Pastikan link proyek dan kontak benar.
 - [ ] Konfirmasi harga paket dan WhatsApp sebelum menghapus TODO.

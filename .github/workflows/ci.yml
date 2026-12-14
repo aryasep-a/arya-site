@@ -12,7 +12,7 @@ permissions:
 jobs:
   quality:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
@@ -28,3 +28,27 @@ jobs:
       - run: npm run test:e2e
         env:
           CI: true
+      - name: Start production server for Lighthouse
+        run: |
+          npm run start > /tmp/arya-next.log 2>&1 &
+          echo $! > /tmp/arya-next.pid
+          for attempt in $(seq 1 40); do
+            if curl --fail --silent http://127.0.0.1:3000 >/dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/arya-next.log
+          exit 1
+      - name: Run Lighthouse
+        run: |
+          export CHROME_PATH="$(find "$HOME/.cache/ms-playwright" -type f -name chrome | head -n 1)"
+          npx --yes lighthouse@12.8.2 http://127.0.0.1:3000 \
+            --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
+            --only-categories=performance,accessibility,best-practices,seo \
+            --output=json --output-path=/tmp/lighthouse-report.json
+      - name: Assert Lighthouse targets
+        run: node scripts/assert-lighthouse.mjs /tmp/lighthouse-report.json
+      - name: Stop production server
+        if: always()
+        run: if [ -f /tmp/arya-next.pid ]; then kill "$(cat /tmp/arya-next.pid)" || true; fi

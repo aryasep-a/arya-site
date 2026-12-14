@@ -34,6 +34,8 @@ Playwright membutuhkan Chromium. Instal dengan:
 npx playwright install chromium
 ```
 
+CI juga menjalankan Lighthouse pada build production dan menguji target skor minimal 95 untuk semua kategori serta LCP di bawah 2 detik.
+
 ## Struktur folder
 
 - `src/app/` — App Router, layout, halaman, metadata, sitemap, robots dan Open Graph image.
@@ -42,6 +44,7 @@ npx playwright install chromium
 - `src/content/projects.ts` — data case file dan status proyek.
 - `src/content/i18n.ts` — kamus Indonesia dan English untuk perluasan bahasa.
 - `tests/` — tes browser Playwright.
+- `scripts/assert-lighthouse.mjs` — validasi skor Lighthouse CI.
 - `content/facts.md` — inventaris fakta dan catatan verifikasi sumber.
 - `DESIGN.md` — sistem desain dan keputusan.
 - `DEPLOY.md` — langkah deployment dan konfigurasi manual.

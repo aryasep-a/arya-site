@@ -1,0 +1,18 @@
+import { readFileSync } from "node:fs";
+
+const path = process.argv[2] ?? "/tmp/lighthouse-report.json";
+const report = JSON.parse(readFileSync(path, "utf8"));
+const categoryNames = ["performance", "accessibility", "best-practices", "seo"];
+const scores = Object.fromEntries(
+  categoryNames.map((name) => [name, Math.round((report.categories?.[name]?.score ?? 0) * 100)]),
+);
+const lcpMs = report.audits?.["largest-contentful-paint"]?.numericValue ?? Number.POSITIVE_INFINITY;
+const summary = { scores, lcpMs: Math.round(lcpMs), lcpSeconds: Number((lcpMs / 1000).toFixed(2)) };
+console.log("LIGHTHOUSE_RESULT " + JSON.stringify(summary));
+
+const failed = categoryNames.filter((name) => scores[name] < 95);
+if (failed.length || lcpMs >= 2000) {
+  if (failed.length) console.error("Lighthouse categories below 95: " + failed.join(", "));
+  if (lcpMs >= 2000) console.error("LCP is not below 2,000 ms.");
+  process.exitCode = 1;
+}
