@@ -27,10 +27,10 @@ export const navigation = [
 ] as const;
 
 export const skills = [
-  { group: "WEB", items: ["HTML", "CSS", "JavaScript", "Astro", "Next.js", "TypeScript", "Vercel"] },
-  { group: "BACKEND & INFRA", items: ["Python", "MongoDB", "PostgreSQL", "Docker", "Nginx", "Linux VPS"] },
-  { group: "GAME TOOLS", items: ["Roblox", "Lua"] },
-  { group: "AI SYSTEMS", items: ["LLM fundamentals", "Gemini API", "Groq API", "Prompt engineering", "Orkestrasi AI code agent"] },
+  { group: "WEB ENGINEERING", items: ["HTML", "CSS", "JavaScript", "React", "Next.js", "TypeScript", "Tailwind CSS", "Astro (pengalaman sebelumnya)"] },
+  { group: "PYTHON & BACKEND", items: ["Python", "API integration", "MongoDB (pengalaman sebelumnya)", "PostgreSQL (pengalaman sebelumnya)", "Linux VPS (pengalaman sebelumnya)"] },
+  { group: "ML / LANGUAGE MODELS", items: ["PyTorch", "Decoder-only Transformer", "BPE tokenization", "Pretraining pipeline", "Data preparation", "Model evaluation", "ONNX export"] },
+  { group: "ENGINEERING PRACTICE", items: ["Prompt engineering", "AI coding-agent orchestration", "System decomposition", "Git", "Automated testing", "Technical documentation"] },
 ] as const;
 
 export const servicePackages = [
