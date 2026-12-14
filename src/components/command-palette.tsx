@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { LazyMotion, domAnimation, m, useReducedMotion } from "motion/react";
 import { site } from "@/content/site";
 import { projects } from "@/content/projects";
 
 type Command = { id: string; label: string; detail: string };
 
 export function CommandPalette({ hideTrigger = false, initialOpen = false }: { hideTrigger?: boolean; initialOpen?: boolean }) {
+  const reduceMotion = useReducedMotion();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
@@ -113,7 +115,8 @@ export function CommandPalette({ hideTrigger = false, initialOpen = false }: { h
         <span>COMMAND</span><kbd>⌘ K</kbd>
       </button> : null}
       <dialog ref={dialogRef} className="command-dialog" aria-label="Command palette" onClose={() => setOpen(false)} onClick={(event) => { if (event.target === dialogRef.current) close(); }}>
-        <div className="command-box">
+        <LazyMotion features={domAnimation}>
+        <m.div className="command-box" initial={reduceMotion ? false : { opacity: 0, y: 8 }} animate={reduceMotion ? undefined : { opacity: 1, y: 0 }} transition={{ duration: 0.18, ease: "easeOut" }}>
           <label className="sr-only" htmlFor="command-search">Cari perintah</label>
           <input id="command-search" ref={inputRef} value={query} onChange={(event) => { setQuery(event.target.value); setActiveIndex(0); }} onKeyDown={onInputKeyDown} aria-controls="command-results" aria-activedescendant={filtered[activeIndex] ? `command-${activeIndex}` : undefined} placeholder="Ketik perintah atau nama proyek..." />
           <div className="command-results" id="command-results" role="listbox" aria-label="Hasil perintah">
@@ -124,7 +127,8 @@ export function CommandPalette({ hideTrigger = false, initialOpen = false }: { h
             )) : <p className="command-empty">Tidak ada perintah yang cocok.</p>}
           </div>
           <div className="command-foot"><span>↑ ↓ pilih · ENTER jalankan · ESC tutup</span><span>ARYA / COMMAND</span></div>
-        </div>
+        </m.div>
+        </LazyMotion>
       </dialog>
     </>
   );
