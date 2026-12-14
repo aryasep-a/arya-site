@@ -23,7 +23,7 @@ export function ProjectCase({ project, variant = "standard" }: { project: Projec
             <div className="stack-tags" aria-label="Teknologi yang digunakan">
               {project.stack.map((item) => <span key={item}>{item}</span>)}
             </div>
-            {project.link ? <a className="case-link" href={project.link.href} target="_blank" rel="noopener noreferrer">{project.link.label} <span aria-hidden="true">↗</span></a> : <span className="case-no-link">SOURCE LINK / BELUM TERSEDIA</span>}
+            {project.link ? <a className="case-link" href={project.link.href} target="_blank" rel="noopener noreferrer">{project.link.label} <span aria-hidden="true">↗</span></a> : <span className="case-no-link">SOURCE LINK / BELUM TERSEDIA</span>}{project.extraLinks?.map((item) => <a className="case-link" href={item.href} target="_blank" rel="noopener noreferrer" key={item.href}>{item.label} <span aria-hidden="true">↗</span></a>)}
             {project.evidenceNote ? <p className="evidence-note">{project.evidenceNote}</p> : null}
           </div>
           <ArchitectureDiagram kind={project.diagram} label={project.name} />
