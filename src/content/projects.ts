@@ -28,18 +28,19 @@ export const projects: Project[] = [
     category: "BILINGUAL LANGUAGE MODEL / FROM SCRATCH",
     status: "PRETRAINING / LAST REPORT 14 DEC 2026",
     statusTone: "build",
-    summary: "Eksperimen model bahasa bilingual Indonesia–Inggris yang dibangun dari nol. Repository memuat implementasi model decoder-only, tokenizer BPE 32k, pipeline data, pretraining, evaluasi, dan ekspor.",
+    summary: "Model bahasa bilingual Indonesia–Inggris yang dibangun dari nol. Eksperimen Kawi-100M masih berjalan; artefak publik yang bisa diperiksa saat ini mencakup baseline Kawi-20M dan checkpoint validasi pipeline kawi-tiny.",
     role: "Mengembangkan fondasi dan pipeline model: arsitektur, tokenizer, pemrosesan data, training loop, evaluasi, serta ekspor model.",
     problem: "Membangun model bahasa dari fondasi sendiri tanpa memakai bobot pretrained atau distilasi dari model lain, dengan sumber daya komputasi yang terbatas.",
-    decision: "Memisahkan kode model, corpus, dan artefak publik. Snapshot training selalu diberi tanggal. kawi-tiny diposisikan secara jujur sebagai checkpoint validasi pipeline 2.15M parameter, bukan model siap pakai atau checkpoint 100M.",
-    stack: ["Python", "PyTorch", "Decoder-only Transformer", "BPE Tokenizer", "Pretraining", "Model Evaluation", "ONNX", "Hugging Face"],
+    decision: "Memisahkan kode model, corpus, dan artefak publik. Resep 100M dikunci setelah ablation: tech 25%, FIM 0.5, sequence 1024, tanpa annealing. Kawi-20M adalah baseline publik, bukan model Instruct; kawi-tiny tetap diberi label checkpoint validasi pipeline 2.15M parameter, bukan model siap pakai atau checkpoint 100M.",
+    stack: ["Python", "PyTorch", "Decoder-only Transformer", "RMSNorm", "RoPE", "SwiGLU", "GQA", "BPE Tokenizer", "Pretraining", "Model Evaluation", "ONNX", "GitHub Actions", "Hugging Face"],
     diagram: "llm",
     link: { label: "Source repository", href: "https://github.com/aryasep-a/Kawi" },
     extraLinks: [
-      { label: "kawi-tiny · validation checkpoint", href: "https://huggingface.co/KawiLM/kawi-tiny" },
+      { label: "Kawi-20M · public baseline model", href: "https://huggingface.co/KawiLM/kawi-20m-ckpt-a0" },
+      { label: "kawi-tiny · pipeline validation", href: "https://huggingface.co/KawiLM/kawi-tiny" },
       { label: "kawi-corpus · training data", href: "https://huggingface.co/datasets/KawiLM/kawi-corpus" }
     ],
-    evidenceNote: "Laporan terakhir yang tercatat di README dan release runbook bertanggal 14 Desember 2026: 8.406/10.000 langkah (84,06%), sekitar 4,41B/5,24B token, validation loss 2,3231. Ini snapshot laporan, bukan telemetry live. Training 100M belum dikonfirmasi selesai atau dirilis."
+    evidenceNote: "Laporan terakhir di README dan release runbook (14 Desember 2026): 8.406/10.000 langkah (84,06%), sekitar 4,41B/5,24B token, validation loss 2,3231. Sesi berhenti normal karena batas waktu setelah kuota GPU mingguan Kaggle habis; ini snapshot laporan, bukan telemetry live. Kawi-20M (21,7M parameter) adalah baseline publik tanpa SFT; kawi-tiny (2,15M) hanya validasi pipeline. Training 100M belum selesai atau dirilis, dan finalisasi SFT belum terverifikasi."
   },
   {
     id: "kawi-corpus",
