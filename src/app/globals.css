@@ -162,12 +162,12 @@ button { cursor: pointer; }
 .site-footer { display: flex; justify-content: space-between; gap: 15px; padding-top: 24px; padding-bottom: 34px; color: var(--muted); font-size: 8px; letter-spacing: .06em; }
 .site-footer a { color: var(--ink); }
 .site-footer a:hover { color: var(--accent); }
-.boot-screen { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--canvas); animation: boot-out .2s ease .72s forwards; pointer-events: none; }
+.boot-screen { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--canvas); animation: boot-out .2s ease .28s forwards; pointer-events: none; }
 .boot-inner { width: min(340px, calc(100% - 48px)); font: 10px var(--font-mono); }
 .boot-inner>span, .boot-inner small { color: var(--muted); font-size: 8px; letter-spacing: .1em; }
 .boot-inner p { margin: 22px 0 13px; font-size: 17px; }
 .boot-track { height: 2px; background: var(--line); }
-.boot-track i { display: block; width: 100%; height: 100%; background: var(--accent); transform-origin: left; animation: boot-load .65s ease both; }
+.boot-track i { display: block; width: 100%; height: 100%; background: var(--accent); transform-origin: left; animation: boot-load .24s ease both; }
 .boot-inner small { display: block; margin-top: 13px; }
 @keyframes boot-load { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes boot-out { to { opacity: 0; visibility: hidden; } }
@@ -288,13 +288,13 @@ button { cursor: pointer; }
   display: inline-block;
   max-width: 100%;
   clip-path: inset(0 100% 0 0);
-  animation: terminal-type .16s steps(48, end) forwards;
+  animation: terminal-type .12s steps(24, end) forwards;
 }
-.terminal-line--1 > span { animation-delay: .08s; }
-.terminal-line--2 > span { animation-delay: .25s; }
-.terminal-line--3 > span { animation-delay: .42s; }
-.terminal-line--4 > span { animation-delay: .59s; }
-.terminal-line--5 > span { animation-delay: .76s; }
+.terminal-line--1 > span { animation-delay: .04s; }
+.terminal-line--2 > span { animation-delay: .10s; }
+.terminal-line--3 > span { animation-delay: .16s; }
+.terminal-line--4 > span { animation-delay: .22s; }
+.terminal-line--5 > span { animation-delay: .28s; }
 @keyframes terminal-type { to { clip-path: inset(0 0 0 0); } }
 
 @media (max-width: 980px) {
@@ -368,7 +368,7 @@ html[data-boot="skip"] .boot-screen,
 }
 .boot-screen {
   pointer-events: auto;
-  animation: boot-out .12s ease .72s forwards;
+  animation: boot-out .12s ease .28s forwards;
 }
 .boot-skip-label {
   margin-left: 12px;
