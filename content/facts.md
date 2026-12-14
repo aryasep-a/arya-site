@@ -1,140 +1,142 @@
 # Content facts inventory
 
-> Extraction date: 2026-12-15. This file separates facts found in the previous repository from project details supplied by the rebuild brief. Do not turn unverified details into public claims or invent project URLs.
+> Audit date: 15 December 2026 (WIB). This file is the factual source of truth for the portfolio rebuild. A dated snapshot is never described as live telemetry.
 
 ## Identity
-- Name: Arya Septian Anggara. Preferred short name: Arya.
-- Location: Tangerang, Indonesia (also expressed as Kota Tangerang in the rebuild brief).
-- Role described in the previous site: independent developer.
-- Previous site describes a self-taught learning/building path beginning in 2020. This is retained only as background, not as a quantified experience claim.
-- Current positioning supplied in the rebuild brief: builds AI applications, bots, backends and self-hosted systems; designs prompts and orchestrates AI coding agents; builds websites for small businesses.
+- Full name: Arya Septian Anggara. Short name: Arya.
+- Location: Kota Tangerang, Indonesia.
+- Public positioning supported by portfolio history: independent / self-taught developer who learns by building and takes end-to-end responsibility for projects.
+- Older portfolio copy records a self-taught learning path beginning in 2020. This is personal learning history, not professional tenure or years of paid experience.
+- Current owner brief positions Arya as a builder of websites, bots, backend systems, tools/scripts and AI/LLM experiments, and as someone who designs prompts and directs AI coding agents.
 
-## Contact and public profiles found in the previous repository
-- Email: aryasep.anggara@gmail.com (present in the previous QA script and Git commit author metadata).
-- Telegram: https://t.me/aryaseptian (previous src/data/site.ts).
-- GitHub: https://github.com/aryasep-a (previous src/data/site.ts).
-- Instagram: https://instagram.com/aryasptn.a (previous src/data/site.ts).
-- Discord: https://discord.com/users/1577937702148513914 (previous src/data/site.ts).
-- WhatsApp: intentionally omitted per the current owner instruction. Do not add a WhatsApp link or TODO to the public site.
-- Email is suitable for the contact section. Keep the other social links secondary; the brief asks not to show a wall of social icons.
+## Contact and public profiles
+These links were present in previous portfolio source files and are retained as the last verified portfolio contact data:
+- Email: aryasep.anggara@gmail.com (rebuild/src/content/site.ts).
+- Telegram: https://t.me/aryaseptian (rebuild/src/content/site.ts and main/src/data/site.ts).
+- GitHub: https://github.com/aryasep-a.
+- Instagram: https://instagram.com/aryasptn.a.
+- Discord: https://discord.com/users/1577937702148513914.
+- X/Twitter: https://x.com/aryaanggara0 appears in content/sync-kawi-session-4-2026-12-14 and fix/nav-cta-accent-accessibility-2026-12-14, but is absent from latest main/src/data/site.ts and rebuild/src/content/site.ts. Do not publish until reconfirmed.
+- WhatsApp: explicitly excluded by owner instruction. Do not add.
+- Preferred contact order: Telegram, then email, then GitHub and other verified profiles.
 
-## Existing public Kawi artifacts found in the previous repository
-- Kawi source repository: https://github.com/aryasep-a/Kawi (verified in previous src/pages/kawi.astro).
-- Model page: https://huggingface.co/KawiLM/kawi-tiny
-- Dataset page: https://huggingface.co/datasets/KawiLM/kawi-corpus
-- Previous site contained a dedicated Kawi dossier at /kawi. It is removed as part of the full visual rebuild; Kawi is now represented by one outbound card to its verified source repository.
-- The previous site described Kawi as a 100M-parameter LLM experiment and documented a 14 December 2026 training snapshot. The old page explicitly said the tiny model is a pipeline-validation artifact, not the active Kawi-100M weights. Do not repeat historical training metrics as live status.
-- Rebuild brief says Kawi has its own site and should appear only as one outbound-link card, not as the portfolio's main theme. No separate external Kawi website URL was found in the old page data, so do not invent one.
+## Selected work: exactly three case files
 
-## Project inventory from the rebuild brief (not verified from the old repository)
-These details are supplied by Arya. They may be used as editorial starting points, but repository links, screenshots, production state and implementation specifics must be verified before presenting them as independently evidenced claims.
+### 01 — Kawi
+- Source repository: https://github.com/aryasep-a/Kawi (public; default branch main).
+- Hugging Face organization: https://huggingface.co/KawiLM. Its profile describes from-scratch bilingual Indonesian-English language models, with no pretrained weights and no distillation.
+- Public validation checkpoint: https://huggingface.co/KawiLM/kawi-tiny.
+- The kawi-tiny model card explicitly identifies it as a 2,146,624-parameter pipeline-validation checkpoint, not a usable language model. It validates corpus → tokenizer → DDP training on free Kaggle GPUs → evaluation → export. Do not describe kawi-tiny as the active 100M model.
+- Active 100M experiment: a bilingual Indonesian-English decoder-only language model built from scratch in PyTorch.
+- Architecture documented in docs/architecture.md and src/kawi/model/config.py: Llama-style decoder-only design using RMSNorm, RoPE, SwiGLU and grouped-query attention (GQA).
+- The repository includes its own model, byte-level BPE tokenizer (32,000 vocabulary), data pipeline, pretraining, evaluation and export tooling.
+- Latest documented training report in README.md, CHANGELOG.md, docs/architecture.md and docs/release-runbook.md is dated 14 December 2026, session 4: 8,406 / 10,000 steps (84.06%), approximately 4.41B / 5.24B tokens, reported validation loss 2.3231.
+- This is a dated report, not live telemetry. Session 4 stopped at its time budget after the weekly Kaggle GPU quota was exhausted, not due to a training error. The next session was planned after the quota reset on 20 December 2026. Do not present this estimate or plan as a completed event.
+- The 100M checkpoint repository KawiLM/kawi-100m-ckpt is private and cannot be independently inspected from public artifacts. Public release of the 100M base model is not confirmed.
+- SFT v3 converter exists, but final SFT dataset assembly/preprocessing, fine-tuning and Instruct evaluation are not documented as complete.
+- Verified technical areas in code: Python, PyTorch, decoder-only model implementation, BPE tokenization, data cleaning/filtering/deduplication, decontamination, fill-in-the-middle (FIM), data sharding, distributed pretraining, evaluation (bits-per-byte, code and multiple-choice tasks), checkpointing, ONNX export and automated tests.
+- Relevant files inspected: README.md, CHANGELOG.md, pyproject.toml, docs/architecture.md, docs/release-runbook.md, docs/experiments/f2-ablation.md, src/kawi/model/config.py, src/kawi/tokenizer.py, src/kawi/data/sources.py, src/kawi/train.py, src/kawi/eval/, scripts/export_onnx.py and tests/.
+- Portfolio wording: “model bahasa bilingual yang dibangun dari nol; eksperimen 100M masih dalam tahap pretraining pada snapshot terakhir”, not “model 100M sudah dirilis”.
 
-### NEXORA AI — Personal AI Workspace
-- Supplied stack: Next.js, TypeScript, Gemini, Groq, Docker, Nginx, VPS.
-- Supplied live URL: https://ai.aryaseptian.my.id
-- Supplied status: live.
-- DNS for this subdomain must not be changed.
-- GitHub repository was not found under the attempted public name aryasep-a/nexora-ai. Do not add a source-code link unless the correct repository URL is provided or verified.
+### 02 — kawi-corpus
+- Public dataset: https://huggingface.co/datasets/KawiLM/kawi-corpus.
+- Dataset author/namespace: KawiLM; dataset is public.
+- Hugging Face metadata checked 15 December 2026: revision SHA f83d538103975aa626eb88ad3b59c466d5c4fdc0; last modified 12 December 2026.
+- Dataset card reports 11,729,405,914 tokens (train + validation) across 12 primary pretraining parts, 12,090,720 documents and 44.45 GB raw text.
+- Two additional FIM-0 ablation-control parts (pynf-p00, codenf-p00, approximately 2.4B tokens) are published for reproducibility and are not part of the 100M pretraining mix.
+- Format: binary uint16 token shards with BOS/EOS wrapping; tokenizer files are also published in the dataset repository.
+- Pipeline documented by the dataset card and Kawi source: upstream datasets → filtering/cleaning → deduplication → decontamination → FIM transformation for code → tokenization → sharding.
+- Upstream sources named by the dataset card: BigCode StarCoderData, Python-Edu, SmolLM/FineWeb-Edu, FineWeb-2 Indonesian, Indonesian Wikipedia and technical Stack Exchange data.
+- Compilation license: ODC-By 1.0. The card also documents upstream-specific attribution/share-alike and gated-source terms. Do not imply all underlying data has one uniform license.
+- Dataset card says per-document provenance was preserved and directs removal requests to Kawi GitHub issues.
+- Verified Hub metadata (15 December 2026): public visibility, ODC-By license, languages English/Indonesian/code, 228 downloads at lookup time, 0 likes and approximately 28.28 GB stored. Downloads/likes/storage are volatile and should not be portfolio brag metrics.
+- Evidence: dataset card README, file listing (shard files and tokenizer assets), src/kawi/data/sources.py and docs/release-runbook.md.
+- Treat kawi-corpus as a separate dataset case file supporting Kawi, not as a separate language model.
 
-### VelonUbot
-- Supplied description: multi-tenant Telegram userbot SaaS, based on HazelUB, Kurigram, MongoDB, Oracle ARM64 VPS.
-- Supplied status: running/in development; display as in development until confirmed.
-- No verified public repository or live URL found under the attempted public name aryasep-a/velonubot. Do not invent a link.
+### 03 — Arya Portfolio Website
+- Repository: https://github.com/aryasep-a/arya-site.
+- Website/domain: https://aryaseptian.my.id.
+- Hosting target: Vercel only, per owner instruction and current deployment documentation.
+- Repository default branch: main; rebuild work branch: rebuild.
+- Current rebuild stack: Next.js App Router, TypeScript, React, Tailwind CSS, Motion and Playwright; fonts use next/font.
+- Current branch contains a Next.js App Router implementation, typed content modules, inline SVG architecture diagrams, terminal/status components, theme toggle, command palette, SEO metadata, sitemap/robots, Open Graph image and Playwright tests.
+- Portfolio is under active rebuild. Do not claim the new design is production-deployed until a Vercel production deployment is verified.
+- PR #6 preview READY on 14 December 2026 belongs to the older Astro branch maintenance/vercel-single-source, not proof that the current Next.js rebuild branch is deployed.
+- Intended audiences: prospective small-business website clients and developers/recruiters.
+- Verified source link: GitHub repository. No new production deployment URL for the rebuild has been confirmed.
 
-### Lauca
-- Supplied description: LLM-based AI model being designed.
-- Supplied status: in progress.
-- No verified public repository or public URL found under the attempted public name aryasep-a/lauca. Do not invent a link.
+## Historical experience (skills context only)
+These appear in older portfolio branch content. They are not current active projects and must not be presented as live/maintained products:
+- Telegram bot and music-bot development: older portfolio copy describes Python, Pyrogram/Telethon, MongoDB, PostgreSQL and VPS operations, with a claim of roughly two years of running a music bot. No public source repository was verified. Keep only as historical experience if useful; do not create a project case file or claim it is currently running.
+- Roblox map tools/UI: older portfolio copy describes Lua tools/UI (music, emote, settings, home and loading screens). No public source link was verified. Keep Lua/game-tool scripting as historical experience only if needed.
+- Small single-file HTML utilities (font conversion and QR creation) are mentioned in rebuild content, but no individually verified public links were found. Do not make them selected work or claim current maintenance.
+- Retired music bots, Roblox tools and old private experiments must not be shown as active projects.
 
-### website-ai
-- Supplied description: AI companion chat website, Gemini API, memory and streaming.
-- Supplied repository: https://github.com/aryasep-a/website-ai
-- Repository lookup returned 404 for the connected GitHub account. Treat repository visibility/name as unverified and omit the source link until confirmed.
-- No live URL supplied.
+## Skill inventory: skills, not vendor/API names
+Only list these when relevant and supported by evidence:
+- Web development: HTML, CSS, JavaScript, React, Next.js, TypeScript, Tailwind CSS, Astro (historical portfolio versions), responsive UI, metadata/SEO, accessibility and browser testing.
+- Python software development: supported by Kawi code and older bot-development content.
+- Machine-learning systems: PyTorch, decoder-only transformer architecture, tokenizer/BPE, pretraining workflows, data preparation, model evaluation and ONNX export.
+- Data engineering for language-model training: data source integration, cleaning, filtering, deduplication, decontamination, FIM processing, sharding and dataset documentation.
+- Backend and infrastructure (historical/portfolio code evidence): MongoDB, PostgreSQL, Linux VPS, Docker and Nginx appear in older project/site skill content. Do not imply all are used in the current three selected projects unless a current repository proves it.
+- API integration is a software-development capability, not “Gemini API” or “Groq API” as a skill label. Gemini/Groq are vendor services/tools, not standalone skills.
+- Prompt engineering and AI coding-agent orchestration are current owner-stated working methods. Phrase them as methods, not programming languages or infrastructure skills.
+- Do not use proficiency percentages or imply expertise level without evidence.
 
-### Sambal Nusa
-- A fictional UMKM food landing-page concept, explicitly a sample project rather than a real client engagement.
-- No public URL or screenshot supplied. Do not imply it is a commissioned business or claim measurable results.
+## Services
+- Service offered: website creation for UMKM and small businesses, including landing pages, business profile websites and product catalog pages.
+- Process in current content: clarify needs and scope → design/build responsive site → test and hand over deployment.
+- Price: TODO. No price was supplied.
+- Do not invent client counts, testimonials, conversion results or delivery guarantees.
 
-### Lab
-- Small single-file HTML tools, including font conversion and QR creation.
-- Present as a compact activity/log list. No verified individual public URLs supplied.
+## Branch / PR audit and provenance
 
-## Skills and working methods supplied in the rebuild brief
-- Next.js, TypeScript, Tailwind CSS, Python, MongoDB, Docker, Nginx, Linux VPS, Vercel.
-- LLM APIs: Gemini and Groq.
-- Prompt engineering and orchestration of AI coding agents.
-- Only list skills in a way that matches actual use; no proficiency percentages.
+### All branches returned by GitHub
+1. backup-orphan-apis
+2. content/sync-kawi-session-4-2026-12-14
+3. fix/nav-cta-accent-accessibility-2026-12-14
+4. main
+5. maintenance/vercel-single-source
+6. quiet-v10
+7. rebuild
+8. rebuild-v9
+9. redesign/arya-ios-macos-v3
+10. redesign/arya-portfolio-clean
+11. redesign/portfolio-v2-dec-2026
+12. redesign-terminal-v3
+13. redesign-v4
+14. redesign-v8
 
-## Services and pricing
-- Service: website creation for UMKM and small businesses.
-- Price: TODO. No price supplied; never fabricate a package price.
-- WhatsApp: intentionally excluded; do not request or publish a number.
-- Process can be described as a proposed service workflow, not as an existing customer case study.
+The rebuild branch head at audit time was b035137ce9fef593a226430896e83d2e494eeaa1. The previous facts.md cited a different rebuild head (541f7e5); that reference was incorrect and is superseded by the branch listing.
 
-## Data that must not be fabricated
-- Uptime, user counts, traffic, revenue, client count, testimonials, project outcomes, performance numbers, service prices, WhatsApp number, project repository URLs, screenshots, and any live status not independently checked.
+### Pull requests reviewed
+- PR #1, “Redesign portfolio and sync Kawi session 4 status” (content/sync-kawi-session-4-2026-12-14): records Kawi snapshot values and earlier portfolio content. Its description says Vercel Preview was READY and /, /kawi, /sitemap.xml returned HTTP 200 at that time.
+- PR #2: navigation/CTA accessibility fix; historical branch.
+- PR #3 and #4: redesign attempts explicitly superseded by PR #5.
+- PR #5, “Portfolio redesign: iOS × macOS, Dynamic Island, accessibility and QA”: merged into main; historical Astro design, not the requested new design.
+- PR #6, “Consolidate portfolio UI and Vercel deployment”: open at audit time, base main, head maintenance/vercel-single-source, 14 commits. Vercel reported an initial free-plan deployment-rate-limit error, then a Preview deployment was reported READY on 14 December 2026. PR #6 describes Astro/Node 22 and Vercel-only deployment. It is not the Next.js rebuild branch.
 
+### Key branch content differences
+- main/src/data/site.ts contains older project links (Kawi model, Kawi corpus, portfolio source), skill categories and public social links. It does not include a public email in that current data file.
+- content/sync-kawi-session-4-2026-12-14/src/data/site.ts and fix/nav-cta-accent-accessibility-2026-12-14/src/data/site.ts retain the same Kawi/corpus/portfolio links and older Telegram, Instagram, X and Discord contacts. X is absent from latest main and rebuild content.
+- rebuild/src/content/site.ts contains current identity, email, Telegram, GitHub, Instagram and Discord, plus skill categories and service packages.
+- rebuild/src/content/projects.ts contains the three intended active case files plus historical Telegram Music Bot and Roblox Map Tools. Those historical entries are excluded from public selected work by owner instruction. A small HTML utility log has no independently verified links and is not part of the three selected works.
+- Older redesign branches include older copy and historical skill/project lists. They are evidence for past experience, not current active status.
+- backup-orphan-apis contains retired API experiments. Later branch documentation treats these endpoints as historical/removed; do not restore them as current features.
+- maintenance/vercel-single-source and PR #6 document Vercel as the only hosting target. GitHub Pages is historical and must not be used.
 
-## Branch audit and provenance (2026-12-15)
+### Conflict resolution
+- For identity and contact data, use rebuild/src/content/site.ts as the most recent structured source; treat X/Twitter as unconfirmed because it is missing there.
+- For Kawi status, prefer the Kawi repository current main README, CHANGELOG and release runbook (dated 14 December 2026) over older portfolio counters.
+- For corpus figures, prefer the current Hugging Face dataset card: 11.729B train+validation tokens, not old 11.67B train-only shorthand or rounded figures without context.
+- For the model link, describe kawi-tiny as a small pipeline-validation checkpoint, not the active 100M checkpoint.
+- For active portfolio work, follow owner scope: Kawi, kawi-corpus and Arya Portfolio only.
 
-### Branches inspected
-The repository branch search returned these 14 branches:
-- `main`
-- `backup-orphan-apis`
-- `content/sync-kawi-session-4-2026-12-14`
-- `fix/nav-cta-accent-accessibility-2026-12-14`
-- `maintenance/vercel-single-source`
-- `quiet-v10`
-- `rebuild`
-- `rebuild-v9`
-- `redesign/arya-ios-macos-v3`
-- `redesign/arya-portfolio-clean`
-- `redesign/portfolio-v2-dec-2026`
-- `redesign-terminal-v3`
-- `redesign-v4`
-- `redesign-v8`
-
-The latest commit found on `main` is `db8fd837` (13 Dec 2026). The current `rebuild` preview is based on commit `541f7e5` (14 Dec 2026).
-
-### Facts with branch-level sources
-
-| Fact | Source branch and file | Resolution |
-|---|---|---|
-| Name: Arya Septian Anggara | `main`, `rebuild-v9`, `redesign/arya-ios-macos-v3`, `rebuild` READMEs and content files | Consistent. |
-| Location: Tangerang, Indonesia | `main/src/data/i18n.ts`; `rebuild/src/content/site.ts` | Use the current precise wording: Kota Tangerang, Indonesia. |
-| Self-taught / learning by building since 2020 | `main/src/data/i18n.ts`; `rebuild-v9/src/data/site.ts`; `redesign-terminal-v3/src/data/site.ts` | Historical background, not a claim of professional tenure. |
-| Kawi model | `main/src/data/site.ts`, `main/src/pages/kawi.astro`; `rebuild-v9/src/data/site.ts`; `redesign-terminal-v3/src/data/site.ts`; `backup-orphan-apis/README.md` | Public Kawi source repository and Hugging Face artifacts are linked below. |
-| Kawi dataset | `main/src/data/site.ts`; `rebuild-v9/src/data/site.ts`; `redesign-terminal-v3/src/data/site.ts` | Separate public dataset artifact. |
-| Telegram bot work | `main/src/data/i18n.ts`; `redesign-terminal-v3/src/data/site.ts` | Historical/private work; no verified public source link. |
-| Roblox tools | `main/src/data/i18n.ts`; `main/src/data/site.ts`; `rebuild-v9/src/data/site.ts` | Historical work; no verified public source link. |
-| Kawi training infrastructure | `redesign-terminal-v3/src/data/site.ts` | Treat as part of Kawi's internal tooling, not a separate public product. |
-| Email and social channels | `rebuild/src/content/site.ts`; `main/src/data/site.ts`; `fix/nav-cta-accent-accessibility-2026-12-14/src/data/site.ts`; `main/src/pages/kawi.astro` | Email, Telegram, GitHub, Instagram and Discord have direct source evidence. |
-| X/Twitter handle | `fix/nav-cta-accent-accessibility-2026-12-14/src/data/site.ts`; `rebuild-v9/src/data/site.ts` | Present in those branches but absent from the latest `main/src/data/site.ts`; leave unpublished until reconfirmed. |
-
-### Public links supported by the branch audit
-- Kawi source: https://github.com/aryasep-a/Kawi — `main/src/pages/kawi.astro`.
-- Kawi model artifact: https://huggingface.co/KawiLM/kawi-tiny — `main/src/data/site.ts` and `main/src/pages/kawi.astro`.
-- Kawi dataset: https://huggingface.co/datasets/KawiLM/kawi-corpus — `main/src/data/site.ts` and `main/src/pages/kawi.astro`.
-- Portfolio source: https://github.com/aryasep-a/arya-site — repository metadata and multiple branch READMEs.
-- GitHub profile: https://github.com/aryasep-a — `main/src/data/site.ts`.
-- Telegram: https://t.me/aryaseptian — `main/src/data/site.ts` and `main/src/pages/kawi.astro`.
-- Instagram: https://instagram.com/aryasptn.a — `main/src/data/site.ts`.
-- Discord: https://discord.com/users/1577937702148513914 — `main/src/data/site.ts`.
-- Email: aryasep.anggara@gmail.com — `rebuild/src/content/site.ts`, `fix/nav-cta-accent-accessibility-2026-12-14/src/data/site.ts`, and older Kawi page source.
-
-### Conflicting / historical Kawi measurements
-Do not present these as current live metrics:
-- `main/src/data/site.ts` and `main/src/pages/kawi.astro` record the later 14 Dec 2026 snapshot: 8,406 / 10,000 steps, 4.41B / 5.24B tokens, 2.3231 validation value, HumanEval 0.0 and corpus 11.67B.
-- `rebuild-v9/src/data/site.ts` and `redesign-v8/src/pages/kawi.astro` record an earlier snapshot: 2,111 / 10,000 steps, 1.0159 bpb, and 2,000 SFT samples.
-- `redesign-terminal-v3/src/data/site.ts` records a 7 Dec 2026 audit with corpus 11.73B, Python fertility 0.2983, 12 shards and 1.1043 bpb.
-- `backup-orphan-apis/README.md` describes the separate Kawi 20M baseline checkpoint (21.7M parameters, 3.3B training tokens). It is not the same artifact as the 100M experiment.
-- The latest main branch snapshot takes precedence for chronology, but the new portfolio intentionally avoids dynamic training counters and stale numerical claims.
-
-### Old branches and retired implementation details
-- `backup-orphan-apis` contains historical API experiments (`chat`, `demo`, `learn`) and older serverless behavior. Later `main` and `content/sync-kawi-session-4-2026-12-14` documentation state these endpoints were removed from production. Do not restore them as portfolio features.
-- `maintenance/vercel-single-source`, `quiet-v10`, `rebuild-v9`, and the redesign branches document earlier Astro implementations and design experiments. They are historical evidence only; the new application is Next.js App Router on Vercel.
-- `content/sync-kawi-session-4-2026-12-14` and `quiet-v10` document a single Vercel production host. The current `rebuild/DEPLOY.md` confirms Vercel-only deployment and warns not to change `ai.aryaseptian.my.id`.
-
-### Additional notes already present in this file
-The NEXORA AI, VelonUbot, Lauca, website-ai and Sambal Nusa descriptions above are retained as owner-supplied notes from a previous rebuild brief, not facts independently found in the older portfolio branches. They are deliberately not added to the selected-work list without stronger source/link confirmation.
+## Explicitly excluded claims
+Do not publish:
+- NEXORA AI, VelonUbot, Lauca, website-ai or Sambal Nusa as selected work: previous content inventory listed these as owner-supplied notes, but their project status/source links were not independently verified in this audit.
+- A public Kawi-100M release, completed pretraining, completed SFT, or live Kawi training metrics.
+- Current availability/uptime of retired bots or Roblox tools.
+- Gemini API, Groq API or other vendor API names as standalone skills.
+- User counts, traffic, uptime, revenue, client counts, testimonials, measured business outcomes, service prices or invented metrics.
+- Any unverified social handle or project URL.
