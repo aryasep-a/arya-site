@@ -15,7 +15,7 @@
 - GitHub: https://github.com/aryasep-a (previous src/data/site.ts).
 - Instagram: https://instagram.com/aryasptn.a (previous src/data/site.ts).
 - Discord: https://discord.com/users/1577937702148513914 (previous src/data/site.ts).
-- WhatsApp: not found. TODO: supply the correct wa.me URL/number if it should be published.
+- WhatsApp: intentionally omitted per the current owner instruction. Do not add a WhatsApp link or TODO to the public site.
 - Email is suitable for the contact section. Keep the other social links secondary; the brief asks not to show a wall of social icons.
 
 ## Existing public Kawi artifacts found in the previous repository
@@ -69,7 +69,7 @@ These details are supplied by Arya. They may be used as editorial starting point
 ## Services and pricing
 - Service: website creation for UMKM and small businesses.
 - Price: TODO. No price supplied; never fabricate a package price.
-- WhatsApp: TODO.
+- WhatsApp: intentionally excluded; do not request or publish a number.
 - Process can be described as a proposed service workflow, not as an existing customer case study.
 
 ## Data that must not be fabricated
