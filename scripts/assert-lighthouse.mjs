@@ -7,7 +7,37 @@ const scores = Object.fromEntries(
   categoryNames.map((name) => [name, Math.round((report.categories?.[name]?.score ?? 0) * 100)]),
 );
 const lcpMs = report.audits?.["largest-contentful-paint"]?.numericValue ?? Number.POSITIVE_INFINITY;
-const summary = { scores, lcpMs: Math.round(lcpMs), lcpSeconds: Number((lcpMs / 1000).toFixed(2)) };
+const auditSummary = (id) => {
+  const audit = report.audits?.[id];
+  if (!audit) return undefined;
+  return {
+    score: audit.score,
+    displayValue: audit.displayValue,
+    numericValue: audit.numericValue,
+    items: audit.details?.items?.slice(0, 3).map((item) => ({
+      url: item.url,
+      totalBytes: item.totalBytes,
+      wastedBytes: item.wastedBytes,
+      selector: item.node?.selector,
+      snippet: item.node?.snippet,
+      summary: item.summary,
+    })),
+  };
+};
+const diagnostics = Object.fromEntries([
+  "largest-contentful-paint-element",
+  "lcp-breakdown-insight",
+  "lcp-discovery-insight",
+  "render-blocking-resources",
+  "font-display",
+  "unused-javascript",
+].map((id) => [id, auditSummary(id)]).filter(([, value]) => value !== undefined));
+const summary = {
+  scores,
+  lcpMs: Math.round(lcpMs),
+  lcpSeconds: Number((lcpMs / 1000).toFixed(2)),
+  diagnostics,
+};
 console.log("LIGHTHOUSE_RESULT " + JSON.stringify(summary));
 
 const failed = categoryNames.filter((name) => scores[name] < 95);
