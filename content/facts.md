@@ -140,3 +140,40 @@ Do not publish:
 - Gemini API, Groq API or other vendor API names as standalone skills.
 - User counts, traffic, uptime, revenue, client counts, testimonials, measured business outcomes, service prices or invented metrics.
 - Any unverified social handle or project URL.
+
+
+### Branch inventory: tree and recent history
+A recursive Git tree and the latest six commits were inspected for all 14 branches. File counts below refer to tracked blob files in each branch at audit time, not generated build output.
+
+| Branch | Head (short SHA) | Tracked files | What its latest history indicates |
+|---|---:|---:|---|
+| backup-orphan-apis | 15dccffc | 32 | Astro v4 redesign and retired API experiments; keep as historical evidence only. |
+| content/sync-kawi-session-4-2026-12-14 | 4f12ad65 | 29 | Adds Indonesian/English Kawi progress copy and updates the 14 Dec session report. |
+| fix/nav-cta-accent-accessibility-2026-12-14 | 668c5817 | 29 | Fixes mobile navigation, CTA behavior and accent contrast/accessibility. |
+| main | db8fd837 | 32 | Latest production-line Astro cleanup: “one quiet site on Vercel”; old CNAME removed. |
+| maintenance/vercel-single-source | 66eec7fd | 32 | Consolidates design tokens, CI checks and Vercel-only deployment; source of open PR #6. |
+| quiet-v10 | 07963319 | 29 | Earlier minimalist Astro v10 design, older palette and reading-column layout. |
+| rebuild | 8786c423 | 39 | Current Next.js App Router rebuild; includes facts, design/deploy docs, content modules, case files, SVG diagrams and tests. |
+| rebuild-v9 | 8ba43f25 | 29 | Earlier Astro “Dossier Editorial” rebuild with old project/skill copy. |
+| redesign/arya-ios-macos-v3 | fa37879c | 32 | iOS/macOS visual redesign; includes a GitHub Pages preview workflow, not suitable as the sole deployment route. |
+| redesign/arya-portfolio-clean | 23ff50eb | 30 | Responsive iOS/macOS redesign iteration, based on older Astro site. |
+| redesign/portfolio-v2-dec-2026 | 74d8e90e | 29 | Monochrome-red redesign and Dynamic Island experiments. |
+| redesign-terminal-v3 | b1582d26 | 33 | Multi-page terminal-noir site with older lab, bot and Kawi content. |
+| redesign-v4 | 8ffa8a37 | 31 | One-page bold-type redesign with older activity feed and API-backed content experiments. |
+| redesign-v8 | 031684eb | 30 | Deep-navy/azure spec-sheet redesign, older Kawi page and i18n. |
+
+### Repository structure comparison
+- The older production and redesign branches are Astro projects: they contain astro.config.mjs, src/pages/index.astro, and src/data/site.ts / src/data/i18n.ts. These include design iterations and historical copy, not the current implementation target.
+- The current rebuild branch is Next.js App Router: it contains next.config.ts, src/app/page.tsx, src/app/layout.tsx, typed content modules under src/content, React components, Playwright tests and Vercel configuration.
+- The current rebuild tree was recursively inspected. Its selected-work source is src/content/projects.ts; its identity/contact/skills/service source is src/content/site.ts; its i18n base is src/content/i18n.ts.
+- The GitHub Pages preview workflow appears in redesign/arya-ios-macos-v3 only. It is not carried into current rebuild. The current rebuild root contains a single CI workflow and vercel.json, with no GitHub Pages or Astro config.
+- The current rebuild branch head after this audit/content correction is 8786c423dd3d3e23e383cb56e7c8357a853e0211. The production main head remains db8fd8370fc372710f1e81b95084376f0bd5a77b.
+
+### Additional code-level Kawi evidence
+- pyproject.toml declares the Kawi CLI and runtime dependencies: NumPy, PyYAML, safetensors, tokenizers and PyTorch; optional groups include Hugging Face Hub/datasets and development/test/evaluation packages.
+- src/kawi/model/config.py documents the Llama-style decoder configuration and validates model dimensions, heads, vocabulary and context length.
+- src/kawi/tokenizer.py implements byte-level BPE, fixed special-token IDs, document/chat encoding and decoding.
+- src/kawi/data/sources.py defines upstream repositories, source parts, data filters, technical-site allowlists, FIM settings and streaming ingestion.
+- docs/architecture.md documents RMSNorm, RoPE, SwiGLU, GQA, tied embeddings, tokenizer format, data mix and the dated 100M training snapshot.
+- docs/experiments/f2-ablation.md records rejected experiments and methodology caveats. Do not flatten those experimental results into a claim that every configuration worked.
+- Hugging Face dataset card README was read in full; the model card README for kawi-tiny was also read in full. HF metadata and file listing were checked separately.
