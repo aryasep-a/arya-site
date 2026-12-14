@@ -97,3 +97,9 @@ test("theme toggle stays in sync with command palette", async ({ page }) => {
   await page.getByRole("option", { name: /Ganti tema/ }).click();
   await expect(toggle).not.toHaveAttribute("aria-label", initialLabel ?? "");
 });
+
+test("custom not-found route returns 404", async ({ page }) => {
+  const response = await page.goto("/this-route-does-not-exist");
+  expect(response?.status()).toBe(404);
+  await expect(page.getByText("command not found: requested_route")).toBeVisible();
+});
