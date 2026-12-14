@@ -45,6 +45,6 @@ A personal operator console for an independent builder who ships AI applications
 - Framework: Next.js App Router, TypeScript, Tailwind CSS and Motion.
 - Content lives in typed modules under `src/content`; Indonesian is the default, with English dictionary structure prepared.
 - Native SVG avoids adding a chart/diagram dependency.
-- Contact email is visible; WhatsApp and service prices remain TODO until supplied.
+- Contact priority is Telegram, then email, followed by verified public profiles. WhatsApp is intentionally omitted. Service prices remain TODO until supplied.
 - Project statuses and links that could not be verified are explicitly labeled. The NEXORA AI URL is owner-supplied; repository links for VelonUbot, Lauca and website-ai remain unverified.
 - No Gemini Q&A widget in this release. Core portfolio performance, security and QA take priority.
