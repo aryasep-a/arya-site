@@ -374,10 +374,10 @@ button { cursor: pointer; }
 }
 
 
-/* Keep below-the-fold case files out of the initial render workload. */
-main > section:not(.hero) {
+/* Keep below-the-fold case files and secondary sections out of the initial render workload. */
+#stack, #services, #about, #contact {
   content-visibility: auto;
-  contain-intrinsic-size: auto 900px;
+  contain-intrinsic-size: auto 600px;
 }
 .case {
   content-visibility: auto;
