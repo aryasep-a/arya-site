@@ -73,6 +73,24 @@ const themeInit = `(() => {
     try { localStorage.setItem("arya-theme", next); } catch {}
     window.dispatchEvent(new Event("arya-theme-change"));
   });
+
+  const startClock = () => {
+    const clock = document.querySelector("[data-local-time]");
+    if (!clock) return;
+    const formatter = new Intl.DateTimeFormat("id-ID", {
+      timeZone: "Asia/Jakarta",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hourCycle: "h23",
+    });
+    const update = () => { clock.textContent = formatter.format(new Date()) + " WIB"; };
+    update();
+    window.setInterval(update, 1000);
+  };
+  const delayedClock = () => window.setTimeout(startClock, 1000);
+  if (document.readyState === "complete") delayedClock();
+  else window.addEventListener("load", delayedClock, { once: true });
 })();`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
