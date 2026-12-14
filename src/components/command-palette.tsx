@@ -15,7 +15,6 @@ export function CommandPalette() {
   const [themeRequest, setThemeRequest] = useState<"dark" | "light" | null>(null);
 
   const close = () => {
-    dialogRef.current?.close();
     setOpen(false);
     setQuery("");
     setActiveIndex(0);
@@ -69,7 +68,6 @@ export function CommandPalette() {
         setOpen(true);
       }
       if (event.key === "Escape" && open) {
-        dialogRef.current?.close();
         setOpen(false);
         setQuery("");
         setActiveIndex(0);
@@ -80,10 +78,13 @@ export function CommandPalette() {
   }, [open]);
 
   useEffect(() => {
+    const dialog = dialogRef.current;
     if (open) {
-      if (!dialogRef.current?.open) dialogRef.current?.showModal();
-      window.setTimeout(() => inputRef.current?.focus(), 0);
+      if (!dialog?.open) dialog?.showModal();
+      const focusTimer = window.setTimeout(() => inputRef.current?.focus(), 0);
+      return () => window.clearTimeout(focusTimer);
     }
+    if (dialog?.open) dialog.close();
   }, [open]);
 
   const onInputKeyDown = (event: ReactKeyboardEvent<HTMLInputElement>) => {
