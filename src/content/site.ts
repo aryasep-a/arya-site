@@ -5,9 +5,18 @@ export const site = {
   email: "aryasep.anggara@gmail.com",
   telegram: "https://t.me/aryaseptian",
   github: "https://github.com/aryasep-a",
+  instagram: "https://instagram.com/aryasptn.a",
+  discord: "https://discord.com/users/1577937702148513914",
   availability: "Terbuka untuk pertanyaan proyek website",
   domain: "https://aryaseptian.my.id",
 } as const;
+
+export const socialLinks = [
+  { name: "Telegram", handle: "@aryaseptian", href: site.telegram },
+  { name: "GitHub", handle: "aryasep-a", href: site.github },
+  { name: "Instagram", handle: "@aryasptn.a", href: site.instagram },
+  { name: "Discord", handle: "Profile", href: site.discord },
+] as const;
 
 export const navigation = [
   { id: "work", label: "Karya" },
@@ -18,9 +27,10 @@ export const navigation = [
 ] as const;
 
 export const skills = [
-  { group: "WEB", items: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"] },
-  { group: "BACKEND & INFRA", items: ["Python", "MongoDB", "Docker", "Nginx", "Linux VPS"] },
-  { group: "AI SYSTEMS", items: ["Gemini API", "Groq API", "Prompt engineering", "Orkestrasi AI code agent"] },
+  { group: "WEB", items: ["HTML", "CSS", "JavaScript", "Astro", "Next.js", "TypeScript", "Vercel"] },
+  { group: "BACKEND & INFRA", items: ["Python", "MongoDB", "PostgreSQL", "Docker", "Nginx", "Linux VPS"] },
+  { group: "GAME TOOLS", items: ["Roblox", "Lua"] },
+  { group: "AI SYSTEMS", items: ["LLM fundamentals", "Gemini API", "Groq API", "Prompt engineering", "Orkestrasi AI code agent"] },
 ] as const;
 
 export const servicePackages = [
