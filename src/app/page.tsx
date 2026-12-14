@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import { CommandPaletteLoader } from "@/components/command-palette-loader";
-import { BootSequence } from "@/components/boot-sequence";
 import { ProjectCase } from "@/components/project-case";
 import { StatusPanel } from "@/components/status-panel";
 import { TerminalPanel } from "@/components/terminal-panel";
@@ -27,13 +25,21 @@ const jsonLd = {
 export default function HomePage() {
   return (
     <>
-      <BootSequence />
+      <input id="boot-skip" type="checkbox" className="sr-only boot-skip-toggle" aria-label="Lewati animasi pembuka" />
+      <div className="boot-screen" aria-hidden="true">
+        <div className="boot-inner">
+          <span>ARYA / SYSTEM INIT</span>
+          <p>Loading workspace<span className="cursor" /></p>
+          <div className="boot-track"><i /></div>
+          <small>READY WHEN READY. <label className="boot-skip-label" htmlFor="boot-skip">SKIP</label></small>
+        </div>
+      </div>
       <header className="site-header">
         <a className="wordmark" href="#top" aria-label="Arya, ke beranda">ARYA<span>.</span></a>
         <nav aria-label="Navigasi utama" className="main-nav">
           {navigation.map((item) => <a href={`#${item.id}`} key={item.id}>{item.label}</a>)}
         </nav>
-        <div className="header-tools"><ThemeToggle /><CommandPaletteLoader /></div>
+        <div className="header-tools"><ThemeToggle /><a className="command-trigger" href="#contact"><span>CONTACT</span><kbd>↗</kbd></a></div>
       </header>
 
       <main id="top">
