@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import {
   Bricolage_Grotesque,
   Geist_Mono,
@@ -14,10 +15,7 @@ const serif = Instrument_Serif({ subsets: ["latin"], weight: ["400"], style: ["n
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://aryaseptian.my.id"),
-  title: {
-    default: "Arya Septian Anggara — Developer & Builder",
-    template: "%s — Arya Septian Anggara",
-  },
+  title: { default: "Arya Septian Anggara — Developer & Builder", template: "%s — Arya Septian Anggara" },
   description: "Arya Septian Anggara membangun aplikasi AI, bot, backend, dan website untuk bisnis kecil.",
   alternates: { canonical: "/" },
   openGraph: {
@@ -39,12 +37,25 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0E0E0C",
+  themeColor: [{ media: "(prefers-color-scheme: dark)", color: "#0E0E0C" }, { media: "(prefers-color-scheme: light)", color: "#F2EEE6" }],
 };
+
+const themeInit = `(() => {
+  try {
+    const saved = localStorage.getItem("arya-theme");
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const theme = saved === "light" || saved === "dark" ? saved : (prefersDark ? "dark" : "light");
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+  } catch {
+    document.documentElement.dataset.theme = "dark";
+  }
+})();`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="id" suppressHydrationWarning>
+      <head><Script id="theme-init" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: themeInit }} /></head>
       <body className={[display.variable, mono.variable, body.variable, serif.variable].join(" ")}>
         {children}
       </body>

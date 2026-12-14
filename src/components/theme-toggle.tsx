@@ -5,8 +5,7 @@ import { useEffect, useState } from "react";
 export function ThemeToggle() {
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   useEffect(() => {
-    const current = document.documentElement.dataset.theme === "light" ? "light" : "dark";
-    setTheme(current);
+    setTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark");
   }, []);
   const toggle = () => {
     const next = theme === "dark" ? "light" : "dark";

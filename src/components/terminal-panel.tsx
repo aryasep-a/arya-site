@@ -12,6 +12,10 @@ const lines = [
 export function TerminalPanel() {
   const [visible, setVisible] = useState<string[]>([]);
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setVisible(lines);
+      return;
+    }
     let line = 0;
     let char = 0;
     let timer: ReturnType<typeof setTimeout>;
@@ -38,17 +42,12 @@ export function TerminalPanel() {
 
   return (
     <div className="terminal" aria-label="Terminal profil Arya">
-      <div className="terminal-top">
-        <span>SESSION / PROFILE</span>
-        <span className="terminal-state"><i /> LOCAL</span>
-      </div>
+      <div className="terminal-top"><span>SESSION / PROFILE</span><span className="terminal-state"><i /> LOCAL</span></div>
       <div className="terminal-body" aria-hidden="true">
         <p className="terminal-command"><b>arya@console</b>:~$ ./whoami</p>
         {lines.map((line, index) => <p className="terminal-line" key={line}>{visible[index] ?? ""}{index === visible.length - 1 && visible[index] !== line ? <span className="cursor" /> : null}</p>)}
       </div>
-      <div className="sr-only">
-        {lines.map((line) => <p key={line}>{line.replace("→", ":")}</p>)}
-      </div>
+      <div className="sr-only">{lines.map((line) => <p key={line}>{line.replace("→", ":")}</p>)}</div>
       <div className="terminal-bottom"><span>PROFILE.DAT</span><span>READ ONLY</span></div>
     </div>
   );

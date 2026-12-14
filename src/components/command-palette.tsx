@@ -11,11 +11,13 @@ export function CommandPalette() {
   const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
 
   const close = () => {
     dialogRef.current?.close();
     setOpen(false);
     setQuery("");
+    setActiveIndex(0);
   };
   const go = (id: string) => {
     close();
@@ -58,7 +60,12 @@ export function CommandPalette() {
         event.preventDefault();
         setOpen(true);
       }
-      if (event.key === "Escape" && open) close();
+      if (event.key === "Escape" && open) {
+        dialogRef.current?.close();
+        setOpen(false);
+        setQuery("");
+        setActiveIndex(0);
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -71,6 +78,21 @@ export function CommandPalette() {
     }
   }, [open]);
 
+  useEffect(() => setActiveIndex(0), [query]);
+
+  const onInputKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      setActiveIndex((current) => Math.min(current + 1, filtered.length - 1));
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      setActiveIndex((current) => Math.max(current - 1, 0));
+    } else if (event.key === "Enter" && filtered[activeIndex]) {
+      event.preventDefault();
+      filtered[activeIndex].run();
+    }
+  };
+
   return (
     <>
       <button className="command-trigger" type="button" onClick={() => setOpen(true)} aria-haspopup="dialog">
@@ -79,15 +101,15 @@ export function CommandPalette() {
       <dialog ref={dialogRef} className="command-dialog" aria-label="Command palette" onClose={() => setOpen(false)} onClick={(event) => { if (event.target === dialogRef.current) close(); }}>
         <div className="command-box">
           <label className="sr-only" htmlFor="command-search">Cari perintah</label>
-          <input id="command-search" ref={inputRef} value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Ketik perintah atau nama proyek..." />
-          <div className="command-results">
-            {filtered.length ? filtered.map((item) => (
-              <button type="button" key={item.label} onClick={item.run}>
+          <input id="command-search" ref={inputRef} value={query} onChange={(event) => setQuery(event.target.value)} onKeyDown={onInputKeyDown} aria-controls="command-results" aria-activedescendant={filtered[activeIndex] ? `command-${activeIndex}` : undefined} placeholder="Ketik perintah atau nama proyek..." />
+          <div className="command-results" id="command-results" role="listbox" aria-label="Hasil perintah">
+            {filtered.length ? filtered.map((item, index) => (
+              <button type="button" role="option" aria-selected={index === activeIndex} id={`command-${index}`} className={index === activeIndex ? "is-active" : ""} key={item.label} onMouseEnter={() => setActiveIndex(index)} onClick={item.run}>
                 <span>{item.label}</span><small>{item.detail}</small>
               </button>
             )) : <p className="command-empty">Tidak ada perintah yang cocok.</p>}
           </div>
-          <div className="command-foot"><span>↑ ↓ untuk memilih · ESC untuk tutup</span><span>ARYA / COMMAND</span></div>
+          <div className="command-foot"><span>↑ ↓ pilih · ENTER jalankan · ESC tutup</span><span>ARYA / COMMAND</span></div>
         </div>
       </dialog>
     </>
