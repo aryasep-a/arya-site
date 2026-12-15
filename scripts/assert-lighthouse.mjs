@@ -48,8 +48,22 @@ const diagnostics = Object.fromEntries([
   "dom-size",
   "network-requests",
 ].map((id) => [id, auditSummary(id)]).filter(([, value]) => value !== undefined));
+const accessibilityIssues = (report.categories?.accessibility?.auditRefs ?? [])
+  .filter(({ id, weight }) => weight > 0 && report.audits?.[id]?.score !== 1 && report.audits?.[id]?.score !== null)
+  .map(({ id }) => ({
+    id,
+    title: report.audits?.[id]?.title,
+    score: report.audits?.[id]?.score,
+    displayValue: report.audits?.[id]?.displayValue,
+    items: report.audits?.[id]?.details?.items?.slice(0, 5).map((item) => ({
+      selector: item.node?.selector,
+      snippet: item.node?.snippet,
+      summary: item.summary,
+    })),
+  }));
 const summary = {
   scores,
+  accessibilityIssues,
   lcpMs: Math.round(lcpMs),
   lcpSeconds: Number((lcpMs / 1000).toFixed(2)),
   diagnostics,
