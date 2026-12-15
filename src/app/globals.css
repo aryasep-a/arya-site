@@ -340,13 +340,19 @@ a,button {
     transform:translateY(-8px)
   }
 }
-@keyframes orbit-turn {
-  0%,100% {
-    transform:rotateX(5deg) rotateY(-8deg)
-  }
-  50% {
-    transform:rotateX(-5deg) rotateY(8deg)
-  }
+@keyframes mascot-bob {
+  0%,100% { transform:translateY(0) rotate(-1deg) }
+  50% { transform:translateY(-9px) rotate(1deg) }
+}
+@keyframes mascot-wave {
+  0%,100% { transform:rotate(0) }
+  18%,38% { transform:rotate(-13deg) }
+  28%,48% { transform:rotate(9deg) }
+  60% { transform:rotate(0) }
+}
+@keyframes mascot-sway {
+  0%,100% { transform:rotate(0) }
+  50% { transform:rotate(-1.5deg) }
 }
 .snapshot-row {
   position:relative;
