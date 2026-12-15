@@ -42,7 +42,7 @@ html {
 }
 body {
   margin:0;
-  background:radial-gradient(ellipse at 80% 0%,rgba(115,133,160,.1),transparent 34rem),var(--bg);
+  background:var(--bg);
   color:var(--ink);
   font:16px/1.55 var(--font-sans),system-ui,sans-serif;
   -webkit-font-smoothing:antialiased;
