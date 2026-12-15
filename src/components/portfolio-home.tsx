@@ -95,6 +95,7 @@ export function PortfolioHome({ locale = "id" }: { locale?: "id" | "en" }) {
               <p className="profile-note">{english
                 ? "I learn by making things work. I enjoy taking an idea from the first line of code to something people can actually use."
                 : "Saya belajar dengan cara membangun sesuatu sampai bisa digunakan. Saya suka mengerjakan ide dari baris kode pertama sampai menjadi sesuatu yang benar-benar bisa dipakai."}</p>
+              <a className="profile-more-link" href={english ? "/en/profile" : "/profile"}>{english ? "Read my full story" : "Kenali saya lebih jauh"} <span aria-hidden="true">↗</span></a>
             </div>
           </div>
           <div className="profile-facts" aria-label={english ? "Profile facts" : "Fakta profil"}>
