@@ -4,9 +4,9 @@
 
 **Goal:** Replace the crowded portfolio landing page with a clean, interactive macOS/iOS-inspired Next.js portfolio with separate project pages and evidence-only content.
 
-**Architecture:** Keep Next.js App Router and static generation. Server components render home and project routes; small client components handle Motion-based reveal/orbit and clipboard copy. Preserve legacy /kawi with a redirect.
+**Architecture:** Keep Next.js App Router and static generation. Server components render home and project routes; server-rendered CSS handles reveal/orbit effects; one small client component handles clipboard copy. Preserve legacy /kawi with a redirect.
 
-**Tech Stack:** Next.js 16, React 19, TypeScript, Tailwind CSS, Motion, Playwright, Vercel.
+**Tech Stack:** Next.js 16, React 19, TypeScript, Tailwind CSS, Playwright, Vercel.
 
 **Spec:** DESIGN.md
 
@@ -50,10 +50,10 @@
 - Create: src/components/reveal.tsx
 - Modify: package.json
 
-- [ ] Install Motion and use it only in client components.
+- [ ] Use CSS scroll-driven reveals and CSS 3D transforms; keep client JavaScript limited to clipboard interaction.
 - [ ] Implement responsive light/dark neutral palette, glass navigation, typography, focus and reduced-motion styles.
 - [ ] Add accessible copy-email button with success/failure state.
-- [ ] Add lightweight CSS 3D hero object and reveal wrapper.
+- [ ] Add lightweight CSS 3D hero object and CSS scroll-driven reveal wrapper.
 
 ### Task 3: Home and project information architecture
 
