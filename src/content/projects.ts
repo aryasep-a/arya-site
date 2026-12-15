@@ -129,17 +129,17 @@ export const projects: Project[] = [
       overview: "This portfolio is built with Next.js App Router and statically generated project pages. Motion is isolated to small client components; project content and metadata remain server-rendered.",
       details: [
         "Separate case-study routes for Kawi, kawi-corpus and this website.",
-        "Motion-based entrance and reveal effects with reduced-motion support.",
+        "CSS-driven reveal and 3D object animation with reduced-motion support.",
         "Clipboard-based email contact and responsive macOS/iOS-inspired navigation."
       ]
     },
     overview: "Portfolio ini dibangun menggunakan Next.js App Router dengan halaman detail project yang di-generate secara statis. Motion dibatasi pada komponen client kecil; konten dan metadata project tetap dirender di server.",
     details: [
       "Halaman detail terpisah untuk Kawi, kawi-corpus, dan website ini.",
-      "Animasi masuk dan reveal berbasis Motion dengan dukungan reduced-motion.",
+      "Animasi reveal dan objek 3D berbasis CSS dengan dukungan reduced-motion.",
       "Kontak email via clipboard serta navigasi responsif terinspirasi macOS/iOS."
     ],
-    stack: ["Next.js App Router", "React", "TypeScript", "Tailwind CSS", "Motion", "Playwright", "Vercel"],
+    stack: ["Next.js App Router", "React", "TypeScript", "Tailwind CSS", "CSS Scroll Animations", "Playwright", "Vercel"],
     links: [
       { label: "GitHub repository", href: "https://github.com/aryasep-a/arya-site" },
       { label: "Live website", href: "https://aryaseptian.my.id" }
