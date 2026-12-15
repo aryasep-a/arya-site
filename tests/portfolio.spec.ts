@@ -64,12 +64,19 @@ test("English home and detail routes remain available", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Kawi", level: 1 })).toBeVisible();
 });
 
-test("no horizontal overflow at mobile, tablet and desktop widths", async ({ page }) => {
-  await page.goto("/");
-  for (const width of [360, 390, 768, 1280, 1440]) {
-    await page.setViewportSize({ width, height: 900 });
-    const sizes = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, content: document.documentElement.scrollWidth }));
-    expect(sizes.content, "horizontal overflow at " + width + "px").toBeLessThanOrEqual(sizes.viewport);
+test("no horizontal overflow or clipped text across key routes and viewport widths", async ({ page }) => {
+  for (const route of ["/", "/work/kawi", "/work/kawi-corpus", "/work/portfolio", "/en", "/en/work/kawi"]) {
+    await page.goto(route);
+    for (const width of [360, 390, 768, 1280, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      const sizes = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, content: document.documentElement.scrollWidth }));
+      expect(sizes.content, "horizontal overflow on " + route + " at " + width + "px").toBeLessThanOrEqual(sizes.viewport);
+      const clipped = await page.locator("h1,h2,h3,p,.snapshot-title,.project-summary").evaluateAll((elements) =>
+        elements.filter((element) => (element as HTMLElement).scrollWidth > (element as HTMLElement).clientWidth + 1)
+          .map((element) => ({ tag: element.tagName, text: element.textContent?.trim().slice(0, 60) })),
+      );
+      expect(clipped, "clipped text on " + route + " at " + width + "px").toEqual([]);
+    }
   }
 });
 
