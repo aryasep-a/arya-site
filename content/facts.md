@@ -235,3 +235,5 @@ This branch contains a more detailed first-person learning timeline. Treat it as
 - Latest Kawi project card labels progress as a dated snapshot (14 Dec 2026), not a live training state.
 
 - Performance refinement: the hero 3D object and scroll reveals are CSS-driven; only clipboard copy uses client JavaScript. System font stacks replace remote font downloads to reduce initial render delay.
+
+- Tailwind's unused utility framework and PostCSS plugin were removed; the portfolio uses its small custom CSS design system directly to reduce render-blocking styles and first paint time.
