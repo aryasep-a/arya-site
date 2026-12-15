@@ -1,6 +1,6 @@
 {
   "name": "arya-developer-portfolio",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "private": true,
   "description": "Personal developer portfolio for Arya Septian Anggara",
   "scripts": {
@@ -18,13 +18,11 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.57.0",
-    "@tailwindcss/postcss": "^4.1.17",
     "@types/node": "^22.19.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "eslint": "^9.39.0",
     "eslint-config-next": "^16.1.0",
-    "tailwindcss": "^4.1.17",
     "typescript": "^5.9.3"
   }
 }
