@@ -2,7 +2,6 @@ export const site = {
   name: "Arya Septian Anggara",
   shortName: "Arya",
   location: "Kota Tangerang, Indonesia",
-  email: "aryasep.anggara@gmail.com",
   telegram: "https://t.me/aryaseptian",
   github: "https://github.com/aryasep-a",
   instagram: "https://instagram.com/aryasptn.a",
