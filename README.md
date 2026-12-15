@@ -1,6 +1,6 @@
 # Arya Septian Anggara — Portfolio
 
-A static-first personal portfolio focused on real work, especially the Kawi language-model project and its training progress.
+A personal developer portfolio focused on verified work: Kawi, kawi-corpus, and selected web engineering.
 
 ## Run locally
 ```bash
@@ -10,20 +10,25 @@ npm run dev
 
 ## Stack
 - Next.js App Router and TypeScript
-- Tailwind CSS
-- Static-first server-rendered pages
-- Native HTML disclosures for technical details
+- React and Tailwind CSS
+- Motion for small client-side interactions
+- CSS 3D hero illustration (no WebGL runtime)
+- Static project routes and server-rendered content
+- Playwright end-to-end tests
 
-## Content
-- `src/content/site.ts`: identity and verified contact links
-- `src/content/projects.ts`: project summaries, technical details and evidence
-- `content/facts.md`: audited source-of-truth facts
+## Routes
+- `/` — Indonesian home
+- `/en` — English home
+- `/work/kawi`, `/work/kawi-corpus`, `/work/portfolio` — project details
+- `/en/work/*` — English project details
+- `/kawi` — permanent redirect to `/work/kawi` for old links
 
-## Editing
-Update project summaries and details in `src/content/projects.ts`. Keep progress figures dated and explicitly label them as snapshots, never live telemetry. Contact links live in `src/content/site.ts`.
+## Content source
+- `content/facts.md` — audited factual inventory and source provenance
+- `src/content/site.ts` — identity and verified contact links
+- `src/content/projects.ts` — evidence-backed project facts and detail copy
 
-## Languages
-Indonesian is the default. English is served at `/en`. Keep locale-specific copy in the route and add localized metadata when expanding languages.
+Keep training metrics dated and explicitly label them as snapshots, never live telemetry. Email is copied to clipboard; do not change it to a mailto link.
 
 ## Checks
 ```bash
