@@ -1,45 +1,34 @@
-# Design direction — Developer portfolio
+# Design direction — Arya portfolio refresh
 
-## Tujuan
-Portfolio personal satu halaman, bukan dashboard, admin panel, SaaS, atau web app. Pengunjung harus cepat memahami siapa Arya, apa yang sedang dibangun, progres Kawi, dan cara menghubungi.
+## Product intent
+A personal developer portfolio, not a blog, dashboard, SaaS shell, or one-page résumé. Visitors should understand identity, current focus, verified work, and contact paths quickly. Project depth belongs on separate pages.
 
-## Arah visual
-- Developer/editorial engineering: terinspirasi dokumentasi teknis, changelog, source diff dan terminal sederhana; bukan butik, agency template, atau cyberpunk.
-- Dark graphite: #0E0E0C; panel #161614; garis #2A2A26; teks #EDEAE2; sekunder #8F8B80.
-- Satu aksen oranye #FF5B1F untuk status, tautan aktif dan indikator progres.
-- Tipografi utama sans tegas dan fungsional. Geist Mono hanya untuk label, metadata, angka dan kode. Hilangkan Instrument Serif/italic dekoratif agar tidak terasa fashion/editorial butik.
-- Komposisi sederhana, banyak whitespace, garis tipis, sudut siku. Hindari kartu dekoratif, dashboard panels, command palette, boot screen, theme controls dan widget status yang tidak menambah bukti.
+## Visual system
+- Original macOS/iOS-inspired language: restrained translucent macOS menu bar/window chrome on desktop; compact iOS-like floating navigation on mobile. Do not copy Apple UI assets or reproduce a literal operating system.
+- Neutral silver/graphite palette with automatic light/dark color scheme. One muted slate-blue accent. No saturated orange, multi-accent gradients, or decorative color blocks.
+- Clear typography hierarchy, readable line-height, consistent contrast, no clipped/overlapping text, generous spacing, short copy.
+- Soft glass surfaces, fine borders, subtle depth, restrained shadows. Avoid card overload and blog/editorial styling.
+- A single abstract CSS 3D object in the hero, visually tied to Kawi. Motion is limited to entrance, gentle orbit/parallax and section reveal. No fake live telemetry.
+- Smooth anchor scrolling, active focus states, keyboard navigation, and full reduced-motion support.
 
-## Struktur
-- Header ringkas dengan anchor nav dan switch bahasa.
-- Hero: nama, satu kalimat positioning, availability dan CTA.
-- Karya: tiga project aktif. Kawi menjadi feature utama dengan progress snapshot yang diberi tanggal.
-- Tiap project menampilkan ringkasan, status dan link. Detail peran, masalah, keputusan teknis, stack, diagram dan bukti disimpan dalam native details/summary.
-- Tentang/skill disingkat; skill tambahan bisa dibuka.
-- Open for work tanpa harga, paket, atau tabel tarif.
-- Kontak dengan Telegram, email, GitHub, Instagram dan X.
-- Tidak memakai foto profil.
+## Information architecture
+- Home /: identity, concise positioning, current Kawi snapshot, exactly three selected projects, compact verified capability labels, contact.
+- Project details: /work/kawi, /work/kawi-corpus, /work/portfolio. Each page contains a short summary, evidence-backed facts, technical outline, and source links.
+- Legacy /kawi redirects to /work/kawi so existing links do not break.
+- English home /en and English project routes remain available.
+- No blog, fake activity feed, fake metrics, pricing, testimonials, invented clients, or profile photo.
 
-## Konten dan kejujuran
-- Kawi progress 8,406/10,000 steps, ~4.41B/5.24B tokens, validation loss 2.3231 adalah snapshot laporan 14 Desember 2026, bukan data live.
-- Tidak menyebut Kawi-100M telah dirilis. kawi-tiny hanya checkpoint validasi pipeline.
-- kawi-corpus ditampilkan sebagai dataset pendukung model, bukan model terpisah.
-- Bot musik dan Roblox tools bukan project aktif.
-- Harga jasa tidak ditampilkan. Scope dan penawaran dibahas setelah request diketahui.
-- Gemini API dan Groq API bukan skill.
-- Tidak ada foto, testimoni, klien, angka uptime, atau metrik palsu.
+## Content rules
+- Kawi figures (8,406/10,000 steps, 84.06%, ~4.41B/5.24B tokens, validation loss 2.3231) are a dated 14 Dec 2026 snapshot, not live telemetry. The 100M experiment is not complete/released.
+- Kawi-20M is a public baseline, not an Instruct model. kawi-tiny is a 2.15M-parameter pipeline-validation checkpoint, not a usable 100M model.
+- kawi-corpus figures (11,729,405,914 train+validation tokens, 12,090,720 docs, 44.45 GB raw text) come from the dataset card checked 15 Dec 2026.
+- Only Kawi, kawi-corpus, and Arya Portfolio are selected work. Historical bot/game work may appear only as concise past experience if necessary.
+- Email is a copy action, never a mailto link. Label the social profile X/Twitter.
+- No service pricing or invented performance/business metrics.
 
-## Multilingual
-- Bahasa utama Indonesia dan versi English di /en.
-- Konten inti dipisah dari komponen agar terjemahan bahasa lain dapat ditambahkan tanpa mengubah struktur sumber data.
-- Tambahkan hreflang/canonical per locale saat locale lain ditambahkan.
-
-## Interaction and accessibility
-- Native HTML links, details/summary dan semantic sections; tidak perlu command palette atau client-side app shell.
-- Semua detail dapat dibuka dengan keyboard dan screen reader.
-- Reduced motion dihormati; transisi hanya pada hover/focus sederhana.
-- Mobile-first, tidak ada horizontal overflow.
-
-## Technical decisions
-- Next.js App Router dipakai sebagai static site generator/server renderer. Framework tidak menjadikan portfolio sebagai web app: tidak ada login, dashboard, user state, atau aplikasi interaktif.
-- Tailwind CSS untuk build styling; Motion tidak dipakai untuk animasi dekoratif.
+## Interaction and implementation
+- Next.js App Router, TypeScript, React, Tailwind CSS, Motion for small client-side interactions.
+- CSS 3D illustration rather than a heavy WebGL runtime; server components by default and client components only for animation/copy interactions.
+- Static generation for project detail pages, route metadata, canonical URLs, sitemap and robots.
+- Desktop and mobile layouts are distinct where useful, not simply scaled.
+- Test responsive widths 360, 768, 1280, 1440; links, redirects, copy email, keyboard operation, reduced motion, contrast, no horizontal overflow, and no browser errors.
