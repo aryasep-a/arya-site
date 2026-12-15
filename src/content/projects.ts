@@ -19,7 +19,7 @@ export const projects: Project[] = [
     slug: "kawi",
     name: "Kawi",
     eyebrow: "LANGUAGE MODEL / FROM SCRATCH",
-    status: "PRETRAINING EXPERIMENT",
+    status: "TRAINING SNAPSHOT · 14 DEC 2026",
     summary: "Model bahasa bilingual Indonesia–Inggris yang dibangun dari nol.",
     facts: [
       { label: "Training steps", value: "8,406 / 10,000" },
@@ -30,7 +30,7 @@ export const projects: Project[] = [
     ],
     en: {
       eyebrow: "LANGUAGE MODEL / FROM SCRATCH",
-      status: "PRETRAINING EXPERIMENT",
+      status: "TRAINING SNAPSHOT · 14 DEC 2026",
       summary: "A bilingual Indonesian–English language model built from scratch.",
       facts: [
         { label: "Training steps", value: "8,406 / 10,000" },
