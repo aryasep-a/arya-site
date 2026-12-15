@@ -233,3 +233,5 @@ This branch contains a more detailed first-person learning timeline. Treat it as
 - Email is copied on demand; no mailto link, plain visible email text, or JSON-LD email field is emitted. X is labelled X/Twitter.
 - Home content contains only identity, dated Kawi metrics, three selected projects, concise evidence-backed capabilities, and contact paths. Project explanations live on separate routes.
 - Latest Kawi project card labels progress as a dated snapshot (14 Dec 2026), not a live training state.
+
+- Performance refinement: the hero 3D object and scroll reveals are CSS-driven; only clipboard copy uses client JavaScript. System font stacks replace remote font downloads to reduce initial render delay.
