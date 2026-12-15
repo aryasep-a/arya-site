@@ -43,7 +43,8 @@ export function MobileDock({ locale = "id" }: { locale?: Locale }) {
   const labels: Record<Destination, string> = english
     ? { top: "Home", work: "Work", about: "Profile", contact: "Contact" }
     : { top: "Home", work: "Karya", about: "Profil", contact: "Kontak" };
-  const prefix = english ? "/en" : "";
+  const homePath = english ? "/en" : "/";
+  const profilePath = english ? "/en/profile" : "/profile";
 
   return (
     <nav className="mobile-dock" aria-label={english ? "Quick navigation" : "Navigasi cepat"}>
@@ -52,7 +53,7 @@ export function MobileDock({ locale = "id" }: { locale?: Locale }) {
           {index > 0 && <span className="dock-divider" aria-hidden="true" />}
           <a
             className={`dock-link${active === destination.id ? " is-active" : ""}`}
-            href={destination.id === "about" ? `${prefix}/profile` : `${prefix}#${destination.id}`}
+            href={destination.id === "about" ? profilePath : homePath + "#" + destination.id}
             aria-current={active === destination.id ? "location" : undefined}
             aria-label={labels[destination.id]}
             onClick={() => setActive(destination.id)}
