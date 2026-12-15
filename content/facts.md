@@ -223,3 +223,13 @@ This branch contains a more detailed first-person learning timeline. Treat it as
 - The production /kawi route is a separate Kawi dossier page with the dated session-4 progress snapshot and links to GitHub/Hugging Face artifacts.
 - The Kawi README describes a live demo at the portfolio domain using the public Kawi-20M baseline weights and a site learning endpoint. The static page HTML confirms the /kawi dossier route, but does not expose enough information to independently verify the interactive inference endpoint's exact path.
 - The Next.js rebuild branch currently has no /kawi route. A production cutover would therefore replace the existing /kawi route unless it is deliberately migrated or retired. Do not silently claim it has been preserved. This is a release decision/TODO for the owner before promoting rebuild to production.
+
+
+## Portfolio refresh — 16 December 2026
+- The Next.js rebuild now uses a concise home page and static project detail routes: /work/kawi, /work/kawi-corpus, /work/portfolio, plus English counterparts under /en/work/.
+- The legacy /kawi path redirects permanently to /work/kawi.
+- The visual system is an original macOS/iOS-inspired layout: translucent desktop navigation, compact mobile dock, neutral adaptive light/dark colors, restrained slate accent, and a CSS 3D Kawi illustration.
+- Motion is limited to client-side reveal/orbit effects and respects reduced-motion preferences. The site uses Next.js App Router static generation and server-rendered project content.
+- Email is copied on demand; no mailto link, plain visible email text, or JSON-LD email field is emitted. X is labelled X/Twitter.
+- Home content contains only identity, dated Kawi metrics, three selected projects, concise evidence-backed capabilities, and contact paths. Project explanations live on separate routes.
+- Latest Kawi project card labels progress as a dated snapshot (14 Dec 2026), not a live training state.
