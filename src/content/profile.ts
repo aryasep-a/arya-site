@@ -194,7 +194,7 @@ export const profileStory = {
       { label: { id: "Tokenizer", en: "Tokenizer" }, value: "Byte-level BPE · 32K vocabulary" },
     ],
     progressTitle: { id: "Progres training terakhir yang terdokumentasi", en: "Latest documented training progress" },
-    progressDate: { id: "Snapshot laporan · 14 Desember 2026 · bukan data live", en: "Report snapshot · 14 December 2026 · not live data" },
+    progressDate: { id: "Snapshot laporan · 14 Desember 2026 · bukan data live", en: "Dated snapshot · report dated 14 December 2026 · not live data" },
     progressSteps: "8.406 / 10.000",
     progressPercent: "84,06%",
     progressTokens: "±4,41 miliar / 5,24 miliar token",
