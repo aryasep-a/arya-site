@@ -22,11 +22,11 @@ export const projects: Project[] = [
     status: "TRAINING SNAPSHOT · 14 DEC 2026",
     summary: "Model bahasa bilingual Indonesia–Inggris yang dibangun dari nol.",
     facts: [
-      { label: "Training steps", value: "8,406 / 10,000" },
-      { label: "Progress", value: "84.06%" },
-      { label: "Tokens", value: "~4.41B / 5.24B" },
+      { label: "Langkah training", value: "8,406 / 10,000" },
+      { label: "Progres", value: "84.06%" },
+      { label: "Token", value: "~4.41B / 5.24B" },
       { label: "Validation loss", value: "2.3231" },
-      { label: "Report", value: "14 Dec 2026" }
+      { label: "Laporan", value: "14 Dec 2026" }
     ],
     en: {
       eyebrow: "LANGUAGE MODEL / FROM SCRATCH",
