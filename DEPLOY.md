@@ -45,5 +45,4 @@ If a production deployment fails, open Vercel → Deployments and promote the la
 - [ ] Record Lighthouse results; verify all four categories are at least 95 and LCP is below 2 seconds.
 - [ ] Verify metadata, Open Graph, sitemap, robots and JSON-LD.
 - [ ] Verify all three project links and contact links.
-- [ ] Replace service-price TODO only after prices are decided.
 - [ ] Confirm domain assignment before promoting to Production.
