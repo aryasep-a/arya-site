@@ -22,22 +22,22 @@ export const projects: Project[] = [
     status: "TRAINING SNAPSHOT · 14 DEC 2026",
     summary: "Model bahasa bilingual Indonesia–Inggris yang dibangun dari nol.",
     facts: [
-      { label: "Langkah training", value: "8,406 / 10,000" },
+      { label: "Training steps", value: "8,406 / 10,000" },
       { label: "Progress", value: "84.06%" },
-      { label: "Token", value: "~4.41B / 5.24B" },
+      { label: "Tokens", value: "~4.41B / 5.24B" },
       { label: "Validation loss", value: "2.3231" },
-      { label: "Laporan", value: "14 Dec 2026" }
+      { label: "Report", value: "14 Dec 2026" }
     ],
     en: {
       eyebrow: "LANGUAGE MODEL / FROM SCRATCH",
       status: "TRAINING SNAPSHOT · 14 DEC 2026",
       summary: "A bilingual Indonesian–English language model built from scratch.",
       facts: [
-        { label: "Langkah training", value: "8,406 / 10,000" },
+        { label: "Training steps", value: "8,406 / 10,000" },
         { label: "Progress", value: "84.06%" },
-        { label: "Token", value: "~4.41B / 5.24B" },
+        { label: "Tokens", value: "~4.41B / 5.24B" },
         { label: "Validation loss", value: "2.3231" },
-        { label: "Laporan", value: "14 Dec 2026" }
+        { label: "Report", value: "14 Dec 2026" }
       ],
       overview: "Kawi is a from-scratch bilingual decoder-only language-model experiment implemented in PyTorch. The latest public progress record is a dated training snapshot; the 100M experiment is not confirmed complete or publicly released.",
       details: [
@@ -68,11 +68,11 @@ export const projects: Project[] = [
     status: "PUBLIC DATASET",
     summary: "Dataset pretraining bilingual yang dipublikasikan di Hugging Face.",
     facts: [
-      { label: "Tokens", value: "11,729,405,914" },
-      { label: "Documents", value: "12,090,720" },
-      { label: "Raw text", value: "44.45 GB" },
-      { label: "Primary parts", value: "12" },
-      { label: "Checked", value: "15 Dec 2026" }
+      { label: "Token", value: "11,729,405,914" },
+      { label: "Dokumen", value: "12,090,720" },
+      { label: "Teks mentah", value: "44.45 GB" },
+      { label: "Bagian utama", value: "12" },
+      { label: "Dicek", value: "15 Dec 2026" }
     ],
     en: {
       eyebrow: "PRETRAINING DATASET",
@@ -80,10 +80,10 @@ export const projects: Project[] = [
       summary: "A bilingual pretraining dataset published on Hugging Face.",
       facts: [
         { label: "Tokens", value: "11,729,405,914" },
-        { label: "Dokumen", value: "12,090,720" },
-        { label: "Teks mentah", value: "44.45 GB" },
-        { label: "Bagian utama", value: "12" },
-        { label: "Dicek", value: "15 Dec 2026" }
+        { label: "Documents", value: "12,090,720" },
+        { label: "Raw text", value: "44.45 GB" },
+        { label: "Primary parts", value: "12" },
+        { label: "Checked", value: "15 Dec 2026" }
       ],
       overview: "kawi-corpus is the public training corpus used to support Kawi experiments. Figures are taken from the dataset card and describe the combined train and validation set.",
       details: [
@@ -112,7 +112,7 @@ export const projects: Project[] = [
     summary: "Website personal untuk mendokumentasikan karya dan membuka jalur kontak.",
     facts: [
       { label: "Framework", value: "Next.js App Router" },
-      { label: "Language", value: "TypeScript" },
+      { label: "Bahasa", value: "TypeScript" },
       { label: "UI", value: "React + CSS" },
       { label: "Hosting", value: "Vercel" }
     ],
@@ -122,7 +122,7 @@ export const projects: Project[] = [
       summary: "A personal website to document selected work and provide direct contact paths.",
       facts: [
         { label: "Framework", value: "Next.js App Router" },
-        { label: "Bahasa", value: "TypeScript" },
+        { label: "Language", value: "TypeScript" },
         { label: "UI", value: "React + CSS" },
         { label: "Hosting", value: "Vercel" }
       ],
