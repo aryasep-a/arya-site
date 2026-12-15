@@ -19,7 +19,6 @@ export function PortfolioHome({ locale = "id" }: { locale?: "id" | "en" }) {
     "@type": "Person",
     name: site.name,
     url: site.domain,
-    email: site.email,
     address: { "@type": "PostalAddress", addressLocality: "Kota Tangerang", addressRegion: "Banten", addressCountry: "ID" },
     jobTitle: "Independent Developer",
     sameAs: [site.github, site.telegram, site.instagram, site.twitter],
@@ -94,7 +93,7 @@ export function PortfolioHome({ locale = "id" }: { locale?: "id" | "en" }) {
             </div>
             <div className="contact-actions">
               <a className="contact-primary" href={site.telegram} target="_blank" rel="noreferrer">Telegram <span>↗</span></a>
-              <CopyEmail email={site.email}/>
+              <CopyEmail />
             </div>
           </div>
           <div className="social-row">
