@@ -52,7 +52,7 @@ export function MobileDock({ locale = "id" }: { locale?: Locale }) {
           {index > 0 && <span className="dock-divider" aria-hidden="true" />}
           <a
             className={`dock-link${active === destination.id ? " is-active" : ""}`}
-            href={`${prefix}#${destination.id}`}
+            href={destination.id === "about" ? `${prefix}/profile` : `${prefix}#${destination.id}`}
             aria-current={active === destination.id ? "location" : undefined}
             aria-label={labels[destination.id]}
             onClick={() => setActive(destination.id)}
