@@ -23,7 +23,7 @@ export function ProjectDetail({ project, locale = "id" }: { project: Project; lo
             <section className="detail-progress" aria-label={english ? "Training progress" : "Progres training"}>
               <div><span>{english ? "TRAINING PROGRESS" : "PROGRES TRAINING"}</span><strong>84.06%</strong></div>
               <div className="detail-progress-track"><i /></div>
-              <small>8,406 / 10,000 steps · report 14 Dec 2026 · not live telemetry</small>
+              <small>{english ? "8,406 / 10,000 steps · report 14 Dec 2026 · not live telemetry" : "8,406 / 10,000 langkah · laporan 14 Dec 2026 · bukan data live"}</small>
             </section>
             <section className="detail-section">
               <h2>{english ? "Training pipeline" : "Alur training"}</h2>
