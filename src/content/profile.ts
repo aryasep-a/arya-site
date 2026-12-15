@@ -158,6 +158,8 @@ export const profileStory = {
       id: "Kawi adalah eksperimen membuat model bahasa AI yang belajar memahami pola Bahasa Indonesia dan Inggris dari banyak contoh teks. Kawi belum menjadi asisten percakapan siap pakai, dan bukan model orang lain yang hanya saya ubah sedikit.",
       en: "Kawi is an experiment to build an AI language model that learns patterns in Indonesian and English from large amounts of text. It is not yet a ready-to-use conversational assistant, and it is not someone else’s model with a few changes.",
     },
+    whyTitle: { id: "Kenapa saya membangunnya?", en: "Why am I building it?" },
+    why: { id: "Saya ingin memahami bagaimana model bahasa dibuat sampai ke bagian dasarnya, bukan hanya memakai model atau API yang sudah jadi. Kawi menjadi proyek belajar sekaligus eksperimen untuk membangun model yang berfokus pada Bahasa Indonesia dan Inggris.", en: "I want to understand how a language model is made down to its foundations, not only use an existing model or API. Kawi is both a learning project and an experiment in building a model focused on Indonesian and English." },
     analogyTitle: { id: "Bayangkan seperti mengajari seseorang membaca", en: "Think of it like teaching someone to read" },
     analogy: {
       id: "Sebelum bisa menyusun jawaban, model perlu mempelajari pola bahasa dari banyak contoh. Dalam Kawi, saya menyiapkan bahan bacaan digital, memecah teks menjadi potongan kecil yang bisa diproses komputer, lalu melatih model untuk menebak bagian teks berikutnya. Dari proses berulang itulah model belajar pola.",
@@ -197,6 +199,7 @@ export const profileStory = {
     progressPercent: "84,06%",
     progressTokens: "±4,41 miliar / 5,24 miliar token",
     progressLoss: "2.3231",
+    sessionNote: { id: "Sesi keempat berhenti normal saat batas waktu tercapai setelah kuota GPU mingguan Kaggle habis, bukan karena training crash. Saat laporan dibuat, sesi berikutnya direncanakan setelah reset kuota pada 20 Desember 2026.", en: "Session four stopped normally when its time limit was reached after the weekly Kaggle GPU quota ran out. It was not a training crash. At the time of the report, the next session was planned after the quota reset on 20 December 2026." },
     progressExplanation: {
       id: "Validation loss adalah ukuran kesalahan prediksi pada data pengujian. Angka ini berguna untuk membandingkan proses training, tetapi bukan nilai rapor yang bisa sendirian membuktikan model sudah pintar.",
       en: "Validation loss measures prediction error on held-out data. It helps compare training progress, but it is not a school grade and cannot prove on its own that a model is intelligent.",
