@@ -1,132 +1,84 @@
 import type { Metadata } from "next";
 import { ProjectCase } from "@/components/project-case";
-import { CommandPaletteLoader } from "@/components/command-palette-loader";
-import { StatusPanel } from "@/components/status-panel";
-import { TerminalPanel } from "@/components/terminal-panel";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { projects } from "@/content/projects";
-import { navigation, servicePackages, serviceProcess, site, skills, socialLinks, toolchain } from "@/content/site";
+import { navigation, site, socialLinks } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Arya Septian Anggara — Independent Developer",
-  description: "Arya Septian Anggara, developer independen dari Kota Tangerang. Membangun website, sistem backend, dan eksperimen model bahasa dari nol.",
+  description: "Independent developer dari Tangerang. Fokus membangun Kawi, dataset training-nya, dan software yang bisa diperiksa prosesnya.",
 };
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Arya Septian Anggara",
+  name: site.name,
   url: site.domain,
   email: site.email,
   address: { "@type": "PostalAddress", addressLocality: "Kota Tangerang", addressRegion: "Banten", addressCountry: "ID" },
   jobTitle: "Independent Developer",
-  sameAs: [site.github, site.telegram, site.instagram, site.discord],
+  sameAs: [site.github, site.telegram, site.instagram, site.twitter],
 };
 
 export default function HomePage() {
   return (
     <>
-      <input id="boot-skip" type="checkbox" className="sr-only boot-skip-toggle" aria-label="Lewati animasi pembuka" />
-      <div className="boot-screen" aria-hidden="true">
-        <div className="boot-inner">
-          <span>ARYA / SYSTEM INIT</span>
-          <p>Loading workspace<span className="cursor" /></p>
-          <div className="boot-track"><i /></div>
-          <small>READY WHEN READY. <label className="boot-skip-label" htmlFor="boot-skip">SKIP</label></small>
-        </div>
-      </div>
-      <header className="site-header">
-        <a className="wordmark" href="#top" aria-label="Arya, ke beranda">ARYA<span>.</span></a>
-        <nav aria-label="Navigasi utama" className="main-nav">
-          {navigation.map((item) => <a href={`#${item.id}`} key={item.id}>{item.label}</a>)}
+      <header className="site-header section-wrap">
+        <a className="wordmark" href="#top">ARYA<span>.</span></a>
+        <nav aria-label="Navigasi utama">
+          {navigation.map((item) => <a href={"#" + item.id} key={item.id}>{item.label}</a>)}
         </nav>
-        <div className="header-tools"><ThemeToggle /><CommandPaletteLoader /></div>
+        <div className="language-switch" aria-label="Bahasa"><a className="active" href="/">ID</a><a href="/en">EN</a></div>
       </header>
-
       <main id="top">
         <section className="hero section-wrap">
-          <div className="hero-meta"><span>INDEPENDENT BUILDER</span><span>PORTFOLIO / 2026</span></div>
-          <div className="hero-layout">
-            <div className="hero-title-wrap">
-              <p className="eyebrow"><i /> SYSTEMS / AI / WEB</p>
-              <h1>ARYA<br />SEPTIAN<br /><em>ANGGARA</em></h1>
-              <p className="hero-lead">Saya membangun sistem web dan software dari rancangan sampai berjalan. Saat ini fokus pada Kawi, corpus pelatihannya, dan website ini sendiri.</p>
-              <a className="text-link" href="#work">JELAJAHI KARYA <span>↓</span></a>
+          <div className="hero-kicker"><span>INDEPENDENT DEVELOPER</span><span>TANGERANG, ID</span></div>
+          <div className="hero-grid">
+            <div><h1>ARYA<br/>SEPTIAN<br/><span>ANGGARA</span></h1></div>
+            <div className="hero-copy">
+              <p className="availability"><i/> OPEN FOR SELECTED PROJECTS</p>
+              <p>Saya membangun software dari sisi sistem sampai implementasi. Sekarang fokus utama saya adalah Kawi, eksperimen model bahasa bilingual yang saya bangun dari nol.</p>
+              <div className="hero-links"><a href="#work">LIHAT KARYA ↓</a><a href={site.telegram} target="_blank" rel="noreferrer">HUBUNGI SAYA ↗</a></div>
             </div>
-            <div className="hero-side"><TerminalPanel /><StatusPanel /></div>
           </div>
-          <div className="hero-baseline"><span>BUILD / TEST / DEPLOY</span><span>TANGERANG, INDONESIA</span><span>SCROLL TO INSPECT ↓</span></div>
+          <div className="hero-foot"><span>WEB / DATA / LANGUAGE MODELS</span><span>BUILDING IN PUBLIC, ONE ITERATION AT A TIME.</span></div>
         </section>
-
         <section className="section-wrap work-section" id="work">
-          <div className="section-heading">
-            <p className="section-index">01 / SELECTED WORK</p>
-            <div><h2>Yang saya <em>bangun.</em></h2><p className="section-intro">Tiga proyek yang sedang saya kerjakan dan bisa diperiksa langsung: model bahasa Kawi, corpus pretraining-nya, dan website portfolio ini.</p></div>
-          </div>
+          <div className="section-label"><span>01 / SELECTED WORK</span><h2>Yang sedang saya <b>bangun.</b></h2><p>Tiga pekerjaan aktif. Fokus utama ada di Kawi, termasuk eksperimen training dan progres yang bisa ditelusuri.</p></div>
           <div className="case-list">
-            {projects.map((project, index) => {
-              const variants = ["feature", "standard", "reverse"] as const;
-              return <ProjectCase project={project} variant={variants[index]} key={project.id} />;
-            })}
+            {projects.map((project, index) => <ProjectCase project={project} variant={index === 0 ? "feature" : "standard"} key={project.id} />)}
           </div>
         </section>
-
-        <section className="section-wrap stack-section" id="stack">
-          <div className="section-heading">
-            <p className="section-index">02 / TOOLCHAIN</p>
-            <div><h2>Kemampuan dan <em>cara kerja.</em></h2><p className="section-intro">Skill ditulis sebagai kemampuan yang terlihat dari pekerjaan. Nama layanan API bukan skill, jadi tidak saya campur ke daftar ini.</p></div>
-          </div>
-          <div className="stack-terminal">
-            <div className="stack-terminal-head"><span>~/operator/stack.config</span><span>READ ONLY</span></div>
-            {skills.map((group) => <div className="stack-row" key={group.group}><span className="mono">{group.group}</span><div>{group.items.map((item) => <code key={item}>{item}</code>)}</div></div>)}
-            <div className="stack-row"><span className="mono">TOOLS / CURRENT STACK</span><div>{toolchain.map((item) => <code key={item}>{item}</code>)}</div></div>
-          </div>
-          <div className="method-note"><span className="mono">METHOD / 01</span><p>Saya mulai dari masalah dan batasan sistem. Setelah itu pecah kebutuhan menjadi alur yang bisa diuji, pilih teknologi secukupnya, bangun, lalu periksa hasilnya. Prompt dan AI coding agent membantu mempercepat pekerjaan, tetapi keputusan teknis dan hasil akhir tetap saya evaluasi.</p></div>
-        </section>
-
-        <section className="section-wrap services-section" id="services">
-          <div className="section-heading">
-            <p className="section-index">03 / SERVICES</p>
-            <div><h2>Website yang <em>berguna.</em></h2><p className="section-intro">Untuk UMKM dan bisnis kecil yang butuh rumah online yang jelas, cepat, dan mudah dipakai.</p></div>
-          </div>
-          <div className="service-intro">
-            <div><span className="mono">SERVICE / WEB BUILD</span><h3>Mulai dari kebutuhan bisnis, bukan dari efek visual.</h3></div>
-            <div><p>Ruang lingkup dan harga disepakati setelah kebutuhan jelas. Paket berikut adalah titik awal, bukan harga final.</p></div>
-          </div>
-          <div className="service-packages">
-            {servicePackages.map((item) => <article key={item.no}><span className="mono">PACKAGE / {item.no}</span><h4>{item.name}</h4><p>{item.detail}</p><strong>HARGA: TODO</strong></article>)}
-          </div>
-          <div className="process-list">
-            {serviceProcess.map((step) => <div className="process-step" key={step.no}><span className="mono">{step.no}</span><h4>{step.title}</h4><p>{step.detail}</p></div>)}
-          </div>
-        </section>
-
         <section className="section-wrap about-section" id="about">
-          <div className="section-heading"><p className="section-index">04 / OPERATOR</p><div><h2>Orang di balik <em>terminal.</em></h2></div></div>
-          <div className="about-grid">
-            <p className="about-lead">Saya Arya, builder independen dari Kota Tangerang. Saya belajar dengan cara membangun: menulis kode, menghubungkan bagian-bagian sistem, menjalankan aplikasi, lalu memperbaiki bagian yang belum beres.</p>
-            <div className="about-copy">
-              <p>Di 2022–2023 saya banyak bereksperimen dengan bot Telegram menggunakan Python, Pyrogram dan Telethon, lalu Go. Pada 2024–2025 saya mendalami PostgreSQL, MongoDB, VPS, Godot, dan Lua/Luau untuk tools game. Itu pengalaman historis, bukan produk yang masih saya operasikan. Sejak 2026 fokus utama saya bergeser ke Kawi: model bahasa, corpus, dan pipeline training-nya.</p>
-              <p>Saya suka memahami alur dari ujung ke ujung: masalah apa yang diselesaikan, bagaimana data bergerak, di mana sistem dijalankan, dan bagaimana hasilnya diuji.</p>
-              <a href={site.github} target="_blank" rel="noopener noreferrer" className="text-link">GITHUB / ARYASEP-A ↗</a>
+          <div className="section-label"><span>02 / ABOUT & SKILLS</span><h2>Belajar dengan <b>membangun.</b></h2></div>
+          <div className="about-intro">
+            <p className="about-lead">Saya developer otodidak yang lebih suka menunjukkan pekerjaan nyata daripada menumpuk daftar teknologi.</p>
+            <p>Sebelumnya saya bereksperimen dengan bot, backend, scripting, dan game tooling. Sekarang energi utama saya diarahkan ke Kawi dan pengembangan web. Pengalaman lama tetap membentuk cara saya memahami sistem, tetapi bukan project yang masih saya operasikan.</p>
+          </div>
+          <details className="more-details">
+            <summary>LIHAT SKILL DAN TOOLCHAIN</summary>
+            <div className="skill-list">
+              <div className="skill-row"><strong>WEB ENGINEERING</strong><p>Responsive interface development · Component-based frontend · Semantic HTML · Accessibility · SEO · Browser testing</p></div>
+              <div className="skill-row"><strong>BACKEND & AUTOMATION</strong><p>Python and Go scripting · API integration · Telegram bot automation (past work) · PostgreSQL and MongoDB (past work) · Linux and VPS operations (past work)</p></div>
+              <div className="skill-row"><strong>LLM ENGINEERING</strong><p>Decoder-only Transformer implementation · BPE tokenizer design · Pretraining pipeline · Dataset curation and deduplication · Model evaluation · ONNX export</p></div>
+              <div className="skill-row"><strong>ENGINEERING PRACTICE</strong><p>System decomposition · Prompt design · AI coding-agent orchestration · Git · GitHub Actions · Automated testing · Technical documentation</p></div>
             </div>
+            <p className="toolchain-line"><b>TOOLS:</b> Next.js · React · TypeScript · Tailwind · Python · PyTorch · Hugging Face · ONNX · Playwright · Git · Vercel</p>
+          </details>
+        </section>
+        <section className="availability-section" id="services">
+          <div className="section-wrap availability-inner">
+            <div><span>03 / WORK TOGETHER</span><h2>Open untuk <b>project website.</b></h2></div>
+            <div><p>Saya menerima pembuatan website untuk UMKM, bisnis kecil, dan kebutuhan landing page. Ruang lingkup dibicarakan berdasarkan kebutuhan, bukan paket atau harga tetap.</p><a href={site.telegram}>CERITAKAN KEBUTUHAN PROJECT ↗</a></div>
           </div>
         </section>
-
-        <section className="contact-section" id="contact">
-          <div className="section-wrap contact-inner">
-            <div><p className="section-index">05 / CONTACT</p><h2>Ada yang perlu <em>dibangun?</em></h2><p>Sampaikan kebutuhan dan konteksnya. Kita mulai dari obrolan singkat, lalu tentukan apakah proyeknya cocok.</p></div>
-            <div className="contact-links">
-              <a href={site.telegram} target="_blank" rel="noopener noreferrer"><span className="mono">TELEGRAM</span><strong>@aryaseptian</strong><b>↗</b></a>
-              <a href={`mailto:${site.email}`}><span className="mono">EMAIL</span><strong>{site.email}</strong><b>↗</b></a>
-              {socialLinks.filter((item) => item.name !== "Telegram").map((item) => <a href={item.href} target="_blank" rel="noopener noreferrer" key={item.name}><span className="mono">{item.name.toUpperCase()}</span><strong>{item.handle}</strong><b>↗</b></a>)}
-              <div className="contact-todo"><span className="mono">X / TWITTER</span><strong>TODO / HANDLE PERLU DIKONFIRMASI</strong></div>
-            </div>
+        <section className="section-wrap contact-section" id="contact">
+          <div className="section-label"><span>04 / CONTACT</span><h2>Let’s build something <b>useful.</b></h2><p>Untuk pertanyaan project, kolaborasi, atau diskusi teknis.</p></div>
+          <div className="contact-list">
+            {socialLinks.map((item) => <a href={item.href} target="_blank" rel="noreferrer" key={item.name}><span>{item.name}</span><strong>{item.handle}</strong><b>↗</b></a>)}
           </div>
         </section>
       </main>
-
-      <footer className="site-footer section-wrap"><span>© {new Date().getFullYear()} ARYA SEPTIAN ANGGARA</span><span>BUILT & OPERATED IN TANGERANG</span><a href="https://github.com/aryasep-a/arya-site" target="_blank" rel="noopener noreferrer">SOURCE ↗</a></footer>
+      <footer className="site-footer section-wrap"><span>© {new Date().getFullYear()} ARYA SEPTIAN ANGGARA</span><span>BUILT IN TANGERANG, INDONESIA</span><a href="https://github.com/aryasep-a/arya-site">SOURCE ↗</a></footer>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </>
   );
