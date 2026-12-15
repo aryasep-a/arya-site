@@ -19,8 +19,8 @@ const skills = [
 ];
 
 function SkillsMarquee({ english }: { english: boolean }) {
-  const renderSkills = (copy: string) => (
-    <div className="skills-marquee-group" aria-hidden="true">
+  const renderSkills = (copy: string, decorative = false) => (
+    <div className="skills-marquee-group" aria-hidden={decorative || undefined}>
       {skills.map((skill) => <span className="skill-chip" key={skill}>{skill}<i /></span>)}
       <span className="skills-group-label">{copy}</span>
     </div>
@@ -30,7 +30,7 @@ function SkillsMarquee({ english }: { english: boolean }) {
     <div className="skills-marquee" role="region" aria-label={english ? "Technologies and skills" : "Teknologi dan skill"}>
       <div className="skills-marquee-track">
         {renderSkills(english ? "TOOLS & TECHNOLOGIES" : "TOOLS & TEKNOLOGI")}
-        {renderSkills(english ? "TOOLS & TECHNOLOGIES" : "TOOLS & TEKNOLOGI")}
+        {renderSkills(english ? "TOOLS & TECHNOLOGIES" : "TOOLS & TEKNOLOGI", true)}
       </div>
     </div>
   );
