@@ -22,7 +22,7 @@ jobs:
           node-version: 22
           package-manager-cache: false
       - run: npm install
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install chromium
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run build
