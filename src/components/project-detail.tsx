@@ -18,6 +18,21 @@ export function ProjectDetail({ project, locale = "id" }: { project: Project; lo
         <section className="detail-facts" aria-label={english ? "Project facts" : "Data project"}>
           {copy.facts.map((fact) => <div className="detail-fact" key={fact.label}><span>{fact.label}</span><strong>{fact.value}</strong></div>)}
         </section>
+        {project.slug === "kawi" && (
+          <>
+            <section className="detail-progress" aria-label={english ? "Training progress" : "Progres training"}>
+              <div><span>{english ? "TRAINING PROGRESS" : "PROGRES TRAINING"}</span><strong>84.06%</strong></div>
+              <div className="detail-progress-track"><i /></div>
+              <small>8,406 / 10,000 steps · report 14 Dec 2026 · not live telemetry</small>
+            </section>
+            <section className="detail-section">
+              <h2>{english ? "Training pipeline" : "Alur training"}</h2>
+              <ol className="process-track">
+                {(english ? ["Corpus", "BPE tokenizer", "Transformer", "Pretraining", "Evaluation / ONNX"] : ["Corpus", "Tokenizer BPE", "Transformer", "Pretraining", "Evaluasi / ONNX"]).map((step, index) => <li key={step}><span>0{index + 1}</span><strong>{step}</strong></li>)}
+              </ol>
+            </section>
+          </>
+        )}
         <section className="detail-section">
           <h2>{english ? "Overview" : "Ringkasan"}</h2>
           <p>{copy.overview}</p>
