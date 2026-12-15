@@ -142,9 +142,7 @@ test("all internal anchors resolve and unknown route returns 404", async ({ page
 
 test("profile is placed between the hero and selected work with a skills ticker", async ({ page }) => {
   await page.goto("/");
-  const hero = page.locator(".hero-wrap");
   const profile = page.locator("#about");
-  const work = page.locator("#work");
   await expect(profile.getByRole("heading", { name: /A little about me|Tentang saya/i })).toBeVisible();
   const order = await page.evaluate(() => {
     const top = (selector: string) => document.querySelector(selector)?.getBoundingClientRect().top ?? Infinity;
