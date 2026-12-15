@@ -1,8 +1,8 @@
 {
   "name": "arya-developer-portfolio",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
-  "description": "Static-first personal developer portfolio for Arya Septian Anggara",
+  "description": "Personal developer portfolio for Arya Septian Anggara",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -12,6 +12,7 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "motion": "^12.23.24",
     "next": "^16.1.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
