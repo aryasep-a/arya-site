@@ -27,7 +27,7 @@ A personal developer portfolio, not a blog, dashboard, SaaS shell, or one-page r
 - No service pricing or invented performance/business metrics.
 
 ## Interaction and implementation
-- Next.js App Router, TypeScript, React, Tailwind CSS, CSS scroll-driven animations and CSS 3D transforms.
+- Next.js App Router, TypeScript, React, custom CSS, CSS scroll-driven animations and CSS 3D transforms.
 - CSS 3D illustration rather than a heavy WebGL runtime; server components by default and client components only for animation/copy interactions.
 - Static generation for project detail pages, route metadata, canonical URLs, sitemap and robots.
 - Desktop and mobile layouts are distinct where useful, not simply scaled.
