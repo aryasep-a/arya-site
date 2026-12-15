@@ -108,7 +108,7 @@ export const profileStory = {
       tags: ["Python", "PyTorch", "Data", "Model training"],
       current: true,
     },
-  ] satisfies JourneyItem[],
+  ] as JourneyItem[],
   workTitle: { id: "Hal-hal yang pernah saya bangun", en: "Things I’ve built" },
   workAreas: [
     {
