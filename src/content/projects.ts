@@ -139,7 +139,7 @@ export const projects: Project[] = [
       "Animasi reveal dan objek 3D berbasis CSS dengan dukungan reduced-motion.",
       "Kontak email via clipboard serta navigasi responsif terinspirasi macOS/iOS."
     ],
-    stack: ["Next.js App Router", "React", "TypeScript", "Tailwind CSS", "CSS Scroll Animations", "Playwright", "Vercel"],
+    stack: ["Next.js App Router", "React", "TypeScript", "CSS Design System", "CSS Scroll Animations", "Playwright", "Vercel"],
     links: [
       { label: "GitHub repository", href: "https://github.com/aryasep-a/arya-site" },
       { label: "Live website", href: "https://aryaseptian.my.id" }
