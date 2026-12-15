@@ -97,6 +97,10 @@ export function ProfilePage({ locale = "id" }: { locale?: Locale }) {
             <h2>{t(profileStory.kawi.title)}</h2>
           </div>
           <p className="profile-kawi-lead">{t(profileStory.kawi.lead)}</p>
+          <div className="profile-analogy profile-why-kawi">
+            <h3>{t(profileStory.kawi.whyTitle)}</h3>
+            <p>{t(profileStory.kawi.why)}</p>
+          </div>
           <div className="profile-analogy">
             <h3>{t(profileStory.kawi.analogyTitle)}</h3>
             <p>{t(profileStory.kawi.analogy)}</p>
@@ -146,6 +150,7 @@ export function ProfilePage({ locale = "id" }: { locale?: Locale }) {
               <div><span>{english ? "Tokens processed" : "Token diproses"}</span><strong>{profileStory.kawi.progressTokens}</strong></div>
               <div><span>Validation loss</span><strong>{profileStory.kawi.progressLoss}</strong></div>
             </div>
+            <p>{t(profileStory.kawi.sessionNote)}</p>
             <p>{t(profileStory.kawi.progressExplanation)}</p>
           </div>
         </section>
