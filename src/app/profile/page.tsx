@@ -3,9 +3,9 @@ import { ProfilePage } from "@/components/profile-page";
 
 export const metadata: Metadata = {
   title: "Profile & Journey",
-  description: "The story behind Arya Septian Anggara: a self-taught developer’s journey from websites and automation to building Kawi, a bilingual language model from scratch.",
+  description: "Cerita perjalanan Arya Septian Anggara, developer otodidak dari website, bot, dan tools game hingga membangun Kawi, eksperimen model bahasa bilingual dari nol.",
   alternates: { canonical: "/profile" },
-  openGraph: { title: "Profile & Journey — Arya Septian Anggara", description: "A plain-language story of the projects, learning journey and Kawi language-model experiment.", type: "profile" }
+  openGraph: { title: "Profile & Journey — Arya Septian Anggara", description: "Cerita perjalanan, proyek, dan eksperimen model bahasa Kawi dengan penjelasan yang mudah dipahami.", type: "profile" }
 };
 
 export default function ProfileRoute() {
