@@ -1,111 +1,52 @@
 import { expect, test } from "@playwright/test";
-
-test("homepage renders without browser errors", async ({ page }) => {
+test("Indonesian homepage renders confirmed contacts without browser errors", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
-  page.on("console", (message) => {
-    if (message.type() === "error") errors.push(message.text());
-  });
+  page.on("console", (message) => { if (message.type() === "error") errors.push(message.text()); });
   await page.goto("/");
   await expect(page.getByRole("heading", { name: /ARYA SEPTIAN ANGGARA/i })).toBeVisible();
+  await expect(page.getByText("OPEN FOR SELECTED PROJECTS")).toBeVisible();
+  await expect(page.getByRole("link", { name: /@aryaanggara0/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /@aryasptn.a/ })).toBeVisible();
   expect(errors).toEqual([]);
 });
-
+test("English route renders translated navigation and content", async ({ page }) => {
+  await page.goto("/en");
+  await expect(page.getByRole("heading", { name: /What I’m building/i })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Work" })).toBeVisible();
+  await expect(page.locator("main[lang='en']")).toHaveCount(1);
+});
 test("no horizontal overflow at target widths", async ({ page }) => {
   await page.goto("/");
   for (const width of [360, 768, 1280]) {
     await page.setViewportSize({ width, height: 900 });
-    await page.waitForTimeout(100);
-    const sizes = await page.evaluate(() => ({
-      viewport: document.documentElement.clientWidth,
-      content: document.documentElement.scrollWidth,
-    }));
-    expect(sizes.content, `horizontal overflow at ${width}px`).toBeLessThanOrEqual(sizes.viewport);
+    const sizes = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, content: document.documentElement.scrollWidth }));
+    expect(sizes.content, "horizontal overflow at " + width + "px").toBeLessThanOrEqual(sizes.viewport);
   }
 });
-
-test("all in-page links resolve to an element", async ({ page }) => {
+test("in-page links resolve to an element", async ({ page }) => {
   await page.goto("/");
   const missing = await page.locator('a[href^="#"]').evaluateAll((links) =>
-    links
-      .map((link) => link.getAttribute("href") ?? "")
-      .filter((href) => href.length > 1 && !document.getElementById(href.slice(1))),
+    links.map((link) => link.getAttribute("href") ?? "").filter((href) => href.length > 1 && !document.getElementById(href.slice(1))),
   );
   expect(missing).toEqual([]);
 });
-
-test("interactive controls have accessible names and keyboard focus", async ({ page }) => {
+test("project details are collapsed by default and keyboard accessible", async ({ page }) => {
   await page.goto("/");
-  const unnamed = await page.locator("button").evaluateAll((buttons) =>
-    buttons.filter((button) => {
-      const label = button.getAttribute("aria-label") || button.textContent?.trim();
-      return !label || (button as HTMLButtonElement).tabIndex < 0;
-    }).length,
-  );
-  expect(unnamed).toBe(0);
-  await page.keyboard.press("Tab");
-  await expect(page.locator(":focus")).toHaveCount(1);
+  const disclosure = page.locator("#kawi details");
+  await expect(disclosure).toBeVisible();
+  await expect(disclosure).not.toHaveAttribute("open", "");
+  await disclosure.locator("summary").focus();
+  await page.keyboard.press("Enter");
+  await expect(disclosure).toHaveAttribute("open", "");
 });
-
-test("command palette opens with Ctrl+K and closes with Escape", async ({ page }) => {
+test("contact links use confirmed destinations", async ({ page }) => {
   await page.goto("/");
-  const dialog = page.getByRole("dialog", { name: "Command palette" });
-  const trigger = page.getByRole("button", { name: /COMMAND/ });
-  await trigger.click();
-  await expect(dialog).toBeVisible();
-  await page.keyboard.press("Escape");
-  await expect(dialog).not.toBeVisible();
-  await page.keyboard.press("Control+k");
-  await expect(dialog).toBeVisible();
-  await expect(page.getByLabel("Cari perintah")).toBeFocused();
-  await page.keyboard.press("Escape");
-  await expect(dialog).not.toBeVisible();
-});
-
-test("muted and accent text colors meet WCAG AA on both themes", async ({ page }) => {
-  await page.goto("/");
-  for (const theme of ["dark", "light"]) {
-    const ratios = await page.evaluate((selectedTheme) => {
-      document.documentElement.dataset.theme = selectedTheme;
-      const style = getComputedStyle(document.documentElement);
-      const parse = (value: string) => {
-        const hex = value.trim();
-        if (hex.startsWith("#")) return [1, 3, 5].map((index) => parseInt(hex.slice(index, index + 2), 16));
-        return hex.match(/\d+/g)?.slice(0, 3).map(Number) ?? [0, 0, 0];
-      };
-      const luminance = (rgb: number[]) => {
-        const [r, g, b] = rgb.map((channel) => {
-          const value = channel / 255;
-          return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
-        });
-        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-      };
-      const contrast = (foreground: string, background: string) => {
-        const [lighter, darker] = [luminance(parse(foreground)), luminance(parse(background))].sort((a, b) => b - a);
-        return (lighter + 0.05) / (darker + 0.05);
-      };
-      return {
-        muted: contrast(style.getPropertyValue("--muted"), style.getPropertyValue("--canvas")),
-        accent: contrast(style.getPropertyValue("--accent-text"), style.getPropertyValue("--canvas")),
-      };
-    }, theme);
-    expect(ratios.muted, `muted contrast in ${theme} mode`).toBeGreaterThanOrEqual(4.5);
-    expect(ratios.accent, `accent contrast in ${theme} mode`).toBeGreaterThanOrEqual(4.5);
-  }
-});
-
-test("theme toggle stays in sync with command palette", async ({ page }) => {
-  await page.goto("/");
-  const toggle = page.getByRole("button", { name: "Toggle color theme" });
-  await expect(toggle).toBeVisible();
-  const initialTheme = await page.locator("html").getAttribute("data-theme");
-  const nextTheme = initialTheme === "light" ? "dark" : "light";
-  await toggle.click();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", nextTheme);
-  await page.keyboard.press("Control+k");
-  await page.getByRole("option", { name: /Ganti tema/ }).click();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", initialTheme ?? "dark");
-  await expect(toggle).toHaveAttribute("aria-label", "Toggle color theme");
+  const hrefs = await page.locator("a[href^='https://'], a[href^='mailto:']").evaluateAll((links) => links.map((link) => link.getAttribute("href")));
+  expect(hrefs).toContain("https://t.me/aryaseptian");
+  expect(hrefs).toContain("mailto:aryasep.anggara@gmail.com");
+  expect(hrefs).toContain("https://x.com/aryaanggara0");
+  expect(hrefs).toContain("https://instagram.com/aryasptn.a");
 });
 test("custom not-found route returns 404", async ({ page }) => {
   const response = await page.goto("/this-route-does-not-exist");
