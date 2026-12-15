@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://aryaseptian.my.id"),
   title: { default: "Arya Septian Anggara — Independent Developer", template: "%s — Arya Septian Anggara" },
   description: "Portfolio Arya Septian Anggara: Kawi, dataset kawi-corpus, dan pengembangan web.",
-  alternates: { canonical: "/" },
+  alternates: { canonical: "/", languages: { id: "/", en: "/en" } },
   openGraph: { type: "website", locale: "id_ID", url: "https://aryaseptian.my.id", siteName: "Arya Septian Anggara", title: "Arya Septian Anggara — Independent Developer", description: "Membangun Kawi dari nol dan software yang bisa diperiksa prosesnya." },
   twitter: { card: "summary_large_image", title: "Arya Septian Anggara — Independent Developer", description: "Kawi, kawi-corpus, dan pengembangan web." },
   robots: { index: true, follow: true },
