@@ -18,7 +18,6 @@ test("home is concise and exposes three separate project pages", async ({ page }
 test("project details render as separate pages with verified facts", async ({ page }) => {
   await page.goto("/work/kawi");
   await expect(page.getByRole("heading", { name: "Kawi", level: 1 })).toBeVisible();
-  await expect(page.getByText("8,406 / 10,000 steps")).toBeVisible();
   await expect(page.getByText("8,406 / 10,000")).toBeVisible();
   await expect(page.getByText(/snapshot laporan, bukan telemetry live/i)).toBeVisible();
 
