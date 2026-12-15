@@ -11,7 +11,7 @@
 
 ## Contact and public profiles
 These links were present in previous portfolio source files and are retained as the last verified portfolio contact data:
-- Email: aryasep.anggara@gmail.com (rebuild/src/content/site.ts).
+- Email: owner-confirmed contact; copied on demand via the clipboard control. The address is not rendered as page text, linked with mailto, or included in JSON-LD.
 - Telegram: https://t.me/aryaseptian (rebuild/src/content/site.ts and main/src/data/site.ts).
 - GitHub: https://github.com/aryasep-a.
 - Instagram: https://instagram.com/aryasptn.a.
