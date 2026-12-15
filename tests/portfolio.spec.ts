@@ -27,7 +27,7 @@ test("project details render as separate pages with verified facts", async ({ pa
 
   await page.goto("/work/portfolio");
   await expect(page.getByRole("heading", { name: "Arya Portfolio", level: 1 })).toBeVisible();
-  await expect(page.getByText(/Next.js App Router/i)).toBeVisible();
+  await expect(page.getByText(/Portfolio ini dibangun menggunakan Next.js App Router/i)).toBeVisible();
 });
 
 test("legacy Kawi URL redirects to the new case page", async ({ page }) => {
