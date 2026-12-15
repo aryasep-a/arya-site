@@ -40,6 +40,7 @@ test("email is copied, not linked to a mail client", async ({ page, context }) =
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/");
   await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
+  await expect(page.getByText("aryasep.anggara@gmail.com")).toHaveCount(0);
   const copy = page.getByRole("button", { name: /copy email/i });
   await expect(copy).toBeVisible();
   await copy.focus();
