@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 import { MobileDock } from "@/components/mobile-dock";
 
