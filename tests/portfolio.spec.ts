@@ -179,3 +179,39 @@ test("skills marquee respects reduced motion", async ({ page }) => {
   const animation = await page.locator(".skills-marquee-track").evaluate((element) => getComputedStyle(element).animationDuration);
   expect(["0.01ms", "1e-05s", "0s"]).toContain(animation);
 });
+
+
+test("full profile tells the personal journey and explains Kawi for non-developers", async ({ page }) => {
+  await page.goto("/profile");
+  await expect(page.getByRole("heading", { name: /Cerita di balik karya|Perjalanan saya/i, level: 1 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Singkatnya|TL;DR/i })).toBeVisible();
+  await expect(page.getByText(/mulai belajar.*2020|2020.*mulai belajar/i)).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Kawi itu apa/i })).toBeVisible();
+  await expect(page.getByText(/bukan chatbot siap pakai|belum menjadi asisten percakapan/i)).toBeVisible();
+  await expect(page.getByText(/14 Desember 2026.*snapshot|snapshot.*14 Desember 2026/i)).toBeVisible();
+  await expect(page.getByRole("link", { name: /lihat proyek Kawi|detail proyek Kawi/i })).toHaveAttribute("href", "/work/kawi");
+  await expect(page.getByRole("link", { name: /dataset kawi-corpus/i })).toHaveAttribute("href", "https://huggingface.co/datasets/KawiLM/kawi-corpus");
+});
+
+test("full profile is localized and linked from both home pages", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("link", { name: /kenali saya lebih jauh/i })).toHaveAttribute("href", "/profile");
+  await page.goto("/en");
+  await expect(page.getByRole("link", { name: /read my full story/i })).toHaveAttribute("href", "/en/profile");
+  await page.goto("/en/profile");
+  await expect(page.locator("main[lang='en']")).toHaveCount(1);
+  await expect(page.getByRole("heading", { name: /The story behind the work/i, level: 1 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /What is Kawi/i })).toBeVisible();
+  await expect(page.getByText(/dated snapshot.*14 December 2026|14 December 2026.*dated snapshot/i)).toBeVisible();
+});
+
+test("profile page has no horizontal overflow on mobile", async ({ page }) => {
+  for (const route of ["/profile", "/en/profile"]) {
+    await page.goto(route);
+    for (const width of [360, 390, 768]) {
+      await page.setViewportSize({ width, height: 900 });
+      const sizes = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, content: document.documentElement.scrollWidth }));
+      expect(sizes.content, "horizontal overflow on " + route + " at " + width + "px").toBeLessThanOrEqual(sizes.viewport);
+    }
+  }
+});
