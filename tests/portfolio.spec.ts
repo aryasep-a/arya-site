@@ -82,6 +82,38 @@ test("no horizontal overflow or clipped text across key routes and viewport widt
   }
 });
 
+test("secondary text meets WCAG AA contrast in light and dark themes", async ({ page }) => {
+  await page.goto("/");
+  for (const colorScheme of ["light", "dark"] as const) {
+    await page.emulateMedia({ colorScheme });
+    const ratios = await page.evaluate(() => {
+      const root = getComputedStyle(document.documentElement);
+      const toRgb = (hex: string) => {
+        const value = hex.replace("#", "");
+        const number = parseInt(value, 16);
+        return [number >> 16, (number >> 8) & 255, number & 255].map((channel) => {
+          const v = channel / 255;
+          return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+        });
+      };
+      const luminance = (hex: string) => {
+        const [r, g, b] = toRgb(hex);
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      const ratio = (foreground: string, background: string) => {
+        const [lighter, darker] = [luminance(foreground), luminance(background)].sort((a, b) => b - a);
+        return (lighter + 0.05) / (darker + 0.05);
+      };
+      const muted = root.getPropertyValue("--muted").trim();
+      const background = root.getPropertyValue("--bg").trim();
+      const surface = root.getPropertyValue("--surface-soft").trim();
+      return [ratio(muted, background), ratio(muted, surface)];
+    });
+    expect(ratios[0], colorScheme + " muted/background contrast").toBeGreaterThanOrEqual(4.5);
+    expect(ratios[1], colorScheme + " muted/surface contrast").toBeGreaterThanOrEqual(4.5);
+  }
+});
+
 test("motion respects reduced-motion preference", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
