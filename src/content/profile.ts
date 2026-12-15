@@ -155,8 +155,8 @@ export const profileStory = {
   kawi: {
     title: { id: "Kawi itu apa?", en: "What is Kawi?" },
     lead: {
-      id: "Kawi adalah eksperimen membuat model bahasa AI yang belajar memahami pola Bahasa Indonesia dan Inggris dari banyak contoh teks. Kawi belum menjadi asisten percakapan siap pakai, dan bukan model orang lain yang hanya saya ubah sedikit.",
-      en: "Kawi is an experiment to build an AI language model that learns patterns in Indonesian and English from large amounts of text. It is not yet a ready-to-use conversational assistant, and it is not someone else’s model with a few changes.",
+      id: "Kawi adalah eksperimen membuat model bahasa AI yang belajar memahami pola Bahasa Indonesia dan Inggris dari banyak contoh teks. Kawi belum menjadi asisten percakapan siap pakai, dan bukan model orang lain yang hanya saya ubah sedikit. Arsitektur dan proses training-nya dibangun sendiri di PyTorch tanpa memakai bobot model pra-latih atau distillation.",
+      en: "Kawi is an experiment to build an AI language model that learns patterns in Indonesian and English from large amounts of text. It is not yet a ready-to-use conversational assistant. Its architecture and training process are implemented in PyTorch without using pretrained model weights or distillation from another model.",
     },
     whyTitle: { id: "Kenapa saya membangunnya?", en: "Why am I building it?" },
     why: { id: "Saya ingin memahami bagaimana model bahasa dibuat sampai ke bagian dasarnya, bukan hanya memakai model atau API yang sudah jadi. Kawi menjadi proyek belajar sekaligus eksperimen untuk membangun model yang berfokus pada Bahasa Indonesia dan Inggris.", en: "I want to understand how a language model is made down to its foundations, not only use an existing model or API. Kawi is both a learning project and an experiment in building a model focused on Indonesian and English." },
@@ -201,8 +201,8 @@ export const profileStory = {
     progressLoss: "2.3231",
     sessionNote: { id: "Sesi keempat berhenti normal saat batas waktu tercapai setelah kuota GPU mingguan Kaggle habis, bukan karena training crash. Saat laporan dibuat, sesi berikutnya direncanakan setelah reset kuota pada 20 Desember 2026.", en: "Session four stopped normally when its time limit was reached after the weekly Kaggle GPU quota ran out. It was not a training crash. At the time of the report, the next session was planned after the quota reset on 20 December 2026." },
     progressExplanation: {
-      id: "Validation loss adalah ukuran kesalahan prediksi pada data pengujian. Angka ini berguna untuk membandingkan proses training, tetapi bukan nilai rapor yang bisa sendirian membuktikan model sudah pintar.",
-      en: "Validation loss measures prediction error on held-out data. It helps compare training progress, but it is not a school grade and cannot prove on its own that a model is intelligent.",
+      id: "84,06% berarti 8.406 dari 10.000 langkah training yang direncanakan, bukan skor kecerdasan atau kualitas model. Validation loss mengukur kesalahan prediksi pada data pengujian; angka ini berguna untuk membandingkan proses training, tetapi bukan nilai rapor yang bisa sendirian membuktikan model sudah pintar.",
+      en: "84.06% means 8,406 of the 10,000 planned training steps, not an intelligence or quality score. Validation loss measures prediction error on held-out data. It helps compare training progress, but it cannot prove on its own that a model is intelligent.",
     },
     corpus: {
       id: "Dataset kawi-corpus yang dipublikasikan berisi 11.729.405.914 token untuk train + validation, 12.090.720 dokumen, dan 44,45 GB teks mentah. Ini ukuran kumpulan data, bukan jumlah token yang sudah dipelajari model 100M.",
