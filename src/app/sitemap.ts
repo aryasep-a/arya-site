@@ -6,6 +6,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     { url: base, priority: 1 },
     { url: base + "/en", priority: 0.8 },
+    { url: base + "/profile", priority: 0.8 },
+    { url: base + "/en/profile", priority: 0.8 },
     ...projects.map((project) => ({ url: base + "/work/" + project.slug, priority: project.slug === "kawi" ? 0.9 : 0.7 })),
     ...projects.map((project) => ({ url: base + "/en/work/" + project.slug, priority: 0.6 }))
   ];

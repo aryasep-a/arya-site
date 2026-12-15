@@ -138,3 +138,80 @@ test("all internal anchors resolve and unknown route returns 404", async ({ page
   const response = await page.goto("/this-route-does-not-exist");
   expect(response?.status()).toBe(404);
 });
+
+
+test("profile is placed between the hero and selected work with a skills ticker", async ({ page }) => {
+  await page.goto("/");
+  const profile = page.locator("#about");
+  await expect(profile.getByRole("heading", { name: /A little about me|Tentang saya/i })).toBeVisible();
+  const order = await page.evaluate(() => {
+    const top = (selector: string) => document.querySelector(selector)?.getBoundingClientRect().top ?? Infinity;
+    return [top(".hero-wrap"), top("#about"), top("#work")];
+  });
+  expect(order[0]).toBeLessThan(order[1]);
+  expect(order[1]).toBeLessThan(order[2]);
+  await expect(profile).toContainText(/2020/);
+  await expect(page.locator(".skills-marquee")).toContainText("Python");
+  await expect(page.locator(".skills-marquee")).toContainText("Lua");
+  await page.goto("/en");
+  await expect(page.locator("#about").getByRole("heading", { name: /A little about me/i })).toBeVisible();
+  await expect(page.locator(".skills-marquee")).toContainText("TypeScript");
+});
+
+test("mobile dock exposes four accessible destinations and tracks the active section", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const dock = page.getByRole("navigation", { name: /quick navigation|navigasi cepat/i });
+  await expect(dock.getByRole("link", { name: /home/i })).toHaveAttribute("href", "/#top");
+  await expect(dock.getByRole("link", { name: /work|karya/i })).toHaveAttribute("href", "/#work");
+  await expect(dock.getByRole("link", { name: /profile|profil/i })).toHaveAttribute("href", "/profile");
+  await expect(dock.getByRole("link", { name: /contact|kontak/i })).toHaveAttribute("href", "/#contact");
+  await page.locator("#about").scrollIntoViewIfNeeded();
+  await expect(dock.getByRole("link", { name: /profile|profil/i })).toHaveAttribute("aria-current", "location");
+  await expect(dock.locator("svg")).toHaveCount(4);
+  await expect(dock.locator(".dock-divider")).toHaveCount(3);
+});
+
+test("skills marquee respects reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.locator(".skills-marquee")).toBeVisible();
+  const animation = await page.locator(".skills-marquee-track").evaluate((element) => getComputedStyle(element).animationDuration);
+  expect(["0.01ms", "1e-05s", "0s"]).toContain(animation);
+});
+
+
+test("full profile tells the personal journey and explains Kawi for non-developers", async ({ page }) => {
+  await page.goto("/profile");
+  await expect(page.getByRole("heading", { name: /Cerita di balik karya|Perjalanan saya/i, level: 1 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Singkatnya|TL;DR/i })).toBeVisible();
+  await expect(page.locator(".profile-tldr-copy")).toContainText(/mulai belajar.*2020/i);
+  await expect(page.getByRole("heading", { name: /Kawi itu apa/i })).toBeVisible();
+  await expect(page.getByText(/bukan chatbot siap pakai|belum menjadi asisten percakapan/i)).toBeVisible();
+  await expect(page.getByText(/14 Desember 2026.*snapshot|snapshot.*14 Desember 2026/i)).toBeVisible();
+  await expect(page.getByRole("link", { name: /lihat proyek Kawi|detail proyek Kawi/i })).toHaveAttribute("href", "/work/kawi");
+  await expect(page.getByRole("link", { name: /dataset kawi-corpus/i })).toHaveAttribute("href", "https://huggingface.co/datasets/KawiLM/kawi-corpus");
+});
+
+test("full profile is localized and linked from both home pages", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("link", { name: /kenali saya lebih jauh/i })).toHaveAttribute("href", "/profile");
+  await page.goto("/en");
+  await expect(page.getByRole("link", { name: /read my full story/i })).toHaveAttribute("href", "/en/profile");
+  await page.goto("/en/profile");
+  await expect(page.locator("main[lang='en']")).toHaveCount(1);
+  await expect(page.getByRole("heading", { name: /The story behind the work/i, level: 1 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /What is Kawi/i })).toBeVisible();
+  await expect(page.getByText(/dated snapshot.*14 December 2026|14 December 2026.*dated snapshot/i)).toBeVisible();
+});
+
+test("profile page has no horizontal overflow on mobile", async ({ page }) => {
+  for (const route of ["/profile", "/en/profile"]) {
+    await page.goto(route);
+    for (const width of [360, 390, 768]) {
+      await page.setViewportSize({ width, height: 900 });
+      const sizes = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, content: document.documentElement.scrollWidth }));
+      expect(sizes.content, "horizontal overflow on " + route + " at " + width + "px").toBeLessThanOrEqual(sizes.viewport);
+    }
+  }
+});
