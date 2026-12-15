@@ -163,8 +163,9 @@ test("mobile dock exposes four accessible destinations and tracks the active sec
   await page.goto("/");
   const dock = page.getByRole("navigation", { name: /quick navigation|navigasi cepat/i });
   await expect(dock.getByRole("link", { name: /home/i })).toHaveAttribute("href", "/#top");
-  await expect(dock.getByRole("link", { name: /work|karya/i })).toHaveAttribute("href", "/#work");
   await expect(dock.getByRole("link", { name: /profile|profil/i })).toHaveAttribute("href", "/profile");
+  await expect(dock.getByRole("link", { name: /work|karya/i })).toHaveAttribute("href", "/#work");
+  await expect(dock.getByRole("link").allTextContents()).resolves.toEqual(["Home", "Profil", "Karya", "Kontak"]);
   await expect(dock.getByRole("link", { name: /contact|kontak/i })).toHaveAttribute("href", "/#contact");
   await page.locator("#about").scrollIntoViewIfNeeded();
   await expect(dock.getByRole("link", { name: /profile|profil/i })).toHaveAttribute("aria-current", "location");
