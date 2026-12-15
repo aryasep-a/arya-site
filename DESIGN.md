@@ -8,7 +8,7 @@ A personal developer portfolio, not a blog, dashboard, SaaS shell, or one-page r
 - Neutral silver/graphite palette with automatic light/dark color scheme. One muted slate-blue accent. No saturated orange, multi-accent gradients, or decorative color blocks.
 - Clear typography hierarchy, readable line-height, consistent contrast, no clipped/overlapping text, generous spacing, short copy.
 - Soft glass surfaces, fine borders, subtle depth, restrained shadows. Avoid card overload and blog/editorial styling.
-- A single abstract CSS 3D object in the hero, visually tied to Kawi. Motion is limited to entrance, gentle orbit/parallax and section reveal. No fake live telemetry.
+- A single abstract CSS 3D object in the hero, visually tied to Kawi. Lightweight CSS orbit and scroll-driven section reveals respect reduced-motion preferences. No fake live telemetry.
 - Smooth anchor scrolling, active focus states, keyboard navigation, and full reduced-motion support.
 
 ## Information architecture
@@ -27,7 +27,7 @@ A personal developer portfolio, not a blog, dashboard, SaaS shell, or one-page r
 - No service pricing or invented performance/business metrics.
 
 ## Interaction and implementation
-- Next.js App Router, TypeScript, React, Tailwind CSS, Motion for small client-side interactions.
+- Next.js App Router, TypeScript, React, Tailwind CSS, CSS scroll-driven animations and CSS 3D transforms.
 - CSS 3D illustration rather than a heavy WebGL runtime; server components by default and client components only for animation/copy interactions.
 - Static generation for project detail pages, route metadata, canonical URLs, sitemap and robots.
 - Desktop and mobile layouts are distinct where useful, not simply scaled.
