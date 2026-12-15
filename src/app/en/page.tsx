@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ProjectCase } from "@/components/project-case";
 import { projects } from "@/content/projects";
 import { site, socialLinks } from "@/content/site";
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
 };
 export default function EnglishPage() {
   return <>
-    <header className="site-header section-wrap"><a className="wordmark" href="/en">ARYA<span>.</span></a><nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav><div className="language-switch"><a href="/">ID</a><a className="active" href="/en">EN</a></div></header>
+    <header className="site-header section-wrap"><a className="wordmark" href="/en">ARYA<span>.</span></a><nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav><div className="language-switch"><Link href="/">ID</Link><a className="active" href="/en">EN</a></div></header>
     <main id="top" lang="en">
       <section className="hero section-wrap"><div className="hero-kicker"><span>INDEPENDENT DEVELOPER</span><span>TANGERANG, ID</span></div><div className="hero-grid"><div><h1>ARYA<br/>SEPTIAN<br/><span>ANGGARA</span></h1></div><div className="hero-copy"><p className="availability"><i/> OPEN FOR SELECTED PROJECTS</p><p>I build software from system design through implementation. My current focus is Kawi, a bilingual language-model experiment built from scratch.</p><div className="hero-links"><a href="#work">EXPLORE WORK ↓</a><a href={site.telegram}>CONTACT ME ↗</a></div></div></div><div className="hero-foot"><span>WEB / DATA / LANGUAGE MODELS</span><span>BUILDING IN PUBLIC, ONE ITERATION AT A TIME.</span></div></section>
       <section className="section-wrap work-section" id="work"><div className="section-label"><span>01 / SELECTED WORK</span><h2>What I’m <b>building.</b></h2><p>Three active projects. Kawi is the main focus, with training experiments and progress documented transparently.</p></div><div className="case-list">{projects.map((project,index)=><ProjectCase project={project} variant={index===0?"feature":"standard"} locale="en" key={project.id}/>)}</div></section>
