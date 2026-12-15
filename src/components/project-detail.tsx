@@ -47,7 +47,7 @@ export function ProjectDetail({ project, locale = "id" }: { project: Project; lo
           <div className="source-list">{project.links.map((link) => <a href={link.href} key={link.href} target="_blank" rel="noreferrer">{link.label}<span aria-hidden="true">↗</span></a>)}</div>
         </section>
       </main>
-      <footer className="site-footer"><span>© 2026 ARYA SEPTIAN ANGGARA</span><Link href={english ? "/en" : "/"}>{english ? "Home" : "Beranda"} ↑</Link></footer>
+      <footer className="site-footer page-width"><span>© 2026 ARYA SEPTIAN ANGGARA</span><Link href={english ? "/en" : "/"}>{english ? "Home" : "Beranda"} ↑</Link></footer>
     </>
   );
 }
