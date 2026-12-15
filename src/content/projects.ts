@@ -22,22 +22,22 @@ export const projects: Project[] = [
     status: "TRAINING SNAPSHOT · 14 DEC 2026",
     summary: "Model bahasa bilingual Indonesia–Inggris yang dibangun dari nol.",
     facts: [
-      { label: "Training steps", value: "8,406 / 10,000" },
+      { label: "Langkah training", value: "8,406 / 10,000" },
       { label: "Progress", value: "84.06%" },
-      { label: "Tokens", value: "~4.41B / 5.24B" },
+      { label: "Token", value: "~4.41B / 5.24B" },
       { label: "Validation loss", value: "2.3231" },
-      { label: "Report", value: "14 Dec 2026" }
+      { label: "Laporan", value: "14 Dec 2026" }
     ],
     en: {
       eyebrow: "LANGUAGE MODEL / FROM SCRATCH",
       status: "TRAINING SNAPSHOT · 14 DEC 2026",
       summary: "A bilingual Indonesian–English language model built from scratch.",
       facts: [
-        { label: "Training steps", value: "8,406 / 10,000" },
+        { label: "Langkah training", value: "8,406 / 10,000" },
         { label: "Progress", value: "84.06%" },
-        { label: "Tokens", value: "~4.41B / 5.24B" },
+        { label: "Token", value: "~4.41B / 5.24B" },
         { label: "Validation loss", value: "2.3231" },
-        { label: "Report", value: "14 Dec 2026" }
+        { label: "Laporan", value: "14 Dec 2026" }
       ],
       overview: "Kawi is a from-scratch bilingual decoder-only language-model experiment implemented in PyTorch. The latest public progress record is a dated training snapshot; the 100M experiment is not confirmed complete or publicly released.",
       details: [
@@ -56,9 +56,9 @@ export const projects: Project[] = [
     ],
     stack: ["Python", "PyTorch", "Transformer", "BPE Tokenizer", "Pretraining", "Model Evaluation", "ONNX"],
     links: [
-      { label: "Source repository", href: "https://github.com/aryasep-a/Kawi" },
-      { label: "Kawi-20M baseline", href: "https://huggingface.co/KawiLM/kawi-20m-ckpt-a0" },
-      { label: "kawi-tiny validation", href: "https://huggingface.co/KawiLM/kawi-tiny" }
+      { label: "Repositori sumber", href: "https://github.com/aryasep-a/Kawi" },
+      { label: "Baseline Kawi-20M", href: "https://huggingface.co/KawiLM/kawi-20m-ckpt-a0" },
+      { label: "Validasi kawi-tiny", href: "https://huggingface.co/KawiLM/kawi-tiny" }
     ]
   },
   {
@@ -68,22 +68,22 @@ export const projects: Project[] = [
     status: "PUBLIC DATASET",
     summary: "Dataset pretraining bilingual yang dipublikasikan di Hugging Face.",
     facts: [
-      { label: "Tokens", value: "11,729,405,914" },
-      { label: "Documents", value: "12,090,720" },
-      { label: "Raw text", value: "44.45 GB" },
-      { label: "Primary parts", value: "12" },
-      { label: "Checked", value: "15 Dec 2026" }
+      { label: "Token", value: "11,729,405,914" },
+      { label: "Dokumen", value: "12,090,720" },
+      { label: "Teks mentah", value: "44.45 GB" },
+      { label: "Bagian utama", value: "12" },
+      { label: "Dicek", value: "15 Dec 2026" }
     ],
     en: {
       eyebrow: "PRETRAINING DATASET",
       status: "PUBLIC DATASET",
       summary: "A bilingual pretraining dataset published on Hugging Face.",
       facts: [
-        { label: "Tokens", value: "11,729,405,914" },
-        { label: "Documents", value: "12,090,720" },
-        { label: "Raw text", value: "44.45 GB" },
-        { label: "Primary parts", value: "12" },
-        { label: "Checked", value: "15 Dec 2026" }
+        { label: "Token", value: "11,729,405,914" },
+        { label: "Dokumen", value: "12,090,720" },
+        { label: "Teks mentah", value: "44.45 GB" },
+        { label: "Bagian utama", value: "12" },
+        { label: "Dicek", value: "15 Dec 2026" }
       ],
       overview: "kawi-corpus is the public training corpus used to support Kawi experiments. Figures are taken from the dataset card and describe the combined train and validation set.",
       details: [
@@ -100,8 +100,8 @@ export const projects: Project[] = [
     ],
     stack: ["Python", "Hugging Face Datasets", "Data Processing", "Deduplication", "Decontamination", "BPE", "uint16 Shards"],
     links: [
-      { label: "Open dataset on Hugging Face", href: "https://huggingface.co/datasets/KawiLM/kawi-corpus" },
-      { label: "Kawi source repository", href: "https://github.com/aryasep-a/Kawi" }
+      { label: "Buka dataset di Hugging Face", href: "https://huggingface.co/datasets/KawiLM/kawi-corpus" },
+      { label: "Repositori sumber Kawi", href: "https://github.com/aryasep-a/Kawi" }
     ]
   },
   {
@@ -112,8 +112,8 @@ export const projects: Project[] = [
     summary: "Website personal untuk mendokumentasikan karya dan membuka jalur kontak.",
     facts: [
       { label: "Framework", value: "Next.js App Router" },
-      { label: "Language", value: "TypeScript" },
-      { label: "UI", value: "React + Tailwind CSS" },
+      { label: "Bahasa", value: "TypeScript" },
+      { label: "UI", value: "React + CSS" },
       { label: "Hosting", value: "Vercel" }
     ],
     en: {
@@ -122,8 +122,8 @@ export const projects: Project[] = [
       summary: "A personal website to document selected work and provide direct contact paths.",
       facts: [
         { label: "Framework", value: "Next.js App Router" },
-        { label: "Language", value: "TypeScript" },
-        { label: "UI", value: "React + Tailwind CSS" },
+        { label: "Bahasa", value: "TypeScript" },
+        { label: "UI", value: "React + CSS" },
         { label: "Hosting", value: "Vercel" }
       ],
       overview: "This portfolio is built with Next.js App Router and statically generated project pages. Motion is isolated to small client components; project content and metadata remain server-rendered.",
@@ -141,8 +141,8 @@ export const projects: Project[] = [
     ],
     stack: ["Next.js App Router", "React", "TypeScript", "CSS Design System", "CSS Scroll Animations", "Playwright", "Vercel"],
     links: [
-      { label: "GitHub repository", href: "https://github.com/aryasep-a/arya-site" },
-      { label: "Live website", href: "https://aryaseptian.my.id" }
+      { label: "Repositori GitHub", href: "https://github.com/aryasep-a/arya-site" },
+      { label: "Website live", href: "https://aryaseptian.my.id" }
     ]
   }
 ];
