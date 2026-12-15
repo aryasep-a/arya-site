@@ -7,8 +7,8 @@ type Destination = "top" | "work" | "about" | "contact";
 
 const destinations: { id: Destination; icon: "home" | "work" | "profile" | "contact" }[] = [
   { id: "top", icon: "home" },
-  { id: "work", icon: "work" },
   { id: "about", icon: "profile" },
+  { id: "work", icon: "work" },
   { id: "contact", icon: "contact" },
 ];
 
@@ -25,7 +25,7 @@ export function MobileDock({ locale = "id" }: { locale?: Locale }) {
   const [active, setActive] = useState<Destination>("top");
 
   useEffect(() => {
-    const ids: Destination[] = ["top", "work", "about", "contact"];
+    const ids: Destination[] = ["top", "about", "work", "contact"];
     const elements = ids.map((id) => document.getElementById(id)).filter((element): element is HTMLElement => element !== null);
     if (!("IntersectionObserver" in window) || elements.length === 0) return;
 
