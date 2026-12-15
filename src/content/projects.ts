@@ -22,11 +22,11 @@ export const projects: Project[] = [
     status: "TRAINING SNAPSHOT · 14 DEC 2026",
     summary: "Model bahasa bilingual Indonesia–Inggris yang dibangun dari nol.",
     facts: [
-      { label: "Langkah training", value: "8,406 / 10,000" },
+      { label: "Training steps", value: "8,406 / 10,000" },
       { label: "Progress", value: "84.06%" },
-      { label: "Token", value: "~4.41B / 5.24B" },
+      { label: "Tokens", value: "~4.41B / 5.24B" },
       { label: "Validation loss", value: "2.3231" },
-      { label: "Laporan", value: "14 Dec 2026" }
+      { label: "Report", value: "14 Dec 2026" }
     ],
     en: {
       eyebrow: "LANGUAGE MODEL / FROM SCRATCH",
@@ -56,9 +56,9 @@ export const projects: Project[] = [
     ],
     stack: ["Python", "PyTorch", "Transformer", "BPE Tokenizer", "Pretraining", "Model Evaluation", "ONNX"],
     links: [
-      { label: "Repositori sumber", href: "https://github.com/aryasep-a/Kawi" },
-      { label: "Baseline Kawi-20M", href: "https://huggingface.co/KawiLM/kawi-20m-ckpt-a0" },
-      { label: "Validasi kawi-tiny", href: "https://huggingface.co/KawiLM/kawi-tiny" }
+      { label: "Source repository", href: "https://github.com/aryasep-a/Kawi" },
+      { label: "Kawi-20M baseline", href: "https://huggingface.co/KawiLM/kawi-20m-ckpt-a0" },
+      { label: "kawi-tiny validation", href: "https://huggingface.co/KawiLM/kawi-tiny" }
     ]
   },
   {
@@ -68,11 +68,11 @@ export const projects: Project[] = [
     status: "PUBLIC DATASET",
     summary: "Dataset pretraining bilingual yang dipublikasikan di Hugging Face.",
     facts: [
-      { label: "Token", value: "11,729,405,914" },
-      { label: "Dokumen", value: "12,090,720" },
-      { label: "Teks mentah", value: "44.45 GB" },
-      { label: "Bagian utama", value: "12" },
-      { label: "Dicek", value: "15 Dec 2026" }
+      { label: "Tokens", value: "11,729,405,914" },
+      { label: "Documents", value: "12,090,720" },
+      { label: "Raw text", value: "44.45 GB" },
+      { label: "Primary parts", value: "12" },
+      { label: "Checked", value: "15 Dec 2026" }
     ],
     en: {
       eyebrow: "PRETRAINING DATASET",
@@ -100,8 +100,8 @@ export const projects: Project[] = [
     ],
     stack: ["Python", "Hugging Face Datasets", "Data Processing", "Deduplication", "Decontamination", "BPE", "uint16 Shards"],
     links: [
-      { label: "Buka dataset di Hugging Face", href: "https://huggingface.co/datasets/KawiLM/kawi-corpus" },
-      { label: "Repositori sumber Kawi", href: "https://github.com/aryasep-a/Kawi" }
+      { label: "Open dataset on Hugging Face", href: "https://huggingface.co/datasets/KawiLM/kawi-corpus" },
+      { label: "Kawi source repository", href: "https://github.com/aryasep-a/Kawi" }
     ]
   },
   {
@@ -112,7 +112,7 @@ export const projects: Project[] = [
     summary: "Website personal untuk mendokumentasikan karya dan membuka jalur kontak.",
     facts: [
       { label: "Framework", value: "Next.js App Router" },
-      { label: "Bahasa", value: "TypeScript" },
+      { label: "Language", value: "TypeScript" },
       { label: "UI", value: "React + CSS" },
       { label: "Hosting", value: "Vercel" }
     ],
@@ -126,14 +126,14 @@ export const projects: Project[] = [
         { label: "UI", value: "React + CSS" },
         { label: "Hosting", value: "Vercel" }
       ],
-      overview: "This portfolio is built with Next.js App Router and statically generated project pages. Motion is isolated to small client components; project content and metadata remain server-rendered.",
+      overview: "This portfolio uses Next.js App Router and statically generated project pages. CSS handles 3D and scroll-reveal animation; project content and metadata remain server-rendered.",
       details: [
         "Separate case-study routes for Kawi, kawi-corpus and this website.",
         "CSS-driven reveal and 3D object animation with reduced-motion support.",
         "Clipboard-based email contact and responsive macOS/iOS-inspired navigation."
       ]
     },
-    overview: "Portfolio ini dibangun menggunakan Next.js App Router dengan halaman detail project yang di-generate secara statis. Motion dibatasi pada komponen client kecil; konten dan metadata project tetap dirender di server.",
+    overview: "Portfolio ini menggunakan Next.js App Router dengan halaman detail project yang di-generate secara statis. Animasi 3D dan reveal memakai CSS; konten dan metadata project tetap dirender di server.",
     details: [
       "Halaman detail terpisah untuk Kawi, kawi-corpus, dan website ini.",
       "Animasi reveal dan objek 3D berbasis CSS dengan dukungan reduced-motion.",
@@ -141,8 +141,8 @@ export const projects: Project[] = [
     ],
     stack: ["Next.js App Router", "React", "TypeScript", "CSS Design System", "CSS Scroll Animations", "Playwright", "Vercel"],
     links: [
-      { label: "Repositori GitHub", href: "https://github.com/aryasep-a/arya-site" },
-      { label: "Website live", href: "https://aryaseptian.my.id" }
+      { label: "GitHub repository", href: "https://github.com/aryasep-a/arya-site" },
+      { label: "Live website", href: "https://aryaseptian.my.id" }
     ]
   }
 ];
