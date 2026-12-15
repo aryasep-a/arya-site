@@ -98,9 +98,9 @@ export function PortfolioHome({ locale = "id" }: { locale?: "id" | "en" }) {
             </div>
           </div>
           <div className="profile-facts" aria-label={english ? "Profile facts" : "Fakta profil"}>
-            <div><span>{english ? "FOCUS" : "FOKUS"}</span><strong>Independent Developer</strong></div>
+            <div><span>{english ? "FOCUS" : "FOKUS"}</span><strong>{english ? "Independent Developer" : "Developer Independen"}</strong></div>
             <div><span>{english ? "CODING SINCE" : "MULAI CODING"}</span><strong>2020</strong></div>
-            <div><span>{english ? "BASED IN" : "DOMISILI"}</span><strong>Tangerang, Indonesia</strong></div>
+            <div><span>{english ? "BASED IN" : "DOMISILI"}</span><strong>{english ? "Tangerang, Indonesia" : "Tangerang, Indonesia"}</strong></div>
             <div><span>{english ? "AVAILABILITY" : "STATUS"}</span><strong><i className="profile-status-dot" /> {english ? "Open to work" : "Terbuka untuk project"}</strong></div>
           </div>
           <SkillsMarquee english={english} />
