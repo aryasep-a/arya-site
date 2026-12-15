@@ -3,46 +3,29 @@
 ## Current setup
 - Repository: aryasep-a/arya-site.
 - Vercel project: arya-site.
-- Domain intended for this portfolio: aryaseptian.my.id.
-- Work branch: rebuild. Keep it as Preview until review is complete.
-- Framework: Next.js. Node.js 22.x. Build command: npm run build. Output: Next.js default.
-- Do not deploy this portfolio to GitHub Pages, Netlify, Cloudflare Pages, a VPS, or any second hosting provider.
+- Production domain: aryaseptian.my.id.
+- Framework: Next.js App Router. Node.js 22.x. Build command: npm run build.
+- Vercel is the only hosting target. Do not deploy to GitHub Pages, Netlify, Cloudflare Pages, or a VPS.
 
-## Preview deployment
-1. In Vercel, confirm the project is connected to GitHub repository aryasep-a/arya-site.
-2. Framework preset: Next.js.
-3. Root Directory: repository root.
-4. Install Command: npm install (or Vercel default).
-5. Build Command: npm run build.
-6. Node.js version: 22.x.
-7. Push/select branch rebuild and confirm the deployment is a Preview, not Production.
-8. Test the Preview on desktop and mobile before promotion.
+## Release checks
+- [ ] GitHub Actions passes lint, typecheck, production build and Playwright.
+- [ ] Lighthouse performance, accessibility, best practices and SEO each score at least 95.
+- [ ] Check 360, 390, 768, 1280 and 1440 px viewports for overflow and text collisions.
+- [ ] Verify light and dark color schemes and keyboard focus.
+- [ ] Verify reduced-motion behavior and clipboard interaction.
+- [ ] Verify /, /en, all three /work/* pages, all three /en/work/* pages, and the /kawi redirect.
+- [ ] Verify metadata, Open Graph, sitemap, robots, and Person JSON-LD.
+- [ ] Confirm all project and contact links against content/facts.md.
+- [ ] Confirm Vercel production deployment reports READY before calling the site live.
 
-## Production
-Do not change the production branch to rebuild before the Preview has passed review. When ready, merge a reviewed pull request into main and let the Vercel Git integration create the production deployment. Do not change the existing production domain assignment without owner approval.
+## Production deployment
+Merge the reviewed Next.js rebuild into main only after all required checks pass. Vercel Git integration should then create the production deployment. Verify the production deployment commit, status, custom domain, and route responses. Do not manually change DNS or domain assignments.
 
-## Custom domain and DNS (manual owner action)
-1. Open Vercel → Project arya-site → Settings → Domains.
-2. Confirm aryaseptian.my.id is attached to the intended Production environment and reports Valid.
-3. If Vercel displays DNS instructions, apply only the exact records it shows for this domain.
-4. Do not change nameservers or remove unrelated DNS records.
-5. Do not modify unrelated subdomains while configuring the portfolio domain.
-6. Do not copy old A/CNAME values from documentation. Use the records shown in the current Vercel project.
+## Custom domain and DNS
+If Vercel reports a domain issue, open Project arya-site → Settings → Domains and follow only the exact DNS instructions displayed there. Do not remove unrelated DNS records or change nameservers.
 
 ## Environment variables
-- The core portfolio currently requires no API key.
-- Do not commit secrets or place API keys in browser/client code.
-- The optional “Tanya AI” feature is not included in the core rebuild.
-- If a server-side feature is added later, configure its secret under Vercel → Project Settings → Environment Variables and read it only in server runtime.
+The portfolio has no required API keys. Do not commit secrets or add browser-exposed API keys.
 
 ## Rollback
-If a production deployment fails, open Vercel → Deployments and promote the last known-good production deployment. Do not delete old deployments or change domain settings as a first response.
-
-## Release checklist
-- [ ] Preview for branch rebuild reports Ready.
-- [ ] Check viewport widths 360, 768 and 1280 px.
-- [ ] Run lint, typecheck, build and Playwright.
-- [ ] Record Lighthouse results; verify all four categories are at least 95 and LCP is below 2 seconds.
-- [ ] Verify metadata, Open Graph, sitemap, robots and JSON-LD.
-- [ ] Verify all three project links and contact links.
-- [ ] Confirm domain assignment before promoting to Production.
+If the production deployment fails, promote the last known-good production deployment in Vercel. Do not delete old deployments or change DNS as a first response.
