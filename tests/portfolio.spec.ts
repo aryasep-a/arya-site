@@ -45,7 +45,7 @@ test("email is copied, not linked to a mail client", async ({ page, context }) =
   await copy.focus();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("button", { name: /copied/i })).toBeVisible();
-  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe("arya.sep.anggara@gmail.com");
+  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe("aryasep.anggara@gmail.com");
 });
 
 test("X profile is clearly labelled X/Twitter", async ({ page }) => {
