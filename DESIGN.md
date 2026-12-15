@@ -23,7 +23,7 @@ A personal developer portfolio, not a blog, dashboard, SaaS shell, or one-page r
 - Kawi-20M is a public baseline, not an Instruct model. kawi-tiny is a 2.15M-parameter pipeline-validation checkpoint, not a usable 100M model.
 - kawi-corpus figures (11,729,405,914 train+validation tokens, 12,090,720 docs, 44.45 GB raw text) come from the dataset card checked 15 Dec 2026.
 - Only Kawi, kawi-corpus, and Arya Portfolio are selected work. Historical bot/game work may appear only as concise past experience if necessary.
-- Email is a copy action, never a mailto link. Label the social profile X/Twitter.
+- Email is a copy action, never a mailto link or visible page text. Keep it out of JSON-LD and split the address inside the client copy action to reduce simple scraping. Label the social profile X/Twitter.
 - No service pricing or invented performance/business metrics.
 
 ## Interaction and implementation
