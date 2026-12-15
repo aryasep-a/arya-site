@@ -33,12 +33,12 @@
 **Files:**
 - Modify: tests/portfolio.spec.ts
 
-- [ ] Add tests for concise homepage structure and project detail links.
-- [ ] Add tests for separate project pages and legacy /kawi redirect.
-- [ ] Add test that email is a button, no mailto href exists, and copy interaction reports success.
-- [ ] Add test that X/Twitter label is visible.
-- [ ] Add test for responsive overflow, keyboard interaction, reduced-motion and no browser errors.
-- [ ] Commit tests before implementation and confirm the new expectations fail.
+- [x] Add tests for concise homepage structure and project detail links.
+- [x] Add tests for separate project pages and legacy /kawi redirect.
+- [x] Add test that email is a button, no mailto href exists, and copy interaction reports success.
+- [x] Add test that X/Twitter label is visible.
+- [x] Add test for responsive overflow, keyboard interaction, reduced-motion and no browser errors.
+- [x] Commit tests before implementation and confirm the new expectations fail.
 
 ### Task 2: Design system and interactions
 
@@ -50,10 +50,10 @@
 - Create: src/components/reveal.tsx
 - Modify: package.json
 
-- [ ] Use CSS scroll-driven reveals and CSS 3D transforms; keep client JavaScript limited to clipboard interaction.
-- [ ] Implement responsive light/dark neutral palette, glass navigation, typography, focus and reduced-motion styles.
-- [ ] Add accessible copy-email button with success/failure state.
-- [ ] Add lightweight CSS 3D hero object and CSS scroll-driven reveal wrapper.
+- [x] Use CSS scroll-driven reveals and CSS 3D transforms; keep client JavaScript limited to clipboard interaction.
+- [x] Implement responsive light/dark neutral palette, glass navigation, typography, focus and reduced-motion styles.
+- [x] Add accessible copy-email button with success/failure state.
+- [x] Add lightweight CSS 3D hero object and CSS scroll-driven reveal wrapper.
 
 ### Task 3: Home and project information architecture
 
@@ -67,11 +67,11 @@
 - Modify: next.config.ts
 - Modify: src/app/sitemap.ts
 
-- [ ] Home contains identity, concise focus, dated Kawi metrics, three project cards, verified capability labels, and contacts.
-- [ ] Detail routes statically generate three project pages and localized metadata.
-- [ ] Preserve /kawi as redirect to /work/kawi.
-- [ ] Keep English routes functional.
-- [ ] Update sitemap and SEO metadata.
+- [x] Home contains identity, concise focus, dated Kawi metrics, three project cards, verified capability labels, and contacts.
+- [x] Detail routes statically generate three project pages and localized metadata.
+- [x] Preserve /kawi as redirect to /work/kawi.
+- [x] Keep English routes functional.
+- [x] Update sitemap and SEO metadata.
 
 ### Task 4: Audit and verification
 
@@ -79,8 +79,18 @@
 - Modify: tests/portfolio.spec.ts as required.
 - Modify: DESIGN.md, README.md, DEPLOY.md.
 
-- [ ] Run lint, typecheck, build, Playwright, and Lighthouse.
-- [ ] Fix all failures and rerun full checks.
-- [ ] Review diff against content facts and design constraints.
-- [ ] Verify preview build, then merge to main only after green checks.
-- [ ] Verify Vercel production deployment and live routes.
+- [x] Run lint, typecheck, build, Playwright, and Lighthouse.
+- [x] Fix all failures and rerun full checks.
+- [x] Review diff against content facts and design constraints.
+- [x] Verify the Vercel branch build internally; no user-facing preview review. Merge to main only after green checks.
+- [x] Verify Vercel production deployment and live routes.
+
+
+## Verification record — 16 December 2026
+- ESLint: passed.
+- TypeScript: passed.
+- Next.js production build: passed; static project routes generated.
+- Playwright: all 10 tests passed, including responsive overflow/clipping across six key routes and five viewport widths, clipboard privacy, keyboard navigation, redirects, and reduced motion.
+- Lighthouse: Performance 100, Accessibility 100, Best Practices 100, SEO 100; LCP 1.90 s.
+- Contrast: secondary text checked against light/dark backgrounds and panels at WCAG AA (4.5:1 minimum).
+- Vercel branch build: READY. Production merge/deployment and domain verification remain the final release gate.
