@@ -138,3 +138,46 @@ test("all internal anchors resolve and unknown route returns 404", async ({ page
   const response = await page.goto("/this-route-does-not-exist");
   expect(response?.status()).toBe(404);
 });
+
+
+test("profile is placed between the hero and selected work with a skills ticker", async ({ page }) => {
+  await page.goto("/");
+  const hero = page.locator(".hero-wrap");
+  const profile = page.locator("#about");
+  const work = page.locator("#work");
+  await expect(profile.getByRole("heading", { name: /A little about me|Tentang saya/i })).toBeVisible();
+  const order = await page.evaluate(() => {
+    const top = (selector: string) => document.querySelector(selector)?.getBoundingClientRect().top ?? Infinity;
+    return [top(".hero-wrap"), top("#about"), top("#work")];
+  });
+  expect(order[0]).toBeLessThan(order[1]);
+  expect(order[1]).toBeLessThan(order[2]);
+  await expect(profile).toContainText(/2020/);
+  await expect(page.locator(".skills-marquee")).toContainText("Python");
+  await expect(page.locator(".skills-marquee")).toContainText("Lua");
+  await page.goto("/en");
+  await expect(page.locator("#about").getByRole("heading", { name: /A little about me/i })).toBeVisible();
+  await expect(page.locator(".skills-marquee")).toContainText("TypeScript");
+});
+
+test("mobile dock exposes four accessible destinations and tracks the active section", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const dock = page.getByRole("navigation", { name: /quick navigation|navigasi cepat/i });
+  await expect(dock.getByRole("link", { name: /home/i })).toHaveAttribute("href", "/#top");
+  await expect(dock.getByRole("link", { name: /work|karya/i })).toHaveAttribute("href", "/#work");
+  await expect(dock.getByRole("link", { name: /profile|profil/i })).toHaveAttribute("href", "/#about");
+  await expect(dock.getByRole("link", { name: /contact|kontak/i })).toHaveAttribute("href", "/#contact");
+  await page.locator("#about").scrollIntoViewIfNeeded();
+  await expect(dock.getByRole("link", { name: /profile|profil/i })).toHaveAttribute("aria-current", "location");
+  await expect(dock.locator("svg")).toHaveCount(4);
+  await expect(dock.locator(".dock-divider")).toHaveCount(3);
+});
+
+test("skills marquee respects reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.locator(".skills-marquee")).toBeVisible();
+  const animation = await page.locator(".skills-marquee-track").evaluate((element) => getComputedStyle(element).animationDuration);
+  expect(["0.01ms", "1e-05s", "0s"]).toContain(animation);
+});
