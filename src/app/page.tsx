@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ProjectCase } from "@/components/project-case";
 import { projects } from "@/content/projects";
 import { navigation, site, socialLinks } from "@/content/site";
@@ -27,7 +28,7 @@ export default function HomePage() {
         <nav aria-label="Navigasi utama">
           {navigation.map((item) => <a href={"#" + item.id} key={item.id}>{item.label}</a>)}
         </nav>
-        <div className="language-switch" aria-label="Bahasa"><a className="active" href="/">ID</a><a href="/en">EN</a></div>
+        <div className="language-switch" aria-label="Bahasa"><Link className="active" href="/">ID</Link><a href="/en">EN</a></div>
       </header>
       <main id="top">
         <section className="hero section-wrap">
