@@ -6,7 +6,7 @@
 
 **Architecture:** Keep Next.js App Router and static generation. Server components render home and project routes; server-rendered CSS handles reveal/orbit effects; one small client component handles clipboard copy. Preserve legacy /kawi with a redirect.
 
-**Tech Stack:** Next.js 16, React 19, TypeScript, Tailwind CSS, Playwright, Vercel.
+**Tech Stack:** Next.js 16, React 19, TypeScript, custom CSS, Playwright, Vercel.
 
 **Spec:** DESIGN.md
 
