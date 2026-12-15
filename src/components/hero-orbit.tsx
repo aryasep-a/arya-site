@@ -20,7 +20,7 @@ export function HeroOrbit() {
         <div className="orbit-node orbit-node--two" />
         <div className="orbit-node orbit-node--three" />
       </motion.div>
-      <div className="orbit-caption"><span>KA WI / 100M EXPERIMENT</span><span>FROM-SCRATCH MODEL</span></div>
+      <div className="orbit-caption"><span>KAWI / 100M EXPERIMENT</span><span>FROM-SCRATCH MODEL</span></div>
     </div>
   );
 }
