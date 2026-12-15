@@ -1,10 +1,17 @@
 import type { MetadataRoute } from "next";
+import { projects } from "@/content/projects";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{
-    url: "https://aryaseptian.my.id",
-    lastModified: new Date(),
-    changeFrequency: "monthly",
-    priority: 1,
-  }];
+  const base = "https://aryaseptian.my.id";
+  const routes = [
+    { url: base, priority: 1 },
+    { url: base + "/en", priority: 0.8 },
+    ...projects.map((project) => ({ url: base + "/work/" + project.slug, priority: project.slug === "kawi" ? 0.9 : 0.7 })),
+    ...projects.map((project) => ({ url: base + "/en/work/" + project.slug, priority: 0.6 }))
+  ];
+  return routes.map((route) => ({
+    ...route,
+    lastModified: new Date("2026-12-16T00:00:00.000Z"),
+    changeFrequency: "monthly"
+  }));
 }
