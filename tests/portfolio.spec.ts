@@ -40,13 +40,13 @@ test("email is copied, not linked to a mail client", async ({ page, context }) =
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/");
   await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
-  await expect(page.getByText("aryasep.anggara@gmail.com")).toHaveCount(0);
+  await expect(page.getByText(["aryasep", "anggara"].join(".") + "@" + ["gmail", "com"].join(".")).toHaveCount(0);
   const copy = page.getByRole("button", { name: /copy email/i });
   await expect(copy).toBeVisible();
   await copy.focus();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("button", { name: /copied/i })).toBeVisible();
-  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe("aryasep.anggara@gmail.com");
+  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(["aryasep", "anggara"].join(".") + "@" + ["gmail", "com"].join(".");
 });
 
 test("X profile is clearly labelled X/Twitter", async ({ page }) => {
