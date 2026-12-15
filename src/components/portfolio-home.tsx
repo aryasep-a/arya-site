@@ -12,6 +12,30 @@ export const portfolioMetadata: Metadata = {
   description: "Independent developer from Tangerang, Indonesia. Building Kawi and software for the web.",
 };
 
+const skills = [
+  "HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js", "Python",
+  "Lua", "PyTorch", "Transformers", "BPE Tokenizer", "ONNX", "Data Curation",
+  "Tokenization", "MongoDB", "PostgreSQL", "VPS", "Playwright", "SEO",
+];
+
+function SkillsMarquee({ english }: { english: boolean }) {
+  const renderSkills = (copy: string) => (
+    <div className="skills-marquee-group" aria-hidden="true">
+      {skills.map((skill) => <span className="skill-chip" key={skill}>{skill}<i /></span>)}
+      <span className="skills-group-label">{copy}</span>
+    </div>
+  );
+
+  return (
+    <div className="skills-marquee" role="region" aria-label={english ? "Technologies and skills" : "Teknologi dan skill"}>
+      <div className="skills-marquee-track">
+        {renderSkills(english ? "TOOLS & TECHNOLOGIES" : "TOOLS & TEKNOLOGI")}
+        {renderSkills(english ? "TOOLS & TECHNOLOGIES" : "TOOLS & TEKNOLOGI")}
+      </div>
+    </div>
+  );
+}
+
 export function PortfolioHome({ locale = "id" }: { locale?: "id" | "en" }) {
   const english = locale === "en";
   const jsonLd = {
@@ -27,8 +51,8 @@ export function PortfolioHome({ locale = "id" }: { locale?: "id" | "en" }) {
   return (
     <>
       <SiteHeader locale={locale} />
-      <main id="top" lang={english ? "en" : "id"}>
-        <section className="hero-wrap page-width">
+      <main lang={english ? "en" : "id"}>
+        <section className="hero-wrap page-width" id="top">
           <div className="hero-window">
             <div className="window-bar">
               <div className="window-dots" aria-hidden="true"><i/><i/><i/></div>
@@ -58,9 +82,33 @@ export function PortfolioHome({ locale = "id" }: { locale?: "id" | "en" }) {
           </div>
         </section>
 
+        <section className="profile-section page-width" id="about">
+          <div className="profile-copy">
+            <div className="profile-heading">
+              <p className="section-kicker">01 / PROFILE</p>
+              <h2>{english ? "A little about me." : "Sedikit tentang saya."}</h2>
+            </div>
+            <div className="profile-body">
+              <p className="profile-lead">{english
+                ? "I’m Arya, an independent developer from Tangerang, Indonesia. I started learning to code in 2020 and build through real projects, from websites and Python bots to Lua game tools and experiments with language models."
+                : "Saya Arya, independent developer dari Tangerang, Indonesia. Saya mulai belajar coding sejak 2020 dan membangun berbagai hal lewat proyek nyata, dari website dan bot Python sampai tools game berbasis Lua serta eksperimen model bahasa."}</p>
+              <p className="profile-note">{english
+                ? "I learn by making things work. I enjoy taking an idea from the first line of code to something people can actually use."
+                : "Saya belajar dengan cara membangun sesuatu sampai bisa digunakan. Saya suka mengerjakan ide dari baris kode pertama sampai menjadi sesuatu yang benar-benar bisa dipakai."}</p>
+            </div>
+          </div>
+          <div className="profile-facts" aria-label={english ? "Profile facts" : "Fakta profil"}>
+            <div><span>{english ? "FOCUS" : "FOKUS"}</span><strong>Independent Developer</strong></div>
+            <div><span>{english ? "CODING SINCE" : "MULAI CODING"}</span><strong>2020</strong></div>
+            <div><span>{english ? "BASED IN" : "DOMISILI"}</span><strong>Tangerang, Indonesia</strong></div>
+            <div><span>{english ? "AVAILABILITY" : "STATUS"}</span><strong><i className="profile-status-dot" /> {english ? "Open to work" : "Terbuka untuk project"}</strong></div>
+          </div>
+          <SkillsMarquee english={english} />
+        </section>
+
         <section className="work-section page-width" id="work">
           <div className="section-heading">
-            <div><p className="section-kicker">01 / SELECTED WORK</p><h2>{english ? "Built & building." : "Karya pilihan."}</h2></div>
+            <div><p className="section-kicker">02 / SELECTED WORK</p><h2>{english ? "Built & building." : "Karya pilihan."}</h2></div>
             <span>{english ? "THREE ACTIVE PROJECTS" : "TIGA PROJECT AKTIF"}</span>
           </div>
           <div className="project-grid">
@@ -69,18 +117,6 @@ export function PortfolioHome({ locale = "id" }: { locale?: "id" | "en" }) {
                 <ProjectCard project={project} locale={locale} index={index}/>
               </Reveal>
             ))}
-          </div>
-        </section>
-
-        <section className="capabilities-section page-width" id="about">
-          <div className="section-heading">
-            <div><p className="section-kicker">02 / CAPABILITIES</p><h2>{english ? "Tools I work with." : "Bidang yang dikerjakan."}</h2></div>
-            <span>{english ? "EVIDENCE-BASED" : "SESUAI PROJECT"}</span>
-          </div>
-          <div className="capability-groups">
-            <div><span>WEB</span><p>Next.js · React · TypeScript · CSS · SEO · Playwright</p></div>
-            <div><span>ML / LLM</span><p>Python · PyTorch · Transformer · BPE · ONNX</p></div>
-            <div><span>DATA</span><p>Data curation · Deduplication · Decontamination · Tokenization</p></div>
           </div>
         </section>
 
