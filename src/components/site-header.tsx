@@ -10,7 +10,7 @@ export function SiteHeader({ locale = "id" }: { locale?: "id" | "en" }) {
         <Link className="brand-mark" href={english ? "/en" : "/"} aria-label="Arya home">arya<span>.</span></Link>
         <nav className="desktop-nav" aria-label={english ? "Main navigation" : "Navigasi utama"}>
           <a href={`${prefix}#work`}>{english ? "Work" : "Karya"}</a>
-          <a href={`${prefix}#about`}>{english ? "Profile" : "Profil"}</a>
+          <a href={`${prefix}/profile`}>{english ? "Profile" : "Profil"}</a>
           <a href={`${prefix}#contact`}>{english ? "Contact" : "Kontak"}</a>
         </nav>
         <div className="header-right">
