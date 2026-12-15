@@ -185,7 +185,7 @@ test("full profile tells the personal journey and explains Kawi for non-develope
   await page.goto("/profile");
   await expect(page.getByRole("heading", { name: /Cerita di balik karya|Perjalanan saya/i, level: 1 })).toBeVisible();
   await expect(page.getByRole("heading", { name: /Singkatnya|TL;DR/i })).toBeVisible();
-  await expect(page.getByText(/mulai belajar.*2020|2020.*mulai belajar/i)).toBeVisible();
+  await expect(page.locator(".profile-tldr-copy")).toContainText(/mulai belajar.*2020/i);
   await expect(page.getByRole("heading", { name: /Kawi itu apa/i })).toBeVisible();
   await expect(page.getByText(/bukan chatbot siap pakai|belum menjadi asisten percakapan/i)).toBeVisible();
   await expect(page.getByText(/14 Desember 2026.*snapshot|snapshot.*14 Desember 2026/i)).toBeVisible();
