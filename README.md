@@ -11,7 +11,7 @@ npm run dev
 ## Stack
 - Next.js App Router and TypeScript
 - React and Tailwind CSS
-- Motion for small client-side interactions
+- CSS scroll-driven reveals and 3D transforms
 - CSS 3D hero illustration (no WebGL runtime)
 - Static project routes and server-rendered content
 - Playwright end-to-end tests
