@@ -20,7 +20,7 @@ test("project details render as separate pages with verified facts", async ({ pa
   await expect(page.getByRole("heading", { name: "Kawi", level: 1 })).toBeVisible();
   await expect(page.getByText("8,406 / 10,000 steps")).toBeVisible();
   await expect(page.getByText("8,406 / 10,000")).toBeVisible();
-  await expect(page.getByText(/dated snapshot/i)).toBeVisible();
+  await expect(page.getByText(/snapshot laporan, bukan telemetry live/i)).toBeVisible();
 
   await page.goto("/work/kawi-corpus");
   await expect(page.getByRole("heading", { name: "kawi-corpus", level: 1 })).toBeVisible();
