@@ -1,79 +1,149 @@
-export type DiagramKind = "llm" | "dataset" | "website";
-
+export type ProjectFact = { label: string; value: string };
+export type ProjectLink = { label: string; href: string };
 export type Project = {
-  id: string;
-  index: string;
+  slug: "kawi" | "kawi-corpus" | "portfolio";
   name: string;
-  path: string;
-  category: string;
+  eyebrow: string;
   status: string;
-  statusTone: "live" | "build";
   summary: string;
-  role: string;
-  problem: string;
-  decision: string;
+  facts: ProjectFact[];
+  en: { eyebrow: string; status: string; summary: string; facts: ProjectFact[]; overview: string; details: string[] };
+  overview: string;
+  details: string[];
   stack: string[];
-  diagram: DiagramKind;
-  link: { label: string; href: string };
-  extraLinks?: { label: string; href: string }[];
-  evidenceNote: string;
+  links: ProjectLink[];
 };
 
 export const projects: Project[] = [
   {
-    id: "kawi",
-    index: "01",
+    slug: "kawi",
     name: "Kawi",
-    path: "~/research/kawi",
-    category: "BILINGUAL LANGUAGE MODEL / FROM SCRATCH",
-    status: "PRETRAINING / LAST REPORT 14 DEC 2026",
-    statusTone: "build",
-    summary: "Model bahasa bilingual Indonesia–Inggris yang dibangun dari nol. Eksperimen Kawi-100M masih berjalan; artefak publik yang bisa diperiksa saat ini mencakup baseline Kawi-20M dan checkpoint validasi pipeline kawi-tiny.",
-    role: "Mengembangkan fondasi dan pipeline model: arsitektur, tokenizer, pemrosesan data, training loop, evaluasi, serta ekspor model.",
-    problem: "Membangun model bahasa dari fondasi sendiri tanpa memakai bobot pretrained atau distilasi dari model lain, dengan sumber daya komputasi yang terbatas.",
-    decision: "Memisahkan kode model, corpus, dan artefak publik. Resep 100M dikunci setelah ablation: tech 25%, FIM 0.5, sequence 1024, tanpa annealing. Kawi-20M adalah baseline publik, bukan model Instruct; kawi-tiny tetap diberi label checkpoint validasi pipeline 2.15M parameter, bukan model siap pakai atau checkpoint 100M.",
-    stack: ["Python", "PyTorch", "Decoder-only Transformer", "RMSNorm", "RoPE", "SwiGLU", "GQA", "BPE Tokenizer", "Pretraining", "Model Evaluation", "ONNX", "GitHub Actions", "Hugging Face"],
-    diagram: "llm",
-    link: { label: "Source repository", href: "https://github.com/aryasep-a/Kawi" },
-    extraLinks: [
-      { label: "Kawi-20M · public baseline model", href: "https://huggingface.co/KawiLM/kawi-20m-ckpt-a0" },
-      { label: "kawi-tiny · pipeline validation", href: "https://huggingface.co/KawiLM/kawi-tiny" },
-      { label: "kawi-corpus · training data", href: "https://huggingface.co/datasets/KawiLM/kawi-corpus" }
+    eyebrow: "LANGUAGE MODEL / FROM SCRATCH",
+    status: "PRETRAINING EXPERIMENT",
+    summary: "Model bahasa bilingual Indonesia–Inggris yang dibangun dari nol.",
+    facts: [
+      { label: "Training steps", value: "8,406 / 10,000" },
+      { label: "Progress", value: "84.06%" },
+      { label: "Tokens", value: "~4.41B / 5.24B" },
+      { label: "Validation loss", value: "2.3231" },
+      { label: "Report", value: "14 Dec 2026" }
     ],
-    evidenceNote: "Laporan terakhir di README dan release runbook (14 Desember 2026): 8.406/10.000 langkah (84,06%), sekitar 4,41B/5,24B token, validation loss 2,3231. Sesi berhenti normal karena batas waktu setelah kuota GPU mingguan Kaggle habis; ini snapshot laporan, bukan telemetry live. Kawi-20M (21,7M parameter) adalah baseline publik tanpa SFT; kawi-tiny (2,15M) hanya validasi pipeline. Training 100M belum selesai atau dirilis, dan finalisasi SFT belum terverifikasi."
+    en: {
+      eyebrow: "LANGUAGE MODEL / FROM SCRATCH",
+      status: "PRETRAINING EXPERIMENT",
+      summary: "A bilingual Indonesian–English language model built from scratch.",
+      facts: [
+        { label: "Training steps", value: "8,406 / 10,000" },
+        { label: "Progress", value: "84.06%" },
+        { label: "Tokens", value: "~4.41B / 5.24B" },
+        { label: "Validation loss", value: "2.3231" },
+        { label: "Report", value: "14 Dec 2026" }
+      ],
+      overview: "Kawi is a from-scratch bilingual decoder-only language-model experiment implemented in PyTorch. The latest public progress record is a dated training snapshot; the 100M experiment is not confirmed complete or publicly released.",
+      details: [
+        "Llama-style decoder-only architecture using RMSNorm, RoPE, SwiGLU and grouped-query attention.",
+        "Own byte-level BPE tokenizer with a 32,000-token vocabulary.",
+        "The public Kawi-20M checkpoint is a baseline, not an Instruct model.",
+        "kawi-tiny has 2,146,624 parameters and is only a pipeline-validation checkpoint."
+      ]
+    },
+    overview: "Kawi adalah eksperimen model bahasa bilingual Indonesia–Inggris berbasis decoder-only yang dibangun dari nol menggunakan PyTorch. Angka progres di halaman ini adalah snapshot laporan, bukan telemetry live. Eksperimen 100M belum terverifikasi selesai atau dirilis ke publik.",
+    details: [
+      "Arsitektur decoder-only bergaya Llama dengan RMSNorm, RoPE, SwiGLU, dan grouped-query attention.",
+      "Tokenizer byte-level BPE buatan sendiri dengan vocabulary 32.000 token.",
+      "Checkpoint publik Kawi-20M adalah baseline, bukan model Instruct.",
+      "kawi-tiny memiliki 2.146.624 parameter dan hanya berfungsi sebagai checkpoint validasi pipeline."
+    ],
+    stack: ["Python", "PyTorch", "Transformer", "BPE Tokenizer", "Pretraining", "Model Evaluation", "ONNX"],
+    links: [
+      { label: "Source repository", href: "https://github.com/aryasep-a/Kawi" },
+      { label: "Kawi-20M baseline", href: "https://huggingface.co/KawiLM/kawi-20m-ckpt-a0" },
+      { label: "kawi-tiny validation", href: "https://huggingface.co/KawiLM/kawi-tiny" }
+    ]
   },
   {
-    id: "kawi-corpus",
-    index: "02",
+    slug: "kawi-corpus",
     name: "kawi-corpus",
-    path: "~/datasets/kawi-corpus",
-    category: "PRETRAINING DATASET / PUBLIC HUGGING FACE",
+    eyebrow: "PRETRAINING DATASET",
     status: "PUBLIC DATASET",
-    statusTone: "live",
-    summary: "Corpus pretraining bilingual untuk Kawi. Dataset card mencatat 11.729.405.914 token train + validation dalam 12 bagian utama, 12.090.720 dokumen, dan 44,45 GB teks mentah.",
-    role: "Membangun pipeline pengolahan data dari sumber upstream hingga menjadi shard token yang siap dipakai untuk eksperimen pretraining.",
-    problem: "Menggabungkan sumber teks, kode, dan diskusi teknis yang berbeda format sambil menjaga kualitas data, pemisahan train/validation, serta jejak atribusi sumber.",
-    decision: "Mempublikasikan corpus sebagai dataset terpisah di Hugging Face. Pipeline mencakup filtering, cleaning, deduplikasi, decontamination, FIM untuk kode, tokenisasi, dan sharding. Dua part FIM-0 untuk ablation diberi batas yang jelas dan tidak dihitung sebagai mix utama 100M.",
-    stack: ["Python", "Data Processing", "Dataset Curation", "Deduplication", "Decontamination", "BPE Tokenization", "Hugging Face Datasets", "uint16 Shards"],
-    diagram: "dataset",
-    link: { label: "Open dataset on Hugging Face", href: "https://huggingface.co/datasets/KawiLM/kawi-corpus" },
-    evidenceNote: "Angka berasal dari dataset card Hugging Face yang diperiksa 15 Desember 2026. Dataset menggunakan ODC-By 1.0 sebagai lisensi kompilasi; beberapa sumber upstream memiliki syarat atribusi/share-alike atau gated tersendiri."
+    summary: "Dataset pretraining bilingual yang dipublikasikan di Hugging Face.",
+    facts: [
+      { label: "Tokens", value: "11,729,405,914" },
+      { label: "Documents", value: "12,090,720" },
+      { label: "Raw text", value: "44.45 GB" },
+      { label: "Primary parts", value: "12" },
+      { label: "Checked", value: "15 Dec 2026" }
+    ],
+    en: {
+      eyebrow: "PRETRAINING DATASET",
+      status: "PUBLIC DATASET",
+      summary: "A bilingual pretraining dataset published on Hugging Face.",
+      facts: [
+        { label: "Tokens", value: "11,729,405,914" },
+        { label: "Documents", value: "12,090,720" },
+        { label: "Raw text", value: "44.45 GB" },
+        { label: "Primary parts", value: "12" },
+        { label: "Checked", value: "15 Dec 2026" }
+      ],
+      overview: "kawi-corpus is the public training corpus used to support Kawi experiments. Figures are taken from the dataset card and describe the combined train and validation set.",
+      details: [
+        "Pipeline: upstream sources → filtering and cleaning → deduplication → decontamination → FIM transformation → tokenization → sharding.",
+        "Published as uint16 token shards with tokenizer assets.",
+        "Compilation license is ODC-By 1.0; some upstream sources carry additional attribution, share-alike or gated terms."
+      ]
+    },
+    overview: "kawi-corpus adalah corpus training publik yang mendukung eksperimen Kawi. Angka di atas berasal dari dataset card dan mencakup gabungan train serta validation.",
+    details: [
+      "Pipeline: sumber upstream → filtering dan cleaning → deduplikasi → decontamination → transformasi FIM → tokenisasi → sharding.",
+      "Dipublikasikan sebagai token shard uint16 beserta aset tokenizer.",
+      "Lisensi kompilasi ODC-By 1.0; sebagian sumber upstream memiliki ketentuan atribusi, share-alike, atau gated tambahan."
+    ],
+    stack: ["Python", "Hugging Face Datasets", "Data Processing", "Deduplication", "Decontamination", "BPE", "uint16 Shards"],
+    links: [
+      { label: "Open dataset on Hugging Face", href: "https://huggingface.co/datasets/KawiLM/kawi-corpus" },
+      { label: "Kawi source repository", href: "https://github.com/aryasep-a/Kawi" }
+    ]
   },
   {
-    id: "portfolio",
-    index: "03",
+    slug: "portfolio",
     name: "Arya Portfolio",
-    path: "~/work/arya-site",
-    category: "PERSONAL WEBSITE / NEXT.JS",
-    status: "REBUILD IN PROGRESS",
-    statusTone: "build",
-    summary: "Website personal untuk memperlihatkan tiga karya aktif, menjelaskan cara kerja, dan membuka jalur kontak untuk calon klien website maupun developer/rekruter.",
-    role: "Product direction, UI design, frontend engineering, content architecture, SEO, accessibility, testing, dan deployment.",
-    problem: "Menyajikan karya teknis yang berbeda dalam satu situs yang jelas, ringan, mudah diperiksa, dan tidak mengandalkan klaim atau metrik yang tidak bisa dibuktikan.",
-    decision: "Membangun ulang sebagai portfolio statis dengan Next.js App Router, TypeScript, dan Tailwind CSS. Konten dipisahkan dari komponen, detail teknis dapat dibuka saat dibutuhkan, serta Vercel menjadi satu-satunya target deployment.",
-    stack: ["Next.js App Router", "React", "TypeScript", "Tailwind CSS", "Playwright", "SEO", "Vercel"],
-    diagram: "website",
-    link: { label: "Source repository", href: "https://github.com/aryasep-a/arya-site" },
-    evidenceNote: "Branch rebuild sedang dikerjakan. Link repository terverifikasi; desain baru belum diklaim production-deployed sebelum ada bukti deployment Vercel production."
+    eyebrow: "PERSONAL WEBSITE",
+    status: "ACTIVE DEVELOPMENT",
+    summary: "Website personal untuk mendokumentasikan karya dan membuka jalur kontak.",
+    facts: [
+      { label: "Framework", value: "Next.js App Router" },
+      { label: "Language", value: "TypeScript" },
+      { label: "UI", value: "React + Tailwind CSS" },
+      { label: "Hosting", value: "Vercel" }
+    ],
+    en: {
+      eyebrow: "PERSONAL WEBSITE",
+      status: "ACTIVE DEVELOPMENT",
+      summary: "A personal website to document selected work and provide direct contact paths.",
+      facts: [
+        { label: "Framework", value: "Next.js App Router" },
+        { label: "Language", value: "TypeScript" },
+        { label: "UI", value: "React + Tailwind CSS" },
+        { label: "Hosting", value: "Vercel" }
+      ],
+      overview: "This portfolio is built with Next.js App Router and statically generated project pages. Motion is isolated to small client components; project content and metadata remain server-rendered.",
+      details: [
+        "Separate case-study routes for Kawi, kawi-corpus and this website.",
+        "Motion-based entrance and reveal effects with reduced-motion support.",
+        "Clipboard-based email contact and responsive macOS/iOS-inspired navigation."
+      ]
+    },
+    overview: "Portfolio ini dibangun menggunakan Next.js App Router dengan halaman detail project yang di-generate secara statis. Motion dibatasi pada komponen client kecil; konten dan metadata project tetap dirender di server.",
+    details: [
+      "Halaman detail terpisah untuk Kawi, kawi-corpus, dan website ini.",
+      "Animasi masuk dan reveal berbasis Motion dengan dukungan reduced-motion.",
+      "Kontak email via clipboard serta navigasi responsif terinspirasi macOS/iOS."
+    ],
+    stack: ["Next.js App Router", "React", "TypeScript", "Tailwind CSS", "Motion", "Playwright", "Vercel"],
+    links: [
+      { label: "GitHub repository", href: "https://github.com/aryasep-a/arya-site" },
+      { label: "Live website", href: "https://aryaseptian.my.id" }
+    ]
   }
 ];
+export const projectBySlug = (slug: string) => projects.find((project) => project.slug === slug);
