@@ -287,68 +287,49 @@ a,button {
   perspective:900px;
   animation:ambient-float 12s ease-in-out infinite
 }
+
+
+
+
+
+
+
+
+
+
 .orbit-scene {
   position:relative;
   width:78%;
   aspect-ratio:1;
-  transform-style:preserve-3d;
-  animation:orbit-turn 18s ease-in-out infinite
-}
-.orbit-core {
-  position:absolute;
-  inset:25%;
   display:grid;
-  place-items:center;
-  border-radius:34%;
-  background:radial-gradient(circle at 34% 25%,#f8fbff 0,#aabbd3 17%,#637b9e 46%,#33445d 78%);
-  box-shadow:inset -18px -20px 36px rgba(15,26,43,.35),inset 10px 10px 25px rgba(255,255,255,.48),0 26px 55px rgba(64,82,111,.22);
-  transform:translateZ(34px) rotate(28deg)
+  place-items:center
 }
-.orbit-core span {
-  color:#f8fbff;
-  font-size:54px;
-  font-weight:700;
-  letter-spacing:-.1em;
-  transform:rotate(-28deg);
-  text-shadow:0 2px 8px rgba(0,0,0,.22)
-}
-.orbit-halo {
+.mascot-glow {
   position:absolute;
-  inset:13%;
-  border:1px solid rgba(105,126,157,.48);
+  inset:8%;
   border-radius:50%;
-  transform-style:preserve-3d
+  background:radial-gradient(circle,rgba(159,180,211,.32),rgba(159,180,211,.08) 54%,transparent 72%);
+  filter:blur(8px)
 }
-.orbit-halo--one {
-  transform:rotateX(67deg) rotateZ(-24deg)
+.mascot-character {
+  position:relative;
+  z-index:1;
+  display:block;
+  width:100%;
+  height:100%;
+  overflow:visible;
+  filter:drop-shadow(0 18px 16px rgba(44,59,83,.15));
+  animation:mascot-bob 4.2s ease-in-out infinite;
+  transform-origin:50% 85%
 }
-.orbit-halo--two {
-  inset:4%;
-  transform:rotateY(68deg) rotateZ(32deg);
-  border-color:rgba(105,126,157,.28)
+.mascot-wave-arm {
+  transform-box:fill-box;
+  transform-origin:12% 82%;
+  animation:mascot-wave 2.8s ease-in-out infinite
 }
-.orbit-node {
-  position:absolute;
-  width:13px;
-  height:13px;
-  border-radius:50%;
-  background:linear-gradient(135deg,#fff,#8398b8);
-  box-shadow:0 5px 14px rgba(42,58,81,.25)
-}
-.orbit-node--one {
-  top:12%;
-  left:24%;
-  transform:translateZ(50px)
-}
-.orbit-node--two {
-  right:8%;
-  top:46%;
-  transform:translateZ(70px)
-}
-.orbit-node--three {
-  left:22%;
-  bottom:8%;
-  transform:translateZ(22px)
+.mascot-body {
+  transform-origin:50% 85%;
+  animation:mascot-sway 4.2s ease-in-out infinite
 }
 .orbit-caption {
   position:absolute;
@@ -369,14 +350,21 @@ a,button {
     transform:translateY(-8px)
   }
 }
-@keyframes orbit-turn {
-  0%,100% {
-    transform:rotateX(5deg) rotateY(-8deg)
-  }
-  50% {
-    transform:rotateX(-5deg) rotateY(8deg)
-  }
+@keyframes mascot-bob {
+  0%,100% { transform:translateY(0) rotate(-1deg) }
+  50% { transform:translateY(-9px) rotate(1deg) }
 }
+@keyframes mascot-wave {
+  0%,100% { transform:rotate(0) }
+  18%,38% { transform:rotate(-13deg) }
+  28%,48% { transform:rotate(9deg) }
+  60% { transform:rotate(0) }
+}
+@keyframes mascot-sway {
+  0%,100% { transform:rotate(0) }
+  50% { transform:rotate(-1.5deg) }
+}
+
 .snapshot-row {
   position:relative;
   display:grid;
