@@ -16,7 +16,7 @@ These links were present in previous portfolio source files and are retained as 
 - GitHub: https://github.com/aryasep-a.
 - Instagram: https://instagram.com/aryasptn.a.
 - Discord: https://discord.com/users/1577937702148513914.
-- X/Twitter: https://x.com/aryaanggara0 appears in content/sync-kawi-session-4-2026-12-14 and fix/nav-cta-accent-accessibility-2026-12-14, but is absent from latest main/src/data/site.ts and rebuild/src/content/site.ts. Do not publish until reconfirmed.
+- X/Twitter: https://x.com/aryaanggara0, handle dikonfirmasi langsung oleh pemilik pada 15 Desember 2026.
 - WhatsApp: explicitly excluded by owner instruction. Do not add.
 - Preferred contact order: Telegram, then email, then GitHub and other verified profiles.
 
