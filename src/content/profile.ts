@@ -1,4 +1,5 @@
 export type LocalizedText = { id: string; en: string };
+type JourneyItem = { year: string; title: LocalizedText; body: LocalizedText; tags: string[]; historical?: boolean; current?: boolean };
 
 export const profileStory = {
   title: {
@@ -107,7 +108,7 @@ export const profileStory = {
       tags: ["Python", "PyTorch", "Data", "Model training"],
       current: true,
     },
-  ],
+  ] satisfies JourneyItem[],
   workTitle: { id: "Hal-hal yang pernah saya bangun", en: "Things I’ve built" },
   workAreas: [
     {
@@ -154,8 +155,8 @@ export const profileStory = {
   kawi: {
     title: { id: "Kawi itu apa?", en: "What is Kawi?" },
     lead: {
-      id: "Kawi adalah eksperimen membuat model bahasa AI yang belajar memahami pola Bahasa Indonesia dan Inggris dari banyak contoh teks. Bukan aplikasi chatbot yang tinggal dipasang, dan bukan model orang lain yang hanya saya ubah sedikit.",
-      en: "Kawi is an experiment to build an AI language model that learns patterns in Indonesian and English from large amounts of text. It isn’t a ready-made chatbot, and it isn’t someone else’s model with a few changes.",
+      id: "Kawi adalah eksperimen membuat model bahasa AI yang belajar memahami pola Bahasa Indonesia dan Inggris dari banyak contoh teks. Kawi belum menjadi asisten percakapan siap pakai, dan bukan model orang lain yang hanya saya ubah sedikit.",
+      en: "Kawi is an experiment to build an AI language model that learns patterns in Indonesian and English from large amounts of text. It is not yet a ready-to-use conversational assistant, and it is not someone else’s model with a few changes.",
     },
     analogyTitle: { id: "Bayangkan seperti mengajari seseorang membaca", en: "Think of it like teaching someone to read" },
     analogy: {
