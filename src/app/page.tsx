@@ -45,7 +45,7 @@ export default function HomePage() {
         <section className="section-wrap work-section" id="work">
           <div className="section-label"><span>01 / SELECTED WORK</span><h2>Yang sedang saya <b>bangun.</b></h2><p>Tiga pekerjaan aktif. Fokus utama ada di Kawi, termasuk eksperimen training dan progres yang bisa ditelusuri.</p></div>
           <div className="case-list">
-            {projects.map((project, index) => <ProjectCase project={project} variant={index === 0 ? "feature" : "standard"} key={project.id} />)}
+            {projects.map((project, index) => <ProjectCase project={project} variant={index === 0 ? "feature" : "standard"} locale="id" key={project.id} />)}
           </div>
         </section>
         <section className="section-wrap about-section" id="about">
