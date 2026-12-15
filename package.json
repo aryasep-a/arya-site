@@ -1,23 +1,28 @@
 {
-  "name": "arya-site",
-  "version": "1.0.0",
+  "name": "arya-developer-portfolio",
+  "version": "2.3.0",
   "private": true,
-  "description": "Personal portfolio of Arya Septian Anggara, built with Astro.",
+  "description": "Personal developer portfolio for Arya Septian Anggara",
   "scripts": {
-    "dev": "astro dev",
-    "check": "astro check",
-    "qa": "node scripts/qa.mjs",
-    "test": "npm run check && npm run qa",
-    "build": "npm run test && astro build",
-    "preview": "astro preview"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
-    "@astrojs/check": "^0.9.12",
-    "@fontsource-variable/fraunces": "^5.3.2",
-    "@fontsource-variable/space-grotesk": "^5.3.1",
-    "@fontsource/jetbrains-mono": "^5.3.1",
-    "astro": "^7.4.14",
-    "typescript": "^6.0.3"
+    "next": "^16.1.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
   },
-  "type": "module"
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^22.19.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "eslint": "^9.39.0",
+    "eslint-config-next": "^16.1.0",
+    "typescript": "^5.9.3"
+  }
 }

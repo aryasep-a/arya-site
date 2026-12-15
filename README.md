@@ -1,33 +1,41 @@
-# arya-site
+# Arya Septian Anggara — Portfolio
 
-Portfolio Arya Septian Anggara.
+A personal developer portfolio focused on verified work: Kawi, kawi-corpus, and selected web engineering.
 
-- Production: https://aryaseptian.my.id
-- Repository: https://github.com/aryasep-a/arya-site
-
-Satu situs, satu host. Production hanya di Vercel. GitHub Pages tidak dipakai.
-
-## Struktur
-
-- `src/pages/index.astro` — beranda
-- `src/pages/kawi.astro` — catatan proyek Kawi
-- `src/pages/404.astro` — halaman tidak ditemukan
-- `src/data/site.ts` — proyek, kemampuan, linimasa, kontak
-- `src/data/i18n.ts` — salinan Indonesia dan Inggris
-- `src/styles/global.css` — token dan tata letak
-- `src/scripts/main.ts` — bahasa, menu, salin email
-- `vercel.json` — redirect lama dan header keamanan
-
-## Menjalankan
-
+## Run locally
 ```bash
-npm ci
+npm install
 npm run dev
-npm run build
 ```
 
-Build menjalankan pemeriksaan Astro, QA, lalu menulis `dist/`.
+## Stack
+- Next.js App Router and TypeScript
+- React and a lightweight custom CSS design system
+- CSS scroll-driven reveals and 3D transforms
+- CSS 3D hero illustration (no WebGL runtime)
+- Static project routes and server-rendered content
+- Playwright end-to-end tests
 
-## Deploy
+## Routes
+- `/` — Indonesian home
+- `/en` — English home
+- `/work/kawi`, `/work/kawi-corpus`, `/work/portfolio` — project details
+- `/en/work/*` — English project details
+- `/kawi` — permanent redirect to `/work/kawi` for old links
 
-Push ke `main` memicu CI dan deployment production Vercel. Domain `aryaseptian.my.id` dan `www` sudah mengarah ke proyek Vercel yang sama.
+## Content source
+- `content/facts.md` — audited factual inventory and source provenance
+- `src/content/site.ts` — identity and verified contact links
+- `src/content/projects.ts` — evidence-backed project facts and detail copy
+
+Keep training metrics dated and explicitly label them as snapshots, never live telemetry. Email is copied to clipboard; do not change it to a mailto link.
+
+## Checks
+```bash
+npm run lint
+npm run typecheck
+npm run build
+npm run test:e2e
+```
+
+See [DESIGN.md](./DESIGN.md) and [DEPLOY.md](./DEPLOY.md).
