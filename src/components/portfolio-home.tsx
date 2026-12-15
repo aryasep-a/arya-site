@@ -65,7 +65,7 @@ export function PortfolioHome({ locale = "id" }: { locale?: "id" | "en" }) {
           </div>
           <div className="project-grid">
             {projects.map((project, index) => (
-              <Reveal key={project.slug} delay={index * 0.07}>
+              <Reveal key={project.slug}>
                 <ProjectCard project={project} locale={locale} index={index}/>
               </Reveal>
             ))}
