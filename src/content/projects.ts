@@ -70,8 +70,8 @@ export const projects: Project[] = [
     summary: "Website personal untuk memperlihatkan tiga karya aktif, menjelaskan cara kerja, dan membuka jalur kontak untuk calon klien website maupun developer/rekruter.",
     role: "Product direction, UI design, frontend engineering, content architecture, SEO, accessibility, testing, dan deployment.",
     problem: "Menyajikan karya teknis yang berbeda dalam satu situs yang jelas, ringan, mudah diperiksa, dan tidak mengandalkan klaim atau metrik yang tidak bisa dibuktikan.",
-    decision: "Membangun ulang dengan Next.js App Router, TypeScript, Tailwind CSS, dan Motion. Konten dipisahkan dari komponen, setiap proyek memiliki case file dan diagram SVG, serta Vercel menjadi satu-satunya target deployment.",
-    stack: ["Next.js App Router", "React", "TypeScript", "Tailwind CSS", "Motion", "Playwright", "SEO", "Vercel"],
+    decision: "Membangun ulang sebagai portfolio statis dengan Next.js App Router, TypeScript, dan Tailwind CSS. Konten dipisahkan dari komponen, detail teknis dapat dibuka saat dibutuhkan, serta Vercel menjadi satu-satunya target deployment.",
+    stack: ["Next.js App Router", "React", "TypeScript", "Tailwind CSS", "Playwright", "SEO", "Vercel"],
     diagram: "website",
     link: { label: "Source repository", href: "https://github.com/aryasep-a/arya-site" },
     evidenceNote: "Branch rebuild sedang dikerjakan. Link repository terverifikasi; desain baru belum diklaim production-deployed sebelum ada bukti deployment Vercel production."
