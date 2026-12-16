@@ -296,16 +296,15 @@ test("mobile dock keeps profile and work navigation on the homepage", async ({ p
   }
 });
 
-test("hero renders an animated pixel companion with reduced-motion support", async ({ page }) => {
+test("hero displays the chibi companion artwork and respects reduced motion", async ({ page }) => {
   await page.goto("/");
   const companion = page.locator("[data-hero-orbit]");
-  await expect(companion).toHaveAttribute("aria-label", /pixel-art cat companion/i);
-  await expect(companion.locator("svg.pixel-cat")).toBeVisible();
-  const animations = await page.locator(".pixel-tail,.pixel-eyes,.pixel-scratch-paw").evaluateAll((nodes) =>
-    nodes.map((node) => getComputedStyle(node).animationName),
-  );
-  expect(animations).toEqual(["pixel-tail-wag", "pixel-blink", "pixel-scratch"]);
+  await expect(companion).toHaveAttribute("aria-label", /boy cuddling a white kitten/i);
+  const artwork = companion.locator("img.hero-companion-image");
+  await expect(artwork).toBeVisible();
+  await expect(artwork).toHaveAttribute("src", /arya-companion\.webp/);
+  await expect.poll(() => artwork.evaluate((node: HTMLImageElement) => node.naturalWidth)).toBeGreaterThan(0);
+  await expect(artwork).toHaveCSS("animation-name", "companion-float");
   await page.emulateMedia({ reducedMotion: "reduce" });
-  const reduced = await page.locator(".pixel-tail").evaluate((node) => getComputedStyle(node).animationName);
-  expect(reduced).toBe("none");
+  await expect(artwork).toHaveCSS("animation-name", "none");
 });
