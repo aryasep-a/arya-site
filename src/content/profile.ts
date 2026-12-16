@@ -93,10 +93,10 @@ export const profileStory = {
       year: "2025",
       title: { id: "Mulai mendalami cara kerja AI", en: "Studying how AI works" },
       body: {
-        id: "Saya mulai mempelajari konsep model bahasa, tokenisasi, attention, dan proses training. Awalnya lebih banyak membaca, mencoba eksperimen kecil, dan memahami mengapa melatih model membutuhkan data serta komputasi yang besar.",
-        en: "I began studying language models, tokenization, attention, and training. At first it meant reading, running small experiments, and understanding why training a model takes so much data and computing power.",
+        id: "Saya mulai tertarik memahami cara kerja AI dan model bahasa lewat bacaan, eksperimen kecil, dan belajar mandiri.",
+        en: "I became interested in how AI and language models work through reading, small experiments, and independent study.",
       },
-      tags: ["LLM concepts", "Tokenization", "Experiments"],
+      tags: ["AI concepts", "Independent study", "Experiments"],
     },
     {
       year: "2026",
