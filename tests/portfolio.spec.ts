@@ -205,14 +205,14 @@ test("Kawi case study owns model architecture, tokenizer, training and checkpoin
   const detail = page.locator("main");
   for (const term of ["RMSNorm", "RoPE", "SwiGLU"]) await expect(detail).toContainText(term);
   await expect(detail).toContainText(/grouped-query attention/i);
-  await expect(detail).toContainText(/byte-level BPE.*32,000/i);
+  await expect(detail).toContainText(/byte-level BPE.*32[.,]000/i);
   await expect(detail).toContainText("8,406 / 10,000");
   await expect(detail).toContainText("84.06%");
   await expect(detail).toContainText(/not live telemetry|bukan data live/i);
   await expect(detail).toContainText("Kawi-20M");
   await expect(detail).toContainText("baseline");
   await expect(detail).toContainText("kawi-tiny");
-  await expect(detail).toContainText("pipeline-validation");
+  await expect(detail).toContainText("memvalidasi pipeline");
   await expect(detail).toContainText(/fine-tuning|fine.tuning/i);
   await page.goto("/en/work/kawi");
   await expect(page.locator("main")).toContainText(/grouped-query attention/i);
