@@ -13,7 +13,7 @@ export function ProfilePage({ locale = "id" }: { locale?: Locale }) {
   return (
     <>
       <SiteHeader locale={locale} />
-      <main className="detail-main profile-story" id="about" lang={locale}>
+      <main className="detail-main profile-story" id="profil" lang={locale}>
         <Link className="back-link" href={home}>← {english ? "Back to home" : "Kembali ke beranda"}</Link>
         <header className="detail-hero profile-story-hero">
           <p className="detail-eyebrow">{english ? "PROFILE / THE PERSON BEHIND THE PROJECTS" : "PROFIL / ORANG DI BALIK PROYEK"}</p>
