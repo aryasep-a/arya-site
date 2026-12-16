@@ -8,7 +8,7 @@ export function ProjectDetail({ project, locale = "id" }: { project: Project; lo
   return (
     <>
       <SiteHeader locale={locale} />
-      <main className="detail-main" lang={english ? "en" : "id"}>
+      <main className="detail-main project-case-study" lang={english ? "en" : "id"}>
         <Link className="back-link" href={english ? "/en#work" : "/#work"}>← {english ? "All projects" : "Semua karya"}</Link>
         <header className="detail-hero">
           <p className="detail-eyebrow">{copy.eyebrow} <span>·</span> {copy.status}</p>
@@ -19,25 +19,26 @@ export function ProjectDetail({ project, locale = "id" }: { project: Project; lo
           {copy.facts.map((fact) => <div className="detail-fact" key={fact.label}><span>{fact.label}</span><strong>{fact.value}</strong></div>)}
         </section>
         {project.slug === "kawi" && (
-          <>
-            <section className="detail-progress" aria-label={english ? "Training progress" : "Progres training"}>
-              <div><span>{english ? "TRAINING PROGRESS" : "PROGRES TRAINING"}</span><strong>84.06%</strong></div>
-              <div className="detail-progress-track"><i /></div>
-              <small>{english ? "8,406 / 10,000 steps · report 14 Dec 2026 · not live telemetry" : "8,406 / 10,000 langkah · laporan 14 Dec 2026 · bukan data live"}</small>
-            </section>
-            <section className="detail-section">
-              <h2>{english ? "Training pipeline" : "Alur training"}</h2>
-              <ol className="process-track">
-                {(english ? ["Corpus", "BPE tokenizer", "Transformer", "Pretraining", "Evaluation / ONNX"] : ["Corpus", "Tokenizer BPE", "Transformer", "Pretraining", "Evaluasi / ONNX"]).map((step, index) => <li key={step}><span>0{index + 1}</span><strong>{step}</strong></li>)}
-              </ol>
-            </section>
-          </>
+          <section className="detail-progress" aria-label={english ? "Dated training progress snapshot" : "Snapshot progres training bertanggal"}>
+            <div><span>{english ? "TRAINING SNAPSHOT · 14 DEC 2026" : "SNAPSHOT TRAINING · 14 DES 2026"}</span><strong>84.06%</strong></div>
+            <div className="detail-progress-track"><i /></div>
+            <small>{english ? "8,406 / 10,000 steps · ~4.41B / 5.24B tokens · not live telemetry" : "8.406 / 10.000 langkah · ±4,41B / 5,24B token · bukan data live"}</small>
+          </section>
         )}
-        <section className="detail-section">
+        <section className="detail-section project-overview">
           <h2>{english ? "Overview" : "Ringkasan"}</h2>
           <p>{copy.overview}</p>
-          <ul>{copy.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
         </section>
+        {copy.sections.map((section, index) => (
+          <section className="detail-section project-case-section" data-case-section key={section.title}>
+            <p className="case-section-index">{String(index + 1).padStart(2, "0")} / {english ? "CASE NOTES" : "CATATAN PROYEK"}</p>
+            <h2>{section.title}</h2>
+            <p>{section.body}</p>
+            {section.details && (
+              <ul>{section.details.map((item) => <li key={item}>{item}</li>)}</ul>
+            )}
+          </section>
+        ))}
         <section className="detail-section">
           <h2>{english ? "Stack" : "Teknologi"}</h2>
           <div className="stack-list">{project.stack.map((item) => <span key={item}>{item}</span>)}</div>
