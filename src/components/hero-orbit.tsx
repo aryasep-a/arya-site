@@ -11,7 +11,7 @@ export function HeroOrbit() {
       <div className="hero-companion-glow" aria-hidden="true" />
       <span className="hero-companion-sparkle hero-companion-sparkle-left" aria-hidden="true">✦</span>
       <Image
-        src="/images/arya-companion.webp"
+        src="/images/arya-companion.gif"
         alt=""
         aria-hidden="true"
         width={384}

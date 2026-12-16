@@ -307,6 +307,12 @@ a,button {
   filter:drop-shadow(0 18px 20px rgba(35,48,68,.14));
   transform-origin:50% 82%;
 }
+/* gif companion punya background solid — dibingkai rounded biar tampil
+   sebagai sticker card, bukan kotak "rusak" */
+.hero-companion-image[src$=".gif"] {
+  border-radius:26px;
+  box-shadow:0 0 0 1px rgba(105,133,174,.28), 0 18px 30px rgba(35,48,68,.18);
+}
 .hero-companion-sparkle {
   position:absolute;
   z-index:2;
