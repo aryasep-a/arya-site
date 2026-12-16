@@ -1485,9 +1485,10 @@ a,button {
   border-bottom: 1px solid var(--line);
 }
 .profile-current-focus {
-  padding: 24px;
+  box-sizing: border-box;
+  padding: clamp(32px, 4.5vw, 48px);
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: 18px;
   background: var(--surface);
 }
 .profile-current-focus > p {
@@ -1665,6 +1666,10 @@ a,button {
 @media (max-width: 720px) {
   .profile-story-section {
     padding: 38px 0;
+  }
+  .profile-current-focus {
+    padding: 24px;
+    border-radius: 16px;
   }
   .profile-tldr-facts {
     grid-template-columns: 1fr;
