@@ -210,7 +210,7 @@ export const projects: Project[] = [
     sections: [
       {
         title: "Tujuan dan cakupan dataset",
-        body: "Corpus menyatukan berbagai sumber teks untuk membantu model mempelajari pola Bahasa Indonesia, Inggris, dan kode. Dataset utama dibagi menjadi 12 bagian pretraining. Dataset ini merupakan proyek data tersendiri yang mendukung Kawi, bukan model bahasa yang berdiri sendiri.",
+        body: "Corpus menyatukan berbagai sumber teks untuk membantu model mempelajari pola Bahasa Indonesia, Inggris, dan kode. Dataset utama dibagi menjadi 12 bagian utama pretraining. Dataset ini merupakan proyek data tersendiri yang mendukung Kawi, bukan model bahasa yang berdiri sendiri.",
         details: [
           "Total train + validation: 11.729.405.914 token.",
           "Jumlah dokumen: 12.090.720.",
@@ -273,7 +273,7 @@ export const projects: Project[] = [
       sections: [
         {
           title: "Purpose and dataset scope",
-          body: "The corpus combines text sources to help a model learn patterns in Indonesian, English and code. The primary dataset is divided into 12 main pretraining parts. It is a data project that supports Kawi, not a standalone language model.",
+          body: "The corpus combines text sources to help a model learn patterns in Indonesian, English and code. The primary dataset is divided into 12 primary pretraining parts. It is a data project that supports Kawi, not a standalone language model.",
           details: [
             "Train + validation total: 11,729,405,914 tokens.",
             "Document count: 12,090,720.",
