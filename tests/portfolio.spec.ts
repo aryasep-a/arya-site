@@ -302,7 +302,7 @@ test("hero displays the chibi companion artwork and respects reduced motion", as
   await expect(companion).toHaveAttribute("aria-label", /chibi boy cuddling a fluffy white kitten/i);
   const artwork = companion.locator("img.hero-companion-image");
   await expect(artwork).toBeVisible();
-  await expect(artwork).toHaveAttribute("src", /arya-companion\.webp/);
+  await expect(artwork).toHaveAttribute("src", /arya-companion.gif/);
   await expect.poll(() => artwork.evaluate((node: HTMLImageElement) => node.naturalWidth)).toBeGreaterThan(0);
   await expect(artwork).toHaveCSS("animation-name", "none");
   await page.emulateMedia({ reducedMotion: "reduce" });
