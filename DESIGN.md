@@ -12,17 +12,17 @@ A personal developer portfolio, not a blog, dashboard, SaaS shell, or one-page r
 - Smooth anchor scrolling, active focus states, keyboard navigation, and full reduced-motion support.
 
 ## Information architecture
-- Home /: identity, concise positioning, current Kawi snapshot, exactly three selected projects, compact verified capability labels, contact.
-- Project details: /work/kawi, /work/kawi-corpus, /work/portfolio. Each page contains a short summary, evidence-backed facts, technical outline, and source links.
+- Home /: identity, concise positioning, short profile preview, a high-level dated Kawi snapshot, exactly three selected projects, compact verified capability labels, contact.
+- Project details: /work/kawi, /work/kawi-corpus, /work/portfolio. Kawi owns model architecture, tokenizer, training and evaluation detail; kawi-corpus owns dataset sources, composition, processing, format, provenance and licensing; the portfolio page documents the site itself.
 - Legacy /kawi redirects to /work/kawi so existing links do not break.
 - English home /en and English project routes remain available.
 - No blog, fake activity feed, fake metrics, pricing, testimonials, invented clients, or profile photo.
 
 ## Content rules
-- Kawi figures (8,406/10,000 steps, 84.06%, ~4.41B/5.24B tokens, validation loss 2.3231) are a dated 14 Dec 2026 snapshot, not live telemetry. The 100M experiment is not complete/released.
+- Kawi figures (8,406/10,000 steps, 84.06%, ~4.41B/5.24B tokens, validation loss 2.3231) belong on the Kawi detail page as a dated 14 Dec 2026 snapshot, not live telemetry. Home may show only a concise summary. The 100M experiment is not complete/released.
 - Kawi-20M is a public baseline, not an Instruct model. kawi-tiny is a 2.15M-parameter pipeline-validation checkpoint, not a usable 100M model.
-- kawi-corpus figures (11,729,405,914 train+validation tokens, 12,090,720 docs, 44.45 GB raw text) come from the dataset card checked 15 Dec 2026.
-- Only Kawi, kawi-corpus, and Arya Portfolio are selected work. Historical bot/game work may appear only as concise past experience if necessary.
+- kawi-corpus figures (11,729,405,914 train+validation tokens, 12,090,720 docs, 44.45 GB raw text) belong on the corpus detail page and come from the dataset card checked 15 Dec 2026.
+- Only Kawi, kawi-corpus, and Arya Portfolio are selected work. Label them selected projects, not three active software services. Historical bot/game work may appear only as concise past experience if necessary.
 - Email is a copy action, never a mailto link or visible page text. Keep it out of JSON-LD and split the address inside the client copy action to reduce simple scraping. Label the social profile X/Twitter.
 - No service pricing or invented performance/business metrics.
 
