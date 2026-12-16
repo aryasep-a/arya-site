@@ -295,3 +295,17 @@ test("mobile dock keeps profile and work navigation on the homepage", async ({ p
     await expect(page).toHaveURL(new RegExp(workHref.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "$"));
   }
 });
+
+test("hero renders an animated pixel companion with reduced-motion support", async ({ page }) => {
+  await page.goto("/");
+  const companion = page.locator("[data-hero-orbit]");
+  await expect(companion).toHaveAttribute("aria-label", /pixel-art cat companion/i);
+  await expect(companion.locator("svg.pixel-cat")).toBeVisible();
+  const animations = await page.locator(".pixel-tail,.pixel-eyes,.pixel-scratch-paw").evaluateAll((nodes) =>
+    nodes.map((node) => getComputedStyle(node).animationName),
+  );
+  expect(animations).toEqual(["pixel-tail-wag", "pixel-blink", "pixel-scratch"]);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const reduced = await page.locator(".pixel-tail").evaluate((node) => getComputedStyle(node).animationName);
+  expect(reduced).toBe("none");
+});
