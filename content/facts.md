@@ -237,3 +237,12 @@ This branch contains a more detailed first-person learning timeline. Treat it as
 - Performance refinement: the hero 3D object and scroll reveals are CSS-driven; only clipboard copy uses client JavaScript. System font stacks replace remote font downloads to reduce initial render delay.
 
 - Tailwind's unused utility framework and PostCSS plugin were removed; the portfolio uses its small custom CSS design system directly to reduce render-blocking styles and first paint time.
+
+## Current portfolio content ownership (16 December 2026)
+The current Next.js site separates biography from technical case-study documentation:
+- Home (/, /en): identity, concise profile preview, selected work, contact and a short dated Kawi status snapshot. It does not host the corpus documentation.
+- Profile (/profile, /en/profile): personal background, learning timeline, historical work and a brief current-focus link to Kawi. It must not contain corpus statistics, tokenizer specifications, training metrics, model checkpoint documentation or the Kawi technical tutorial.
+- Kawi (/work/kawi, /en/work/kawi): model purpose, from-scratch implementation, decoder-only architecture, tokenizer, data/training pipeline, dated training snapshot, checkpoint distinctions, evaluation caveats and unfinished work.
+- kawi-corpus (/work/kawi-corpus, /en/work/kawi-corpus): dataset scope, exact train+validation totals, 12 primary parts, separate FIM-0 control parts, upstream source families, processing pipeline, uint16/BOS/EOS format, provenance and licensing caveats.
+- Arya Portfolio (/work/portfolio, /en/work/portfolio): website stack, page architecture, UX/accessibility, QA and Vercel deployment workflow.
+- The public corpus numbers are dataset-level statistics, not tokens already consumed by Kawi's 100M training run. The 14 Dec 2026 Kawi training values are a dated report, not live telemetry.
