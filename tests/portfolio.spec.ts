@@ -216,7 +216,7 @@ test("Kawi case study owns model architecture, tokenizer, training and checkpoin
   await expect(detail).toContainText(/fine-tuning|fine.tuning/i);
   await page.goto("/en/work/kawi");
   await expect(page.locator("main")).toContainText(/grouped-query attention/i);
-  await expect(page.locator("main")).toContainText("pipeline-validation checkpoint");
+  await expect(page.locator("main")).toContainText("validates the pipeline from data through export");
 });
 
 test("kawi-corpus case study owns dataset composition, processing and licensing detail", async ({ page }) => {
