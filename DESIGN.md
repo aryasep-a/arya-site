@@ -8,7 +8,7 @@ A personal developer portfolio, not a blog, dashboard, SaaS shell, or one-page r
 - Neutral silver/graphite palette with automatic light/dark color scheme. One muted slate-blue accent. No saturated orange, multi-accent gradients, or decorative color blocks.
 - Clear typography hierarchy, readable line-height, consistent contrast, no clipped/overlapping text, generous spacing, short copy.
 - Soft glass surfaces, fine borders, subtle depth, restrained shadows. Avoid card overload and blog/editorial styling.
-- A single abstract CSS 3D object in the hero, visually tied to Kawi. Lightweight CSS orbit and scroll-driven section reveals respect reduced-motion preferences. No fake live telemetry.
+- An original anime-inspired mascot in the hero, animated with subtle bobbing, sway and a wave. It is a lightweight CSS illustration rather than a WebGL/3D model runtime; motion respects reduced-motion preferences. No fake live telemetry.
 - Smooth anchor scrolling, active focus states, keyboard navigation, and full reduced-motion support.
 
 ## Information architecture
