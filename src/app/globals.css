@@ -1504,6 +1504,23 @@ a,button {
   padding: 52px 0;
   border-bottom: 1px solid var(--line);
 }
+.profile-current-focus {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+.profile-current-focus > p {
+  max-width: 680px;
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.75;
+}
+.profile-current-focus .profile-more-link {
+  display: inline-flex;
+  margin-top: 4px;
+}
 .profile-story-section-heading {
   display: grid;
   gap: 9px;
