@@ -153,7 +153,7 @@ export const profileStory = {
     },
   ],
   currentFocus: {
-    title: { id: "Fokus saya sekarang", en: "What I’m focused on now" },
+    title: { id: "Fokus saat ini", en: "Current focus" },
     body: {
       id: "Saya sedang mengembangkan Kawi, eksperimen AI yang menjadi ruang belajar dan eksplorasi utama saya saat ini. Saya mendokumentasikan detail teknis dan perkembangannya di halaman proyek tersendiri.",
       en: "I’m currently developing Kawi, an AI experiment that serves as my main space for learning and exploration. Its technical details and progress live on a dedicated project page.",
