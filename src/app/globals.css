@@ -306,8 +306,6 @@ a,button {
   object-fit:contain;
   filter:drop-shadow(0 18px 20px rgba(35,48,68,.14));
   transform-origin:50% 82%;
-  animation:companion-float 6.8s ease-in-out infinite;
-  will-change:transform;
 }
 .hero-companion-sparkle {
   position:absolute;
@@ -326,10 +324,6 @@ a,button {
   top:38%;
   right:8%;
   animation-delay:-2.4s;
-}
-@keyframes companion-float {
-  0%,100% { transform:translate3d(0,0,0) rotate(-.4deg) }
-  50% { transform:translate3d(0,-8px,0) rotate(.4deg) }
 }
 @keyframes companion-sparkle {
   0%,100% { opacity:.35; transform:scale(.82) rotate(0) }
