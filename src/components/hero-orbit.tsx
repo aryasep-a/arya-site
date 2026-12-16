@@ -14,9 +14,10 @@ export function HeroOrbit() {
         src="/images/arya-companion.webp"
         alt=""
         aria-hidden="true"
-        width={300}
-        height={311}
+        width={384}
+        height={384}
         priority
+        unoptimized
         className="hero-companion-image"
       />
       <span className="hero-companion-sparkle hero-companion-sparkle-right" aria-hidden="true">✧</span>
