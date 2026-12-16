@@ -110,7 +110,7 @@ export function PortfolioHome({ locale = "id" }: { locale?: "id" | "en" }) {
         <section className="work-section page-width" id="work">
           <div className="section-heading">
             <div><p className="section-kicker">02 / SELECTED WORK</p><h2>{english ? "Built & building." : "Karya pilihan."}</h2></div>
-            <span>{english ? "THREE ACTIVE PROJECTS" : "TIGA PROJECT AKTIF"}</span>
+            <span>{english ? "THREE SELECTED PROJECTS" : "TIGA KARYA PILIHAN"}</span>
           </div>
           <div className="project-grid">
             {projects.map((project, index) => (
