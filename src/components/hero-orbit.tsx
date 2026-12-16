@@ -21,10 +21,6 @@ export function HeroOrbit() {
         className="hero-companion-image"
       />
       <span className="hero-companion-sparkle hero-companion-sparkle-right" aria-hidden="true">✧</span>
-      <div className="orbit-caption">
-        <span>ARYA / LITTLE COMPANION</span>
-        <span>BUILDING WITH CURIOSITY</span>
-      </div>
     </div>
   );
 }
