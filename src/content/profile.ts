@@ -102,8 +102,8 @@ export const profileStory = {
       year: "2026",
       title: { id: "Membangun Kawi", en: "Building Kawi" },
       body: {
-        id: "Saya mulai mengerjakan model bahasa sendiri: menyiapkan corpus, membuat tokenizer, membangun arsitektur model, menulis training pipeline, dan mengevaluasi hasilnya. Banyak eksperimen tidak berjalan sesuai harapan. Justru dari run yang gagal dan desain yang harus diulang, saya belajar bagaimana seluruh bagian ini saling terhubung.",
-        en: "I started building my own language model: preparing a corpus, creating a tokenizer, implementing the model architecture, writing the training pipeline, and evaluating the results. Many experiments didn’t go as planned. Failed runs and redesigns taught me how all these parts fit together.",
+        id: "Saya mulai mengembangkan Kawi, eksperimen AI yang menjadi fokus belajar dan eksplorasi saya saat ini. Proyek ini mempertemukan minat saya pada software, riset mandiri, dan teknologi bahasa.",
+        en: "I began developing Kawi, an AI experiment that has become my current learning and exploration focus. It brings together my interests in software, independent research, and language technology.",
       },
       tags: ["Python", "PyTorch", "Data", "Model training"],
       current: true,
@@ -145,105 +145,19 @@ export const profileStory = {
       title: { id: "AI dan model bahasa", en: "AI and language models" },
       status: { id: "Fokus saat ini", en: "Current focus" },
       body: {
-        id: "Sekarang fokus utama saya adalah Kawi: eksperimen model bahasa bilingual yang dibangun dari nol, beserta dataset dan pipeline training-nya.",
-        en: "My main focus now is Kawi: a bilingual language-model experiment built from scratch, together with its dataset and training pipeline.",
+        id: "Saat ini saya mengembangkan Kawi, proyek eksperimen AI yang mendorong saya belajar lebih jauh. Penjelasan, data, dan progres teknisnya saya dokumentasikan terpisah di halaman proyek.",
+        en: "I’m currently developing Kawi, an AI experiment that pushes me to keep learning. Its technical explanation, data and progress are documented separately on the project page.",
       },
       tags: ["Python", "PyTorch", "Transformers", "BPE", "ONNX"],
       historical: false,
     },
   ],
-  kawi: {
-    title: { id: "Kawi itu apa?", en: "What is Kawi?" },
-    lead: {
-      id: "Kawi adalah eksperimen membuat model bahasa AI yang belajar memahami pola Bahasa Indonesia dan Inggris dari banyak contoh teks. Kawi belum menjadi asisten percakapan siap pakai, dan bukan model orang lain yang hanya saya ubah sedikit. Arsitektur dan proses training-nya dibangun sendiri di PyTorch tanpa memakai bobot model pra-latih atau distillation.",
-      en: "Kawi is an experiment to build an AI language model that learns patterns in Indonesian and English from large amounts of text. It is not yet a ready-to-use conversational assistant. Its architecture and training process are implemented in PyTorch without using pretrained model weights or distillation from another model.",
+  currentFocus: {
+    title: { id: "Fokus saya sekarang", en: "What I’m focused on now" },
+    body: {
+      id: "Saya sedang mengembangkan Kawi, eksperimen AI yang menjadi ruang belajar dan eksplorasi utama saya saat ini. Saya mendokumentasikan detail teknis dan perkembangannya di halaman proyek tersendiri.",
+      en: "I’m currently developing Kawi, an AI experiment that serves as my main space for learning and exploration. Its technical details and progress live on a dedicated project page.",
     },
-    whyTitle: { id: "Kenapa saya membangunnya?", en: "Why am I building it?" },
-    why: { id: "Saya ingin memahami bagaimana model bahasa dibuat sampai ke bagian dasarnya, bukan hanya memakai model atau API yang sudah jadi. Kawi menjadi proyek belajar sekaligus eksperimen untuk membangun model yang berfokus pada Bahasa Indonesia dan Inggris.", en: "I want to understand how a language model is made down to its foundations, not only use an existing model or API. Kawi is both a learning project and an experiment in building a model focused on Indonesian and English." },
-    analogyTitle: { id: "Bayangkan seperti mengajari seseorang membaca", en: "Think of it like teaching someone to read" },
-    analogy: {
-      id: "Sebelum bisa menyusun jawaban, model perlu mempelajari pola bahasa dari banyak contoh. Dalam Kawi, saya menyiapkan bahan bacaan digital, memecah teks menjadi potongan kecil yang bisa diproses komputer, lalu melatih model untuk menebak bagian teks berikutnya. Dari proses berulang itulah model belajar pola.",
-      en: "Before it can produce text, a model needs to learn language patterns from many examples. For Kawi, I prepare digital reading material, split text into small pieces a computer can process, then train the model to predict what comes next. Repeating that process is how it learns patterns.",
-    },
-    steps: [
-      {
-        title: { id: "1. Menyiapkan bahan bacaan", en: "1. Prepare the reading material" },
-        body: { id: "Kumpulan teks disebut corpus. Saya mengumpulkan sumber, membersihkan isi, menghapus duplikasi, lalu membaginya menjadi bagian yang rapi.", en: "The collection of text is called a corpus. I gather sources, clean the content, remove duplicates, and organize it into consistent parts." },
-      },
-      {
-        title: { id: "2. Memecah teks", en: "2. Split the text" },
-        body: { id: "Tokenizer mengubah teks menjadi potongan kecil bernama token. Ibaratnya seperti menyusun bahasa dari kepingan yang bisa dikenali komputer.", en: "A tokenizer turns text into small pieces called tokens, a bit like breaking language into reusable pieces a computer can recognize." },
-      },
-      {
-        title: { id: "3. Membangun model", en: "3. Build the model" },
-        body: { id: "Model adalah jaringan komputasi yang mempelajari hubungan antar-token. Arsitektur Kawi ditulis sendiri menggunakan PyTorch, bukan mengambil bobot model siap pakai.", en: "The model is a computational network that learns relationships between tokens. Kawi’s architecture is implemented in PyTorch rather than starting from ready-made model weights." },
-      },
-      {
-        title: { id: "4. Melatih berulang kali", en: "4. Train repeatedly" },
-        body: { id: "Saat pretraining, model berulang kali mencoba memprediksi token berikutnya dan memperbaiki bobotnya berdasarkan kesalahan. Proses ini membutuhkan komputasi besar dan dijalankan bertahap.", en: "During pretraining, the model repeatedly predicts the next token and adjusts its internal weights based on errors. This takes substantial computing power and runs in stages." },
-      },
-      {
-        title: { id: "5. Menguji hasilnya", en: "5. Evaluate the result" },
-        body: { id: "Training loss saja tidak cukup. Model perlu diuji pada data yang tidak dipakai untuk belajar dan berbagai tugas sebelum layak disebut berguna atau dirilis.", en: "Training loss alone is not enough. The model must be tested on data it hasn’t trained on and across different tasks before it can be called useful or ready for release." },
-      },
-    ],
-    facts: [
-      { label: { id: "Target eksperimen", en: "Experiment target" }, value: "100M parameters" },
-      { label: { id: "Bahasa", en: "Languages" }, value: { id: "Indonesia + Inggris", en: "Indonesian + English" } },
-      { label: { id: "Framework", en: "Framework" }, value: "PyTorch" },
-      { label: { id: "Tokenizer", en: "Tokenizer" }, value: "Byte-level BPE · 32K vocabulary" },
-    ],
-    progressTitle: { id: "Progres training terakhir yang terdokumentasi", en: "Latest documented training progress" },
-    progressDate: { id: "Snapshot laporan · 14 Desember 2026 · bukan data live", en: "Dated snapshot · report dated 14 December 2026 · not live data" },
-    progressSteps: "8.406 / 10.000",
-    progressPercent: "84,06%",
-    progressTokens: "±4,41 miliar / 5,24 miliar token",
-    progressLoss: "2.3231",
-    sessionNote: { id: "Sesi keempat berhenti normal saat batas waktu tercapai setelah kuota GPU mingguan Kaggle habis, bukan karena training crash. Saat laporan dibuat, sesi berikutnya direncanakan setelah reset kuota pada 20 Desember 2026.", en: "Session four stopped normally when its time limit was reached after the weekly Kaggle GPU quota ran out. It was not a training crash. At the time of the report, the next session was planned after the quota reset on 20 December 2026." },
-    progressExplanation: {
-      id: "84,06% berarti 8.406 dari 10.000 langkah training yang direncanakan, bukan skor kecerdasan atau kualitas model. Validation loss mengukur kesalahan prediksi pada data pengujian; angka ini berguna untuk membandingkan proses training, tetapi bukan nilai rapor yang bisa sendirian membuktikan model sudah pintar.",
-      en: "84.06% means 8,406 of the 10,000 planned training steps, not an intelligence or quality score. Validation loss measures prediction error on held-out data. It helps compare training progress, but it cannot prove on its own that a model is intelligent.",
-    },
-    corpus: {
-      id: "Dataset kawi-corpus yang dipublikasikan berisi 11.729.405.914 token untuk train + validation, 12.090.720 dokumen, dan 44,45 GB teks mentah. Ini ukuran kumpulan data, bukan jumlah token yang sudah dipelajari model 100M.",
-      en: "The public kawi-corpus dataset contains 11,729,405,914 train + validation tokens, 12,090,720 documents, and 44.45 GB of raw text. This describes the dataset size, not how many tokens the 100M model has already learned from.",
-    },
-    limitationsTitle: { id: "Yang belum selesai", en: "What is not finished yet" },
-    limitations: [
-      { id: "Training model 100M belum terverifikasi selesai pada snapshot terakhir.", en: "The 100M model training was not confirmed complete in the latest snapshot." },
-      { id: "Checkpoint utama 100M masih privat; belum ada rilis publik yang bisa diunduh.", en: "The main 100M checkpoint is private; there is no public release to download yet." },
-      { id: "Tahap fine-tuning agar model mengikuti instruksi dan menjadi asisten percakapan belum selesai.", en: "Fine-tuning to follow instructions and behave as a conversational assistant is not complete." },
-      { id: "Checkpoint Kawi-20M yang publik adalah baseline eksperimen 21,7 juta parameter. kawi-tiny sekitar 2,1 juta parameter hanya untuk memvalidasi pipeline, bukan model utama.", en: "The public Kawi-20M checkpoint is a 21.7M-parameter experimental baseline. kawi-tiny, at about 2.1M parameters, only validates the pipeline; neither is the main model." },
-    ],
-    nextTitle: { id: "Langkah berikutnya", en: "What comes next" },
-    next: [
-      { id: "Melanjutkan pretraining dari checkpoint setelah kuota komputasi tersedia.", en: "Resume pretraining from the checkpoint when compute quota is available." },
-      { id: "Memeriksa checkpoint akhir dan menjalankan evaluasi yang lebih lengkap.", en: "Verify the final checkpoint and run a broader evaluation." },
-      { id: "Menyelesaikan persiapan data instruksi, lalu fine-tuning dan evaluasi jika hasilnya layak.", en: "Finish preparing instruction data, then fine-tune and evaluate if the results justify it." },
-      { id: "Membagikan hasil dan artefak publik ketika sudah melewati pemeriksaan rilis.", en: "Publish results and public artifacts once release checks are met." },
-    ],
+    link: { id: "Lihat proyek Kawi", en: "Explore the Kawi project" },
   },
-  sourcesTitle: { id: "Baca dan periksa sendiri", en: "Explore the work yourself" },
-  sources: [
-    {
-      label: { id: "Repository Kawi", en: "Kawi source repository" },
-      href: "https://github.com/aryasep-a/Kawi",
-      description: { id: "Kode, dokumentasi arsitektur, training, dan evaluasi.", en: "Code, architecture notes, training, and evaluation." },
-    },
-    {
-      label: { id: "Dataset kawi-corpus", en: "kawi-corpus dataset" },
-      href: "https://huggingface.co/datasets/KawiLM/kawi-corpus",
-      description: { id: "Kumpulan data pretraining yang dipublikasikan.", en: "The published pretraining dataset." },
-    },
-    {
-      label: { id: "Baseline Kawi-20M", en: "Kawi-20M baseline" },
-      href: "https://huggingface.co/KawiLM/kawi-20m-ckpt-a0",
-      description: { id: "Checkpoint baseline publik 21,7 juta parameter, bukan model 100M.", en: "Public 21.7M-parameter baseline checkpoint, not the 100M model." },
-    },
-    {
-      label: { id: "Kawi tiny · validasi pipeline", en: "Kawi tiny · pipeline validation" },
-      href: "https://huggingface.co/KawiLM/kawi-tiny",
-      description: { id: "Checkpoint kecil untuk memastikan alur data sampai export bekerja.", en: "A small checkpoint used to verify the data-to-export pipeline." },
-    },
-  ],
 } as const;
