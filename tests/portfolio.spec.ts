@@ -279,3 +279,19 @@ test("mobile dock profile and work links stay on the home page", async ({ page }
     await expect(page).toHaveURL(new RegExp(workHref.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "$"));
   }
 });
+
+test("mobile dock keeps profile and work navigation on the homepage", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const [route, profileHref, workHref] of [["/", "/#profil", "/#work"], ["/en", "/en#profil", "/en#work"]] as const) {
+    await page.goto(route);
+    const dock = page.getByRole("navigation", { name: /quick navigation|navigasi cepat/i });
+    const profileLink = dock.getByRole("link", { name: /profile|profil/i });
+    const workLink = dock.getByRole("link", { name: /work|karya/i });
+    await expect(profileLink).toHaveAttribute("href", profileHref);
+    await expect(workLink).toHaveAttribute("href", workHref);
+    await profileLink.click();
+    await expect(page).toHaveURL(new RegExp(profileHref.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "$"));
+    await workLink.click();
+    await expect(page).toHaveURL(new RegExp(workHref.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "$"));
+  }
+});
