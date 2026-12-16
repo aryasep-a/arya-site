@@ -82,7 +82,7 @@ export function PortfolioHome({ locale = "id" }: { locale?: "id" | "en" }) {
           </div>
         </section>
 
-        <section className="profile-section page-width" id="about">
+        <section className="profile-section page-width" id="profil">
           <div className="profile-copy">
             <div className="profile-heading">
               <p className="section-kicker">01 / PROFILE</p>

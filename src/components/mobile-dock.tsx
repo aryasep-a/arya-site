@@ -3,11 +3,11 @@
 import { useEffect, useState } from "react";
 
 type Locale = "id" | "en";
-type Destination = "top" | "work" | "about" | "contact";
+type Destination = "top" | "profil" | "work" | "contact";
 
 const destinations: { id: Destination; icon: "home" | "work" | "profile" | "contact" }[] = [
   { id: "top", icon: "home" },
-  { id: "about", icon: "profile" },
+  { id: "profil", icon: "profile" },
   { id: "work", icon: "work" },
   { id: "contact", icon: "contact" },
 ];
@@ -25,7 +25,7 @@ export function MobileDock({ locale = "id" }: { locale?: Locale }) {
   const [active, setActive] = useState<Destination>("top");
 
   useEffect(() => {
-    const ids: Destination[] = ["top", "about", "work", "contact"];
+    const ids: Destination[] = ["top", "profil", "work", "contact"];
     const elements = ids.map((id) => document.getElementById(id)).filter((element): element is HTMLElement => element !== null);
     if (!("IntersectionObserver" in window) || elements.length === 0) return;
 
@@ -41,10 +41,10 @@ export function MobileDock({ locale = "id" }: { locale?: Locale }) {
   }, []);
 
   const labels: Record<Destination, string> = english
-    ? { top: "Home", work: "Work", about: "Profile", contact: "Contact" }
-    : { top: "Home", work: "Karya", about: "Profil", contact: "Kontak" };
+    ? { top: "Home", work: "Work", profil: "Profile", contact: "Contact" }
+    : { top: "Home", work: "Karya", profil: "Profil", contact: "Kontak" };
   const homePath = english ? "/en" : "/";
-  const profilePath = english ? "/en/profile" : "/profile";
+  
 
   return (
     <nav className="mobile-dock" aria-label={english ? "Quick navigation" : "Navigasi cepat"}>
@@ -53,7 +53,7 @@ export function MobileDock({ locale = "id" }: { locale?: Locale }) {
           {index > 0 && <span className="dock-divider" aria-hidden="true" />}
           <a
             className={`dock-link${active === destination.id ? " is-active" : ""}`}
-            href={destination.id === "about" ? profilePath : homePath + "#" + destination.id}
+            href={homePath + "#" + destination.id}
             aria-current={active === destination.id ? "location" : undefined}
             aria-label={labels[destination.id]}
             onClick={() => setActive(destination.id)}
