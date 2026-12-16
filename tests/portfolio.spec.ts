@@ -142,11 +142,11 @@ test("all internal anchors resolve and unknown route returns 404", async ({ page
 
 test("profile is placed between the hero and selected work with a skills ticker", async ({ page }) => {
   await page.goto("/");
-  const profile = page.locator("#about");
+  const profile = page.locator("#profil");
   await expect(profile.getByRole("heading", { name: /A little about me|Tentang saya/i })).toBeVisible();
   const order = await page.evaluate(() => {
     const top = (selector: string) => document.querySelector(selector)?.getBoundingClientRect().top ?? Infinity;
-    return [top(".hero-wrap"), top("#about"), top("#work")];
+    return [top(".hero-wrap"), top("#profil"), top("#work")];
   });
   expect(order[0]).toBeLessThan(order[1]);
   expect(order[1]).toBeLessThan(order[2]);
@@ -154,7 +154,7 @@ test("profile is placed between the hero and selected work with a skills ticker"
   await expect(page.locator(".skills-marquee")).toContainText("Python");
   await expect(page.locator(".skills-marquee")).toContainText("Lua");
   await page.goto("/en");
-  await expect(page.locator("#about").getByRole("heading", { name: /A little about me/i })).toBeVisible();
+  await expect(page.locator("#profil").getByRole("heading", { name: /A little about me/i })).toBeVisible();
   await expect(page.locator(".skills-marquee")).toContainText("TypeScript");
 });
 
@@ -163,11 +163,11 @@ test("mobile dock exposes four accessible destinations and tracks the active sec
   await page.goto("/");
   const dock = page.getByRole("navigation", { name: /quick navigation|navigasi cepat/i });
   await expect(dock.getByRole("link", { name: /home/i })).toHaveAttribute("href", "/#top");
-  await expect(dock.getByRole("link", { name: /profile|profil/i })).toHaveAttribute("href", "/profile");
+  await expect(dock.getByRole("link", { name: /profile|profil/i })).toHaveAttribute("href", "/#profil");
   await expect(dock.getByRole("link", { name: /work|karya/i })).toHaveAttribute("href", "/#work");
   await expect(dock.getByRole("link").allTextContents()).resolves.toEqual(["Home", "Profil", "Karya", "Kontak"]);
   await expect(dock.getByRole("link", { name: /contact|kontak/i })).toHaveAttribute("href", "/#contact");
-  await page.locator("#about").scrollIntoViewIfNeeded();
+  await page.locator("#profil").scrollIntoViewIfNeeded();
   await expect(dock.getByRole("link", { name: /profile|profil/i })).toHaveAttribute("aria-current", "location");
   await expect(dock.locator("svg")).toHaveCount(4);
   await expect(dock.locator(".dock-divider")).toHaveCount(3);
@@ -261,5 +261,21 @@ test("profile page has no horizontal overflow on mobile", async ({ page }) => {
       const sizes = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, content: document.documentElement.scrollWidth }));
       expect(sizes.content, "horizontal overflow on " + route + " at " + width + "px").toBeLessThanOrEqual(sizes.viewport);
     }
+  }
+});
+
+test("mobile dock profile and work links stay on the home page", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const [route, profileHref, workHref] of [["/", "/#profil", "/#work"], ["/en", "/en#profil", "/en#work"]] as const) {
+    await page.goto(route);
+    const dock = page.getByRole("navigation", { name: /quick navigation|navigasi cepat/i });
+    const profileLink = dock.getByRole("link", { name: /profile|profil/i });
+    const workLink = dock.getByRole("link", { name: /work|karya/i });
+    await expect(profileLink).toHaveAttribute("href", profileHref);
+    await expect(workLink).toHaveAttribute("href", workHref);
+    await profileLink.click();
+    await expect(page).toHaveURL(new RegExp(profileHref.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "$"));
+    await workLink.click();
+    await expect(page).toHaveURL(new RegExp(workHref.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "$"));
   }
 });
