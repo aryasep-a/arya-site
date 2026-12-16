@@ -105,7 +105,7 @@ export const profileStory = {
         id: "Saya mulai mengembangkan Kawi, eksperimen AI yang menjadi fokus belajar dan eksplorasi saya saat ini. Proyek ini mempertemukan minat saya pada software, riset mandiri, dan teknologi bahasa.",
         en: "I began developing Kawi, an AI experiment that has become my current learning and exploration focus. It brings together my interests in software, independent research, and language technology.",
       },
-      tags: ["Python", "PyTorch", "Data", "Model training"],
+      tags: ["Kawi", "AI experiments"],
       current: true,
     },
   ] as JourneyItem[],
@@ -141,16 +141,7 @@ export const profileStory = {
       tags: ["Lua", "Luau", "Roblox"],
       historical: true,
     },
-    {
-      title: { id: "AI dan model bahasa", en: "AI and language models" },
-      status: { id: "Fokus saat ini", en: "Current focus" },
-      body: {
-        id: "Saat ini saya mengembangkan Kawi, proyek eksperimen AI yang mendorong saya belajar lebih jauh. Penjelasan, data, dan progres teknisnya saya dokumentasikan terpisah di halaman proyek.",
-        en: "I’m currently developing Kawi, an AI experiment that pushes me to keep learning. Its technical explanation, data and progress are documented separately on the project page.",
-      },
-      tags: ["Python", "PyTorch", "Transformers", "BPE", "ONNX"],
-      historical: false,
-    },
+
   ],
   currentFocus: {
     title: { id: "Fokus saat ini", en: "Current focus" },
