@@ -203,16 +203,17 @@ test("profile stays personal and links to Kawi without duplicating its case stud
 test("Kawi case study owns model architecture, tokenizer, training and checkpoint detail", async ({ page }) => {
   await page.goto("/work/kawi");
   const detail = page.locator("main");
-  await expect(detail).toContainText(/RMSNorm.*RoPE.*SwiGLU.*grouped-query attention/i);
+  for (const term of ["RMSNorm", "RoPE", "SwiGLU", "grouped-query attention"]) await expect(detail).toContainText(term);
   await expect(detail).toContainText(/byte-level BPE.*32,000/i);
-  await expect(detail).toContainText(/8,406.*10,000.*84.06%/i);
+  await expect(detail).toContainText("8,406 / 10,000");
+  await expect(detail).toContainText("84.06%");
   await expect(detail).toContainText(/not live telemetry|bukan data live/i);
   await expect(detail).toContainText(/Kawi-20M.*baseline/i);
   await expect(detail).toContainText(/kawi-tiny.*pipeline-validation/i);
   await expect(detail).toContainText(/fine-tuning|fine.tuning/i);
   await page.goto("/en/work/kawi");
-  await expect(page.locator("main")).toContainText(/grouped-query attention/i);
-  await expect(page.locator("main")).toContainText(/pipeline-validation checkpoint/i);
+  await expect(page.locator("main")).toContainText("grouped-query attention");
+  await expect(page.locator("main")).toContainText("pipeline-validation checkpoint");
 });
 
 test("kawi-corpus case study owns dataset composition, processing and licensing detail", async ({ page }) => {
@@ -222,11 +223,11 @@ test("kawi-corpus case study owns dataset composition, processing and licensing 
   await expect(detail).toContainText("12,090,720");
   await expect(detail).toContainText("44.45 GB");
   await expect(detail).toContainText(/12 primary|12 bagian utama/i);
-  await expect(detail).toContainText(/StarCoderData.*Python-Edu.*FineWeb/i);
-  await expect(detail).toContainText(/deduplication.*decontamination.*FIM/i);
-  await expect(detail).toContainText(/uint16.*BOS.*EOS/i);
+  for (const source of ["StarCoderData", "Python-Edu", "FineWeb-Edu", "FineWeb-2 Indonesian", "Indonesian Wikipedia", "Stack Exchange"]) await expect(detail).toContainText(source);
+  for (const stage of ["Deduplication", "Decontamination", "Fill-in-the-middle (FIM)"]) await expect(detail).toContainText(stage);
+  for (const format of ["uint16", "BOS/EOS"]) await expect(detail).toContainText(format);
   await expect(detail).toContainText(/ODC-By 1.0/i);
-  await expect(detail).toContainText(/upstream.*attribution.*share-alike.*gated/i);
+  for (const term of ["upstream", "attribution", "share-alike", "gated-access"]) await expect(detail).toContainText(term);
   await page.goto("/en/work/kawi-corpus");
   await expect(page.locator("main")).toContainText(/11,729,405,914/);
   await expect(page.locator("main")).toContainText(/ODC-By 1.0/i);
@@ -240,8 +241,8 @@ test("full profile is localized and linked from both home pages", async ({ page 
   await page.goto("/en/profile");
   await expect(page.locator("main[lang='en']")).toHaveCount(1);
   await expect(page.getByRole("heading", { name: /The story behind the work/i, level: 1 })).toBeVisible();
-  await expect(page.getByRole("heading", { name: /What is Kawi/i })).toBeVisible();
-  await expect(page.getByText(/dated snapshot.*14 December 2026|14 December 2026.*dated snapshot/i)).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Current focus/i })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Explore the Kawi project/i })).toHaveAttribute("href", "/en/work/kawi");
 });
 
 test("profile page has no horizontal overflow on mobile", async ({ page }) => {
