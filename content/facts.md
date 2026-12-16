@@ -58,7 +58,7 @@ These links were present in previous portfolio source files and are retained as 
 - Website/domain: https://aryaseptian.my.id.
 - Hosting target: Vercel only, per owner instruction and current deployment documentation.
 - Repository default branch: main; rebuild work branch: rebuild.
-- Current rebuild stack: Next.js App Router, TypeScript, React, Tailwind CSS, Motion and Playwright; fonts use next/font.
+- Current rebuild stack: Next.js App Router, TypeScript, React, custom CSS design system, system font stacks and Playwright (Tailwind, Motion and next/font were removed — see the "Portfolio refresh" section at the bottom of this file).
 - Current branch contains a Next.js App Router implementation, typed content modules, inline SVG architecture diagrams, terminal/status components, theme toggle, command palette, SEO metadata, sitemap/robots, Open Graph image and Playwright tests.
 - Portfolio is under active rebuild. Do not claim the new design is production-deployed until a Vercel production deployment is verified.
 - PR #6 preview READY on 14 December 2026 belongs to the older Astro branch maintenance/vercel-single-source, not proof that the current Next.js rebuild branch is deployed.
@@ -74,7 +74,7 @@ These appear in older portfolio branch content. They are not current active proj
 
 ## Skill inventory: skills, not vendor/API names
 Only list these when relevant and supported by evidence:
-- Web development: HTML, CSS, JavaScript, React, Next.js, TypeScript, Tailwind CSS, Astro (historical portfolio versions), responsive UI, metadata/SEO, accessibility and browser testing.
+- Web development: HTML, CSS, JavaScript, React, Next.js, TypeScript, custom CSS design systems, Astro (historical portfolio versions), responsive UI, metadata/SEO, accessibility and browser testing.
 - Python software development: supported by Kawi code and older bot-development content.
 - Machine-learning systems: PyTorch, decoder-only transformer architecture, tokenizer/BPE, pretraining workflows, data preparation, model evaluation and ONNX export.
 - Data engineering for language-model training: data source integration, cleaning, filtering, deduplication, decontamination, FIM processing, sharding and dataset documentation.
@@ -126,7 +126,7 @@ The rebuild branch head at audit time was b035137ce9fef593a226430896e83d2e494eea
 - maintenance/vercel-single-source and PR #6 document Vercel as the only hosting target. GitHub Pages is historical and must not be used.
 
 ### Conflict resolution
-- For identity and contact data, use rebuild/src/content/site.ts as the most recent structured source; treat X/Twitter as unconfirmed because it is missing there.
+- For identity and contact data, use rebuild/src/content/site.ts as the most recent structured source; X/Twitter (https://x.com/aryaanggara0) is present there and owner-confirmed (15 December 2026).
 - For Kawi status, prefer the Kawi repository current main README, CHANGELOG and release runbook (dated 14 December 2026) over older portfolio counters.
 - For corpus figures, prefer the current Hugging Face dataset card: 11.729B train+validation tokens, not old 11.67B train-only shorthand or rounded figures without context.
 - For the model link, describe kawi-tiny as a small pipeline-validation checkpoint, not the active 100M checkpoint.
@@ -237,12 +237,3 @@ This branch contains a more detailed first-person learning timeline. Treat it as
 - Performance refinement: the hero 3D object and scroll reveals are CSS-driven; only clipboard copy uses client JavaScript. System font stacks replace remote font downloads to reduce initial render delay.
 
 - Tailwind's unused utility framework and PostCSS plugin were removed; the portfolio uses its small custom CSS design system directly to reduce render-blocking styles and first paint time.
-
-## Current portfolio content ownership (16 December 2026)
-The current Next.js site separates biography from technical case-study documentation:
-- Home (/, /en): identity, concise profile preview, selected work, contact and a short dated Kawi status snapshot. It does not host the corpus documentation.
-- Profile (/profile, /en/profile): personal background, learning timeline, historical work and a brief current-focus link to Kawi. It must not contain corpus statistics, tokenizer specifications, training metrics, model checkpoint documentation or the Kawi technical tutorial.
-- Kawi (/work/kawi, /en/work/kawi): model purpose, from-scratch implementation, decoder-only architecture, tokenizer, data/training pipeline, dated training snapshot, checkpoint distinctions, evaluation caveats and unfinished work.
-- kawi-corpus (/work/kawi-corpus, /en/work/kawi-corpus): dataset scope, exact train+validation totals, 12 primary parts, separate FIM-0 control parts, upstream source families, processing pipeline, uint16/BOS/EOS format, provenance and licensing caveats.
-- Arya Portfolio (/work/portfolio, /en/work/portfolio): website stack, page architecture, UX/accessibility, QA and Vercel deployment workflow.
-- The public corpus numbers are dataset-level statistics, not tokens already consumed by Kawi's 100M training run. The 14 Dec 2026 Kawi training values are a dated report, not live telemetry.

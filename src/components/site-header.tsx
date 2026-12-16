@@ -1,28 +1,29 @@
 import Link from "next/link";
-import { MobileDock } from "@/components/mobile-dock";
 
-export function SiteHeader({ locale = "id" }: { locale?: "id" | "en" }) {
+export function SiteHeader({ locale = "id", switchHref }: { locale?: "id" | "en"; switchHref?: string }) {
   const english = locale === "en";
-  const homePath = english ? "/en" : "/";
   return (
     <>
       <header className="site-header">
-        <Link className="brand-mark" href={homePath} aria-label="Arya home">arya<span>.</span></Link>
+        <Link className="brand-mark" href={english ? "/en" : "/"} aria-label="Arya home">arya<span>.</span></Link>
         <nav className="desktop-nav" aria-label={english ? "Main navigation" : "Navigasi utama"}>
-          <a href={homePath}>{english ? "Home" : "Home"}</a>
-          <a href={`${homePath}#profil`}>{english ? "Profile" : "Profil"}</a>
-          <a href={`${homePath}#work`}>{english ? "Work" : "Karya"}</a>
-          <a href={`${homePath}#contact`}>{english ? "Contact" : "Kontak"}</a>
+          <a href={english ? "/en#work" : "/#work"}>{english ? "Work" : "Karya"}</a>
+          <a href={english ? "/en#about" : "/#about"}>{english ? "About" : "Tentang"}</a>
+          <a href={english ? "/en#contact" : "/#contact"}>{english ? "Contact" : "Kontak"}</a>
         </nav>
         <div className="header-right">
           <span className="availability-pill"><i /> {english ? "AVAILABLE" : "TERBUKA"}</span>
           <div className="language-switch" aria-label="Language">
-            <Link href="/" aria-current={!english ? "page" : undefined}>ID</Link>
-            <Link href="/en" aria-current={english ? "page" : undefined}>EN</Link>
+            <Link href={english ? (switchHref ?? "/") : "/"} aria-current={!english ? "page" : undefined}>ID</Link>
+            <Link href={english ? "/en" : (switchHref ?? "/en")} aria-current={english ? "page" : undefined}>EN</Link>
           </div>
         </div>
       </header>
-      <MobileDock locale={locale} />
+      <nav className="mobile-dock" aria-label={english ? "Quick navigation" : "Navigasi cepat"}>
+        <Link href={english ? "/en#top" : "/#top"}><span aria-hidden="true">⌂</span>{english ? "Home" : "Home"}</Link>
+        <Link href={english ? "/en#work" : "/#work"}><span aria-hidden="true">▦</span>{english ? "Work" : "Karya"}</Link>
+        <Link href={english ? "/en#contact" : "/#contact"}><span aria-hidden="true">↗</span>{english ? "Contact" : "Kontak"}</Link>
+      </nav>
     </>
   );
 }
