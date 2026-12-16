@@ -1114,12 +1114,8 @@ a,button {
 
 
 @media(max-width:640px) {
-  .process-track {
-    grid-template-columns:repeat(2,minmax(0,1fr))
-  }
-  .process-track li:last-child {
-    grid-column:1/-1
-  }
+  
+  
 }
 .section-reveal {
   opacity:1;
@@ -1692,9 +1688,7 @@ a,button {
 
 
 
-.profile-kawi-cta h3 {
-  margin: 7px 0 0;
-}
+
 
 
 
@@ -1725,13 +1719,8 @@ a,button {
   }
 }
 @media (max-width: 420px) {
-  .profile-progress-metrics {
-    grid-template-columns: 1fr;
-  }
-  .profile-kawi-cta {
-    align-items: flex-start;
-    flex-direction: column;
-  }
+  
+  
   .profile-story-footer {
     padding-bottom: 100px;
   }
