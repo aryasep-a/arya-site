@@ -5,9 +5,10 @@ import { SiteHeader } from "@/components/site-header";
 export function ProjectDetail({ project, locale = "id" }: { project: Project; locale?: "id" | "en" }) {
   const english = locale === "en";
   const copy = english ? project.en : project;
+  const counterpart = (english ? "" : "/en") + "/work/" + project.slug;
   return (
     <>
-      <SiteHeader locale={locale} />
+      <SiteHeader locale={locale} switchHref={counterpart} />
       <main className="detail-main" lang={english ? "en" : "id"}>
         <Link className="back-link" href={english ? "/en#work" : "/#work"}>← {english ? "All projects" : "Semua karya"}</Link>
         <header className="detail-hero">
@@ -47,7 +48,7 @@ export function ProjectDetail({ project, locale = "id" }: { project: Project; lo
           <div className="source-list">{project.links.map((link) => <a href={link.href} key={link.href} target="_blank" rel="noreferrer">{link.label}<span aria-hidden="true">↗</span></a>)}</div>
         </section>
       </main>
-      <footer className="site-footer"><span>© 2026 ARYA SEPTIAN ANGGARA</span><Link href={english ? "/en" : "/"}>{english ? "Home" : "Beranda"} ↑</Link></footer>
+      <footer className="site-footer"><span>© {new Date().getFullYear()} ARYA SEPTIAN ANGGARA</span><Link href={english ? "/en" : "/"}>{english ? "Home" : "Beranda"} ↑</Link></footer>
     </>
   );
 }

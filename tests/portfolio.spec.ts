@@ -44,12 +44,14 @@ test("email is copied, not linked to a mail client", async ({ page, context }) =
   await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
   const expectedEmail = ["aryasep", "anggara"].join(".") + "@" + ["gmail", "com"].join(".");
   await expect(page.getByText(expectedEmail)).toHaveCount(0);
-  const copy = page.getByRole("button", { name: /copy email/i });
+  const copy = page.getByRole("button", { name: /salin email|copy email/i });
   await expect(copy).toBeVisible();
   await copy.focus();
   await page.keyboard.press("Enter");
-  await expect(page.getByRole("button", { name: /copied/i })).toBeVisible();
+  await expect(page.getByRole("button", { name: /tersalin|copied/i })).toBeVisible();
   await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(expectedEmail);
+  // label kembali ke idle otomatis, tidak "nyangkut"
+  await expect(page.getByRole("button", { name: /salin email|copy email/i })).toBeVisible({ timeout: 5000 });
 });
 
 test("X profile is clearly labelled X/Twitter", async ({ page }) => {
@@ -125,8 +127,33 @@ test("keyboard navigation reaches copy action and project links", async ({ page 
   await page.goto("/");
   await page.keyboard.press("Tab");
   await expect(page.locator(":focus")).toBeVisible();
-  await page.getByRole("button", { name: /copy email/i }).focus();
-  await expect(page.getByRole("button", { name: /copy email/i })).toBeFocused();
+  await page.getByRole("button", { name: /salin email|copy email/i }).focus();
+  await expect(page.getByRole("button", { name: /salin email|copy email/i })).toBeFocused();
+});
+
+test("document language, metadata, sitemap and robots are consistent", async ({ page, request }) => {
+  await page.goto("/");
+  await expect(page.locator("html[lang='id']")).toHaveCount(1);
+  await expect(page.locator("link[rel='canonical'][href='https://aryaseptian.my.id']")).toHaveCount(1);
+  await expect(page.locator("script[type='application/ld+json']")).toHaveCount(1);
+  await page.goto("/en");
+  await expect(page.locator("html[lang='en']")).toHaveCount(1);
+  await expect(page.locator("link[rel='canonical'][href='https://aryaseptian.my.id/en']")).toHaveCount(1);
+  await expect(page.locator("link[rel='alternate'][hreflang='id']")).toHaveCount(1);
+
+  const sitemap = await request.get("/sitemap.xml");
+  expect(sitemap.status()).toBe(200);
+  const sitemapText = await sitemap.text();
+  for (const path of ["/", "/en", "/work/kawi", "/work/kawi-corpus", "/work/portfolio", "/en/work/kawi"]) {
+    expect(sitemapText, "sitemap missing " + path).toContain("https://aryaseptian.my.id" + path);
+  }
+  const robots = await request.get("/robots.txt");
+  expect(robots.status()).toBe(200);
+  expect(await robots.text()).toContain("Sitemap: https://aryaseptian.my.id/sitemap.xml");
+
+  // bahasa switch di halaman detail mempertahankan konteks
+  await page.goto("/en/work/kawi");
+  await expect(page.locator(".language-switch a", { hasText: "ID" })).toHaveAttribute("href", "/work/kawi");
 });
 
 test("all internal anchors resolve and unknown route returns 404", async ({ page }) => {

@@ -15,15 +15,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!project) return { title: "Project not found" };
   return {
     title: project.name,
-    description: project.en.summary,
-    alternates: { canonical: "/en/work/" + project.slug },
-    openGraph: { title: project.name + " — Arya Septian Anggara", description: project.en.summary, type: "article" }
+    description: project.summary,
+    alternates: { canonical: "/work/" + project.slug, languages: { id: "/work/" + project.slug, en: "/en/work/" + project.slug } },
+    openGraph: { title: project.name + " — Arya Septian Anggara", description: project.summary, type: "article" }
   };
 }
 
-export default async function EnglishProjectPage({ params }: PageProps) {
+export default async function ProjectPage({ params }: PageProps) {
   const { slug } = await params;
   const project = projectBySlug(slug);
   if (!project) notFound();
-  return <ProjectDetail project={project} locale="en" />;
+  return <ProjectDetail project={project} locale="id" />;
 }

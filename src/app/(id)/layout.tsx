@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import "./globals.css";
+import "../globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://aryaseptian.my.id"),
@@ -14,7 +14,11 @@ export const metadata: Metadata = {
     title: "Arya Septian Anggara — Developer",
     description: "Selected work: Kawi, kawi-corpus, and web development."
   },
-  twitter: { card: "summary_large_image", title: "Arya Septian Anggara — Developer" },
+  twitter: {
+    card: "summary_large_image",
+    title: "Arya Septian Anggara — Developer",
+    description: "Independent developer from Tangerang, Indonesia. Building Kawi and software for the web."
+  },
   robots: { index: true, follow: true }
 };
 
@@ -24,6 +28,6 @@ export const viewport: Viewport = {
   themeColor: [{ media: "(prefers-color-scheme: light)", color: "#f2f3f5" }, { media: "(prefers-color-scheme: dark)", color: "#11151b" }]
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default function IndonesianLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return <html lang="id"><body>{children}</body></html>;
 }

@@ -102,7 +102,7 @@ export function PortfolioHome({ locale = "id" }: { locale?: "id" | "en" }) {
         </section>
       </main>
       <footer className="site-footer page-width"><span>© {new Date().getFullYear()} ARYA SEPTIAN ANGGARA</span><span>BUILT IN TANGERANG, INDONESIA</span><a href="https://github.com/aryasep-a/arya-site">SOURCE ↗</a></footer>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
     </>
   );
 }

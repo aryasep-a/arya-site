@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export function SiteHeader({ locale = "id" }: { locale?: "id" | "en" }) {
+export function SiteHeader({ locale = "id", switchHref }: { locale?: "id" | "en"; switchHref?: string }) {
   const english = locale === "en";
   return (
     <>
@@ -14,8 +14,8 @@ export function SiteHeader({ locale = "id" }: { locale?: "id" | "en" }) {
         <div className="header-right">
           <span className="availability-pill"><i /> {english ? "AVAILABLE" : "TERBUKA"}</span>
           <div className="language-switch" aria-label="Language">
-            <Link href="/" aria-current={!english ? "page" : undefined}>ID</Link>
-            <Link href="/en" aria-current={english ? "page" : undefined}>EN</Link>
+            <Link href={english ? (switchHref ?? "/") : "/"} aria-current={!english ? "page" : undefined}>ID</Link>
+            <Link href={english ? "/en" : (switchHref ?? "/en")} aria-current={english ? "page" : undefined}>EN</Link>
           </div>
         </div>
       </header>

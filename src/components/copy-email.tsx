@@ -1,11 +1,21 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-export function CopyEmail() {
+const LABELS = {
+  id: { copy: "Salin email", copied: "Tersalin", retry: "Coba lagi", ok: "Alamat email tersalin ke clipboard.", fail: "Gagal mengakses clipboard. Periksa izin browser." },
+  en: { copy: "Copy email", copied: "Copied", retry: "Try again", ok: "Email address copied to clipboard.", fail: "Could not access clipboard. Check browser permissions." },
+} as const;
+
+export function CopyEmail({ locale = "id" }: { locale?: "id" | "en" }) {
   const [status, setStatus] = useState<"idle" | "copied" | "error">("idle");
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const t = LABELS[locale];
+
+  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
 
   async function copyEmail() {
+    if (timer.current) clearTimeout(timer.current);
     try {
       if (!navigator.clipboard?.writeText) throw new Error("Clipboard API unavailable");
       const local = ["aryasep", "anggara"].join(".");
@@ -15,14 +25,16 @@ export function CopyEmail() {
     } catch {
       setStatus("error");
     }
+    // reset kembali ke idle setelah jeda supaya label tidak "nyangkut"
+    timer.current = setTimeout(() => setStatus("idle"), 2500);
   }
 
-  const label = status === "copied" ? "Copied email" : status === "error" ? "Copy email failed" : "Copy email";
+  const label = status === "copied" ? t.copied : status === "error" ? t.retry : t.copy;
   return (
     <button className="copy-email" type="button" onClick={copyEmail} aria-label={label}>
-      <span className="copy-email-label">{status === "copied" ? "Copied" : status === "error" ? "Try again" : "Copy email"}</span>
+      <span className="copy-email-label">{label}</span>
       <span className="copy-email-icon" aria-hidden="true">{status === "copied" ? "✓" : "↗"}</span>
-      <span className="sr-only" aria-live="polite">{status === "copied" ? "Email address copied to clipboard." : status === "error" ? "Could not access clipboard. Check browser permissions." : ""}</span>
+      <span className="sr-only" aria-live="polite">{status === "copied" ? t.ok : status === "error" ? t.fail : ""}</span>
     </button>
   );
 }
