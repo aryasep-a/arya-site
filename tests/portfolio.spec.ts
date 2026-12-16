@@ -190,7 +190,7 @@ test("profile stays personal and links to Kawi without duplicating its case stud
   await expect(page.getByRole("heading", { name: /Fokus saat ini|Current focus/i })).toBeVisible();
   await expect(page.getByRole("link", { name: /Lihat proyek Kawi|Explore the Kawi project/i })).toHaveAttribute("href", "/work/kawi");
   const profileText = (await page.locator("main").innerText()).toLowerCase();
-  for (const misplacedDetail of ["11,729,405,914", "44.45 gb", "validation loss", "byte-level bpe", "8,406 / 10,000", "decontamination", "uint16"]) {
+  for (const misplacedDetail of ["11,729,405,914", "44.45 gb", "validation loss", "byte-level bpe", "8,406 / 10,000", "decontamination", "uint16", "tokenisasi", "tokenization", "attention", "pretraining"]) {
     expect(profileText).not.toContain(misplacedDetail.toLowerCase());
   }
   await page.goto("/en/profile");
