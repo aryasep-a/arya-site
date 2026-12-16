@@ -308,3 +308,27 @@ test("hero displays the chibi companion artwork and respects reduced motion", as
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(artwork).toHaveCSS("animation-name", "none");
 });
+
+
+test("current-focus card keeps a clear inset from its border on desktop and mobile", async ({ page }) => {
+  for (const width of [390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/profile");
+    const card = page.locator(".profile-current-focus");
+    await expect(card).toBeVisible();
+    const padding = await card.evaluate((element) => {
+      const style = getComputedStyle(element);
+      return {
+        top: parseFloat(style.paddingTop),
+        right: parseFloat(style.paddingRight),
+        bottom: parseFloat(style.paddingBottom),
+        left: parseFloat(style.paddingLeft),
+      };
+    });
+    const minimum = width <= 720 ? 24 : 32;
+    expect(padding.top, "top inset at " + width + "px").toBeGreaterThanOrEqual(minimum);
+    expect(padding.right, "right inset at " + width + "px").toBeGreaterThanOrEqual(minimum);
+    expect(padding.bottom, "bottom inset at " + width + "px").toBeGreaterThanOrEqual(minimum);
+    expect(padding.left, "left inset at " + width + "px").toBeGreaterThanOrEqual(minimum);
+  }
+});
