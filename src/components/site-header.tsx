@@ -9,7 +9,7 @@ export function SiteHeader({ locale = "id" }: { locale?: "id" | "en" }) {
       <header className="site-header">
         <Link className="brand-mark" href={homePath} aria-label="Arya home">arya<span>.</span></Link>
         <nav className="desktop-nav" aria-label={english ? "Main navigation" : "Navigasi utama"}>
-          <a href={prefix || "/"}>{english ? "Home" : "Home"}</a>
+          <a href={homePath}>{english ? "Home" : "Home"}</a>
           <a href={`${homePath}#profil`}>{english ? "Profile" : "Profil"}</a>
           <a href={`${homePath}#work`}>{english ? "Work" : "Karya"}</a>
           <a href={`${homePath}#contact`}>{english ? "Contact" : "Kontak"}</a>
