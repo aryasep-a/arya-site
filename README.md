@@ -11,8 +11,8 @@ npm run dev
 ## Stack
 - Next.js App Router and TypeScript
 - React and a lightweight custom CSS design system
-- CSS scroll-driven reveals and 3D transforms
-- CSS 3D hero illustration (no WebGL runtime)
+- CSS scroll-driven reveals and lightweight transforms
+- Animated anime-inspired CSS hero mascot (no WebGL runtime)
 - Static project routes and server-rendered content
 - Playwright end-to-end tests
 
@@ -26,7 +26,7 @@ npm run dev
 ## Content source
 - `content/facts.md` — audited factual inventory and source provenance
 - `src/content/site.ts` — identity and verified contact links
-- `src/content/projects.ts` — evidence-backed project facts and detail copy
+- `src/content/projects.ts` — evidence-backed project facts and structured, localized case-study sections
 
 Keep training metrics dated and explicitly label them as snapshots, never live telemetry. Email is copied to clipboard; do not change it to a mailto link.
 

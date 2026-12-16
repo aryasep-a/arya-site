@@ -21,7 +21,7 @@ test("project details render as separate pages with verified facts", async ({ pa
   await expect(page.getByText("8,406 / 10,000", { exact: true })).toBeVisible();
   await expect(page.getByText(/snapshot laporan, bukan telemetry live/i)).toBeVisible();
   await expect(page.locator(".detail-progress")).toContainText("84.06%");
-  await expect(page.locator(".process-track li")).toHaveCount(5);
+  await expect(page.locator(".project-case-section")).toHaveCount(7);
 
   await page.goto("/work/kawi-corpus");
   await expect(page.getByRole("heading", { name: "kawi-corpus", level: 1 })).toBeVisible();
@@ -29,7 +29,7 @@ test("project details render as separate pages with verified facts", async ({ pa
 
   await page.goto("/work/portfolio");
   await expect(page.getByRole("heading", { name: "Arya Portfolio", level: 1 })).toBeVisible();
-  await expect(page.getByText(/Portfolio ini menggunakan Next.js App Router/i)).toBeVisible();
+  await expect(page.getByText(/Website dibangun menggunakan Next\.js App Router/i)).toBeVisible();
 });
 
 test("legacy Kawi URL redirects to the new case page", async ({ page }) => {
@@ -182,16 +182,63 @@ test("skills marquee respects reduced motion", async ({ page }) => {
 });
 
 
-test("full profile tells the personal journey and explains Kawi for non-developers", async ({ page }) => {
+test("profile stays personal and links to Kawi without duplicating its case study", async ({ page }) => {
   await page.goto("/profile");
-  await expect(page.getByRole("heading", { name: /Cerita di balik karya|Perjalanan saya/i, level: 1 })).toBeVisible();
-  await expect(page.getByRole("heading", { name: /Singkatnya|TL;DR/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Cerita di balik karya|The story behind the work/i, level: 1 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Versi singkatnya|The short version/i })).toBeVisible();
   await expect(page.locator(".profile-tldr-copy")).toContainText(/mulai belajar.*2020/i);
-  await expect(page.getByRole("heading", { name: /Kawi itu apa/i })).toBeVisible();
-  await expect(page.getByText(/bukan chatbot siap pakai|belum menjadi asisten percakapan/i)).toBeVisible();
-  await expect(page.getByText(/14 Desember 2026.*snapshot|snapshot.*14 Desember 2026/i)).toBeVisible();
-  await expect(page.getByRole("link", { name: /lihat proyek Kawi|detail proyek Kawi/i })).toHaveAttribute("href", "/work/kawi");
-  await expect(page.getByRole("link", { name: /dataset kawi-corpus/i })).toHaveAttribute("href", "https://huggingface.co/datasets/KawiLM/kawi-corpus");
+  await expect(page.getByRole("heading", { name: /Fokus saat ini|Current focus/i })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Lihat proyek Kawi|Explore the Kawi project/i })).toHaveAttribute("href", "/work/kawi");
+  const profileText = (await page.locator("main").innerText()).toLowerCase();
+  for (const misplacedDetail of ["11,729,405,914", "44.45 gb", "validation loss", "byte-level bpe", "8,406 / 10,000", "decontamination", "uint16", "tokenisasi", "tokenization", "attention", "pretraining"]) {
+    expect(profileText).not.toContain(misplacedDetail.toLowerCase());
+  }
+  await page.goto("/en/profile");
+  const englishProfileText = (await page.locator("main").innerText()).toLowerCase();
+  for (const misplacedDetail of ["11,729,405,914", "44.45 gb", "validation loss", "byte-level bpe", "8,406 / 10,000", "decontamination", "uint16"]) {
+    expect(englishProfileText).not.toContain(misplacedDetail.toLowerCase());
+  }
+});
+
+test("Kawi case study owns model architecture, tokenizer, training and checkpoint detail", async ({ page }) => {
+  await page.goto("/work/kawi");
+  const detail = page.locator("main");
+  for (const term of ["RMSNorm", "RoPE", "SwiGLU"]) await expect(detail).toContainText(term);
+  await expect(detail).toContainText(/grouped-query attention/i);
+  await expect(detail).toContainText(/byte-level BPE.*32[.,]000/i);
+  await expect(detail).toContainText("8,406 / 10,000");
+  await expect(detail).toContainText("84.06%");
+  await expect(detail).toContainText(/not live telemetry|bukan data live/i);
+  await expect(detail).toContainText("Kawi-20M");
+  await expect(detail).toContainText("baseline");
+  await expect(detail).toContainText("kawi-tiny");
+  await expect(detail).toContainText("memvalidasi pipeline");
+  await expect(detail).toContainText(/fine-tuning|fine.tuning/i);
+  await page.goto("/en/work/kawi");
+  await expect(page.locator("main")).toContainText(/grouped-query attention/i);
+  await expect(page.locator("main")).toContainText("validates the pipeline from data through export");
+});
+
+test("kawi-corpus case study owns dataset composition, processing and licensing detail", async ({ page }) => {
+  await page.goto("/work/kawi-corpus");
+  const detail = page.locator("main");
+  await expect(detail).toContainText("11,729,405,914");
+  await expect(detail).toContainText("12,090,720");
+  await expect(detail).toContainText("44.45 GB");
+  await expect(detail).toContainText(/12 primary|12 bagian utama/i);
+  for (const source of ["StarCoderData", "Python-Edu", "FineWeb-Edu", "FineWeb-2 Indonesian", "Wikipedia Bahasa Indonesia", "Stack Exchange"]) await expect(detail).toContainText(source);
+  for (const stage of ["Deduplication", "Decontamination", "Fill-in-the-middle (FIM)"]) await expect(detail).toContainText(stage);
+  for (const format of ["uint16", "BOS/EOS"]) await expect(detail).toContainText(format);
+  await expect(detail).toContainText(/ODC-By 1.0/i);
+  for (const term of ["upstream", "atribusi", "share-alike", "gated"]) await expect(detail).toContainText(term);
+  await page.goto("/en/work/kawi-corpus");
+  const englishDetail = page.locator("main");
+  await expect(englishDetail).toContainText("11,729,405,914");
+  await expect(englishDetail).toContainText("12 primary pretraining parts");
+  await expect(englishDetail).toContainText("Indonesian Wikipedia");
+  await expect(englishDetail).toContainText("attribution");
+  await expect(englishDetail).toContainText("gated-access");
+  await expect(englishDetail).toContainText(/ODC-By 1.0/i);
 });
 
 test("full profile is localized and linked from both home pages", async ({ page }) => {
@@ -202,8 +249,8 @@ test("full profile is localized and linked from both home pages", async ({ page 
   await page.goto("/en/profile");
   await expect(page.locator("main[lang='en']")).toHaveCount(1);
   await expect(page.getByRole("heading", { name: /The story behind the work/i, level: 1 })).toBeVisible();
-  await expect(page.getByRole("heading", { name: /What is Kawi/i })).toBeVisible();
-  await expect(page.getByText(/dated snapshot.*14 December 2026|14 December 2026.*dated snapshot/i)).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Current focus/i })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Explore the Kawi project/i })).toHaveAttribute("href", "/en/work/kawi");
 });
 
 test("profile page has no horizontal overflow on mobile", async ({ page }) => {

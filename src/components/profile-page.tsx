@@ -9,7 +9,6 @@ export function ProfilePage({ locale = "id" }: { locale?: Locale }) {
   const english = locale === "en";
   const t = (value: { id: string; en: string }) => localized(value, locale);
   const home = english ? "/en" : "/";
-  const project = (slug: string) => (english ? "/en" : "") + "/work/" + slug;
 
   return (
     <>
@@ -61,7 +60,7 @@ export function ProfilePage({ locale = "id" }: { locale?: Locale }) {
                 <div className="profile-timeline-content">
                   <div className="profile-timeline-title">
                     <h3>{t(item.title)}</h3>
-                    {item.current && <span className="profile-history-tag">{english ? "CURRENT FOCUS" : "FOKUS SEKARANG"}</span>}
+                    {item.current && <span className="profile-current-tag">{english ? "CURRENT FOCUS" : "FOKUS SEKARANG"}</span>}
                     {item.historical && <span className="profile-history-tag">{english ? "PAST EXPERIENCE" : "PENGALAMAN LAMA"}</span>}
                   </div>
                   <p>{t(item.body)}</p>
@@ -91,98 +90,15 @@ export function ProfilePage({ locale = "id" }: { locale?: Locale }) {
           </div>
         </section>
 
-        <section className="profile-story-section profile-kawi-section">
+        <section className="profile-story-section profile-current-focus" aria-labelledby="profile-current-focus-title">
           <div className="profile-story-section-heading">
-            <span>05 / KAWI</span>
-            <h2>{t(profileStory.kawi.title)}</h2>
+            <span>05 / {english ? "CURRENT FOCUS" : "FOKUS SAAT INI"}</span>
+            <h2 id="profile-current-focus-title">{t(profileStory.currentFocus.title)}</h2>
           </div>
-          <p className="profile-kawi-lead">{t(profileStory.kawi.lead)}</p>
-          <div className="profile-analogy profile-why-kawi">
-            <h3>{t(profileStory.kawi.whyTitle)}</h3>
-            <p>{t(profileStory.kawi.why)}</p>
-          </div>
-          <div className="profile-analogy">
-            <h3>{t(profileStory.kawi.analogyTitle)}</h3>
-            <p>{t(profileStory.kawi.analogy)}</p>
-          </div>
-          <div className="profile-story-section-heading profile-subheading">
-            <span>{english ? "HOW IT WORKS" : "BAGAIMANA CARANYA"}</span>
-            <h3>{english ? "From text to a trained model" : "Dari teks menjadi model yang dilatih"}</h3>
-          </div>
-          <ol className="profile-kawi-steps">
-            {profileStory.kawi.steps.map((step) => (
-              <li key={step.title.id}>
-                <h4>{t(step.title)}</h4>
-                <p>{t(step.body)}</p>
-              </li>
-            ))}
-          </ol>
-          <div className="profile-kawi-facts">
-            {profileStory.kawi.facts.map((fact) => (
-              <div key={fact.label.id}>
-                <span>{t(fact.label)}</span>
-                <strong>{typeof fact.value === "string" ? fact.value : t(fact.value)}</strong>
-              </div>
-            ))}
-          </div>
-          <div className="profile-corpus-note">
-            <span>{english ? "THE DATASET BEHIND KAWI" : "DATASET DI BALIK KAWI"}</span>
-            <p>{t(profileStory.kawi.corpus)}</p>
-            <Link href={project("kawi-corpus")}>{english ? "Read the dataset case study" : "Baca studi dataset"} ↗</Link>
-          </div>
-        </section>
-
-        <section className="profile-story-section">
-          <div className="profile-story-section-heading">
-            <span>06 / {english ? "PROGRESS" : "PROGRES"}</span>
-            <h2>{t(profileStory.kawi.progressTitle)}</h2>
-            <p>{t(profileStory.kawi.progressDate)}</p>
-          </div>
-          <div className="profile-progress-panel">
-            <div className="profile-progress-main">
-              <strong>{profileStory.kawi.progressPercent}</strong>
-              <span>{profileStory.kawi.progressSteps} {english ? "training steps" : "langkah training"}</span>
-            </div>
-            <div className="profile-progress-track" role="progressbar" aria-label={english ? "Dated Kawi training progress" : "Progres training Kawi bertanggal"} aria-valuemin={0} aria-valuemax={100} aria-valuenow={84.06}>
-              <i />
-            </div>
-            <div className="profile-progress-metrics">
-              <div><span>{english ? "Tokens processed" : "Token diproses"}</span><strong>{profileStory.kawi.progressTokens}</strong></div>
-              <div><span>Validation loss</span><strong>{profileStory.kawi.progressLoss}</strong></div>
-            </div>
-            <p>{t(profileStory.kawi.sessionNote)}</p>
-            <p>{t(profileStory.kawi.progressExplanation)}</p>
-          </div>
-        </section>
-
-        <section className="profile-story-section">
-          <div className="profile-story-section-heading">
-            <span>07 / {english ? "LIMITS & NEXT STEPS" : "BATASAN & LANGKAH BERIKUTNYA"}</span>
-            <h2>{t(profileStory.kawi.limitationsTitle)}</h2>
-          </div>
-          <ul className="profile-limits-list">{profileStory.kawi.limitations.map((item) => <li key={item.id}>{t(item)}</li>)}</ul>
-          <div className="profile-next-steps">
-            <h3>{t(profileStory.kawi.nextTitle)}</h3>
-            <ol>{profileStory.kawi.next.map((item) => <li key={item.id}>{t(item)}</li>)}</ol>
-          </div>
-          <div className="profile-kawi-cta">
-            <div><span>{english ? "GO DEEPER" : "PELAJARI LEBIH JAUH"}</span><h3>{english ? "Explore the Kawi project" : "Lihat detail proyek Kawi"}</h3></div>
-            <Link href={project("kawi")}>{english ? "Kawi project details" : "Detail proyek Kawi"} ↗</Link>
-          </div>
-        </section>
-
-        <section className="profile-story-section profile-sources-section">
-          <div className="profile-story-section-heading">
-            <span>08 / SOURCES</span>
-            <h2>{t(profileStory.sourcesTitle)}</h2>
-          </div>
-          <div className="profile-source-list">
-            {profileStory.sources.map((source) => (
-              <a href={source.href} target="_blank" rel="noreferrer" key={source.href}>
-                <span><strong>{t(source.label)}</strong><small>{t(source.description)}</small></span><i>↗</i>
-              </a>
-            ))}
-          </div>
+          <p>{t(profileStory.currentFocus.body)}</p>
+          <Link className="profile-more-link" href={english ? "/en/work/kawi" : "/work/kawi"}>
+            {t(profileStory.currentFocus.link)} <span aria-hidden="true">↗</span>
+          </Link>
         </section>
       </main>
       <footer className="site-footer page-width profile-story-footer">
