@@ -22,9 +22,9 @@ export function ProjectDetail({ project, locale = "id" }: { project: Project; lo
         {project.slug === "kawi" && (
           <>
             <section className="detail-progress" aria-label={english ? "Training progress" : "Progres training"}>
-              <div><span>{english ? "TRAINING PROGRESS" : "PROGRES TRAINING"}</span><strong>84.06%</strong></div>
+              <div><span>{english ? "PRETRAINING" : "PRETRAINING"}</span><strong>100%</strong></div>
               <div className="detail-progress-track"><i /></div>
-              <small>{english ? "8,406 / 10,000 steps · report 14 Dec 2026 · not live telemetry" : "8,406 / 10,000 langkah · laporan 14 Dec 2026 · bukan data live"}</small>
+              <small>{english ? "10,000 / 10,000 steps · 5.24B tokens · val 2.3052 · released 19 Dec 2026 as v0.5.0-Base" : "10.000 / 10.000 langkah · 5,24B token · val 2.3052 · dirilis 19 Dec 2026 sebagai v0.5.0-Base"}</small>
             </section>
             <section className="detail-section">
               <h2>{english ? "Training pipeline" : "Alur training"}</h2>

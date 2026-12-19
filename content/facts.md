@@ -30,13 +30,13 @@ These links were present in previous portfolio source files and are retained as 
 - Active 100M experiment: a bilingual Indonesian-English decoder-only language model built from scratch in PyTorch.
 - Architecture documented in docs/architecture.md and src/kawi/model/config.py: Llama-style decoder-only design using RMSNorm, RoPE, SwiGLU and grouped-query attention (GQA).
 - The repository includes its own model, byte-level BPE tokenizer (32,000 vocabulary), data pipeline, pretraining, evaluation and export tooling.
-- Latest documented training report in README.md, CHANGELOG.md, docs/architecture.md and docs/release-runbook.md is dated 14 December 2026, session 4: 8,406 / 10,000 steps (84.06%), approximately 4.41B / 5.24B tokens, reported validation loss 2.3231.
-- This is a dated report, not live telemetry. Session 4 stopped at its time budget after the weekly Kaggle GPU quota was exhausted, not due to a training error. The next session was planned after the quota reset on 20 December 2026. Do not present this estimate or plan as a completed event.
-- The 100M checkpoint repository KawiLM/kawi-100m-ckpt is private and cannot be independently inspected from public artifacts. Public release of the 100M base model is not confirmed.
+- Pretraining completed 19 December 2026: 10,000 / 10,000 steps (5.24B tokens), final validation loss 2.3052, overall bpb 0.8909 (ppl 10.35). Per-source bpb: code 0.5976, py 0.6240, git 0.7570, tech 1.0155, id 1.0198, en 1.1286.
+- Base release v0.5.0 published 19 December 2026 at https://huggingface.co/KawiLM/kawi-100m (Apache-2.0, public): safetensors HF export + best.pt + eval.json + model card generated from eval.json. Git tag v0.5.0 in the Kawi repository.
+- HumanEval pass@1 0.0, MBPP pass@1 0.0039, MMLU-eng acc_norm 0.2618 are recorded honestly on the model card — this is a base model, not an Instruct model.
 - SFT v3 converter exists, but final SFT dataset assembly/preprocessing, fine-tuning and Instruct evaluation are not documented as complete.
 - Verified technical areas in code: Python, PyTorch, decoder-only model implementation, BPE tokenization, data cleaning/filtering/deduplication, decontamination, fill-in-the-middle (FIM), data sharding, distributed pretraining, evaluation (bits-per-byte, code and multiple-choice tasks), checkpointing, ONNX export and automated tests.
 - Relevant files inspected: README.md, CHANGELOG.md, pyproject.toml, docs/architecture.md, docs/release-runbook.md, docs/experiments/f2-ablation.md, src/kawi/model/config.py, src/kawi/tokenizer.py, src/kawi/data/sources.py, src/kawi/train.py, src/kawi/eval/, scripts/export_onnx.py and tests/.
-- Portfolio wording: “model bahasa bilingual yang dibangun dari nol; eksperimen 100M masih dalam tahap pretraining pada snapshot terakhir”, not “model 100M sudah dirilis”.
+- Portfolio wording: "model bahasa bilingual yang dibangun dari nol; pretraining 100M tuntas dan bobot base dirilis sebagai v0.5.0", bukan "model Instruct" atau "SFT selesai".
 
 ### 02 — kawi-corpus
 - Public dataset: https://huggingface.co/datasets/KawiLM/kawi-corpus.
@@ -135,7 +135,7 @@ The rebuild branch head at audit time was b035137ce9fef593a226430896e83d2e494eea
 ## Explicitly excluded claims
 Do not publish:
 - NEXORA AI, VelonUbot, Lauca, website-ai or Sambal Nusa as selected work: previous content inventory listed these as owner-supplied notes, but their project status/source links were not independently verified in this audit.
-- A public Kawi-100M release, completed pretraining, completed SFT, or live Kawi training metrics.
+- A completed SFT/Instruct release, or live Kawi training metrics. (The 100M base release v0.5.0 on 19 December 2026 is verified and may be published.)
 - Current availability/uptime of retired bots or Roblox tools.
 - Gemini API, Groq API or other vendor API names as standalone skills.
 - User counts, traffic, uptime, revenue, client counts, testimonials, measured business outcomes, service prices or invented metrics.

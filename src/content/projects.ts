@@ -19,44 +19,45 @@ export const projects: Project[] = [
     slug: "kawi",
     name: "Kawi",
     eyebrow: "LANGUAGE MODEL / FROM SCRATCH",
-    status: "TRAINING SNAPSHOT · 14 DEC 2026",
+    status: "v0.5.0-BASE DIRILIS · 19 DEC 2026",
     summary: "Model bahasa bilingual Indonesia–Inggris yang dibangun dari nol.",
     facts: [
-      { label: "Langkah training", value: "8,406 / 10,000" },
-      { label: "Progres", value: "84.06%" },
-      { label: "Token", value: "~4.41B / 5.24B" },
-      { label: "Validation loss", value: "2.3231" },
-      { label: "Laporan", value: "14 Dec 2026" }
+      { label: "Langkah training", value: "10,000 / 10,000" },
+      { label: "Token", value: "5.24B" },
+      { label: "Validation loss", value: "2.3052" },
+      { label: "Bits-per-byte", value: "0.8909" },
+      { label: "Rilis", value: "19 Dec 2026" }
     ],
     en: {
       eyebrow: "LANGUAGE MODEL / FROM SCRATCH",
-      status: "TRAINING SNAPSHOT · 14 DEC 2026",
+      status: "v0.5.0-BASE RELEASED · 19 DEC 2026",
       summary: "A bilingual Indonesian–English language model built from scratch.",
       facts: [
-        { label: "Training steps", value: "8,406 / 10,000" },
-        { label: "Progress", value: "84.06%" },
-        { label: "Tokens", value: "~4.41B / 5.24B" },
-        { label: "Validation loss", value: "2.3231" },
-        { label: "Report", value: "14 Dec 2026" }
+        { label: "Training steps", value: "10,000 / 10,000" },
+        { label: "Tokens", value: "5.24B" },
+        { label: "Validation loss", value: "2.3052" },
+        { label: "Bits-per-byte", value: "0.8909" },
+        { label: "Release", value: "19 Dec 2026" }
       ],
-      overview: "Kawi is a from-scratch bilingual decoder-only language-model experiment implemented in PyTorch. The latest public progress record is a dated training snapshot; the 100M experiment is not confirmed complete or publicly released.",
+      overview: "Kawi is a from-scratch bilingual decoder-only language model implemented in PyTorch. Pretraining completed on 19 December 2026 and the base weights are published as KawiLM/kawi-100m v0.5.0. It is a base model (no instruction tuning) — HumanEval pass@1 0.0 is recorded honestly on the model card.",
       details: [
         "Llama-style decoder-only architecture using RMSNorm, RoPE, SwiGLU and grouped-query attention.",
         "Own byte-level BPE tokenizer with a 32,000-token vocabulary.",
-        "The public Kawi-20M checkpoint is a baseline, not an Instruct model.",
-        "kawi-tiny has 2,146,624 parameters and is only a pipeline-validation checkpoint."
+        "Base release v0.5.0: 10,000 steps / 5.24B tokens, validation loss 2.3052, bpb 0.8909.",
+        "Per-source bpb: code 0.598 · py 0.624 · git 0.757 · tech 1.016 · id 1.020 · en 1.129."
       ]
     },
-    overview: "Kawi adalah eksperimen model bahasa bilingual Indonesia–Inggris berbasis decoder-only yang dibangun dari nol menggunakan PyTorch. Angka progres di halaman ini adalah snapshot laporan, bukan telemetry live. Eksperimen 100M belum terverifikasi selesai atau dirilis ke publik.",
+    overview: "Kawi adalah model bahasa bilingual Indonesia–Inggris berbasis decoder-only yang dibangun dari nol menggunakan PyTorch. Pretraining selesai 19 Desember 2026 dan bobot base-nya dirilis sebagai KawiLM/kawi-100m v0.5.0. Ini masih base model (belum tuning instruksi) — HumanEval pass@1 0.0 dicatat jujur di model card.",
     details: [
       "Arsitektur decoder-only bergaya Llama dengan RMSNorm, RoPE, SwiGLU, dan grouped-query attention.",
       "Tokenizer byte-level BPE buatan sendiri dengan vocabulary 32.000 token.",
-      "Checkpoint publik Kawi-20M adalah baseline, bukan model Instruct.",
-      "kawi-tiny memiliki 2.146.624 parameter dan hanya berfungsi sebagai checkpoint validasi pipeline."
+      "Rilis base v0.5.0: 10.000 langkah / 5,24B token, validation loss 2.3052, bpb 0.8909.",
+      "bpb per sumber: code 0,598 · py 0,624 · git 0,757 · tech 1,016 · id 1,020 · en 1,129."
     ],
     stack: ["Python", "PyTorch", "Transformer", "BPE Tokenizer", "Pretraining", "Model Evaluation", "ONNX"],
     links: [
       { label: "Source repository", href: "https://github.com/aryasep-a/Kawi" },
+      { label: "Kawi-100M v0.5.0 (base)", href: "https://huggingface.co/KawiLM/kawi-100m" },
       { label: "Kawi-20M baseline", href: "https://huggingface.co/KawiLM/kawi-20m-ckpt-a0" },
       { label: "kawi-tiny validation", href: "https://huggingface.co/KawiLM/kawi-tiny" }
     ]

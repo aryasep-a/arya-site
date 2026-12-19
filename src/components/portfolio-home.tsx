@@ -50,11 +50,11 @@ export function PortfolioHome({ locale = "id" }: { locale?: "id" | "en" }) {
             </div>
           </div>
           <div className="snapshot-row" data-testid="kawi-snapshot">
-            <div className="snapshot-title"><span className="snapshot-indicator"/> {english ? "KAWI / LAST TRAINING REPORT" : "KAWI / LAPORAN TRAINING TERAKHIR"} <small>14 DEC 2026</small></div>
-            <strong className="snapshot-value">84.06<span>%</span></strong>
-            <div className="snapshot-detail"><span>8,406 / 10,000 {english ? "steps" : "langkah"}</span><span>~4.41B / 5.24B tokens</span></div>
+            <div className="snapshot-title"><span className="snapshot-indicator"/> {english ? "KAWI / BASE RELEASE" : "KAWI / RILIS BASE"} <small>19 DEC 2026</small></div>
+            <strong className="snapshot-value">v0.5.0</strong>
+            <div className="snapshot-detail"><span>10,000 / 10,000 {english ? "steps" : "langkah"}</span><span>5.24B tokens · val 2.3052</span></div>
             <div className="snapshot-track"><i/></div>
-            <p>{english ? "Dated snapshot · not live telemetry" : "Snapshot bertanggal · bukan data live"}</p>
+            <p>{english ? "Pretraining complete · weights public at huggingface.co/KawiLM/kawi-100m" : "Pretraining tuntas · bobot publik di huggingface.co/KawiLM/kawi-100m"}</p>
           </div>
         </section>
 
