@@ -1,0 +1,39 @@
+---
+import type { CollectionEntry } from "astro:content";
+import type { Locale } from "../../lib/format";
+import SpotlightCard from "./SpotlightCard.astro";
+
+interface Props { projects: CollectionEntry<"work">[]; locale: Locale; }
+const { projects, locale } = Astro.props;
+const lab = projects
+  .filter((project) => project.data.group === "lab")
+  .sort((a, b) => a.id.localeCompare(b.id));
+const english = locale === "en";
+---
+<section class="section site-container" id="lab" data-motion-reveal>
+  <p class="section-kicker">{english ? "02 / Lab & experiments" : "02 / Lab & eksperimen"}</p>
+  <h2 class="section-heading">
+    {english ? "Work in progress stays labelled as work in progress." : "Yang masih dikerjakan tetap diberi status yang jujur."}
+  </h2>
+  <p class="section-lede">
+    {english
+      ? "These are active research tracks, not shipped models. Targets are goals, not completed results."
+      : "Ini jalur riset aktif, bukan model yang sudah dirilis. Angka target adalah tujuan, bukan hasil yang sudah dicapai."}
+  </p>
+  <div class="lab-grid">
+    {lab.map((project, index) => (
+      <SpotlightCard class="lab-card">
+        <div class="card-topline">
+          <span class="card-index">LAB / 0{index + 1}</span>
+          <span class="card-status">{english ? project.data.statusEn : project.data.status}</span>
+        </div>
+        <h3 class="card-title">{english ? project.data.titleEn : project.data.title}</h3>
+        <p class="card-description">{english ? project.data.summaryEn : project.data.summary}</p>
+        <p class="lab-note">{english ? project.data.overviewEn : project.data.overview}</p>
+        <a class="card-link" href={(english ? "/en" : "") + "/work/" + project.id}>
+          {english ? "View project notes" : "Lihat catatan proyek"} <span aria-hidden="true">↗</span>
+        </a>
+      </SpotlightCard>
+    ))}
+  </div>
+</section>

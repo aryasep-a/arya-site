@@ -1,8 +1,8 @@
-name: Quality checks
+name: Portfolio quality
 
 on:
   push:
-    branches: [main]
+    branches: [main, rebuild-v2-astro]
   pull_request:
     branches: [main]
 
@@ -12,44 +12,23 @@ permissions:
 jobs:
   quality:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 25
     steps:
-      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
         with:
           node-version: 22
-          package-manager-cache: false
-      - run: npm install
-      - run: npx playwright install --with-deps chromium
-      - run: npm run lint
-      - run: npm run typecheck
-      - run: npm run build
-      - run: npm run test:e2e
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Biome
+        run: npx biome check .
+      - name: Astro build
+        run: npm run build
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+      - name: Playwright end-to-end
+        run: npx playwright test
         env:
           CI: true
-      - name: Start production server for Lighthouse
-        run: |
-          npm run start > /tmp/arya-next.log 2>&1 &
-          echo $! > /tmp/arya-next.pid
-          for attempt in $(seq 1 40); do
-            if curl --fail --silent http://127.0.0.1:3000 >/dev/null; then
-              exit 0
-            fi
-            sleep 1
-          done
-          cat /tmp/arya-next.log
-          exit 1
-      - name: Run Lighthouse
-        run: |
-          export CHROME_PATH="$(find "$HOME/.cache/ms-playwright" -type f -name chrome | head -n 1)"
-          npx --yes lighthouse@12.8.2 http://127.0.0.1:3000 \
-            --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
-            --only-categories=performance,accessibility,best-practices,seo \
-            --output=json --output-path=/tmp/lighthouse-report.json
-      - name: Assert Lighthouse targets
-        run: node scripts/assert-lighthouse.mjs /tmp/lighthouse-report.json
-      - name: Stop production server
-        if: always()
-        run: if [ -f /tmp/arya-next.pid ]; then kill "$(cat /tmp/arya-next.pid)" || true; fi

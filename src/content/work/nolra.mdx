@@ -1,0 +1,40 @@
+---
+title: Nolra
+titleEn: Nolra
+group: lab
+status: ACTIVE WIP
+statusEn: ACTIVE WIP
+summary: Pipeline korpus streaming untuk mengumpulkan dan memproses teks Indonesia-dominan dengan state idempoten, deduplication, decontamination, dan penanganan retry.
+summaryEn: A streaming corpus pipeline for collecting and processing Indonesian-dominant text, with idempotent state, deduplication, decontamination, and retry handling.
+overview: Jalur kerja aktif berbasis Polars dengan target 50B raw token di infrastruktur gratis Kaggle dan Hugging Face. Belum ada bobot model yang dirilis.
+overviewEn: An active Polars-based workstream targeting 50B raw tokens on free Kaggle and Hugging Face infrastructure. No model weights have been released.
+metrics:
+  - { label: Target raw token, labelEn: Raw token target, value: 50, suffix: "B target" }
+  - { label: Bobot model, labelEn: Model weights, value: 0, suffix: " released" }
+links:
+  - { label: Repository Nolra, labelEn: Nolra repository, href: "https://github.com/NolraLM/Nolra" }
+  - { label: Dataset kurasi, labelEn: Curated dataset, href: "https://huggingface.co/datasets/openfloop/nolra-corpus" }
+  - { label: Dataset mentah, labelEn: Raw dataset, href: "https://huggingface.co/datasets/openfloop/nolra-raw" }
+limitations:
+  - "Status masih ACTIVE WIP; target 50B raw token belum boleh ditampilkan sebagai hasil tercapai."
+  - "Belum ada bobot model."
+limitationsEn:
+  - "This remains ACTIVE WIP; the 50B raw-token target must not be presented as an achieved result."
+  - "No model weights are available."
+detailsEn:
+  - { title: Pipeline design, body: "The repository documents a Polars streaming pipeline with deduplication, decontamination, on-disk idempotent state, and retry/rate-limit handling." }
+  - { title: Infrastructure and target, body: "The current target is 50B raw Indonesian-dominant tokens using free Kaggle and Hugging Face infrastructure. This is a target, not a completed dataset size." }
+  - { title: Current boundary, body: "The verified inventory records a test named test_done_check.py. There are no model weights yet; this is presented as an active corpus-pipeline workstream only." }
+stack: [Python, Polars, "Streaming pipeline", Deduplication, Decontamination, Kaggle, "Hugging Face"]
+---
+## Pipeline dan status
+
+Nolra adalah jalur kerja pipeline korpus aktif berbasis **Polars streaming**. Fitur yang tercatat mencakup deduplication, decontamination, state idempoten di disk, serta retry dan rate-limit handling.
+
+## Target dan infrastruktur
+
+Target saat ini adalah **50B raw token** yang dominan berbahasa Indonesia dengan memanfaatkan infrastruktur gratis Kaggle dan Hugging Face. Angka tersebut adalah target, bukan ukuran dataset yang sudah selesai.
+
+## Batasan status
+
+Inventaris bukti mencatat pengujian bernama **test_done_check.py**. Belum ada bobot model yang dirilis, jadi Nolra ditampilkan sebagai pekerjaan pipeline korpus yang masih aktif, bukan proyek model yang sudah selesai.

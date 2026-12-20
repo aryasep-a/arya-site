@@ -1,0 +1,22 @@
+---
+interface Props { class?: string; }
+const { class: className = "" } = Astro.props;
+---
+<article class:list={["spotlight-card", className]} data-spotlight>
+  <slot />
+</article>
+<script>
+  document.querySelectorAll("[data-spotlight]").forEach((node) => {
+    if (!(node instanceof HTMLElement)) return;
+    const card = node;
+    card.addEventListener("pointermove", (event) => {
+      const bounds = card.getBoundingClientRect();
+      card.style.setProperty("--mx", event.clientX - bounds.left + "px");
+      card.style.setProperty("--my", event.clientY - bounds.top + "px");
+      card.setAttribute("data-spotlight-active", "true");
+    });
+    card.addEventListener("pointerleave", () => {
+      card.setAttribute("data-spotlight-active", "false");
+    });
+  });
+</script>

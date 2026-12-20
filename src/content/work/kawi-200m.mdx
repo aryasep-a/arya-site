@@ -1,0 +1,40 @@
+---
+title: Kawi-200M
+titleEn: Kawi-200M
+group: lab
+status: PLANNING
+statusEn: PLANNING
+summary: Rencana fresh-start untuk model chat Indonesia berukuran 200M parameter, dengan sasaran evaluasi indonesian_rate minimal 0,8.
+summaryEn: A fresh-start plan for a 200M-parameter Indonesian chat model, with a target indonesian_rate of at least 0.8.
+overview: Status per inventaris PLANNING. Dokumen rencana dan keputusan sudah ada; corpus baru, tokenizer, dan bobot model belum tersedia.
+overviewEn: Inventory status PLANNING. Planning and decision documents exist; a new corpus, tokenizer, and model weights are not available yet.
+metrics:
+  - { label: Target parameter, labelEn: Parameter target, value: 200, suffix: "M target" }
+  - { label: Target Indonesian rate, labelEn: Indonesian rate target, value: 0.8, suffix: " target", decimals: 1 }
+links:
+  - { label: Repository Kawi-200M, labelEn: Kawi-200M repository, href: "https://github.com/aryasep-a/Kawi-200M" }
+  - { label: Rencana fase, labelEn: Project plan, href: "https://github.com/aryasep-a/Kawi-200M/blob/main/docs/PLAN.md" }
+  - { label: Catatan keputusan, labelEn: Decision notes, href: "https://github.com/aryasep-a/Kawi-200M/blob/main/docs/DECISIONS.md" }
+limitations:
+  - "Belum ada corpus, tokenizer, atau bobot baru."
+  - "Target 200M dan indonesian_rate ≥ 0,8 adalah sasaran perencanaan, bukan hasil eksperimen."
+limitationsEn:
+  - "No new corpus, tokenizer, or model weights are available yet."
+  - "The 200M size and indonesian_rate ≥ 0.8 are planning targets, not experimental results."
+detailsEn:
+  - { title: Planning documents, body: "The public repository contains docs/PLAN.md with phases 0–4 and docs/DECISIONS.md." }
+  - { title: Intended direction, body: "The plan targets a fresh-start Indonesian chat model at 200M parameters and an indonesian_rate of at least 0.8." }
+  - { title: Current boundary, body: "No new corpus, tokenizer, or model weights exist in the verified inventory. The project is shown as PLANNING only." }
+stack: [Python, "Model planning"]
+---
+## Dokumen rencana
+
+Repository publik memuat docs/PLAN.md dengan fase 0–4 dan docs/DECISIONS.md.
+
+## Arah yang dituju
+
+Rencana ini menargetkan model chat Indonesia fresh-start berukuran **200M parameter** dengan sasaran indonesian_rate **≥ 0,8**.
+
+## Status saat ini
+
+Statusnya tetap **PLANNING**. Inventaris audit secara eksplisit menyatakan belum ada corpus baru, tokenizer, atau bobot model. Angka target tidak ditampilkan sebagai hasil eksperimen.

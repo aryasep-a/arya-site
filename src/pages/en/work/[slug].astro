@@ -1,0 +1,21 @@
+---
+import { getEntry } from "astro:content";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import ProjectDetail from "../../../components/sections/ProjectDetail.astro";
+
+export const prerender = false;
+
+const project = await getEntry("work", Astro.params.slug ?? "");
+if (!project) {
+  Astro.response.status = 404;
+  return Astro.rewrite("/404");
+}
+---
+<BaseLayout
+  title={project.data.titleEn + " — Arya Septian Anggara"}
+  description={project.data.summaryEn}
+  locale="en"
+  path={"/en/work/" + project.id}
+>
+  <ProjectDetail project={project} locale="en" />
+</BaseLayout>

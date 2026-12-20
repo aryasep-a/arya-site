@@ -1,0 +1,19 @@
+---
+import HeroReveal from "../islands/HeroReveal";
+import AvatarTilt from "../islands/AvatarTilt";
+import type { Locale } from "../../lib/format";
+
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+---
+<section class="hero site-container" id="home" aria-labelledby="hero-title">
+  <HeroReveal client:load locale={locale} />
+  <div data-motion-reveal>
+    <AvatarTilt
+      client:visible
+      src="/images/avatar-arya.jpg"
+      alt="Avatar ilustrasi 3D Arya dengan hoodie hitam"
+      locale={locale}
+    />
+  </div>
+</section>

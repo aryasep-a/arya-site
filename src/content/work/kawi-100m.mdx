@@ -1,0 +1,56 @@
+---
+title: Kawi-100M
+titleEn: Kawi-100M
+group: selected
+status: PROVEN / LIVE
+statusEn: PROVEN / LIVE
+summary: Model bahasa Indonesia 100,1 juta parameter dengan arsitektur decoder-only PyTorch, training, evaluasi, ekspor, dan demo browser.
+summaryEn: A 100.1-million-parameter Indonesian language model built with decoder-only PyTorch, training, evaluation, exports, and a browser demo.
+overview: Rangkaian Kawi dimulai dari checkpoint 20M sebagai baseline eksperimen, lalu berkembang ke model 100M dan rilisan instruct. Demo live memakai API-first dengan fallback transformers.js di browser.
+overviewEn: The Kawi series began with 20M checkpoints as experimental baselines, then grew into a 100M model and an instruct release. The live demo uses an API-first flow with a transformers.js browser fallback.
+metrics:
+  - { label: Parameter, labelEn: Parameters, value: 100.1, suffix: "M" }
+  - { label: Langkah pretraining, labelEn: Pretraining steps, value: 10000, suffix: " steps" }
+  - { label: Token training, labelEn: Training tokens, value: 5.24, suffix: "B" }
+  - { label: Vocabulary, labelEn: Vocabulary, value: 32000, suffix: " tokens" }
+  - { label: Final validation loss, labelEn: Final validation loss, value: 2.3052, suffix: "", decimals: 4 }
+  - { label: Held-out evaluation loss, labelEn: Held-out evaluation loss, value: 2.3367, suffix: "", decimals: 4 }
+  - { label: BPB, labelEn: Bits per byte, value: 0.8564, suffix: "", decimals: 4 }
+links:
+  - { label: Repository Kawi, labelEn: Kawi repository, href: "https://github.com/aryasep-a/Kawi" }
+  - { label: Demo live, labelEn: Live demo, href: "https://aryaseptian.my.id/kawi-demo" }
+  - { label: Model Base v0.5.0, labelEn: Base model v0.5.0, href: "https://huggingface.co/KawiLM/kawi-100m" }
+  - { label: Model Instruct v1.0.0, labelEn: Instruct model v1.0.0, href: "https://huggingface.co/KawiLM/kawi-100m-instruct" }
+limitations:
+  - "Instruct v1.0.0 diuji pada 48 golden prompt: indonesian_rate 0,3333; format_rate 0,1; safety_rate 0,5."
+  - "Model masih sering repetitif dan kemampuan coding tercatat rendah: HumanEval pass@1 0,0%; MBPP pass@1 0,39%."
+  - "Skor MMLU engineering tercatat 26,18%; benchmark ini bukan klaim kemampuan umum."
+limitationsEn:
+  - "Instruct v1.0.0 was evaluated on 48 golden prompts: indonesian_rate 0.3333, format_rate 0.1, and safety_rate 0.5."
+  - "The model can still be repetitive and recorded coding scores are low: HumanEval pass@1 0.0%, MBPP pass@1 0.39%."
+  - "MMLU engineering was recorded at 26.18%; this benchmark is not a claim of general capability."
+detailsEn:
+  - { title: Architecture and training, body: "The model uses a decoder-only PyTorch architecture with RMSNorm, RoPE, SwiGLU, and GQA. The recorded run has 10,000 pretraining steps, 5.24 billion training tokens, and a 32,000-token byte-level BPE vocabulary." }
+  - { title: Evaluation snapshot, body: "Final validation loss is 2.3052, held-out evaluation loss is 2.3367, and bits-per-byte moved from 0.8909 to 0.8564. Recorded benchmarks are HumanEval pass@1 0.0%, MBPP pass@1 0.39%, and MMLU engineering 26.18%." }
+  - { title: Release and model lineage, body: "The public model line includes Base v0.5.0 and Instruct v1.0.0. Kawi-20M checkpoints a0 through a6 were supporting baselines before scaling to 100M; checkpoint a0 is listed with 934 Hugging Face downloads. Base v0.5.0 is listed with 181 downloads in the audit snapshot. Exports include safetensors, ONNX, and GGUF." }
+stack: [PyTorch, Python, RMSNorm, RoPE, SwiGLU, GQA, "Byte-level BPE", safetensors, ONNX, GGUF]
+---
+## Arsitektur dan proses
+
+Kawi-100M memakai arsitektur **decoder-only PyTorch** dengan RMSNorm, Rotary Positional Embeddings (RoPE), SwiGLU, dan Grouped-Query Attention (GQA). Run yang tercatat menyelesaikan **10.000 langkah pretraining** dengan **5,24 miliar token training** dan vocabulary byte-level BPE sebanyak **32.000 token**.
+
+## Snapshot evaluasi
+
+Final validation loss tercatat **2,3052**, held-out evaluation loss **2,3367**, dan bits-per-byte bergerak dari **0,8909 ke 0,8564**. Angka ini menggambarkan run dan evaluasi yang tercatat, bukan jaminan kualitas pada semua jenis prompt.
+
+Benchmark yang tersedia: HumanEval pass@1 **0,0%**, MBPP pass@1 **0,39%**, dan MMLU engineering **26,18%**.
+
+## Rilisan dan demo
+
+Rangkaian publik memuat Base **v0.5.0** dan Instruct **v1.0.0**. Sebelum skala 100M, checkpoint Kawi-20M a0–a6 dipakai sebagai baseline eksperimen; checkpoint a0 tercatat memiliki **934 unduhan** di Hugging Face. Base v0.5.0 tercatat memiliki **181 unduhan** pada snapshot audit. Artefak ekspor mencakup safetensors, ONNX, dan GGUF.
+
+Demo live tersedia di [/kawi-demo](/kawi-demo). Halaman demo menggunakan API-first dan fallback in-browser melalui transformers.js.
+
+## Batasan yang perlu dibaca
+
+Evaluasi Instruct v1.0.0 menggunakan 48 golden prompt dengan indonesian_rate **0,3333**, format_rate **0,1**, dan safety_rate **0,5**. Model masih sering repetitif. Benchmark coding yang tercatat juga masih rendah. Ini adalah eksperimen model kecil, bukan model produksi serbaguna.

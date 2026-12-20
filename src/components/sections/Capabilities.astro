@@ -1,0 +1,46 @@
+---
+import type { Locale } from "../../lib/format";
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const english = locale === "en";
+---
+<section class="section site-container" id="capabilities" data-motion-reveal>
+  <p class="section-kicker">{english ? "03 / Capabilities" : "03 / Kapabilitas"}</p>
+  <h2 class="section-heading">
+    {english ? "The work behind the releases." : "Pekerjaan teknis di balik rilisan."}
+  </h2>
+  <p class="section-lede">
+    {english
+      ? "Grouped around work visible in public repositories, release notes, and this website."
+      : "Dikelompokkan dari pekerjaan yang terlihat di repositori publik, catatan rilis, dan website ini."}
+  </p>
+  <div class="capability-grid">
+    <article class="capability">
+      <span class="capability-index">01 / LLM & PYTHON</span>
+      <h3>{english ? "Model engineering" : "Engineering model"}</h3>
+      <p>
+        {english
+          ? "Decoder-only PyTorch architecture, tokenizer workflows, training runs, evaluation, and model exports in safetensors, ONNX, and GGUF."
+          : "Arsitektur decoder-only PyTorch, alur tokenizer, training, evaluasi, serta ekspor model ke safetensors, ONNX, dan GGUF."}
+      </p>
+    </article>
+    <article class="capability">
+      <span class="capability-index">02 / WEB ENGINEERING</span>
+      <h3>{english ? "Web interfaces" : "Antarmuka web"}</h3>
+      <p>
+        {english
+          ? "A bilingual public portfolio, a live browser-based Kawi demo, and a server-side API proxy that keeps its API key out of the browser."
+          : "Website portofolio bilingual, demo Kawi berbasis browser yang live, serta API proxy server-side agar API key tidak dikirim ke browser."}
+      </p>
+    </article>
+    <article class="capability">
+      <span class="capability-index">03 / CI · TESTING · DATA</span>
+      <h3>{english ? "Pipelines & quality" : "Pipeline & kualitas"}</h3>
+      <p>
+        {english
+          ? "Corpus cleaning and streaming workflows, Playwright browser tests, static analysis, and free Kaggle and Hugging Face infrastructure in the Nolra workstream."
+          : "Workflow cleaning dan streaming korpus, pengujian browser Playwright, static analysis, serta infrastruktur gratis Kaggle dan Hugging Face pada jalur Nolra."}
+      </p>
+    </article>
+  </div>
+</section>
