@@ -15,15 +15,15 @@ export function HeroOrbit() {
         <span className="hero-demo-link">buka ↗</span>
       </div>
       <div className="hero-demo-body">
-        <p className="hero-demo-title">Coba langsung di browser</p>
+        <p className="hero-demo-title">Coba chat dengan model</p>
         <p className="hero-demo-desc">
-          Instruct v1.0.0 (eksperimental) &amp; Base v0.5.0 — 100% from scratch,
-          berjalan in-browser tanpa server.
+          Instruct v1.0.0 (eksperimental) — 100% from scratch, langsung jalan
+          tanpa unduhan lewat server demo.
         </p>
       </div>
       <div className="hero-demo-foot">
         <span>100% FROM SCRATCH</span>
-        <span>RUNS IN-BROWSER</span>
+        <span>SERVER API</span>
         <span>BILINGUAL ID/EN</span>
       </div>
     </Link>
