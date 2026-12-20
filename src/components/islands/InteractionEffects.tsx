@@ -39,8 +39,8 @@ export default function InteractionEffects() {
         const y = (event.clientY - rect.top) / rect.height;
         card.style.setProperty("--mx", event.clientX - rect.left + "px");
         card.style.setProperty("--my", event.clientY - rect.top + "px");
-        tiltX.set((0.5 - y) * 4.5);
-        tiltY.set((x - 0.5) * 4.5);
+        tiltX.set((0.5 - y) * 9);
+        tiltY.set((x - 0.5) * 9);
       } else {
         tiltX.set(0);
         tiltY.set(0);
