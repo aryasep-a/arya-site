@@ -53,7 +53,7 @@ test("project pages use balanced metrics and natural visitor-facing copy", async
 test("email supports mailto and copy, while public contact links remain available", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/");
-  await expect(page.locator('a[href="mailto:aryasep.anggara@gmail.com"]')).toBeVisible();
+  await expect(page.locator('a[href="mailto:aryasep.anggara@gmail.com"]').first()).toBeVisible();
   await expect(page.locator('a[href="https://github.com/aryasep-a"]')).toBeVisible();
   await expect(page.locator('a[href="https://instagram.com/aryasptn.a"]')).toBeVisible();
   await expect(page.locator('a[href="https://www.reddit.com/u/aryasep-a"]')).toBeVisible();
