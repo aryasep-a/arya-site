@@ -66,11 +66,11 @@ import { ArrowDown, ArrowUpRight } from "@phosphor-icons/react";
     const tick=(time:number)=>{if(!visible)return;frame=time;draw(time);if(!reduced)raf=requestAnimationFrame(tick);};
     const pointerMove=(event:PointerEvent)=>{const b=host.getBoundingClientRect();pointer.x=event.clientX-b.left;pointer.y=event.clientY-b.top;if(reduced)draw(frame);};
     const pointerLeave=()=>{pointer.x=-1000;pointer.y=-1000;};
-    const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible&&!reduced&&!raf)raf=requestAnimationFrame(tick);if(!visible&&raf){cancelAnimationFrame(raf);raf=0;}if(visible&&reduced)draw(0);});
+    const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible&&!reduced&&!raf)raf=requestAnimationFrame(tick);if(!visible&&raf)cancelAnimationFrame(raf);if(visible&&reduced)draw(0);});
     observer.observe(host);const resizeObserver=new ResizeObserver(resize);resizeObserver.observe(host);
     if(!coarse){host.addEventListener("pointermove",pointerMove,{passive:true});host.addEventListener("pointerleave",pointerLeave);}
-    resize();if(!reduced&&visible)raf=requestAnimationFrame(tick);
-    stopHeroField=()=>{cancelAnimationFrame(raf);raf=0;observer.disconnect();resizeObserver.disconnect();host.removeEventListener("pointermove",pointerMove);host.removeEventListener("pointerleave",pointerLeave);};
+    resize();if(!reduced)raf=requestAnimationFrame(tick);
+    stopHeroField=()=>{cancelAnimationFrame(raf);observer.disconnect();resizeObserver.disconnect();host.removeEventListener("pointermove",pointerMove);host.removeEventListener("pointerleave",pointerLeave);};
   };
   document.addEventListener("astro:page-load",setupHeroField);setupHeroField();
 </script>

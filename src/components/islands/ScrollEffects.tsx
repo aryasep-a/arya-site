@@ -33,6 +33,17 @@ export default function ScrollEffects() {
 
       gsap.utils.toArray<HTMLElement>("[data-motion-reveal]").forEach((section) => {
         gsap.fromTo(
+          section,
+          { "--section-line": 0 },
+          {
+            "--section-line": 1,
+            duration: 0.78,
+            ease: "power2.out",
+            scrollTrigger: { trigger: section, start: "top 82%", once: true },
+          },
+        );
+
+        gsap.fromTo(
           section.querySelectorAll(
             ".section-kicker, .section-heading, .section-lede, .work-grid, .lab-grid, .capability-grid, .contact-panel",
           ),

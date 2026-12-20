@@ -17,6 +17,7 @@ test("homepage content, brand and one-language navigation",async({page})=>{
  await expect(page.locator('a[href^="/en"]')).toHaveCount(0);
  await expect(page.locator("#contact h2")).toHaveText("Mari ngobrol.");
  await expect(page.locator(".social-link svg")).toHaveCount(5);
+ await expect(page.locator(".capability-icon svg")).toHaveCount(4);
 });
 
 test("mobile drawer opens, closes by Escape, and closes after link selection",async({page})=>{
@@ -39,9 +40,12 @@ test("project pages have consistent Indonesian breadcrumbs and balanced metric l
  await expect(page.locator(".detail-back")).toHaveText("← Kembali ke karya pilihan");
  await expect(page.locator(".section-kicker")).toContainText("KARYA PILIHAN");
  await expect(page.getByText("2,3052",{exact:true}).first()).toBeVisible();
+ await expect(page.locator(".detail-metric").filter({hasText:"Final bpb"})).toContainText("0,8564");
+ await expect(page.locator(".detail-metric").filter({hasText:"Unduhan HF"})).toContainText("181");
  await page.goto("/work/kawi-corpus");
  await expect(page.locator(".detail-metric")).toHaveCount(4);
  await expect(page.locator(".detail-metric").filter({hasText:"TRAIN + VALIDATION"})).toHaveCount(1);
+ await expect(page.locator(".detail-metric").filter({hasText:"Bagian"})).toContainText("12");
  await expect(page.getByText(/11\.729\.405\.914/).first()).toBeVisible();
  for(const route of ["/work/kawi-200m","/work/nolra"]){
   await page.goto(route);await expect(page.locator(".detail-back")).toHaveText("← Kembali ke Lab");

@@ -47,10 +47,6 @@ export default function InteractionEffects() {
       }
 
       if (nextMagnetic) {
-        if (magnetic && magnetic !== nextMagnetic) {
-          magnetic.style.setProperty("--mag-x", "0px");
-          magnetic.style.setProperty("--mag-y", "0px");
-        }
         magnetic = nextMagnetic;
         const rect = magnetic.getBoundingClientRect();
         magneticX.set((event.clientX - rect.left - rect.width / 2) * 0.12);
