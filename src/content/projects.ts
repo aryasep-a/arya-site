@@ -22,14 +22,14 @@ export const projects: Project[] = [
     slug: "kawi",
     name: "Kawi",
     eyebrow: "LANGUAGE MODEL / FROM SCRATCH",
-    status: "v1.0.0-INSTRUCT DIRILIS · 20 DEC 2026",
+    status: "v1.0.0-INSTRUCT DIRILIS · 20 DES 2026",
     summary: "Model bahasa bilingual Indonesia–Inggris yang dibangun dari nol.",
     facts: [
-      { label: "Langkah pretraining", value: "10,000 / 10,000" },
+      { label: "Langkah pretraining", value: "10.000 / 10.000" },
       { label: "Token pretraining", value: "5.24B" },
       { label: "SFT v1.0.0", value: "28.598 pasangan, 4 iterasi" },
       { label: "bpb base / instruct", value: "0.8909 / 0.8564" },
-      { label: "Rilis", value: "Base 19 Dec · Instruct 20 Dec 2026" }
+      { label: "Rilis", value: "Base 19 Des · Instruct 20 Des 2026" }
     ],
     en: {
       eyebrow: "LANGUAGE MODEL / FROM SCRATCH",

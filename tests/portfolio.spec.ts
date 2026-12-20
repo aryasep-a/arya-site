@@ -19,8 +19,8 @@ test("home is concise and exposes three separate project pages", async ({ page }
 test("project details render as separate pages with verified facts", async ({ page }) => {
   await page.goto("/work/kawi");
   await expect(page.getByRole("heading", { name: "Kawi", level: 1 })).toBeVisible();
-  await expect(page.getByText("10,000 / 10,000", { exact: true })).toBeVisible();
-  await expect(page.getByText(/dirilis 19 Dec 2026 sebagai v0.5.0-Base/i)).toBeVisible();
+  await expect(page.getByText("10.000 / 10.000", { exact: true })).toBeVisible();
+  await expect(page.getByText(/dirilis 19 Des 2026 sebagai v0.5.0-Base/i)).toBeVisible();
   await expect(page.locator(".detail-progress")).toContainText("100%");
   await expect(page.locator(".process-track li")).toHaveCount(5);
 
