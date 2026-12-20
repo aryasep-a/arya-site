@@ -15,7 +15,7 @@ Personal developer portfolio focused on verified work: Kawi, kawi-corpus, and se
 - `/work/kawi`, `/work/kawi-corpus`, `/work/portfolio` — project details
 - `/en/work/*` — English project details
 - `/kawi` — permanent redirect to `/work/kawi` for old links
-- `/kawi-demo` — in-browser Kawi demo (self-contained; do not edit — see below)
+- `/kawi-demo` — Kawi demo (server API with in-browser fallback; self-contained route; do not edit — see below)
 
 ## Structure
 ```
@@ -36,7 +36,7 @@ DEPLOY.md
 ```
 
 ## Content rules
-- All Kawi figures are dated snapshots from public releases (Base v0.5.0: 10,000 steps / 5.24B tokens, val 2.3052, bpb 0.8909; Instruct v1.0.0 experimental: SFT 28,598 pairs, 4 iterations, bpb 0.8564, indonesian_rate 0.36, 100M capacity limit documented on the model card). Never present them as live telemetry; never invent numbers.
+- All Kawi figures are dated snapshots from public releases (Base v0.5.0: 10,000 steps / 5.24B tokens, val 2.3052, bpb 0.8909; Instruct v1.0.0 experimental: SFT 28,598 pairs, 4 iterations, bpb 0.8564, indonesian_rate 0.3333 (eval.json v1.0.0), 100M capacity limit documented on the model card). Never present them as live telemetry; never invent numbers.
 - Email is a copy-to-clipboard action only — never a mailto link or visible page text.
 - `src/app/kawi-demo/` and `vercel.json` must not be modified (demo is verified working; site CSP depends on vercel.json).
 
