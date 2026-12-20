@@ -76,8 +76,9 @@ test("Kawi demo preserves dark response and uses Syne, Inter, and JetBrains Mono
  expect(response.headers()["content-type"]).toContain("text/html");
  expect(response.headers()["content-security-policy"]).toContain("huggingface.co");
  const html=await response.text();
- expect(html).toContain("Kawi-100M Instruct");expect(html).toContain("--paper: #09090b");expect(html).toContain("--acc: #2dd4bf");
+ expect(html).toContain("Kawi-100M Instruct");expect(html).toContain("--paper:#09090b");expect(html).toContain("--surface:#141417");expect(html).toContain("--line:#27272a");expect(html).toContain("--teal:#2dd4bf");
  expect(html).toContain("family=Syne");expect(html).toContain("family=Inter");expect(html).toContain("family=JetBrains+Mono");
+ expect(html).toContain('data-set-mode="instruct"');expect(html).toContain('data-set-mode="base"');expect(html).toContain("Offline Replay · Output Asli Kawi-100M");expect(html).not.toContain("</>");
  expect(html).not.toContain("Newsreader");expect(html).not.toContain("Georgia, serif");
  await page.goto("/kawi-demo");await expect(page).toHaveTitle(/Kawi-100M Instruct/);
 });
