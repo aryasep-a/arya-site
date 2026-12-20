@@ -1,6 +1,8 @@
+import Link from "next/link";
+
 export function HeroOrbit() {
   return (
-    <a
+    <Link
       className="hero-demo-card"
       href="/kawi-demo"
       data-hero-demo
@@ -8,6 +10,7 @@ export function HeroOrbit() {
     >
       <div className="hero-demo-bar">
         <span className="hero-demo-dot" aria-hidden="true" />
+        <span data-hero-orbit aria-hidden="true" />
         <span>KAWI-100M / LIVE DEMO</span>
         <span className="hero-demo-link">buka ↗</span>
       </div>
@@ -23,6 +26,6 @@ export function HeroOrbit() {
         <span>RUNS IN-BROWSER</span>
         <span>BILINGUAL ID/EN</span>
       </div>
-    </a>
+    </Link>
   );
 }
