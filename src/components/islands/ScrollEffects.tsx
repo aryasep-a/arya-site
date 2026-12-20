@@ -50,9 +50,9 @@ export default function ScrollEffects() {
             { "--section-line": 0 },
             {
               "--section-line": 1,
-              duration: 0.78,
+              duration: 0.6,
               ease: "power2.out",
-              scrollTrigger: { trigger: section, start: "top 82%", once: true },
+              scrollTrigger: { trigger: section, start: "top 95%", end: "top 65%", once: true },
             },
           );
 
@@ -67,7 +67,7 @@ export default function ScrollEffects() {
               duration: 0.72,
               stagger: 0.07,
               ease: "power3.out",
-              scrollTrigger: { trigger: section, start: "top 78%", once: true },
+              scrollTrigger: { trigger: section, start: "top 95%", once: true },
             },
           );
         });
