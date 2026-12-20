@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "description": "Evidence-backed portfolio of Arya Septian Anggara",
-  "engines": { "node": "22.x" },
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -26,7 +28,7 @@
     "zod": "^3.25.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.0.0",
+    "@biomejs/biome": "2.6.11",
     "@playwright/test": "^1.57.0",
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
