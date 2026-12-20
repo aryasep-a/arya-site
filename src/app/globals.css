@@ -1270,3 +1270,19 @@ section {
     animation: none;
   }
 }
+
+/* Studi kasus: hasil terukur & visual detail */
+.detail-facts-results {
+  margin: 0 0 var(--space-5, 32px);
+}
+.detail-demo-cta .btn {
+  display: inline-block;
+  margin-top: 4px;
+}
+.detail-visual {
+  width: 100%;
+  max-width: 640px;
+  border: 1px solid var(--line, #d4d4d8);
+  border-radius: 10px;
+  display: block;
+}
