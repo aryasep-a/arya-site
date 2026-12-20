@@ -19,44 +19,48 @@ export const projects: Project[] = [
     slug: "kawi",
     name: "Kawi",
     eyebrow: "LANGUAGE MODEL / FROM SCRATCH",
-    status: "v0.5.0-BASE DIRILIS · 19 DEC 2026",
+    status: "v1.0.0-INSTRUCT DIRILIS · 20 DEC 2026",
     summary: "Model bahasa bilingual Indonesia–Inggris yang dibangun dari nol.",
     facts: [
-      { label: "Langkah training", value: "10,000 / 10,000" },
-      { label: "Token", value: "5.24B" },
-      { label: "Validation loss", value: "2.3052" },
-      { label: "Bits-per-byte", value: "0.8909" },
-      { label: "Rilis", value: "19 Dec 2026" }
+      { label: "Langkah pretraining", value: "10,000 / 10,000" },
+      { label: "Token pretraining", value: "5.24B" },
+      { label: "SFT v1.0.0", value: "28.598 pasangan, 4 iterasi" },
+      { label: "bpb base / instruct", value: "0.8909 / 0.8564" },
+      { label: "Rilis", value: "Base 19 Dec · Instruct 20 Dec 2026" }
     ],
     en: {
       eyebrow: "LANGUAGE MODEL / FROM SCRATCH",
-      status: "v0.5.0-BASE RELEASED · 19 DEC 2026",
+      status: "v1.0.0-INSTRUCT RELEASED · 20 DEC 2026",
       summary: "A bilingual Indonesian–English language model built from scratch.",
       facts: [
-        { label: "Training steps", value: "10,000 / 10,000" },
-        { label: "Tokens", value: "5.24B" },
-        { label: "Validation loss", value: "2.3052" },
-        { label: "Bits-per-byte", value: "0.8909" },
-        { label: "Release", value: "19 Dec 2026" }
+        { label: "Pretraining steps", value: "10,000 / 10,000" },
+        { label: "Pretraining tokens", value: "5.24B" },
+        { label: "SFT v1.0.0", value: "28.598 pairs, 4 iterations" },
+        { label: "bpb base / instruct", value: "0.8909 / 0.8564" },
+        { label: "Release", value: "Base 19 Dec · Instruct 20 Dec 2026" }
       ],
-      overview: "Kawi is a from-scratch bilingual decoder-only language model implemented in PyTorch. Pretraining completed on 19 December 2026 and the base weights are published as KawiLM/kawi-100m v0.5.0. It is a base model (no instruction tuning) — HumanEval pass@1 0.0 is recorded honestly on the model card.",
+      overview: "Kawi is a from-scratch bilingual decoder-only language model implemented in PyTorch. Base weights published as KawiLM/kawi-100m v0.5.0; the instruction-tuned Instruct v1.0.0 followed on 20 December 2026 (KawiLM/kawi-100m-instruct) — released honestly as experimental: instruction-following stays weak (indonesian_rate 0.36 on the golden set after 4 SFT iterations, a 100M capacity limit documented openly on the model card).",
       details: [
         "Llama-style decoder-only architecture using RMSNorm, RoPE, SwiGLU and grouped-query attention.",
         "Own byte-level BPE tokenizer with a 32,000-token vocabulary.",
         "Base release v0.5.0: 10,000 steps / 5.24B tokens, validation loss 2.3052, bpb 0.8909.",
+        "Instruct v1.0.0: SFT on 28.598 public pairs across 4 iterations (indonesian_rate plateau 0.28→0.36) — repetition penalty 1.3, bpb improved 0.8909→0.8564; limitations documented, gate relaxed honestly.",
         "Per-source bpb: code 0.598 · py 0.624 · git 0.757 · tech 1.016 · id 1.020 · en 1.129."
       ]
     },
-    overview: "Kawi adalah model bahasa bilingual Indonesia–Inggris berbasis decoder-only yang dibangun dari nol menggunakan PyTorch. Pretraining selesai 19 Desember 2026 dan bobot base-nya dirilis sebagai KawiLM/kawi-100m v0.5.0. Ini masih base model (belum tuning instruksi) — HumanEval pass@1 0.0 dicatat jujur di model card.",
+    overview: "Kawi adalah model bahasa bilingual Indonesia–Inggris berbasis decoder-only yang dibangun dari nol menggunakan PyTorch. Bobot base dirilis sebagai KawiLM/kawi-100m v0.5.0; versi tuning instruksi Instruct v1.0.0 menyusul 20 Desember 2026 (KawiLM/kawi-100m-instruct) — dirilis apa adanya sebagai eksperimental: instruction-following masih lemah (indonesian_rate 0.36 pada golden set setelah 4 iterasi SFT, batas kapasitas 100M yang didokumentasikan terbuka di model card).",
     details: [
       "Arsitektur decoder-only bergaya Llama dengan RMSNorm, RoPE, SwiGLU, dan grouped-query attention.",
       "Tokenizer byte-level BPE buatan sendiri dengan vocabulary 32.000 token.",
       "Rilis base v0.5.0: 10.000 langkah / 5,24B token, validation loss 2.3052, bpb 0.8909.",
+      "Instruct v1.0.0: SFT 28.598 pasangan publik dalam 4 iterasi (indonesian_rate plateau 0,28→0,36) — repetition penalty 1,3, bpb membaik 0,8909→0,8564; keterbatasan didokumentasikan, gerbang dilonggar secara jujur.",
       "bpb per sumber: code 0,598 · py 0,624 · git 0,757 · tech 1,016 · id 1,020 · en 1,129."
     ],
-    stack: ["Python", "PyTorch", "Transformer", "BPE Tokenizer", "Pretraining", "Model Evaluation", "ONNX"],
+    stack: ["Python", "PyTorch", "Transformer", "BPE Tokenizer", "Pretraining", "SFT", "Model Evaluation", "ONNX"],
     links: [
       { label: "Source repository", href: "https://github.com/aryasep-a/Kawi" },
+      { label: "Live demo (in-browser)", href: "/kawi-demo" },
+      { label: "Kawi-100M Instruct v1.0.0", href: "https://huggingface.co/KawiLM/kawi-100m-instruct" },
       { label: "Kawi-100M v0.5.0 (base)", href: "https://huggingface.co/KawiLM/kawi-100m" },
       { label: "Kawi-20M baseline", href: "https://huggingface.co/KawiLM/kawi-20m-ckpt-a0" },
       { label: "kawi-tiny validation", href: "https://huggingface.co/KawiLM/kawi-tiny" }

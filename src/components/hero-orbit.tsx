@@ -1,29 +1,28 @@
 export function HeroOrbit() {
   return (
-    <div className="hero-demo-card" data-hero-demo aria-label="Live demo Kawi-100M">
+    <a
+      className="hero-demo-card"
+      href="/kawi-demo"
+      data-hero-demo
+      aria-label="Buka live demo Kawi-100M"
+    >
       <div className="hero-demo-bar">
         <span className="hero-demo-dot" aria-hidden="true" />
         <span>KAWI-100M / LIVE DEMO</span>
-        <a
-          className="hero-demo-link"
-          href="/kawi-demo"
-          target="_blank"
-          rel="noreferrer"
-        >
-          fullscreen ↗
-        </a>
+        <span className="hero-demo-link">buka ↗</span>
       </div>
-      <iframe
-        className="hero-demo-frame"
-        src="/kawi-demo"
-        title="Live demo Kawi-100M — LLM berjalan di browser"
-        loading="lazy"
-      />
+      <div className="hero-demo-body">
+        <p className="hero-demo-title">Coba langsung di browser</p>
+        <p className="hero-demo-desc">
+          Instruct v1.0.0 (eksperimental) &amp; Base v0.5.0 — 100% from scratch,
+          berjalan in-browser tanpa server.
+        </p>
+      </div>
       <div className="hero-demo-foot">
         <span>100% FROM SCRATCH</span>
         <span>RUNS IN-BROWSER</span>
         <span>BILINGUAL ID/EN</span>
       </div>
-    </div>
+    </a>
   );
 }

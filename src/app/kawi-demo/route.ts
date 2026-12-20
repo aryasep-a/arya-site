@@ -30,6 +30,7 @@ const html = `<!doctype html>
   .presets { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
   .presets button { background:#0d0f14; border:1px solid var(--line); color:var(--dim); font-weight:400; padding:6px 12px; border-radius:8px; font-size:12px; }
   .presets button:hover { color:var(--txt); border-color:var(--acc); }
+  .warn { margin-top:12px; font-size:12px; color:var(--dim); background:#0d0f14; border:1px dashed var(--line); border-radius:8px; padding:10px 12px; }
   footer { margin-top:18px; font-size:12px; color:var(--dim); }
   a { color:var(--acc); text-decoration:none; }
 </style>
@@ -39,27 +40,33 @@ const html = `<!doctype html>
   <h1>Kawi-100M — Live Demo</h1>
   <p class="sub">LLM bilingual (Indonesia/Inggris) 100M parameter, dilatih <b>100% dari nol</b> —
   tanpa bobot pretrained, tanpa distilasi. Model berjalan <b>sepenuhnya di browser Anda</b>
-  (transformers.js + WebAssembly): tidak ada data yang dikirim ke server.
-  Ini base model, eksperimental — keluaran bisa melanjutkan teks alih-alih menjawab.</p>
+  (transformers.js + WebAssembly): tidak ada data yang dikirim ke server.</p>
 
-  <label>PROMPT</label>
-  <textarea id="prompt" placeholder="Tulis sesuatu…">Ibu kota Indonesia adalah</textarea>
-  <div class="presets">
-    <button data-p="Ibu kota Indonesia adalah">ID · ibu kota</button>
-    <button data-p="def fibonacci(n):">kode · fibonacci</button>
-    <button data-p="The capital of Indonesia is">EN · capital</button>
-    <button data-p="Resep membuat nasi goreng:">ID · resep</button>
-    <button data-p="Pantai Bali terkenal karena">ID · pantai</button>
+  <label>MODEL</label>
+  <div class="row" style="margin-top:6px">
+    <select id="modelsel">
+      <option value="instruct" selected>Kawi-100M Instruct v1.0.0 (instruksi, eksperimental)</option>
+      <option value="base">Kawi-100M v0.5.0 (base, text completion)</option>
+    </select>
+    <button id="load">Muat</button>
   </div>
+
+  <label id="promptLabel">PERINTAH / PROMPT</label>
+  <textarea id="prompt">Jelaskan apa itu rekursi untuk pemula.</textarea>
+  <div class="presets" id="presets"></div>
 
   <div class="row">
     <select id="maxtok"><option value="48">48 token</option><option value="96" selected>96 token</option><option value="160">160 token</option></select>
-    <button id="run" disabled>Memuat model…</button>
-    <span class="status" id="status">inisialisasi…</span>
+    <button id="run" disabled>Generate</button>
+    <span class="status" id="status">pilih model lalu klik Muat</span>
   </div>
 
   <div class="out" id="out">Keluaran akan muncul di sini.</div>
-  <footer>Bobot: <a href="https://huggingface.co/KawiLM/kawi-100m" target="_blank" rel="noreferrer">KawiLM/kawi-100m</a> (Apache-2.0) ·
+  <div class="warn"><b>Jujur soal batasnya:</b> model 100M eksperimental. Instruct sering repetitif dan
+  tidak selalu mengikuti instruksi (indonesian_rate 0.36 pada golden set); base melanjutkan teks alih-alih menjawab.
+  Selalu verifikasi output. Detail lengkap di model card.</div>
+  <footer>Bobot: <a href="https://huggingface.co/KawiLM/kawi-100m-instruct" target="_blank" rel="noreferrer">KawiLM/kawi-100m-instruct v1.0.0</a> ·
+  <a href="https://huggingface.co/KawiLM/kawi-100m" target="_blank" rel="noreferrer">KawiLM/kawi-100m v0.5.0</a> (Apache-2.0) ·
   Pipeline: <a href="https://github.com/aryasep-a/Kawi" target="_blank" rel="noreferrer">github.com/aryasep-a/Kawi</a> ·
   Arsitektur: Llama-style (RMSNorm, RoPE, SwiGLU, GQA), BPE 32K</footer>
 </div>
@@ -67,27 +74,78 @@ const html = `<!doctype html>
 <script type="module">
   const $ = (id) => document.getElementById(id);
   const status = $("status"), runBtn = $("run"), out = $("out"), promptEl = $("prompt");
-  let generator = null, generating = false;
+  const modelSel = $("modelsel"), promptLabel = $("promptLabel"), presetsEl = $("presets");
+  let generator = null, generating = false, loadedKey = null, isInstruct = false;
 
-  for (const b of document.querySelectorAll(".presets button")) {
-    b.addEventListener("click", () => { promptEl.value = b.dataset.p; });
+  const PRESETS = {
+    instruct: [
+      ["ID · jelaskan", "Jelaskan apa itu rekursi untuk pemula."],
+      ["ID · terjemah", "Terjemahkan ke bahasa Inggris: Saya sedang belajar membuat model AI."],
+      ["kode · fungsi", "Buat fungsi Python untuk menghitung faktorial."],
+      ["EN · explain", "Explain what a hash map is in two sentences."],
+    ],
+    base: [
+      ["ID · lanjutan", "Ibu kota Indonesia adalah"],
+      ["kode · fibonacci", "def fibonacci(n):"],
+      ["EN · lanjutan", "The capital of Indonesia is"],
+      ["ID · resep", "Resep membuat nasi goreng:"],
+    ],
+  };
+
+  function applyPresets(kind) {
+    presetsEl.innerHTML = "";
+    for (const [t, p] of PRESETS[kind]) {
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = t; b.dataset.p = p;
+      b.addEventListener("click", () => { promptEl.value = p; });
+      presetsEl.append(b);
+    }
+    promptEl.value = PRESETS[kind][0][1];
+  }
+  applyPresets("instruct");
+
+  async function loadModel(kind) {
+    if (loadedKey === kind && generator) return;
+    runBtn.disabled = true;
+    const repo = kind === "instruct" ? "KawiLM/kawi-100m-instruct" : "KawiLM/kawi-100m";
+    const sizeNote = kind === "instruct" ? "~120MB" : "~125MB";
+    status.textContent = "mengunduh bobot (" + sizeNote + ", sekali saja — tersimpan di cache browser)…";
+    try {
+      const { pipeline } = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.5");
+      generator = await pipeline("text-generation", repo, { dtype: "q8" });
+      loadedKey = kind;
+      isInstruct = kind === "instruct";
+      status.textContent = "siap — model jalan lokal di device Anda";
+      runBtn.disabled = false;
+    } catch (err) {
+      status.textContent = "gagal memuat model: " + (err?.message ?? err);
+    }
   }
 
-  status.textContent = "memuat transformers.js…";
-  try {
-    const { pipeline } = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.5");
-    status.textContent = "mengunduh bobot (~100MB, sekali saja — tersimpan di cache browser)…";
-    generator = await pipeline("text-generation", "KawiLM/kawi-100m", { dtype: "q8" });
-    status.textContent = "siap — model jalan lokal di device Anda";
-    runBtn.textContent = "Generate";
-    runBtn.disabled = false;
-  } catch (err) {
-    status.textContent = "gagal memuat model: " + (err?.message ?? err);
+  $("load").addEventListener("click", () => loadModel(modelSel.value));
+  modelSel.addEventListener("change", () => {
+    applyPresets(modelSel.value);
+    promptLabel.textContent = modelSel.value === "instruct" ? "PERINTAH / INSTRUKSI" : "PROMPT (text completion)";
+    if (loadedKey && loadedKey !== modelSel.value) status.textContent = "model berubah — klik Muat untuk pindah";
+  });
+
+  function buildPrompt() {
+    const user = promptEl.value.trim();
+    if (!user) return null;
+    if (!isInstruct) return user;
+    // chat template Instruct v1.0.0: single-turn user message
+    const t = generator.tokenizer;
+    if (t && typeof t.apply_chat_template === "function") {
+      try {
+        return t.apply_chat_template([{ role: "user", content: user }], { add_generation_prompt: true, tokenize: false });
+      } catch (e) { /* fallback ke template manual */ }
+    }
+    return "<|bos|><|user|>\n" + user + "<|end|>\n<|assistant|>\n";
   }
 
   runBtn.addEventListener("click", async () => {
-    if (generating) return;
-    const prompt = promptEl.value.trim();
+    if (generating || !generator) return;
+    const prompt = buildPrompt();
     if (!prompt) return;
     generating = true;
     runBtn.disabled = true;
@@ -108,7 +166,7 @@ const html = `<!doctype html>
         max_new_tokens: Number($("maxtok").value),
         do_sample: true,
         temperature: 0.8,
-        repetition_penalty: 1.35,
+        repetition_penalty: 1.3,
         streamer,
       });
     } catch (err) {

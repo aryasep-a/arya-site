@@ -50,11 +50,11 @@ export function PortfolioHome({ locale = "id" }: { locale?: "id" | "en" }) {
             </div>
           </div>
           <div className="snapshot-row" data-testid="kawi-snapshot">
-            <div className="snapshot-title"><span className="snapshot-indicator"/> {english ? "KAWI / BASE RELEASE" : "KAWI / RILIS BASE"} <small>19 DEC 2026</small></div>
-            <strong className="snapshot-value">v0.5.0</strong>
-            <div className="snapshot-detail"><span>10,000 / 10,000 {english ? "steps" : "langkah"}</span><span>5.24B tokens · val 2.3052</span></div>
+            <div className="snapshot-title"><span className="snapshot-indicator"/> {english ? "KAWI / INSTRUCT RELEASE" : "KAWI / RILIS INSTRUCT"} <small>20 DEC 2026</small></div>
+            <strong className="snapshot-value">v1.0.0</strong>
+            <div className="snapshot-detail"><span>{english ? "Base v0.5.0 · SFT 28.598 pairs" : "Base v0.5.0 · SFT 28.598 pasangan"}</span><span>bpb 0.8909 → 0.8564</span></div>
             <div className="snapshot-track"><i/></div>
-            <p>{english ? "Pretraining complete · weights public at huggingface.co/KawiLM/kawi-100m" : "Pretraining tuntas · bobot publik di huggingface.co/KawiLM/kawi-100m"}</p>
+            <p>{english ? "Instruct v1.0.0 experimental · honest limits on the model card · huggingface.co/KawiLM/kawi-100m-instruct" : "Instruct v1.0.0 eksperimental · batasan jujur di model card · huggingface.co/KawiLM/kawi-100m-instruct"}</p>
           </div>
         </section>
 
