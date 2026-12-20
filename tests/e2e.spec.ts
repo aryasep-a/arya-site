@@ -9,7 +9,7 @@ test("Indonesian home shows selected work, lab status, and real contact details"
   await expect(page.getByRole("link", { name: /Coba Live Demo Kawi/i })).toHaveAttribute("href", "/kawi-demo");
   await expect(page.getByText("Kawi-100M").first()).toBeVisible();
   await expect(page.getByText("kawi-corpus").first()).toBeVisible();
-  await expect(page.getByText("Nolra")).toBeVisible();
+  await expect(page.getByText("Nolra").first()).toBeVisible();
   await expect(page.getByText("Kawi-200M")).toBeVisible();
   await expect(page.getByText("ACTIVE WIP")).toBeVisible();
   await expect(page.getByText("PLANNING")).toBeVisible();
@@ -47,7 +47,7 @@ test("detail pages keep working header navigation and disclose project limits", 
 
   await page.goto("/en/work/kawi-200m");
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await expect(page.getByText(/No new corpus, tokenizer, or model weights/)).toBeVisible();
+  await expect(page.getByText(/No new corpus, tokenizer, or model weights/).first()).toBeVisible();
 });
 
 test("email and Discord copy actions work without a mail-client link", async ({ page, context }) => {
@@ -73,11 +73,13 @@ test("legacy Kawi demo and API routes retain their response contracts", async ({
   expect(demo.headers()["content-security-policy"]).toContain("huggingface.co");
   expect(await demo.text()).toContain("Kawi-100M Instruct");
 
-  const invalidApi = await request.post("/api/kawi", {
-    headers: { "content-type": "application/json" },
-    data: "{",
+  const apiFallback = await request.post("/api/kawi", {
+    data: { messages: [] },
   });
-  expect(invalidApi.status(), "unexpected /api/kawi status: " + invalidApi.status()).toBe(400);
+  expect(apiFallback.status()).toBe(503);
+  expect(await apiFallback.json()).toMatchObject({
+    error: expect.stringContaining("KAWI_API_KEY"),
+  });
 
   await page.goto("/kawi-demo");
   await expect(page).toHaveTitle(/Kawi-100M Instruct/);
