@@ -12,7 +12,7 @@ test("Indonesian home shows selected work, lab status, and real contact details"
   await expect(page.getByText("Nolra").first()).toBeVisible();
   await expect(page.getByText("Kawi-200M")).toBeVisible();
   await expect(page.getByText("ACTIVE WIP")).toBeVisible();
-  await expect(page.getByText("PLANNING")).toBeVisible();
+  await expect(page.getByText("PLANNING").first()).toBeVisible();
   await expect(page.locator('a[href="https://github.com/aryasep-a"]')).toBeVisible();
   await expect(page.locator('a[href="https://instagram.com/aryasptn.a"]')).toBeVisible();
   await expect(page.locator('a[href="https://www.reddit.com/u/aryasep-a"]')).toBeVisible();
