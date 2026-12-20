@@ -1,18 +1,15 @@
 name: Portfolio quality
-
 on:
   push:
-    branches: [main, rebuild-v2-astro]
+    branches: [main, overhaul/interactive-v4]
   pull_request:
     branches: [main]
-
 permissions:
   contents: read
-
 jobs:
   quality:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -22,17 +19,27 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install --no-audit --no-fund
-      - name: Biome safe fixes and formatting
-        run: |
-          npm run format
-          npx biome check --write .
+      - name: Biome format
+        run: npm run format
+      - name: Biome auto-fixes and check
+        run: npx biome check --write .
       - name: Biome check
         run: npm run check
+      - name: TypeScript
+        run: npm run typecheck
       - name: Astro build
         run: npm run build
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
       - name: Playwright end-to-end
-        run: npx playwright test
+        run: npm run test:e2e
         env:
           CI: true
+      - name: Upload E2E screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: overhaul-interactive-v4-screenshots
+          path: artifacts/screenshots/
+          if-no-files-found: warn
+          retention-days: 14

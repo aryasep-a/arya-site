@@ -9,6 +9,7 @@ export default function MotionReveal() {
     const stop = inView(
       "[data-motion-reveal]",
       (element) => {
+        if (!(element instanceof HTMLElement)) return;
         if (element.getAttribute("data-revealed") === "true") return;
         element.setAttribute("data-revealed", "true");
         if (reducedMotion) {

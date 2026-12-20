@@ -1,58 +1,33 @@
 ---
 import CopyEmail from "../islands/CopyEmail";
-import type { Locale } from "../../lib/format";
-
-interface Props { locale: Locale; }
-const { locale } = Astro.props;
-const english = locale === "en";
+import { ArrowUpRight } from "@phosphor-icons/react";
+import { siDiscord, siGithub, siInstagram, siReddit, siTelegram } from "simple-icons";
+const socials=[
+ {label:"GitHub",value:"aryasep-a",href:"https://github.com/aryasep-a",icon:siGithub},
+ {label:"Instagram",value:"@aryasptn.a",href:"https://instagram.com/aryasptn.a",icon:siInstagram},
+ {label:"Reddit",value:"u/aryasep-a",href:"https://www.reddit.com/u/aryasep-a",icon:siReddit},
+ {label:"Telegram",value:"@aryaseptian",href:"https://t.me/aryaseptian",icon:siTelegram},
+];
 ---
 <section class="section site-container" id="contact" data-motion-reveal>
-  <p class="section-kicker">{english ? "04 / Contact" : "04 / Kontak"}</p>
+  <p class="section-kicker">04 / KONTAK</p>
+  <h2 class="section-heading contact-heading">Mari ngobrol.</h2>
+  <p class="section-lede">Terbuka untuk obrolan soal software, model bahasa, dan sistem web yang berguna.</p>
   <div class="contact-panel">
-    <div class="contact-lede">
-      <h2>
-        {english
-          ? "Let’s talk about software, language models, or useful web systems."
-          : "Mari ngobrol soal software, model bahasa, atau sistem web yang berguna."}
-      </h2>
-      <p>
-        {english
-          ? "These are the public contact channels supplied for this portfolio."
-          : "Ini kanal kontak publik yang disiapkan untuk website portofolio ini."}
-      </p>
-    </div>
-    <div class="contact-list">
-      <div class="contact-item">
-        <div><small>Email</small><a href="mailto:aryasep.anggara@gmail.com"><strong>aryasep.anggara@gmail.com ↗</strong></a></div>
-        <CopyEmail client:load value="aryasep.anggara@gmail.com" label="Salin Email" successLabel="Tersalin ✓" />
-      </div>
-      <div class="contact-item">
-        <div>
-          <small>GitHub</small>
-          <a href="https://github.com/aryasep-a" target="_blank" rel="noreferrer"><strong>aryasep-a ↗</strong></a>
-        </div>
-      </div>
-      <div class="contact-item">
-        <div><small>Discord</small><strong>aryaseptian.a</strong></div>
-        <CopyEmail client:load value="aryaseptian.a" label="Salin" successLabel="Tersalin ✓" />
-      </div>
-      <div class="contact-item">
-        <div>
-          <small>Instagram</small>
-          <a href="https://instagram.com/aryasptn.a" target="_blank" rel="noreferrer"><strong>@aryasptn.a ↗</strong></a>
-        </div>
-      </div>
-      <div class="contact-item">
-        <div>
-          <small>Reddit</small>
-          <a href="https://www.reddit.com/u/aryasep-a" target="_blank" rel="noreferrer"><strong>u/aryasep-a ↗</strong></a>
-        </div>
-      </div>
-      <div class="contact-item">
-        <div>
-          <small>Telegram</small>
-          <a href="https://t.me/aryaseptian" target="_blank" rel="noreferrer"><strong>@aryaseptian ↗</strong></a>
-        </div>
+    <div class="contact-email"><small>KIRIM EMAIL</small><strong>aryasep.anggara@gmail.com</strong><CopyEmail client:load value="aryasep.anggara@gmail.com" label="Salin" successLabel="Tersalin"/></div>
+    <span class="contact-divider" aria-hidden="true"></span>
+    <div class="contact-socials">
+      {socials.map(item=>(
+        <a class="social-link" href={item.href} target="_blank" rel="noreferrer" data-magnetic>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d={item.icon.path}/></svg>
+          <span><small>{item.label}</small><strong>{item.value}</strong></span>
+          <ArrowUpRight size={15} weight="bold"/>
+        </a>
+      ))}
+      <div class="social-link social-copy">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d={siDiscord.path}/></svg>
+        <span><small>Discord</small><strong>aryaseptian.a</strong></span>
+        <CopyEmail client:load value="aryaseptian.a" label="Salin" successLabel="Tersalin"/>
       </div>
     </div>
   </div>

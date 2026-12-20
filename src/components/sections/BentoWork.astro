@@ -1,55 +1,34 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import type { Locale } from "../../lib/format";
+import { ArrowUpRight } from "@phosphor-icons/react";
 import MetricCounter from "../islands/MetricCounter";
+import ProjectGlyph from "./ProjectGlyph.astro";
 import SpotlightCard from "./SpotlightCard.astro";
-
 interface Props { projects: CollectionEntry<"work">[]; locale: Locale; }
-const { projects, locale } = Astro.props;
-const featured = projects
-  .filter((project) => project.data.group === "selected")
-  .sort((a, b) => a.id.localeCompare(b.id));
-const english = locale === "en";
+const { projects } = Astro.props;
+const featured=projects.filter(p=>p.data.group==="selected").sort((a,b)=>a.id.localeCompare(b.id));
 ---
 <section class="section site-container" id="work" data-motion-reveal>
-  <p class="section-kicker">{english ? "01 / Selected work" : "01 / Karya pilihan"}</p>
-  <h2 class="section-heading">
-    {english ? "Projects with evidence, not inflated claims." : "Proyek dengan bukti, bukan klaim yang dibesarkan."}
-  </h2>
-  <p class="section-lede">
-    {english
-      ? "Two public releases sit at the center. Open a case study for the architecture, numbers, links, and known limitations."
-      : "Dua rilisan publik jadi fokus utama. Buka studi kasus untuk melihat arsitektur, angka, tautan, dan batasan yang diketahui."}
-  </p>
+  <p class="section-kicker">01 / KARYA PILIHAN</p>
+  <h2 class="section-heading">Proyek yang punya jejak kerja dan hasil terukur.</h2>
+  <p class="section-lede">Dua rilisan publik jadi fokus utama. Buka studi kasus untuk melihat arsitektur, angka, tautan, dan batasan yang bisa diperiksa.</p>
   <div class="work-grid">
-    {featured.map((project, index) => (
-      <SpotlightCard class={index === 0 ? "spotlight-card-large" : ""}>
-        <div class="card-topline">
-          <span class="card-index">0{index + 1} / {project.id}</span>
-          <span class="card-status">{project.data.status}</span>
-        </div>
-        <h3 class="card-title">{english ? project.data.titleEn : project.data.title}</h3>
-        <p class="card-description">{english ? project.data.summaryEn : project.data.summary}</p>
+    {featured.map((project,index)=>(
+      <SpotlightCard class={index===0?"spotlight-card-large":""}>
+        <div class="card-topline"><span class="card-index">0{index+1} / {project.id}</span><span class="card-status">{project.data.status}</span></div>
+        <ProjectGlyph variant={project.id}/>
+        <h3 class="card-title">{project.data.title}</h3>
+        <p class="card-description">{project.data.summary}</p>
         <div class="card-metrics">
-          {project.data.metrics.slice(0, 2).map((metric) => (
+          {project.data.metrics.slice(0,2).map(metric=>(
             <div class="card-metric">
-              <strong class="mono">
-                <MetricCounter
-                  client:visible
-                  value={metric.value}
-                  suffix={metric.suffix}
-                  decimals={metric.decimals}
-                  locale={locale}
-                  label={english ? metric.labelEn : metric.label}
-                />
-              </strong>
-              <span>{english ? metric.labelEn : metric.label}</span>
+              <strong class="mono"><MetricCounter client:visible value={metric.value} suffix={metric.suffix} decimals={metric.decimals} locale="id" label={metric.label}/></strong>
+              <span>{metric.label}</span>
             </div>
           ))}
         </div>
-        <a class="card-link" href={(english ? "/en" : "") + "/work/" + project.id}>
-          {english ? "Read case study" : "Baca studi kasus"} <span aria-hidden="true">↗</span>
-        </a>
+        <a class="card-link" href={"/work/"+project.id}>Baca studi kasus <ArrowUpRight size={15} weight="bold"/></a>
       </SpotlightCard>
     ))}
   </div>

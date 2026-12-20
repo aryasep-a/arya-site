@@ -1,32 +1,25 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import type { Locale } from "../../lib/format";
+import { ArrowUpRight } from "@phosphor-icons/react";
 import MetricCounter from "../islands/MetricCounter";
 interface Props { project: CollectionEntry<"work">; locale: Locale; }
-const { project, locale } = Astro.props;
-const data = project.data;
-const english = locale === "en";
-const title = english ? data.titleEn : data.title;
-const description = english ? data.summaryEn : data.summary;
-const limitations = english ? data.limitationsEn : data.limitations;
+const { project }=Astro.props;
+const data=project.data;
+const isLab=data.group==="lab";
 ---
-<article class={"site-container project-detail project-" + project.id}>
+<article class={"site-container project-detail project-"+project.id}>
   <header class="detail-hero">
-    <a class="detail-back" href="/#work">← Kembali ke karya pilihan</a>
-    <p class="section-kicker">{data.group === "selected" ? "SELECTED WORK" : "LAB / EXPERIMENT"}</p>
-    <div class="card-topline detail-topline">
-      <span class="card-index">{project.id}</span>
-      <span class="card-status">{data.status}</span>
-    </div>
-    <h1 class="detail-title">{title}</h1>
-    <p class="detail-intro">{description}</p>
+    <a class="detail-back" href={isLab?"/#lab":"/#work"}>← Kembali ke {isLab?"Lab":"karya pilihan"}</a>
+    <p class="section-kicker">{isLab?"LAB & EKSPERIMEN":"KARYA PILIHAN"}</p>
+    <div class="card-topline detail-topline"><span class="card-index">{project.id}</span><span class="card-status">{data.status}</span></div>
+    <h1 class="detail-title">{data.title}</h1>
+    <p class="detail-intro">{data.summary}</p>
     <p class="detail-overview">{data.overview}</p>
     <div class="detail-metrics">
-      {data.metrics.map((metric) => (
+      {data.metrics.map(metric=>(
         <div class="detail-metric">
-          <strong class="mono">
-            <MetricCounter client:visible value={metric.value} suffix={metric.suffix} decimals={metric.decimals} locale="id" label={metric.label} />
-          </strong>
+          <strong class="mono"><MetricCounter client:visible value={metric.value} suffix={metric.suffix} decimals={metric.decimals} locale="id" label={metric.label}/></strong>
           <span>{metric.label}</span>
         </div>
       ))}
@@ -34,22 +27,10 @@ const limitations = english ? data.limitationsEn : data.limitations;
   </header>
   <div class="detail-content-grid">
     <section class="detail-body prose" aria-label="Detail proyek">
-      <slot />
-      {data.stack.length > 0 && (
-        <>
-          <h2>Tools dan teknik</h2>
-          <ul class="stack-list">{data.stack.map((item) => <li>{item}</li>)}</ul>
-        </>
-      )}
-      <div class="detail-links">
-        {data.links.map((link) => (
-          <a class="button button-secondary" href={link.href} target="_blank" rel="noreferrer">{link.label} ↗</a>
-        ))}
-      </div>
+      <slot/>
+      {data.stack.length>0&&(<><h2>Tools dan teknik</h2><ul class="stack-list">{data.stack.map(item=><li>{item}</li>)}</ul></>)}
+      <div class="detail-links">{data.links.map(link=><a class="button button-secondary" href={link.href} target="_blank" rel="noreferrer">{link.label}<ArrowUpRight size={14} weight="bold"/></a>)}</div>
     </section>
-    <aside class="limitations">
-      <h2>Batasan yang diketahui</h2>
-      <ul>{limitations.map((item) => <li>{item}</li>)}</ul>
-    </aside>
+    <aside class="limitations"><h2>Batasan yang diketahui</h2><ul>{data.limitations.map(item=><li>{item}</li>)}</ul></aside>
   </div>
 </article>
