@@ -60,12 +60,15 @@ test("project pages have consistent Indonesian breadcrumbs and balanced metric l
  await expect(page.getByText("50B target",{exact:true})).toHaveCount(0);
 });
 
-test("email and Discord copy controls copy the correct values",async({page,context})=>{
+test("email copy works and Discord is a direct link with configurable user ID",async({page,context})=>{
  await context.grantPermissions(["clipboard-read","clipboard-write"]);await page.goto("/");
  await page.locator(".contact-email").getByRole("button",{name:/Salin/}).click();
  await expect.poll(()=>page.evaluate(()=>navigator.clipboard.readText())).toBe("aryasep.anggara@gmail.com");
- await page.locator(".social-copy").getByRole("button",{name:/Salin/}).click();
- await expect.poll(()=>page.evaluate(()=>navigator.clipboard.readText())).toBe("aryaseptian.a");
+ const discord=page.locator("a[data-discord-link]");
+ await expect(discord).toBeVisible();
+ await expect(discord).toHaveAttribute("href",/discord\.com\//);
+ await expect(discord).toHaveAttribute("target","_blank");
+ await expect(discord).toHaveAttribute("rel","noopener noreferrer");
 });
 
 test("Kawi demo preserves dark response and uses Syne, Inter, and JetBrains Mono",async({page,request})=>{
@@ -73,8 +76,9 @@ test("Kawi demo preserves dark response and uses Syne, Inter, and JetBrains Mono
  expect(response.headers()["content-type"]).toContain("text/html");
  expect(response.headers()["content-security-policy"]).toContain("huggingface.co");
  const html=await response.text();
- expect(html).toContain("Kawi-100M Instruct");expect(html).toContain("--paper: #09090b");expect(html).toContain("--acc: #2dd4bf");
+ expect(html).toContain("Kawi-100M Instruct");expect(html).toContain("--paper:#09090b");expect(html).toContain("--surface:#141417");expect(html).toContain("--line:#27272a");expect(html).toContain("--teal:#2dd4bf");
  expect(html).toContain("family=Syne");expect(html).toContain("family=Inter");expect(html).toContain("family=JetBrains+Mono");
+ expect(html).toContain('data-set-mode="instruct"');expect(html).toContain('data-set-mode="base"');expect(html).toContain("Offline Replay · Output Asli Kawi-100M");expect(html).not.toContain("</>");
  expect(html).not.toContain("Newsreader");expect(html).not.toContain("Georgia, serif");
  await page.goto("/kawi-demo");await expect(page).toHaveTitle(/Kawi-100M Instruct/);
 });

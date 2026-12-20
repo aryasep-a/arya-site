@@ -1,17 +1,19 @@
-import { Buffer } from "node:buffer";
 import { CSP } from "../legacy/kawi-demo/csp";
-import { DEMO_HTML_B64 } from "../legacy/kawi-demo/demo_html";
+import { DEMO_HTML } from "../legacy/kawi-demo/demo_html";
 
 export const prerender = false;
 
 export function GET(): Response {
-  const html = Buffer.from(DEMO_HTML_B64, "base64").toString("utf8");
-  return new Response(html, {
+  return new Response(DEMO_HTML, {
     headers: {
       "content-type": "text/html; charset=utf-8",
       "content-security-policy": CSP,
       "x-content-type-options": "nosniff",
-      "cache-control": "public, max-age=0, must-revalidate",
+      "x-frame-options": "DENY",
+      "referrer-policy": "strict-origin-when-cross-origin",
+      "permissions-policy": "camera=(), microphone=(), geolocation=()",
+      "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+      "cache-control": "no-store",
     },
   });
 }

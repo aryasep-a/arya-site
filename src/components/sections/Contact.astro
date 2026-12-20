@@ -2,6 +2,7 @@
 import CopyEmail from "../islands/CopyEmail";
 import { ArrowUpRight } from "@phosphor-icons/react";
 import { siDiscord, siGithub, siInstagram, siReddit, siTelegram } from "simple-icons";
+import { DISCORD_PROFILE_URL, DISCORD_USER_ID } from "../../config/social";
 const socials=[
  {label:"GitHub",value:"aryasep-a",href:"https://github.com/aryasep-a",icon:siGithub},
  {label:"Instagram",value:"@aryasptn.a",href:"https://instagram.com/aryasptn.a",icon:siInstagram},
@@ -18,17 +19,17 @@ const socials=[
     <span class="contact-divider" aria-hidden="true"></span>
     <div class="contact-socials">
       {socials.map(item=>(
-        <a class="social-link" href={item.href} target="_blank" rel="noreferrer" data-magnetic>
+        <a class="social-link" href={item.href} target="_blank" rel="noopener noreferrer" data-magnetic>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d={item.icon.path}/></svg>
           <span><small>{item.label}</small><strong>{item.value}</strong></span>
           <ArrowUpRight size={15} weight="bold"/>
         </a>
       ))}
-      <div class="social-link social-copy">
+      <a class="social-link" href={DISCORD_PROFILE_URL} target="_blank" rel="noopener noreferrer" data-discord-link title={DISCORD_USER_ID ? "Buka profil Discord" : "Isi DISCORD_USER_ID di src/config/social.ts untuk membuka profil langsung"}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d={siDiscord.path}/></svg>
         <span><small>Discord</small><strong>aryaseptian.a</strong></span>
-        <CopyEmail client:load value="aryaseptian.a" label="Salin" successLabel="Tersalin"/>
-      </div>
+        <ArrowUpRight size={15} weight="bold"/>
+      </a>
     </div>
   </div>
 </section>
