@@ -13,4 +13,12 @@ const nav = [
   <nav class="header-nav" aria-label="Navigasi utama">
     {nav.map((item) => <a href={item.href}>{item.label}</a>)}
   </nav>
+  <details class="mobile-menu">
+    <summary aria-label="Buka navigasi" aria-controls="mobile-nav">
+      <span></span><span></span><span></span>
+    </summary>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Navigasi mobile">
+      {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+  </details>
 </header>
