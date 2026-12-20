@@ -23,7 +23,8 @@ export default function SiteNavigation() {
       }
       const sections = links.map((item) => document.getElementById(item.id))
         .filter((section): section is HTMLElement => section instanceof HTMLElement);
-      if (!sections.length) return;\n      setActive("");
+      if (!sections.length) return;
+      setActive("");
       observer = new IntersectionObserver((entries) => {
         const visible = entries.filter((entry) => entry.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
