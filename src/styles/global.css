@@ -1065,3 +1065,12 @@ html.motion-ready [data-motion-reveal]:not([data-revealed="true"]) {
     gap: 8px;
   }
 }
+
+.project-kawi-100m .detail-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.project-kawi-corpus .detail-metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.project-kawi-200m .detail-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 620px; }
+@media (max-width: 900px) {
+  .project-kawi-100m .detail-metrics,
+  .project-kawi-corpus .detail-metrics,
+  .project-kawi-200m .detail-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

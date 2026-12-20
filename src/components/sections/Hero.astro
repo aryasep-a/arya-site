@@ -1,19 +1,30 @@
 ---
-import HeroReveal from "../islands/HeroReveal";
-import AvatarTilt from "../islands/AvatarTilt";
-import type { Locale } from "../../lib/format";
-
-interface Props { locale: Locale; }
-const { locale } = Astro.props;
+import CopyEmail from "../islands/CopyEmail";
 ---
 <section class="hero site-container" id="home" aria-labelledby="hero-title">
-  <HeroReveal client:load locale={locale} />
-  <div data-motion-reveal>
-    <AvatarTilt
-      client:visible
-      src="/images/avatar-arya.jpg"
-      alt="Avatar ilustrasi 3D Arya dengan hoodie hitam"
-      locale={locale}
-    />
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Independent Software Developer</p>
+    <h1 class="hero-title" id="hero-title">Bikin web &amp; AI dari nol.</h1>
+    <p class="hero-deck">Model Kawi-100M dan web production, dibangun dengan bukti yang jelas.</p>
+    <div class="hero-actions">
+      <a class="button button-primary" href="/kawi-demo">Coba Live Demo Kawi <span aria-hidden="true">↗</span></a>
+      <a class="button button-secondary" href="/#work">Lihat karya pilihan <span aria-hidden="true">↓</span></a>
+      <a class="button button-secondary" href="mailto:aryasep.anggara@gmail.com">Email Arya <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="hero-proof">
+      <span>PyTorch · Python</span>
+      <span>Corpus pipeline</span>
+      <span>Astro · React</span>
+    </div>
+  </div>
+  <div class="hero-visual" aria-hidden="true">
+    <div class="bento-grid">
+      <div class="bento-tile tile-brand"><span class="tile-mark">A<span>.</span></span><span class="tile-caption">ARYA / BUILD LOG</span></div>
+      <div class="bento-tile tile-signal"><span class="signal-dot"></span><span class="tile-caption">SYSTEM ONLINE</span></div>
+      <div class="bento-tile tile-code"><span>01</span><span>PY</span><span>AI</span></div>
+      <div class="bento-tile tile-wide"><span class="tile-caption">LANGUAGE MODEL</span><strong>KAWI<span>.</span></strong><span class="tile-caption">100M PARAMETERS</span></div>
+      <div class="bento-tile tile-stack"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="bento-tile tile-orbit"><span class="orbit-ring"></span><span class="orbit-core"></span></div>
+    </div>
   </div>
 </section>

@@ -6,17 +6,15 @@ import BentoWork from "../components/sections/BentoWork.astro";
 import LabStrip from "../components/sections/LabStrip.astro";
 import Capabilities from "../components/sections/Capabilities.astro";
 import Contact from "../components/sections/Contact.astro";
-
 export const prerender = false;
 const projects = await getCollection("work");
 ---
 <BaseLayout
   title="Arya Septian Anggara — Independent Software Developer"
   description="Portofolio Arya Septian Anggara: model bahasa Indonesia Kawi, dataset kawi-corpus, eksperimen Nolra, dan engineering web."
-  locale="id"
   path="/"
 >
-  <Hero locale="id" />
+  <Hero />
   <BentoWork projects={projects} locale="id" />
   <LabStrip projects={projects} locale="id" />
   <Capabilities locale="id" />

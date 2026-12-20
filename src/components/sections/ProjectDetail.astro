@@ -2,72 +2,53 @@
 import type { CollectionEntry } from "astro:content";
 import type { Locale } from "../../lib/format";
 import MetricCounter from "../islands/MetricCounter";
-
 interface Props { project: CollectionEntry<"work">; locale: Locale; }
 const { project, locale } = Astro.props;
-const english = locale === "en";
 const data = project.data;
+const english = locale === "en";
 const title = english ? data.titleEn : data.title;
 const description = english ? data.summaryEn : data.summary;
 const limitations = english ? data.limitationsEn : data.limitations;
 ---
-<article class="site-container project-detail">
+<article class={"site-container project-detail project-" + project.id}>
   <header class="detail-hero">
-    <a class="detail-back" href={english ? "/en#work" : "/#work"}>
-      ← {english ? "Back to selected work" : "Kembali ke karya pilihan"}
-    </a>
+    <a class="detail-back" href="/#work">← Kembali ke karya pilihan</a>
     <p class="section-kicker">{data.group === "selected" ? "SELECTED WORK" : "LAB / EXPERIMENT"}</p>
     <div class="card-topline detail-topline">
       <span class="card-index">{project.id}</span>
-      <span class="card-status">{english ? data.statusEn : data.status}</span>
+      <span class="card-status">{data.status}</span>
     </div>
     <h1 class="detail-title">{title}</h1>
     <p class="detail-intro">{description}</p>
-    <p class="detail-overview">{english ? data.overviewEn : data.overview}</p>
+    <p class="detail-overview">{data.overview}</p>
     <div class="detail-metrics">
       {data.metrics.map((metric) => (
         <div class="detail-metric">
           <strong class="mono">
-            <MetricCounter
-              client:visible
-              value={metric.value}
-              suffix={metric.suffix}
-              decimals={metric.decimals}
-              locale={locale}
-              label={english ? metric.labelEn : metric.label}
-            />
+            <MetricCounter client:visible value={metric.value} suffix={metric.suffix} decimals={metric.decimals} locale="id" label={metric.label} />
           </strong>
-          <span>{english ? metric.labelEn : metric.label}</span>
+          <span>{metric.label}</span>
         </div>
       ))}
     </div>
   </header>
   <div class="detail-content-grid">
-    <section class="detail-body prose" aria-label={english ? "Project details" : "Detail proyek"}>
-      {english ? (
-        data.detailsEn.map((detail) => (
-          <>
-            <h2>{detail.title}</h2>
-            <p>{detail.body}</p>
-          </>
-        ))
-      ) : <slot />}
+    <section class="detail-body prose" aria-label="Detail proyek">
+      <slot />
       {data.stack.length > 0 && (
         <>
-          <h2>{english ? "Tools and techniques" : "Tools dan teknik"}</h2>
+          <h2>Tools dan teknik</h2>
           <ul class="stack-list">{data.stack.map((item) => <li>{item}</li>)}</ul>
         </>
       )}
       <div class="detail-links">
         {data.links.map((link) => (
-          <a class="button button-secondary" href={link.href} target="_blank" rel="noreferrer">
-            {english ? link.labelEn : link.label} ↗
-          </a>
+          <a class="button button-secondary" href={link.href} target="_blank" rel="noreferrer">{link.label} ↗</a>
         ))}
       </div>
     </section>
     <aside class="limitations">
-      <h2>{english ? "Known limitations" : "Batasan yang diketahui"}</h2>
+      <h2>Batasan yang diketahui</h2>
       <ul>{limitations.map((item) => <li>{item}</li>)}</ul>
     </aside>
   </div>
