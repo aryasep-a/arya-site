@@ -10,29 +10,35 @@ const links = [
 
 export default function SiteNavigation() {
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState(() => window.location.pathname.startsWith("/work/") && ["kawi-200m","nolra"].some((slug) => window.location.pathname.includes(slug)) ? "lab" : "work");
+  const [active, setActive] = useState("work");
   const reducedMotion = useReducedMotion();
 
   useEffect(() => {
-    const sections = links
-      .map((item) => document.getElementById(item.id))
-      .filter((section): section is HTMLElement => section instanceof HTMLElement);
-    if (!sections.length) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
+    let observer: IntersectionObserver | undefined;
+    const syncRoute = () => {
+      observer?.disconnect();
+      if (window.location.pathname.startsWith("/work/")) {
+        setActive(["kawi-200m", "nolra"].some((slug) => window.location.pathname.includes(slug)) ? "lab" : "work");
+        return;
+      }
+      const sections = links.map((item) => document.getElementById(item.id))
+        .filter((section): section is HTMLElement => section instanceof HTMLElement);
+      if (!sections.length) return;
+      observer = new IntersectionObserver((entries) => {
+        const visible = entries.filter((entry) => entry.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
         if (visible?.target instanceof HTMLElement) setActive(visible.target.id);
-      },
-      { rootMargin: "-22% 0px -58% 0px", threshold: [0.05, 0.2, 0.45] },
-    );
-
-    sections.forEach((section) => {
-      observer.observe(section);
-    });
-    return () => observer.disconnect();
+      }, { rootMargin: "-22% 0px -58% 0px", threshold: [0.05, 0.2, 0.45] });
+      sections.forEach((section) => observer?.observe(section));
+    };
+    syncRoute();
+    document.addEventListener("astro:page-load", syncRoute);
+    document.addEventListener("astro:after-swap", syncRoute);
+    return () => {
+      observer?.disconnect();
+      document.removeEventListener("astro:page-load", syncRoute);
+      document.removeEventListener("astro:after-swap", syncRoute);
+    };
   }, []);
 
   useEffect(() => {
