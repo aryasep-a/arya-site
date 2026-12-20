@@ -2,23 +2,29 @@
 import LangToggle from "../islands/LangToggle";
 import type { Locale } from "../../lib/format";
 
-interface Props { locale: Locale; path: string; }
+interface Props {
+  locale: Locale;
+  path: string;
+}
+
 const { locale, path } = Astro.props;
-const home = locale === "en" ? "/en" : "";
+const homePath = locale === "en" ? "/en" : "/";
 const labels = locale === "en"
   ? { work: "Work", lab: "Lab", focus: "Focus", contact: "Contact" }
   : { work: "Karya", lab: "Lab", focus: "Fokus", contact: "Kontak" };
+const isHome = path === "/" || path === "/en";
+const sectionHref = (id: string) => (isHome ? "#" + id : homePath + "#" + id);
 ---
 <header class="site-header site-container">
-  <a class="brand" href={home + "#home"} aria-label="Arya Septian Anggara, beranda">
+  <a class="brand" href={homePath + "#home"} aria-label="Arya Septian Anggara, beranda">
     <span class="brand-mark">A<i></i></span>
     <span>arya<span class="accent">.</span></span>
   </a>
   <nav class="header-nav" aria-label={locale === "en" ? "Main navigation" : "Navigasi utama"}>
-    <a href={home + "#work"}>{labels.work}</a>
-    <a href={home + "#lab"}>{labels.lab}</a>
-    <a href={home + "#capabilities"}>{labels.focus}</a>
-    <a href={home + "#contact"}>{labels.contact}</a>
+    <a href={sectionHref("work")}>{labels.work}</a>
+    <a href={sectionHref("lab")}>{labels.lab}</a>
+    <a href={sectionHref("capabilities")}>{labels.focus}</a>
+    <a href={sectionHref("contact")}>{labels.contact}</a>
   </nav>
   <LangToggle client:load locale={locale} currentPath={path} />
 </header>

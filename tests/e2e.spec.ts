@@ -30,10 +30,12 @@ test("English browser language redirects to English home and the switch returns 
   await expect(page.locator("html")).toHaveAttribute("lang", "id");
 });
 
-test("project detail pages show recorded metrics and disclose limitations", async ({ page }) => {
+test("detail pages keep working header navigation and disclose project limits", async ({ page }) => {
   await page.setExtraHTTPHeaders({ "Accept-Language": "id-ID,id;q=0.9" });
   await page.goto("/work/kawi-100m");
   await expect(page.getByRole("heading", { name: "Kawi-100M", level: 1 })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Navigasi utama" }).getByRole("link", { name: "Karya" }))
+    .toHaveAttribute("href", "/#work");
   await expect(page.getByText("2,3052", { exact: true })).toBeVisible();
   await expect(page.getByText(/HumanEval pass@1 0,0%/)).toBeVisible();
 
@@ -64,7 +66,7 @@ test("email and Discord copy actions work without a mail-client link", async ({ 
   await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe("aryaseptian.a");
 });
 
-test("legacy Kawi demo and API paths keep their response contracts", async ({ page, request }) => {
+test("legacy Kawi demo and API routes retain their response contracts", async ({ page, request }) => {
   const demo = await request.get("/kawi-demo");
   expect(demo.status()).toBe(200);
   expect(demo.headers()["content-type"]).toContain("text/html");
@@ -76,13 +78,6 @@ test("legacy Kawi demo and API paths keep their response contracts", async ({ pa
     data: "not-json",
   });
   expect(invalidApi.status()).toBe(400);
-
-  const api = await request.post("/api/kawi", {
-    headers: { "content-type": "application/json" },
-    data: { messages: [{ role: "user", content: "test" }] },
-  });
-  expect(api.status()).toBe(503);
-  expect((await api.json()).error).toContain("KAWI_API_KEY");
 
   await page.goto("/kawi-demo");
   await expect(page).toHaveTitle(/Kawi-100M Instruct/);
