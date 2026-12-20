@@ -37,6 +37,17 @@
       "includes": [
         "**/*.astro"
       ]
+    },
+    {
+      "includes": [
+        "**/*.css"
+      ],
+      "formatter": {
+        "enabled": false
+      },
+      "linter": {
+        "enabled": false
+      }
     }
   ]
 }
