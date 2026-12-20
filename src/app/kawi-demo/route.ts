@@ -83,7 +83,6 @@ const html = `<!doctype html>
     runBtn.disabled = false;
   } catch (err) {
     status.textContent = "gagal memuat model: " + (err?.message ?? err);
-    return;
   }
 
   runBtn.addEventListener("click", async () => {
