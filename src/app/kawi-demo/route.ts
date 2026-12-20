@@ -1,4 +1,9 @@
-<!doctype html>
+import { CSP } from "./csp";
+
+// Kawi-100M live demo (transformers.js in-browser).
+// HTML sumber: kawi-demo/index.html (repo Kawi); CSP scoped karena halaman ini
+// memuat script dari cdn.jsdelivr.net dan mengunduh bobot dari huggingface.co.
+const html = `<!doctype html>
 <html lang="id">
 <head>
 <meta charset="utf-8" />
@@ -118,3 +123,15 @@
 </script>
 </body>
 </html>
+`;
+
+export async function GET() {
+  return new Response(html, {
+    headers: {
+      "content-type": "text/html; charset=utf-8",
+      "content-security-policy": CSP,
+      "x-content-type-options": "nosniff",
+      "cache-control": "public, max-age=0, must-revalidate",
+    },
+  });
+}
