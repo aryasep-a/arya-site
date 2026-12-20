@@ -94,7 +94,7 @@ export default function InteractionEffects() {
       window.removeEventListener("pointermove", move);
       window.removeEventListener("blur", reset);
       if (card) card.style.removeProperty("transform");
-      unsubscribers.forEach((unsubscribe) => unsubscribe());
+      unsubscribers.forEach((unsubscribe) => { unsubscribe(); });
     };
   }, [tiltX, tiltY, magneticX, magneticY]);
 
