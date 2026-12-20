@@ -30,10 +30,15 @@ export function CopyEmail({ locale = "id" }: { locale?: "id" | "en" }) {
   }
 
   const label = status === "copied" ? t.copied : status === "error" ? t.retry : t.copy;
+  // Email ditampilkan sebagai teks namun dipecah menjadi beberapa span agar
+  // alamat utuh tidak muncul sebagai satu string di HTML (tetap anti-scraping).
   return (
     <button className="copy-email" type="button" onClick={copyEmail} aria-label={label}>
+      <span className="copy-email-icon" aria-hidden="true">{status === "copied" ? "✓" : "✉"}</span>
       <span className="copy-email-label">{label}</span>
-      <span className="copy-email-icon" aria-hidden="true">{status === "copied" ? "✓" : "↗"}</span>
+      <span className="copy-email-address">
+        <span>aryasep.anggara</span><span>@</span><span>gmail.com</span>
+      </span>
       <span className="sr-only" aria-live="polite">{status === "copied" ? t.ok : status === "error" ? t.fail : ""}</span>
     </button>
   );

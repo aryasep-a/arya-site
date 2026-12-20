@@ -71,7 +71,7 @@ export const projects: Project[] = [
     caseStudy: {
       problem: "Model bahasa publik untuk bahasa Indonesia hampir semuanya turunan model asing yang di-finetune: bobot awalnya tidak pernah terlatih pada teks Indonesia, datanya tidak terbuka, dan prosesnya tidak bisa direproduksi. Saya ingin membuktikan bahwa LLM kecil bisa dibangun dari nol — corpus, tokenizer, training, evaluasi — dan dipublikasikan seluruhnya secara terbuka dan bisa diaudit.",
       approach: [
-        "Membangun pipeline corpus Nolra (5,24B token) yang berjalan sepenuhnya di Kaggle CPU — filtering, deduplikasi, decontamination, FIM, tokenisasi, sharding — lalu mempublikasikannya sebagai dataset terpisah.",
+        "Membangun corpus kawi-corpus (5,24B token) yang berjalan sepenuhnya di Kaggle CPU — filtering, deduplikasi, decontamination, FIM, tokenisasi, sharding — lalu mempublikasikannya sebagai dataset terpisah.",
         "Menulis tokenizer byte-level BPE sendiri dengan vocabulary 32.000 token, bukan memakai tokenizer model lain.",
         "Melatih model decoder-only 100M bergaya Llama (RMSNorm, RoPE, SwiGLU, GQA) selama 10.000 langkah di atas 5,24B token.",
         "Menuning instruksi dengan SFT 28.598 pasangan publik dalam 4 iterasi, tanpa menyembunyikan angka yang jelek.",
@@ -87,13 +87,13 @@ export const projects: Project[] = [
       lessons: [
         "Kapasitas 100M adalah batas keras untuk instruction-following — iterasi berikutnya butuh skala parameter lebih besar, bukan sekadar lebih banyak epoch SFT.",
         "Mempublikasikan metrik yang jelek (indonesian_rate 0,36) justru menambah kredibilitas; menyembunyikannya akan merusak klaim 'semua bisa diverifikasi'.",
-        "Kualitas corpus (Nolra) lebih menentukan hasil akhir daripada tweaking arsitektur — pipeline data yang bisa direproduksi adalah fondasi."
+        "Kualitas corpus lebih menentukan hasil akhir daripada tweaking arsitektur — pipeline data yang bisa direproduksi adalah fondasi."
       ]
     },
     caseStudyEn: {
       problem: "Public language models for Indonesian are almost all fine-tuned derivatives of foreign models: the base weights were never trained on Indonesian text, the data is closed, and the process is not reproducible. I wanted to prove that a small LLM can be built from scratch — corpus, tokenizer, training, evaluation — and published entirely openly and auditable.",
       approach: [
-        "Built the Nolra corpus pipeline (5.24B tokens) running entirely on Kaggle CPU — filtering, deduplication, decontamination, FIM, tokenization, sharding — and published it as a separate dataset.",
+        "Built the kawi-corpus pipeline (5.24B tokens) running entirely on Kaggle CPU — filtering, deduplication, decontamination, FIM, tokenization, sharding — and published it as a separate dataset.",
         "Wrote my own byte-level BPE tokenizer with a 32,000-token vocabulary instead of reusing another model's tokenizer.",
         "Trained a 100M Llama-style decoder-only model (RMSNorm, RoPE, SwiGLU, GQA) for 10,000 steps over 5.24B tokens.",
         "Tuned instructions with SFT on 28,598 public pairs across 4 iterations, without hiding the bad numbers.",
@@ -109,7 +109,7 @@ export const projects: Project[] = [
       lessons: [
         "100M capacity is a hard limit for instruction-following — the next iteration needs more parameters, not just more SFT epochs.",
         "Publishing bad metrics (indonesian_rate 0.36) adds credibility; hiding them would break the 'everything is verifiable' claim.",
-        "Corpus quality (Nolra) matters more than architecture tweaking — a reproducible data pipeline is the foundation."
+        "Corpus quality matters more than architecture tweaking — a reproducible data pipeline is the foundation."
       ]
     }
   },

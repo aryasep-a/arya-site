@@ -6,7 +6,7 @@ test("home is concise and exposes three separate project pages", async ({ page }
   page.on("console", (message) => { if (message.type() === "error") errors.push(message.text()); });
   await page.goto("/");
   await expect(page.getByRole("heading", { name: /Arya Septian Anggara/i, level: 1 })).toBeVisible();
-  await expect(page.getByText(/Independent developer/i).first()).toBeVisible();
+  await expect(page.getByText(/Pengembang independen/i).first()).toBeVisible();
   await expect(page.locator("[data-project-card]")).toHaveCount(3);
   for (const slug of ["kawi", "kawi-corpus", "portfolio"]) {
     await expect(page.locator(`a[href="/work/${slug}"]`).first()).toBeVisible();
@@ -44,7 +44,9 @@ test("email is copied, not linked to a mail client", async ({ page, context }) =
   await page.goto("/");
   await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
   const expectedEmail = ["aryasep", "anggara"].join(".") + "@" + ["gmail", "com"].join(".");
-  await expect(page.getByText(expectedEmail)).toHaveCount(0);
+  // Email sekarang ditampilkan sebagai teks (dipecah per-span agar tidak mudah di-scrape)
+  await expect(page.locator(".copy-email-address")).toContainText("aryasep.anggara");
+  await expect(page.locator(".copy-email-address")).toContainText("gmail.com");
   const copy = page.getByRole("button", { name: /salin email|copy email/i });
   await expect(copy).toBeVisible();
   await copy.focus();

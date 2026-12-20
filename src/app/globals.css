@@ -160,7 +160,7 @@ section {
   z-index: 30;
   top: 0;
   border-bottom: 1px solid var(--line);
-  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  background: color-mix(in srgb, var(--bg) 96%, transparent);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
 }
@@ -726,6 +726,13 @@ section {
   color: var(--muted);
 }
 
+.copy-email-address {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
 /* ------------------------------------------------------------
    Footer
    ------------------------------------------------------------ */
@@ -1010,8 +1017,8 @@ section {
    ------------------------------------------------------------ */
 .hero-demo-card {
   display: block;
+  width: 100%;
   margin-top: clamp(40px, 6vw, 64px);
-  max-width: 640px;
   padding: 20px 24px;
   border: 1px solid var(--line);
   border-radius: var(--radius);

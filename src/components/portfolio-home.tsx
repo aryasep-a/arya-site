@@ -32,7 +32,7 @@ export function PortfolioHome({ locale = "id" }: { locale?: "id" | "en" }) {
           <div className="hero-content">
             <p className="eyebrow">
               <span className="pulse-dot" aria-hidden="true" />
-              {english ? "INDEPENDENT DEVELOPER — TANGERANG, ID" : "INDEPENDENT DEVELOPER — TANGERANG, ID"}
+              {english ? "INDEPENDENT DEVELOPER — TANGERANG, ID" : "PENGEMBANG INDEPENDEN — TANGERANG, ID"}
             </p>
             <h1>{english ? "Arya Septian Anggara — building from scratch, showing the work." : "Arya Septian Anggara — membangun dari nol, menunjukkan prosesnya."}</h1>
             <p className="hero-sub">
@@ -50,7 +50,7 @@ export function PortfolioHome({ locale = "id" }: { locale?: "id" | "en" }) {
               <a className="btn btn-ghost" href={site.telegram} target="_blank" rel="noreferrer">{english ? "Get in touch" : "Hubungi"} ↗</a>
             </div>
             <div className="hero-meta">
-              <span>WEB ENGINEERING</span>
+              <span>{english ? "WEB ENGINEERING" : "REKAYASA WEB"}</span>
               <span>LLM / DATA</span>
               <span>{english ? "OPEN TO WORK" : "TERBUKA UNTUK KERJA"}</span>
             </div>
@@ -150,7 +150,7 @@ export function PortfolioHome({ locale = "id" }: { locale?: "id" | "en" }) {
       <footer className="site-footer page-width">
         <span>© {new Date().getFullYear()} ARYA SEPTIAN ANGGARA</span>
         <span>{english ? "BUILT IN TANGERANG, INDONESIA" : "DIBANGUN DI TANGERANG, INDONESIA"}</span>
-        <a href="https://github.com/aryasep-a/arya-site">{english ? "SOURCE ↗" : "SUMBER ↗"}</a>
+        <a href="https://github.com/aryasep-a/arya-site" target="_blank" rel="noreferrer">{english ? "SOURCE ↗" : "SUMBER ↗"}</a>
       </footer>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
     </>

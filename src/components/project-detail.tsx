@@ -7,7 +7,6 @@ export function ProjectDetail({ project, locale = "id" }: { project: Project; lo
   const english = locale === "en";
   const copy = english ? project.en : project;
   const caseStudy = english ? project.caseStudyEn : project.caseStudy;
-  const counterpart = (english ? "" : "/en") + "/work/" + project.slug;
   const projectUrl = site.domain + (english ? "/en/work/" : "/work/") + project.slug;
 
   const jsonLd = (() => {
@@ -53,7 +52,7 @@ export function ProjectDetail({ project, locale = "id" }: { project: Project; lo
 
   return (
     <>
-      <SiteHeader locale={locale} switchHref={counterpart} />
+      <SiteHeader locale={locale} idHref={"/work/" + project.slug} enHref={"/en/work/" + project.slug} />
       <main className="detail-main page-width" lang={english ? "en" : "id"}>
         <Link className="back-link" href={english ? "/en#work" : "/#work"}>← {english ? "All projects" : "Semua karya"}</Link>
         <header className="detail-hero">
@@ -100,8 +99,8 @@ export function ProjectDetail({ project, locale = "id" }: { project: Project; lo
               <h2>{english ? "Try it yourself" : "Coba sendiri"}</h2>
               <p>
                 {english
-                  ? "The Instruct v1.0.0 demo runs in the browser — no downloads, no setup. Bilingual Indonesian/English chat, straight from the model trained above."
-                  : "Demo Instruct v1.0.0 berjalan langsung di browser — tanpa unduhan, tanpa setup. Chat bilingual Indonesia/Inggris, langsung dari model yang dilatih di atas."}
+                  ? "The Instruct v1.0.0 demo runs via the server demo (with a browser fallback) — no downloads, no setup. Bilingual Indonesian/English chat, straight from the model trained above."
+                  : "Demo Instruct v1.0.0 berjalan via server demo (dengan fallback di browser) — tanpa unduhan, tanpa setup. Chat bilingual Indonesia/Inggris, langsung dari model yang dilatih di atas."}
               </p>
               <Link className="btn btn-accent" href="/kawi-demo">/{english ? "kawi-demo — open live demo" : "kawi-demo — buka demo langsung"} ↗</Link>
             </section>
