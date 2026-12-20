@@ -761,6 +761,7 @@ button {
 .detail-back {
   display: inline-flex;
   margin-top: 34px;
+  margin-bottom: 18px;
   color: var(--color-accent-text);
   font-size: 13px;
   font-weight: 600;
@@ -1201,6 +1202,8 @@ a[href^="mailto:"]{color:inherit}
 .bento-grid,.bento-tile,.signal-dot,.tile-stack i,.orbit-ring{animation:none!important;transition:none!important}
 }
 
+
+.mobile-menu { display: none; }
 
 /* Lightweight hero atmosphere and modular visual */
 .hero {
