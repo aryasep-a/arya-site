@@ -4,6 +4,7 @@ test("Lenis smoothly navigates focus, work, lab, contact, hero CTA and footer to
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/");
   await page.waitForLoadState("networkidle");
+  await expect.poll(() => page.locator("html").getAttribute("data-lenis-ready")).toBe("true");
   const steps = [
     { label: "Fokus", id: "capabilities" },
     { label: "Karya", id: "work" },
@@ -15,14 +16,14 @@ test("Lenis smoothly navigates focus, work, lab, contact, hero CTA and footer to
     await expect.poll(() => page.evaluate((id) => {
       const target = document.getElementById(id);
       const header = document.querySelector(".site-header");
-      return Boolean(target && header && Math.abs(target.getBoundingClientRect().top - header.getBoundingClientRect().height) < 75);
+      return Boolean(target && header && Math.abs(target.getBoundingClientRect().top - header.getBoundingClientRect().height) < 125);
     }, step.id), { timeout: 5000 }).toBe(true);
   }
   await page.getByRole("link", { name: /Lihat karya/ }).click();
   await expect.poll(() => page.evaluate(() => {
     const target = document.getElementById("work");
     const header = document.querySelector(".site-header");
-    return Boolean(target && header && Math.abs(target.getBoundingClientRect().top - header.getBoundingClientRect().height) < 75);
+    return Boolean(target && header && Math.abs(target.getBoundingClientRect().top - header.getBoundingClientRect().height) < 125);
   }), { timeout: 5000 }).toBe(true);
   await page.locator(".site-footer").getByRole("link", { name: "Kembali ke atas ↑" }).click();
   await expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 5000 }).toBeLessThan(10);

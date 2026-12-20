@@ -10,6 +10,7 @@ export default function ScrollEffects() {
     let destroy = () => {};
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let lenis: LenisController | null = null;
+    delete document.documentElement.dataset.lenisReady;
 
     const handleAnchorClick = (event: MouseEvent) => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -55,6 +56,26 @@ export default function ScrollEffects() {
       };
       const lenisInstance = reduced ? null : new Lenis({ duration: 1.05, smoothWheel: true, syncTouch: false, anchors: false });
       lenis = lenisInstance;
+      document.documentElement.dataset.lenisReady = "true";
+      const scrollCurrentHash = () => {
+        const hash = window.location.hash;
+        if (!hash) return;
+        const id = decodeURIComponent(hash.slice(1));
+        const target = id === "top" || id === "home" ? document.getElementById("home") : document.getElementById(id);
+        if (!target) return;
+        window.requestAnimationFrame(() => {
+          const headerHeight = document.querySelector<HTMLElement>(".site-header")?.getBoundingClientRect().height ?? 0;
+          if (id === "top" || id === "home") {
+            if (reduced || !lenisInstance) target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+            else lenisInstance.scrollTo(0, { duration: 0.9, force: true });
+          } else if (reduced || !lenisInstance) {
+            target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+          } else {
+            lenisInstance.scrollTo(target, { offset: -headerHeight, duration: 0.85, force: true });
+          }
+        });
+      };
+      document.addEventListener("astro:page-load", scrollCurrentHash);
       const onLenisScroll = () => ScrollTrigger.update();
       const ticker = (time: number) => lenisInstance?.raf(time * 1000);
       lenisInstance?.on("scroll", onLenisScroll);
@@ -85,13 +106,19 @@ export default function ScrollEffects() {
       destroy = () => {
         window.removeEventListener("scroll", updateProgress);
         window.removeEventListener("resize", updateProgress);
+        document.removeEventListener("astro:page-load", scrollCurrentHash);
         context.revert();
         lenisInstance?.off("scroll", onLenisScroll);
         if (lenisInstance) { gsap.ticker.remove(ticker); lenisInstance.destroy(); }
       };
     };
     void initialize();
-    return () => { disposed = true; document.removeEventListener("click", handleAnchorClick, true); destroy(); };
+    return () => {
+      disposed = true;
+      delete document.documentElement.dataset.lenisReady;
+      document.removeEventListener("click", handleAnchorClick, true);
+      destroy();
+    };
   }, []);
   return <span hidden aria-hidden="true" />;
 }

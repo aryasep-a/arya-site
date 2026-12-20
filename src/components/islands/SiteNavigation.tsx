@@ -34,13 +34,17 @@ export default function SiteNavigation() {
         observer?.observe(section);
       });
     };
-    syncRoute();
-    document.addEventListener("astro:page-load", syncRoute);
-    document.addEventListener("astro:after-swap", syncRoute);
+    let frame = 0;
+    const scheduleSync = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(syncRoute);
+    };
+    scheduleSync();
+    document.addEventListener("astro:page-load", scheduleSync);
     return () => {
+      cancelAnimationFrame(frame);
       observer?.disconnect();
-      document.removeEventListener("astro:page-load", syncRoute);
-      document.removeEventListener("astro:after-swap", syncRoute);
+      document.removeEventListener("astro:page-load", scheduleSync);
     };
   }, []);
 
