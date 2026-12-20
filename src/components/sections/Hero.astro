@@ -51,12 +51,12 @@ import { ArrowDown, ArrowUpRight } from "@phosphor-icons/react";
           const x=col*34, y=row*28;
           const wave=Math.sin(x*.009+t*2.0+row*.24)*13+Math.cos(y*.014-t*1.5+col*.18)*8;
           const dx=x-pointer.x,dy=y-pointer.y,dist=Math.hypot(dx,dy);
-          const influence=dist<250?Math.pow(1-dist/250,2):0;
-          line.push({x:x+dx/Math.max(dist,1)*influence*24,y:y+wave+dy/Math.max(dist,1)*influence*24,glow:influence});
+          const influence=dist<320?Math.pow(1-dist/320,2):0;
+          line.push({x:x+dx/Math.max(dist,1)*influence*34,y:y+wave+dy/Math.max(dist,1)*influence*24,glow:influence});
         }
         points.push(line);
       }
-      context.lineWidth=.7;
+      context.lineWidth=.8;
       for(let row=0;row<=rows;row++){
         context.beginPath();
         for(let col=0;col<=cols;col++){const p=points[row][col];if(col===0)context.moveTo(p.x,p.y);else context.lineTo(p.x,p.y);}
@@ -68,9 +68,9 @@ import { ArrowDown, ArrowUpRight } from "@phosphor-icons/react";
         context.strokeStyle="rgba(63,63,70,.30)";context.stroke();
       }
       for(let row=0;row<=rows;row+=2)for(let col=0;col<=cols;col+=2){
-        const p=points[row][col];if(p.glow<.025)continue;
+        const p=points[row][col];if(p.glow<.008)continue;
         context.beginPath();context.arc(p.x,p.y,1+p.glow*1.5,0,Math.PI*2);
-        context.fillStyle="rgba(45,212,191,"+(.18+p.glow*.65)+")";context.fill();
+        context.fillStyle="rgba(45,212,191,"+(.24+p.glow*.7)+")";context.fill();
       }
     };
     const tick=(time:number)=>{if(!visible)return;draw(time);if(!reduced)raf=requestAnimationFrame(tick);};
