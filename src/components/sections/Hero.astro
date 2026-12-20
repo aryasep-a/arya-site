@@ -74,7 +74,7 @@ import { ArrowDown, ArrowUpRight } from "@phosphor-icons/react";
       }
     };
     const tick=(time:number)=>{if(!visible)return;draw(time);if(!reduced)raf=requestAnimationFrame(tick);};
-    const pointerMove=(event:PointerEvent)=>{pointer.tx=event.clientX;pointer.ty=event.clientY;};
+    const pointerMove=(event:PointerEvent)=>{const bounds=host.getBoundingClientRect();pointer.tx=event.clientX-bounds.left;pointer.ty=event.clientY-bounds.top;};
     const pointerLeave=()=>{pointer.tx=-1000;pointer.ty=-1000;};
     const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible&&!reduced&&!raf)raf=requestAnimationFrame(tick);if(!visible&&raf){cancelAnimationFrame(raf);raf=0;}if(visible&&reduced)draw(0);});
     const resizeObserver=new ResizeObserver(resize);
