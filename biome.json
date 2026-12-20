@@ -31,10 +31,12 @@
   },
   "overrides": [
     {
-      "include": ["**/*.astro"],
       "linter": {
         "enabled": false
-      }
+      },
+      "includes": [
+        "**/*.astro"
+      ]
     }
   ]
 }
