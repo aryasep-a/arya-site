@@ -131,20 +131,20 @@ export const projects: Project[] = [
         { label: "UI", value: "React + CSS" },
         { label: "Hosting", value: "Vercel" }
       ],
-      overview: "This portfolio uses Next.js App Router and statically generated project pages. CSS handles 3D and scroll-reveal animation; project content and metadata remain server-rendered.",
+      overview: "This portfolio uses Next.js App Router and statically generated project pages. Styling is a hand-rolled CSS design system — near-black dark mode, hairline borders, one accent, mono metadata labels — with subtle entrance motion that respects reduced-motion preferences. Project content and metadata stay server-rendered.",
       details: [
         "Separate case-study routes for Kawi, kawi-corpus and this website.",
-        "CSS-driven reveal and 3D object animation with reduced-motion support.",
-        "Clipboard-based email contact and responsive macOS/iOS-inspired navigation."
+        "Custom CSS design system (no UI framework): type-first hierarchy, hairline dividers, automatic light/dark theming.",
+        "Mobile-first layout with a floating dock nav on small screens; clipboard-based email contact."
       ]
     },
-    overview: "Portfolio ini menggunakan Next.js App Router dengan halaman detail project yang di-generate secara statis. Animasi 3D dan reveal memakai CSS; konten dan metadata project tetap dirender di server.",
+    overview: "Portfolio ini menggunakan Next.js App Router dengan halaman detail project yang di-generate secara statis. Gaya visual memakai design system CSS buatan sendiri — dark mode nyaris hitam pekat, border hairline, satu aksen, label metadata monospace — dengan motion masuk yang halus dan menghormati preferensi reduced-motion. Konten dan metadata project tetap dirender di server.",
     details: [
       "Halaman detail terpisah untuk Kawi, kawi-corpus, dan website ini.",
-      "Animasi reveal dan objek 3D berbasis CSS dengan dukungan reduced-motion.",
-      "Kontak email via clipboard serta navigasi responsif terinspirasi macOS/iOS."
+      "Design system CSS custom (tanpa UI framework): hierarki berbasis tipografi, pembatas hairline, tema terang/gelap otomatis.",
+      "Layout mobile-first dengan dock navigasi melayang di layar kecil; kontak email via clipboard."
     ],
-    stack: ["Next.js App Router", "React", "TypeScript", "CSS Design System", "CSS Scroll Animations", "Playwright", "Vercel"],
+    stack: ["Next.js App Router", "React", "TypeScript", "CSS Design System", "Playwright", "Vercel"],
     links: [
       { label: "GitHub repository", href: "https://github.com/aryasep-a/arya-site" },
       { label: "Live website", href: "https://aryaseptian.my.id" }
