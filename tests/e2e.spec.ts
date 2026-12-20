@@ -16,7 +16,7 @@ test("homepage content, brand and one-language navigation",async({page})=>{
  await expect(page.getByText("Website portofolio bilingual")).toHaveCount(0);
  await expect(page.locator('a[href^="/en"]')).toHaveCount(0);
  await expect(page.locator("#contact h2")).toHaveText("Mari ngobrol.");
- await expect(page.locator(".social-link svg")).toHaveCount(5);
+ await expect(page.locator(".social-link > svg:first-child")).toHaveCount(5);
  await expect(page.locator(".capability-icon svg")).toHaveCount(4);
 });
 

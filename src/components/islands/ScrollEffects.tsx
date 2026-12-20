@@ -89,5 +89,5 @@ export default function ScrollEffects() {
     };
   }, []);
 
-  return null;
+  return <span hidden aria-hidden="true" />;
 }

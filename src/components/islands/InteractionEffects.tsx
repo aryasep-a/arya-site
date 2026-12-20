@@ -91,5 +91,5 @@ export default function InteractionEffects() {
     };
   }, [tiltX, tiltY, magneticX, magneticY]);
 
-  return null;
+  return <span hidden aria-hidden="true" />;
 }
