@@ -11,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
   return routes.map((route) => ({
     ...route,
-    lastModified: new Date("2026-12-19T00:00:00.000Z"),
+    lastModified: new Date(),
     changeFrequency: "monthly"
   }));
 }

@@ -3,21 +3,23 @@ import "../globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://aryaseptian.my.id"),
-  title: { default: "Arya Septian Anggara — Developer", template: "%s — Arya Septian Anggara" },
-  description: "Arya Septian Anggara. Independent developer building Kawi and software for the web.",
+  title: { default: "Arya Septian Anggara — Developer Independen", template: "%s — Arya Septian Anggara" },
+  description: "Developer independen dari Tangerang. Membangun Kawi (LLM bilingual dari nol) dan software untuk web.",
   alternates: { canonical: "/", languages: { id: "/", en: "/en" } },
   openGraph: {
     type: "website",
     locale: "id_ID",
     url: "https://aryaseptian.my.id",
     siteName: "Arya Septian Anggara",
-    title: "Arya Septian Anggara — Developer",
-    description: "Selected work: Kawi, kawi-corpus, and web development."
+    title: "Arya Septian Anggara — Developer Independen",
+    description: "Karya terpilih: Kawi, kawi-corpus, dan pengembangan web.",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Arya Septian Anggara — Developer Independen" }]
   },
   twitter: {
     card: "summary_large_image",
-    title: "Arya Septian Anggara — Developer",
-    description: "Independent developer from Tangerang, Indonesia. Building Kawi and software for the web."
+    title: "Arya Septian Anggara — Developer Independen",
+    description: "Developer independen dari Tangerang, Indonesia. Membangun Kawi dan software untuk web.",
+    images: ["/opengraph-image"]
   },
   robots: { index: true, follow: true }
 };
