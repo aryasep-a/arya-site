@@ -10,7 +10,7 @@ const links = [
 
 export default function SiteNavigation() {
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState("work");
+  const [active, setActive] = useState(() => window.location.pathname.startsWith("/work/") && ["kawi-200m","nolra"].some((slug) => window.location.pathname.includes(slug)) ? "lab" : "work");
   const reducedMotion = useReducedMotion();
 
   useEffect(() => {
@@ -52,7 +52,7 @@ export default function SiteNavigation() {
   const duration = reducedMotion ? 0 : 0.28;
 
   return (
-    <header className="site-header site-container">
+    <header className="site-header">
       <a className="brand" href="/#home" aria-label="Arya Septian Anggara, beranda">
         arya<span className="accent">.</span>
       </a>
