@@ -29,7 +29,9 @@ export default function SiteNavigation() {
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
         if (visible?.target instanceof HTMLElement) setActive(visible.target.id);
       }, { rootMargin: "-22% 0px -58% 0px", threshold: [0.05, 0.2, 0.45] });
-      sections.forEach((section) => {\n        observer?.observe(section);\n      });
+      sections.forEach((section) => {
+        observer?.observe(section);
+      });
     };
     syncRoute();
     document.addEventListener("astro:page-load", syncRoute);
