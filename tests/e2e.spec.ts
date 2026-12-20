@@ -51,7 +51,8 @@ test("project pages have consistent Indonesian breadcrumbs and balanced metric l
  await expect(page.locator(".detail-metric").filter({hasText:"Bagian"})).toContainText("12");
  await expect(page.getByText(/11\.729\.405\.914/).first()).toBeVisible();
  for(const route of ["/work/kawi-200m","/work/nolra"]){
-  await page.goto(route);await expect(page.locator(".detail-back")).toHaveText("← Kembali ke Lab");\n  await expect(page.locator(".header-nav a[aria-current=location]")).toHaveText("Lab");
+  await page.goto(route);await expect(page.locator(".detail-back")).toHaveText("← Kembali ke Lab");
+  await expect(page.locator(".header-nav a[aria-current=location]")).toHaveText("Lab");
   expect(await page.locator(".detail-metrics").evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(" ").length)).toBe(2);
  }
  await page.goto("/work/nolra");
