@@ -28,5 +28,13 @@
         "organizeImports": "on"
       }
     }
-  }
+  },
+  "overrides": [
+    {
+      "include": ["**/*.astro"],
+      "linter": {
+        "enabled": false
+      }
+    }
+  ]
 }

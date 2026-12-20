@@ -22,8 +22,10 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install --no-audit --no-fund
-      - name: Biome
-        run: npx biome check .
+      - name: Biome format
+        run: npm run format
+      - name: Biome check
+        run: npm run check
       - name: Astro build
         run: npm run build
       - name: Install Playwright browser

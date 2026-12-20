@@ -12,7 +12,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "biome check .",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "format": "biome format --write ."
   },
   "dependencies": {
     "@astrojs/mdx": "^4.0.0",
