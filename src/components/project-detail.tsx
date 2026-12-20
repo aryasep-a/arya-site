@@ -102,7 +102,7 @@ export function ProjectDetail({ project, locale = "id" }: { project: Project; lo
                   ? "The Instruct v1.0.0 demo runs via the server demo (with a browser fallback) — no downloads, no setup. Bilingual Indonesian/English chat, straight from the model trained above."
                   : "Demo Instruct v1.0.0 berjalan via server demo (dengan fallback di browser) — tanpa unduhan, tanpa setup. Chat bilingual Indonesia/Inggris, langsung dari model yang dilatih di atas."}
               </p>
-              <Link className="btn btn-accent" href="/kawi-demo">/{english ? "kawi-demo — open live demo" : "kawi-demo — buka demo langsung"} ↗</Link>
+              <a className="btn btn-accent" href="/kawi-demo" target="_blank" rel="noreferrer">{english ? "Open live demo — via server API" : "Buka demo live — via server API"} ↗</a>
             </section>
           </>
         )}

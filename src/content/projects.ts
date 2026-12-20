@@ -21,14 +21,14 @@ export const projects: Project[] = [
   {
     slug: "kawi",
     name: "Kawi",
-    eyebrow: "LANGUAGE MODEL / FROM SCRATCH",
+    eyebrow: "MODEL BAHASA / DARI NOL",
     status: "v1.0.0-INSTRUCT DIRILIS · 20 DES 2026",
     summary: "Model bahasa bilingual Indonesia–Inggris yang dibangun dari nol.",
     facts: [
       { label: "Langkah pretraining", value: "10.000 / 10.000" },
-      { label: "Token pretraining", value: "5.24B" },
+      { label: "Token pretraining", value: "5,24B" },
       { label: "SFT v1.0.0", value: "28.598 pasangan, 4 iterasi" },
-      { label: "bpb base / instruct", value: "0.8909 / 0.8564" },
+      { label: "bpb base / instruct", value: "0,8909 / 0,8564" },
       { label: "Rilis", value: "Base 19 Des · Instruct 20 Des 2026" }
     ],
     en: {
@@ -51,7 +51,7 @@ export const projects: Project[] = [
         "Per-source bpb: code 0.598 · py 0.624 · git 0.757 · tech 1.016 · id 1.020 · en 1.129."
       ]
     },
-    overview: "Kawi adalah model bahasa bilingual Indonesia–Inggris berbasis decoder-only yang dibangun dari nol menggunakan PyTorch. Bobot base dirilis sebagai KawiLM/kawi-100m v0.5.0; versi tuning instruksi Instruct v1.0.0 menyusul 20 Desember 2026 (KawiLM/kawi-100m-instruct) — dirilis apa adanya sebagai eksperimental: instruction-following masih lemah (indonesian_rate 0.36 pada golden set setelah 4 iterasi SFT, batas kapasitas 100M yang didokumentasikan terbuka di model card).",
+    overview: "Kawi adalah model bahasa bilingual Indonesia–Inggris berbasis decoder-only yang dibangun dari nol menggunakan PyTorch. Bobot base dirilis sebagai KawiLM/kawi-100m v0.5.0; versi tuning instruksi Instruct v1.0.0 menyusul 20 Desember 2026 (KawiLM/kawi-100m-instruct) — dirilis apa adanya sebagai eksperimental: instruction-following masih lemah (indonesian_rate 0,3333 pada golden set setelah 4 iterasi SFT, batas kapasitas 100M yang didokumentasikan terbuka di model card).",
     details: [
       "Arsitektur decoder-only bergaya Llama dengan RMSNorm, RoPE, SwiGLU, dan grouped-query attention.",
       "Tokenizer byte-level BPE buatan sendiri dengan vocabulary 32.000 token.",
@@ -62,7 +62,7 @@ export const projects: Project[] = [
     stack: ["Python", "PyTorch", "Transformer", "BPE Tokenizer", "Pretraining", "SFT", "Model Evaluation", "ONNX"],
     links: [
       { label: "Source repository", href: "https://github.com/aryasep-a/Kawi" },
-      { label: "Live demo (in-browser)", href: "/kawi-demo" },
+      { label: "Demo live — via server API", href: "/kawi-demo" },
       { label: "Kawi-100M Instruct v1.0.0", href: "https://huggingface.co/KawiLM/kawi-100m-instruct" },
       { label: "Kawi-100M v0.5.0 (base)", href: "https://huggingface.co/KawiLM/kawi-100m" },
       { label: "Kawi-20M baseline", href: "https://huggingface.co/KawiLM/kawi-20m-ckpt-a0" },
@@ -116,15 +116,15 @@ export const projects: Project[] = [
   {
     slug: "kawi-corpus",
     name: "kawi-corpus",
-    eyebrow: "PRETRAINING DATASET",
-    status: "PUBLIC DATASET",
+    eyebrow: "DATASET PRETRAINING",
+    status: "DATASET PUBLIK",
     summary: "Dataset pretraining bilingual yang dipublikasikan di Hugging Face.",
     facts: [
-      { label: "Token", value: "11,729,405,914" },
-      { label: "Dokumen", value: "12,090,720" },
-      { label: "Teks mentah", value: "44.45 GB" },
+      { label: "Token", value: "11.729.405.914" },
+      { label: "Dokumen", value: "12.090.720" },
+      { label: "Teks mentah", value: "44,45 GB" },
       { label: "Bagian utama", value: "12" },
-      { label: "Dicek", value: "15 Dec 2026" }
+      { label: "Dicek", value: "15 Des 2026" }
     ],
     en: {
       eyebrow: "PRETRAINING DATASET",
@@ -152,8 +152,8 @@ export const projects: Project[] = [
     ],
     stack: ["Python", "Hugging Face Datasets", "Data Processing", "Deduplication", "Decontamination", "BPE", "uint16 Shards"],
     links: [
-      { label: "Open dataset on Hugging Face", href: "https://huggingface.co/datasets/KawiLM/kawi-corpus" },
-      { label: "Kawi source repository", href: "https://github.com/aryasep-a/Kawi" }
+      { label: "Dataset di Hugging Face", href: "https://huggingface.co/datasets/KawiLM/kawi-corpus" },
+      { label: "Repositori Kawi", href: "https://github.com/aryasep-a/Kawi" }
     ],
     caseStudy: {
       problem: "Eksperimen Kawi butuh corpus bilingual Indonesia–Inggris yang bisa diaudit: sumber per dokumen jelas, deduplikasi dan decontamination terdokumentasi, dan lisensinya tidak abu-abu. Dataset pretraining terbuka dengan kualitas itu nyaris tidak ada — jadi saya bangun sendiri pipeline-nya.",
@@ -199,8 +199,8 @@ export const projects: Project[] = [
   {
     slug: "portfolio",
     name: "Arya Portfolio",
-    eyebrow: "PERSONAL WEBSITE",
-    status: "ACTIVE DEVELOPMENT",
+    eyebrow: "WEBSITE PRIBADI",
+    status: "PENGEMBANGAN AKTIF",
     summary: "Website personal untuk mendokumentasikan karya dan membuka jalur kontak.",
     facts: [
       { label: "Framework", value: "Next.js App Router" },
