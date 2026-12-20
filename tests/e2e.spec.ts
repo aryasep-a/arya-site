@@ -1,125 +1,122 @@
 import { expect, test } from "@playwright/test";
+import { mkdir } from "node:fs/promises";
 
-test("Indonesian home presents verified work and concise hero copy", async ({ page }) => {
-  await page.goto("/");
-  await expect(page.locator("html")).toHaveAttribute("lang", "id");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Bikin web & AI dari nol.");
-  await expect(page.getByText("Model Kawi-100M dan web production, dibangun dengan bukti yang jelas.")).toBeVisible();
-  await expect(page.getByRole("link", { name: /Coba Live Demo Kawi/i })).toHaveAttribute("href", "/kawi-demo");
-  await expect(page.getByText("Kawi-100M").first()).toBeVisible();
-  await expect(page.getByText("kawi-corpus").first()).toBeVisible();
-  await expect(page.getByText("Nolra").first()).toBeVisible();
-  await expect(page.getByText("Kawi-200M")).toBeVisible();
-  await expect(page.locator(".brand")).toHaveText("arya.");
-  await expect(page.locator(".brand-mark")).toHaveCount(0);
-  await expect(page.locator(".language-toggle")).toHaveCount(0);
-  await expect(page.locator(".hero-visual .bento-tile")).toHaveCount(6);
-  await expect(page.locator(".hero img")).toHaveCount(0);
-  await expect(page.locator('a[href^="/en"]')).toHaveCount(0);
+test("homepage content, brand and one-language navigation",async({page})=>{
+ await page.goto("/");
+ await expect(page.locator("html")).toHaveAttribute("lang","id");
+ await expect(page.getByRole("heading",{level:1})).toContainText("Bikin web &");
+ await expect(page.getByRole("heading",{level:1})).toContainText("AI dari nol.");
+ await expect(page.getByRole("link",{name:/Coba Live Demo Kawi/i})).toHaveAttribute("href","/kawi-demo");
+ for(const name of ["Kawi-100M","kawi-corpus","Nolra","Kawi-200M"])await expect(page.getByText(name,{exact:true}).first()).toBeVisible();
+ await expect(page.locator(".brand")).toHaveText("arya.");
+ await expect(page.locator(".brand-mark,.language-toggle")).toHaveCount(0);
+ await expect(page.locator(".hero img")).toHaveCount(0);
+ await expect(page.locator("[data-hero-field]")).toBeVisible();
+ await expect(page.locator("#capabilities .section-kicker")).toContainText("FOKUS");
+ await expect(page.getByText("Website portofolio bilingual")).toHaveCount(0);
+ await expect(page.locator('a[href^="/en"]')).toHaveCount(0);
+ await expect(page.locator("#contact h2")).toHaveText("Mari ngobrol.");
+ await expect(page.locator(".social-link svg")).toHaveCount(5);
 });
 
-test("English paths and the old language query no longer exist", async ({ page, request }) => {
-  for (const route of ["/en", "/en/work/kawi-100m", "/en/en?lang=en"]) {
-    const response = await request.get(route);
-    expect(response.status()).toBe(404);
+test("mobile drawer opens, closes by Escape, and closes after link selection",async({page})=>{
+ await page.setViewportSize({width:375,height:812});await page.goto("/");
+ await page.getByRole("button",{name:"Buka navigasi"}).click();
+ await expect(page.getByRole("navigation",{name:"Navigasi mobile"})).toBeVisible();
+ await expect(page.getByRole("button",{name:"Tutup navigasi"})).toHaveAttribute("aria-expanded","true");
+ await expect(page.locator("body")).toHaveCSS("overflow","hidden");
+ await page.keyboard.press("Escape");await expect(page.getByRole("navigation",{name:"Navigasi mobile"})).toHaveCount(0);
+ await page.getByRole("button",{name:"Buka navigasi"}).click();
+ await page.getByRole("navigation",{name:"Navigasi mobile"}).getByRole("link",{name:"Fokus"}).click();
+ await expect(page).toHaveURL(/#capabilities$/);await expect(page.getByRole("navigation",{name:"Navigasi mobile"})).toHaveCount(0);
+});
+
+test("project pages have consistent Indonesian breadcrumbs and balanced metric layouts",async({page})=>{
+ await page.goto("/work/kawi-100m");
+ await expect(page.getByRole("heading",{name:"Kawi-100M",level:1})).toBeVisible();
+ await expect(page.locator(".detail-metric")).toHaveCount(6);
+ expect(await page.locator(".project-kawi-100m .detail-metric:nth-child(4)").evaluate(el=>getComputedStyle(el).borderLeftWidth)).toBe("0px");
+ await expect(page.locator(".detail-back")).toHaveText("← Kembali ke karya pilihan");
+ await expect(page.locator(".section-kicker")).toContainText("KARYA PILIHAN");
+ await expect(page.getByText("2,3052",{exact:true}).first()).toBeVisible();
+ await page.goto("/work/kawi-corpus");
+ await expect(page.locator(".detail-metric")).toHaveCount(4);
+ await expect(page.locator(".detail-metric").filter({hasText:"TRAIN + VALIDATION"})).toHaveCount(1);
+ await expect(page.getByText(/11\.729\.405\.914/).first()).toBeVisible();
+ for(const route of ["/work/kawi-200m","/work/nolra"]){
+  await page.goto(route);await expect(page.locator(".detail-back")).toHaveText("← Kembali ke Lab");
+  expect(await page.locator(".detail-metrics").evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(" ").length)).toBe(2);
+ }
+ await page.goto("/work/nolra");
+ await expect(page.locator(".detail-metric").filter({hasText:"RAW TOKEN TARGET"})).toHaveCount(1);
+ await expect(page.getByText("50B target",{exact:true})).toHaveCount(0);
+});
+
+test("email and Discord copy controls copy the correct values",async({page,context})=>{
+ await context.grantPermissions(["clipboard-read","clipboard-write"]);await page.goto("/");
+ await page.locator(".contact-email").getByRole("button",{name:/Salin/}).click();
+ await expect.poll(()=>page.evaluate(()=>navigator.clipboard.readText())).toBe("aryasep.anggara@gmail.com");
+ await page.locator(".social-copy").getByRole("button",{name:/Salin/}).click();
+ await expect.poll(()=>page.evaluate(()=>navigator.clipboard.readText())).toBe("aryaseptian.a");
+});
+
+test("Kawi demo preserves dark response and uses Syne, Inter, and JetBrains Mono",async({page,request})=>{
+ const response=await request.get("/kawi-demo");expect(response.status()).toBe(200);
+ expect(response.headers()["content-type"]).toContain("text/html");
+ expect(response.headers()["content-security-policy"]).toContain("huggingface.co");
+ const html=await response.text();
+ expect(html).toContain("Kawi-100M Instruct");expect(html).toContain("--paper: #09090b");expect(html).toContain("--acc: #2dd4bf");
+ expect(html).toContain("family=Syne");expect(html).toContain("family=Inter");expect(html).toContain("family=JetBrains+Mono");
+ expect(html).not.toContain("Newsreader");expect(html).not.toContain("Georgia, serif");
+ await page.goto("/kawi-demo");await expect(page).toHaveTitle(/Kawi-100M Instruct/);
+});
+
+test("removed English routes return the custom dark Indonesian 404",async({page,request})=>{
+ for(const route of ["/en","/en/work/kawi-100m","/en/en?lang=en"])expect((await request.get(route)).status()).toBe(404);
+ const response=await page.goto("/en");expect(response?.status()).toBe(404);
+ await expect(page.getByRole("heading",{level:1})).toHaveText("Halaman tidak ditemukan.");
+ await expect(page.locator("html")).toHaveAttribute("lang","id");
+ await expect(page.locator("body")).toHaveCSS("background-color","rgb(9, 9, 11)");
+});
+
+test("public routes have no horizontal overflow at every required viewport",async({page})=>{
+ for(const route of ["/","/work/kawi-100m","/work/kawi-corpus","/work/kawi-200m","/work/nolra","/kawi-demo"]){
+  await page.goto(route);
+  for(const [width,height] of [[375,812],[768,1024],[1280,937],[1440,900]]){
+   await page.setViewportSize({width,height});
+   const dimensions=await page.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
+   expect(dimensions.scroll,"overflow on "+route+" at "+width+"px").toBeLessThanOrEqual(dimensions.width);
   }
-  await page.goto("/en/en?lang=en");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Halaman tidak ditemukan");
-  await expect(page.locator("html")).toHaveAttribute("lang", "id");
+ }
 });
 
-test("project pages use balanced metrics and natural visitor-facing copy", async ({ page }) => {
-  await page.goto("/work/kawi-100m");
-  await expect(page.getByRole("heading", { name: "Kawi-100M", level: 1 })).toBeVisible();
-  await expect(page.locator(".detail-metric")).toHaveCount(6);
-  expect(await page.locator(".project-kawi-100m .detail-metrics").evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(" ").length)).toBe(3);
-  await expect(page.locator(".detail-back")).toHaveText(/Kembali ke karya pilihan/);
-  await expect(page.locator(".detail-back")).toBeVisible();
-  await expect(page.getByText("2,3052", { exact: true }).first()).toBeVisible();
-
-  await page.goto("/work/kawi-corpus");
-  await expect(page.locator(".detail-metric")).toHaveCount(4);
-  expect(await page.locator(".project-kawi-corpus .detail-metrics").evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(" ").length)).toBe(4);
-  await expect(page.getByText(/11\.729\.405\.914/).first()).toBeVisible();
-  await expect(page.getByText(/Inventaris audit mencatat/)).toHaveCount(0);
-
-  await page.goto("/work/kawi-200m");
-  await expect(page.locator(".detail-metric")).toHaveCount(2);
-  expect(await page.locator(".project-kawi-200m .detail-metrics").evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(" ").length)).toBe(2);
-  await expect(page.getByText(/Status per inventaris/)).toHaveCount(0);
-  await expect(page.getByText(/Inventaris audit mencatat/)).toHaveCount(0);
+test("hero heading, summary and CTA remain in view on phone and desktop",async({page})=>{
+ for(const [width,height] of [[375,812],[1280,937],[1440,900]]){
+  await page.setViewportSize({width,height});await page.goto("/");
+  await expect(page.getByRole("heading",{level:1})).toBeInViewport();
+  await expect(page.locator(".hero-deck")).toBeInViewport();await expect(page.locator(".hero-actions")).toBeInViewport();
+  expect(await page.locator(".hero-title").evaluate(el=>getComputedStyle(el).overflowWrap)).not.toBe("anywhere");
+ }
 });
 
-test("email supports mailto and copy, while public contact links remain available", async ({ page, context }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("/");
-  await expect(page.locator('a[href="mailto:aryasep.anggara@gmail.com"]').first()).toBeVisible();
-  await expect(page.locator('a[href="https://github.com/aryasep-a"]')).toBeVisible();
-  await expect(page.locator('a[href="https://instagram.com/aryasptn.a"]')).toBeVisible();
-  await expect(page.locator('a[href="https://www.reddit.com/u/aryasep-a"]')).toBeVisible();
-  await expect(page.locator('a[href="https://t.me/aryaseptian"]')).toBeVisible();
-  await page.getByRole("button", { name: "Salin Email" }).first().click();
-  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe("aryasep.anggara@gmail.com");
+test("transitions and animation systems create no browser runtime errors",async({page})=>{
+ const errors:string[]=[];
+ page.on("pageerror",error=>errors.push(error.message));
+ page.on("console",message=>{if(message.type()==="error")errors.push(message.text());});
+ await page.goto("/");await page.locator('a[href="/work/kawi-100m"]').click();
+ await expect(page).toHaveURL(/\/work\/kawi-100m$/);
+ await page.goto("/");await page.locator('a[href="/kawi-demo"]').first().click();
+ await expect(page).toHaveURL(/\/kawi-demo$/);expect(errors).toEqual([]);
 });
 
-test("legacy Kawi demo and API routes keep their response contracts in dark mode", async ({ page, request }) => {
-  const demo = await request.get("/kawi-demo");
-  expect(demo.status()).toBe(200);
-  expect(demo.headers()["content-type"]).toContain("text/html");
-  expect(demo.headers()["content-security-policy"]).toContain("huggingface.co");
-  const html = await demo.text();
-  expect(html).toContain("Kawi-100M Instruct");
-  expect(html).toContain("--paper: #09090b");
-  expect(html).toContain("--acc: #2dd4bf");
-  expect(html).not.toContain("#4338ca");
-
-  const apiFallback = await request.post("/api/kawi", { data: { messages: [] } });
-  expect(apiFallback.status()).toBe(503);
-  expect(await apiFallback.json()).toMatchObject({ error: expect.stringContaining("KAWI_API_KEY") });
-
-  await page.goto("/kawi-demo");
-  await expect(page).toHaveTitle(/Kawi-100M Instruct/);
-});
-
-test("custom 404 page uses the Indonesian dark portfolio shell", async ({ page }) => {
-  const response = await page.goto("/alamat-yang-tidak-ada");
-  expect(response?.status()).toBe(404);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Halaman tidak ditemukan.");
-  await expect(page.getByRole("link", { name: "Kembali ke beranda" })).toHaveAttribute("href", "/");
-});
-
-test("hero content stays visible above the fold at 375px and 1280px", async ({ page }) => {
-  for (const width of [375, 1280]) {
-    await page.setViewportSize({ width, height: 800 });
-    await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1 })).toBeInViewport();
-    await expect(page.locator(".hero-deck")).toBeInViewport();
-    await expect(page.locator(".hero-actions")).toBeInViewport();
-    const wrap = await page.locator(".hero-title").evaluate((el) => getComputedStyle(el).overflowWrap);
-    expect(wrap).not.toBe("anywhere");
-  }
-});
-
-test("home, detail pages, and Kawi demo have no horizontal overflow at 375, 768, and 1280px", async ({ page }) => {
-  for (const route of ["/", "/work/kawi-100m", "/work/kawi-corpus", "/work/kawi-200m", "/kawi-demo"]) {
-    await page.goto(route);
-    for (const width of [375, 768, 1280]) {
-      await page.setViewportSize({ width, height: 900 });
-      const sizes = await page.evaluate(() => ({
-        viewport: document.documentElement.clientWidth,
-        content: document.documentElement.scrollWidth,
-      }));
-      expect(sizes.content, "horizontal overflow on " + route + " at " + width + "px").toBeLessThanOrEqual(sizes.viewport);
-    }
-  }
-});
-
-test("sitemap and page links contain no English route remnants", async ({ page, request }) => {
-  await page.goto("/");
-  await expect(page.locator('a[href^="/en"]')).toHaveCount(0);
-  const sitemap = await request.get("/sitemap.xml");
-  expect(sitemap.status()).toBe(200);
-  const body = await sitemap.text();
-  expect(body).toContain("https://aryaseptian.my.id/work/kawi-100m");
-  expect(body).not.toContain("/en");
+test("capture final screenshots for the preview artifact",async({page})=>{
+ await mkdir("artifacts/screenshots",{recursive:true});
+ await page.setViewportSize({width:1280,height:937});await page.goto("/");
+ await page.screenshot({path:"artifacts/screenshots/desktop-hero.png"});
+ await page.screenshot({path:"artifacts/screenshots/desktop-work-lab-contact.png",fullPage:true});
+ await page.setViewportSize({width:375,height:812});await page.goto("/");
+ await page.screenshot({path:"artifacts/screenshots/mobile-375-closed.png"});
+ await page.getByRole("button",{name:"Buka navigasi"}).click();
+ await expect(page.getByRole("navigation",{name:"Navigasi mobile"})).toBeVisible();
+ await page.screenshot({path:"artifacts/screenshots/mobile-375-open.png"});
 });

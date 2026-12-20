@@ -1,0 +1,23 @@
+---
+interface Props { variant:string; }
+const {variant}=Astro.props;
+---
+<svg class:list={["project-glyph","glyph-"+variant]} viewBox="0 0 120 86" fill="none" aria-hidden="true">
+ {variant==="kawi-100m"&&(<>
+  <path class="glyph-draw" d="M12 44 38 17 68 34 101 12M12 44 39 69 68 34 101 70M68 34 105 45"/>
+  <circle class="glyph-node" cx="12" cy="44" r="4"/><circle class="glyph-node" cx="38" cy="17" r="4"/><circle class="glyph-node glyph-node-accent" cx="68" cy="34" r="6/><circle class="glyph-node" cx="101" cy="12" r="4"/><circle class="glyph-node" cx="39" cy="69" r="4"/><circle class="glyph-node" cx="101" cy="70" r="4"/>
+ </>)}
+ {variant==="kawi-corpus"&&(<>
+  <path class="glyph-draw" d="M13 21 59 10 107 22 60 34 13 21ZM13 42 60 55 107 43M13 62 60 75 107 63M13 21V62M60 34V75M107 22V63"/>
+  <path class="glyph-accent" d="m24 21 10-3m8 1 8-2M25 43l12 3m15 5 8 2m22-27 13-3M74 59l12-4"/>
+ </>)}
+ {variant==="nolra"&&(<>
+  <path class="glyph-draw" d="M9 43h20l12-20h20l12 20h19l12-20h10M9 62h22l10-20h20l12 20h20l11-19"/>
+  <rect class="glyph-node" x="7" y="37" width="9" height="12" rx="2"/><rect class="glyph-node glyph-node-accent" x="55" y="17" width="12" height="12" rx="2"/><rect class="glyph-node" x="88" y="37" width="12" height="12" rx="2"/>
+  <path class="glyph-accent" d="m104 19 7 4-7 4m-1 30 7 4-7 4"/>
+ </>)}
+ {variant==="kawi-200m"&&(<>
+  <path class="glyph-draw" d="m60 8 42 20v31L60 79 18 59V28L60 8ZM18 28l42 22 42-22M60 50v29M39 18l42 21M81 18 39 39"/>
+  <path class="glyph-accent" d="m60 8 0 42m42-22-42 22-42-22"/><circle class="glyph-node" cx="60" cy="8" r="3"/><circle class="glyph-node glyph-node-accent" cx="60" cy="50" r="4"/>
+ </>)}
+</svg>
