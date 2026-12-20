@@ -88,8 +88,14 @@ test("public routes have no horizontal overflow at every required viewport",asyn
   await page.goto(route);
   for(const [width,height] of [[375,812],[768,1024],[1280,937],[1440,900]]){
    await page.setViewportSize({width,height});
-   const dimensions=await page.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
-   expect(dimensions.scroll,"overflow on "+route+" at "+width+"px").toBeLessThanOrEqual(dimensions.width);
+   const dimensions=await page.evaluate(()=>{
+    const overflowNodes=Array.from(document.querySelectorAll<HTMLElement>("#home, main section, .project-detail"))
+      .filter((element)=>element.scrollWidth>element.clientWidth)
+      .map((element)=>({selector:element.id||element.className,scrollWidth:element.scrollWidth,clientWidth:element.clientWidth}));
+    return {viewport:document.documentElement.clientWidth,documentScroll:document.documentElement.scrollWidth,overflowNodes};
+   });
+   expect(dimensions.documentScroll,"document overflow on "+route+" at "+width+"px").toBeLessThanOrEqual(dimensions.viewport);
+   expect(dimensions.overflowNodes,"internal section overflow on "+route+" at "+width+"px").toEqual([]);
   }
  }
 });
