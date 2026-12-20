@@ -15,9 +15,14 @@ export default function InteractionEffects() {
 
     let card: HTMLElement | null = null;
     let magnetic: HTMLElement | null = null;
+    const applyCardTransform = () => {
+      if (!card) return;
+      card.style.transform =
+        "perspective(1000px) rotateX(" + tiltX.get() + "deg) rotateY(" + tiltY.get() + "deg) translate3d(0, 0, 8px)";
+    };
     const unsubscribers = [
-      tiltX.on("change", (value) => card?.style.setProperty("--tilt-x", value + "deg")),
-      tiltY.on("change", (value) => card?.style.setProperty("--tilt-y", value + "deg")),
+      tiltX.on("change", applyCardTransform),
+      tiltY.on("change", applyCardTransform),
       magneticX.on("change", (value) => magnetic?.style.setProperty("--mag-x", value + "px")),
       magneticY.on("change", (value) => magnetic?.style.setProperty("--mag-y", value + "px")),
     ];
@@ -29,6 +34,7 @@ export default function InteractionEffects() {
 
       if (nextCard !== card) {
         card?.removeAttribute("data-spotlight-active");
+        if (card) card.style.removeProperty("transform");
         card = nextCard ?? null;
         card?.setAttribute("data-spotlight-active", "true");
       }
@@ -41,6 +47,7 @@ export default function InteractionEffects() {
         card.style.setProperty("--my", event.clientY - rect.top + "px");
         tiltX.set((0.5 - y) * 9);
         tiltY.set((x - 0.5) * 9);
+        applyCardTransform();
       } else {
         tiltX.set(0);
         tiltY.set(0);
@@ -68,6 +75,7 @@ export default function InteractionEffects() {
 
     const reset = () => {
       card?.removeAttribute("data-spotlight-active");
+      if (card) card.style.removeProperty("transform");
       card = null;
       magnetic = null;
       tiltX.set(0);
@@ -85,9 +93,8 @@ export default function InteractionEffects() {
     return () => {
       window.removeEventListener("pointermove", move);
       window.removeEventListener("blur", reset);
-      unsubscribers.forEach((unsubscribe) => {
-        unsubscribe();
-      });
+      if (card) card.style.removeProperty("transform");
+      unsubscribers.forEach((unsubscribe) => unsubscribe());
     };
   }, [tiltX, tiltY, magneticX, magneticY]);
 

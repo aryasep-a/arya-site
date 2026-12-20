@@ -60,12 +60,15 @@ test("project pages have consistent Indonesian breadcrumbs and balanced metric l
  await expect(page.getByText("50B target",{exact:true})).toHaveCount(0);
 });
 
-test("email and Discord copy controls copy the correct values",async({page,context})=>{
+test("email copy works and Discord is a direct link with configurable user ID",async({page,context})=>{
  await context.grantPermissions(["clipboard-read","clipboard-write"]);await page.goto("/");
  await page.locator(".contact-email").getByRole("button",{name:/Salin/}).click();
  await expect.poll(()=>page.evaluate(()=>navigator.clipboard.readText())).toBe("aryasep.anggara@gmail.com");
- await page.locator(".social-copy").getByRole("button",{name:/Salin/}).click();
- await expect.poll(()=>page.evaluate(()=>navigator.clipboard.readText())).toBe("aryaseptian.a");
+ const discord=page.locator("a[data-discord-link]");
+ await expect(discord).toBeVisible();
+ await expect(discord).toHaveAttribute("href",/discord\.com\//);
+ await expect(discord).toHaveAttribute("target","_blank");
+ await expect(discord).toHaveAttribute("rel","noopener noreferrer");
 });
 
 test("Kawi demo preserves dark response and uses Syne, Inter, and JetBrains Mono",async({page,request})=>{
