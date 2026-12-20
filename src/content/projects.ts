@@ -153,17 +153,15 @@ export const projects: Project[] = [
     stack: ["Python", "Hugging Face Datasets", "Data Processing", "Deduplication", "Decontamination", "BPE", "uint16 Shards"],
     links: [
       { label: "Open dataset on Hugging Face", href: "https://huggingface.co/datasets/KawiLM/kawi-corpus" },
-      { label: "Nolra pipeline repository", href: "https://github.com/NolraLM/Nolra" },
-      { label: "Nolra corpus on Hugging Face", href: "https://huggingface.co/datasets/openfloop/nolra-corpus" },
       { label: "Kawi source repository", href: "https://github.com/aryasep-a/Kawi" }
     ],
     caseStudy: {
       problem: "Eksperimen Kawi butuh corpus bilingual Indonesia–Inggris yang bisa diaudit: sumber per dokumen jelas, deduplikasi dan decontamination terdokumentasi, dan lisensinya tidak abu-abu. Dataset pretraining terbuka dengan kualitas itu nyaris tidak ada — jadi saya bangun sendiri pipeline-nya.",
       approach: [
-        "Membangun pipeline Nolra dari nol dan menjalankannya sepenuhnya di Kaggle CPU tanpa GPU — bukti bahwa kurasi data berkualitas tidak butuh infrastruktur mahal.",
+        "Membangun pipeline corpus dari nol dan menjalankannya sepenuhnya di Kaggle CPU tanpa GPU — bukti bahwa kurasi data berkualitas tidak butuh infrastruktur mahal.",
         "Pipeline bertahap: sumber upstream → filtering dan cleaning → deduplikasi → decontamination → transformasi FIM → tokenisasi → sharding uint16.",
         "Mencatat lisensi per sumber sejak awal (kompilasi ODC-By 1.0) agar publikasi tidak terhambat masalah hak cipta.",
-        "Mempublikasikan corpus dan pipeline-nya secara terpisah: NolraLM/Nolra di GitHub, openfloop/nolra-corpus di Hugging Face."
+        "Mempublikasikan corpus sebagai dataset publik di Hugging Face."
       ],
       results: [
         { label: "Token", value: "11.729.405.914" },
@@ -180,10 +178,10 @@ export const projects: Project[] = [
     caseStudyEn: {
       problem: "The Kawi experiments needed an auditable bilingual Indonesian–English corpus: clear per-document sources, documented deduplication and decontamination, and unambiguous licensing. Open pretraining datasets of that quality barely existed — so I built the pipeline myself.",
       approach: [
-        "Built the Nolra pipeline from scratch and ran it entirely on Kaggle CPU with no GPU — proof that quality data curation doesn't need expensive infrastructure.",
+        "Built the corpus pipeline from scratch and ran it entirely on Kaggle CPU with no GPU — proof that quality data curation doesn't need expensive infrastructure.",
         "Staged pipeline: upstream sources → filtering and cleaning → deduplication → decontamination → FIM transformation → tokenization → uint16 sharding.",
         "Tracked per-source licenses from day one (compilation under ODC-By 1.0) so publication wouldn't stall on copyright questions.",
-        "Published the corpus and its pipeline separately: NolraLM/Nolra on GitHub, openfloop/nolra-corpus on Hugging Face."
+        "Published the corpus as an open dataset on Hugging Face."
       ],
       results: [
         { label: "Tokens", value: "11,729,405,914" },
