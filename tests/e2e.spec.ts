@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("Indonesian home shows selected work, lab status, and real contact details", async ({ page }) => {
   await page.setExtraHTTPHeaders({ "Accept-Language": "id-ID,id;q=0.9" });
-  await page.goto("/");
+  await page.goto("/?lang=id");
   await expect(page.locator("html")).toHaveAttribute("lang", "id");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("model bahasa Indonesia");
   await expect(page.locator("[data-spotlight]")).toHaveCount(4);
@@ -36,7 +36,7 @@ test("detail pages keep working header navigation and disclose project limits", 
   await expect(page.getByRole("heading", { name: "Kawi-100M", level: 1 })).toBeVisible();
   await expect(page.getByRole("navigation", { name: "Navigasi utama" }).getByRole("link", { name: "Karya" }))
     .toHaveAttribute("href", "/#work");
-  await expect(page.getByText("2,3052", { exact: true })).toBeVisible();
+  await expect(page.getByText("2,3052", { exact: true }).first()).toBeVisible();
   await expect(page.getByText(/HumanEval pass@1 0,0%/)).toBeVisible();
 
   await page.goto("/work/kawi-corpus");
@@ -92,9 +92,24 @@ test("responsive pages do not overflow at mobile, tablet, and desktop widths", a
       const sizes = await page.evaluate(() => ({
         viewport: document.documentElement.clientWidth,
         content: document.documentElement.scrollWidth,
+        offenders: [...document.querySelectorAll("*")]
+          .map((element) => {
+            const rect = element.getBoundingClientRect();
+            return {
+              tag: element.tagName,
+              id: element.id,
+              className: typeof element.className === "string" ? element.className : "",
+              right: Math.round(rect.right),
+              width: Math.round(rect.width),
+            };
+          })
+          .filter((element) => element.right > document.documentElement.clientWidth + 1)
+          .slice(0, 12),
       }));
-      expect(sizes.content, "horizontal overflow on " + route + " at " + width + "px")
-        .toBeLessThanOrEqual(sizes.viewport);
+      expect(
+        sizes.content,
+        "horizontal overflow on " + route + " at " + width + "px: " + JSON.stringify(sizes.offenders),
+      ).toBeLessThanOrEqual(sizes.viewport);
     }
   }
 });

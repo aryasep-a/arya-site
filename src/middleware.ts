@@ -18,6 +18,24 @@ export const onRequest = defineMiddleware((context, next) => {
     return next();
   }
 
+  const requestedLocale = context.url.searchParams.get("lang");
+  if (requestedLocale === "id" || requestedLocale === "en") {
+    context.cookies.set("site_locale", requestedLocale, {
+      path: "/",
+      maxAge: 31_536_000,
+      sameSite: "lax",
+      secure: context.url.protocol === "https:",
+    });
+    const targetPath =
+      requestedLocale === "en"
+        ? "/en" + (isEnglishPath(pathname) ? pathname.slice(3) : pathname === "/" ? "" : pathname)
+        : pathname.replace(/^\/en(?=\/|$)/, "") || "/";
+    const params = new URLSearchParams(context.url.searchParams);
+    params.delete("lang");
+    const query = params.toString();
+    return context.redirect(targetPath + (query ? "?" + query : ""), 302);
+  }
+
   const englishPath = isEnglishPath(pathname);
   const savedLocale = context.cookies.get("site_locale")?.value;
 
@@ -29,7 +47,6 @@ export const onRequest = defineMiddleware((context, next) => {
     return context.redirect(idPath + context.url.search, 302);
   }
 
-  // Browser language is detected only on root entry; explicit /en links are respected.
   if (!savedLocale && pathname === "/") {
     const browserLanguage = (context.request.headers.get("accept-language") ?? "")
       .split(",")[0]?.split("-")[0]?.trim().toLowerCase();
