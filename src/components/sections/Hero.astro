@@ -1,30 +1,76 @@
 ---
-import CopyEmail from "../islands/CopyEmail";
+import { ArrowDown, ArrowUpRight } from "@phosphor-icons/react";
 ---
 <section class="hero site-container" id="home" aria-labelledby="hero-title">
   <div class="hero-copy">
-    <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Independent Software Developer</p>
-    <h1 class="hero-title" id="hero-title">Bikin web &amp; AI dari nol.</h1>
-    <p class="hero-deck">Model Kawi-100M dan web production, dibangun dengan bukti yang jelas.</p>
+    <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> SOFTWARE / MODEL ENGINEERING</p>
+    <h1 class="hero-title" id="hero-title">
+      <span class="hero-title-line">Bikin web &amp;</span>
+      <span class="hero-title-line hero-title-accent">AI dari nol.</span>
+    </h1>
+    <p class="hero-deck">Ngerakit model bahasa, pipeline data, dan antarmuka web. Yang ditampilkan di sini punya repositori, metrik, atau demo yang bisa diperiksa.</p>
     <div class="hero-actions">
-      <a class="button button-primary" href="/kawi-demo">Coba Live Demo Kawi <span aria-hidden="true">↗</span></a>
-      <a class="button button-secondary" href="/#work">Lihat karya pilihan <span aria-hidden="true">↓</span></a>
-      <a class="button button-secondary" href="mailto:aryasep.anggara@gmail.com">Email Arya <span aria-hidden="true">↗</span></a>
+      <a class="button button-primary" href="/kawi-demo" data-magnetic>Coba Live Demo Kawi <ArrowUpRight size={16} weight="bold" /></a>
+      <a class="button button-secondary" href="/#work">Lihat karya <ArrowDown size={15} weight="bold" /></a>
+      <a class="button button-secondary" href="#contact" data-magnetic>Email Arya <ArrowUpRight size={15} weight="bold" /></a>
     </div>
-    <div class="hero-proof">
-      <span>PyTorch · Python</span>
-      <span>Corpus pipeline</span>
-      <span>Astro · React</span>
-    </div>
+    <div class="hero-proof" aria-label="Fokus teknis"><span>PyTorch · Python</span><span>Corpus pipeline</span><span>Astro · React</span></div>
   </div>
-  <div class="hero-visual" aria-hidden="true">
-    <div class="bento-grid">
-      <div class="bento-tile tile-brand"><span class="tile-mark">A<span>.</span></span><span class="tile-caption">ARYA / BUILD LOG</span></div>
-      <div class="bento-tile tile-signal"><span class="signal-dot"></span><span class="tile-caption">SYSTEM ONLINE</span></div>
-      <div class="bento-tile tile-code"><span>01</span><span>PY</span><span>AI</span></div>
-      <div class="bento-tile tile-wide"><span class="tile-caption">LANGUAGE MODEL</span><strong>KAWI<span>.</span></strong><span class="tile-caption">100M PARAMETERS</span></div>
-      <div class="bento-tile tile-stack"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="bento-tile tile-orbit"><span class="orbit-ring"></span><span class="orbit-core"></span></div>
+  <div class="hero-visual" aria-label="Visualisasi interaktif medan partikel">
+    <canvas class="hero-field" data-hero-field aria-hidden="true"></canvas>
+    <div class="hero-visual-top"><span>FIELD / 01</span><span class="field-status"><i></i> INTERACTIVE SYSTEM</span></div>
+    <div class="hero-system">
+      <svg class="hero-system-lines" viewBox="0 0 520 390" fill="none" aria-hidden="true">
+        <path d="M82 192 178 100 278 156 378 70 446 143M82 192 180 286 278 156 360 278 446 143" stroke="currentColor" stroke-opacity=".36" stroke-width="1"/>
+        <path d="M178 100 180 286M378 70 360 278M82 192 278 156 446 143" stroke="#2DD4BF" stroke-opacity=".34" stroke-width="1" stroke-dasharray="3 7"/>
+        <circle cx="82" cy="192" r="7" fill="#09090B" stroke="#5EEAD4" stroke-width="1.5"/><circle cx="178" cy="100" r="5" fill="#2DD4BF"/>
+        <circle cx="278" cy="156" r="10" fill="#09090B" stroke="#5EEAD4" stroke-width="2"/><circle cx="378" cy="70" r="5" fill="#2DD4BF"/>
+        <circle cx="446" cy="143" r="7" fill="#09090B" stroke="#5EEAD4" stroke-width="1.5"/><circle cx="180" cy="286" r="5" fill="#2DD4BF"/><circle cx="360" cy="278" r="5" fill="#2DD4BF"/>
+      </svg>
+      <div class="hero-core"><span>KW</span><small>LANGUAGE MODEL</small></div>
+      <span class="hero-coordinate coord-a">01 / DATA</span><span class="hero-coordinate coord-b">02 / TRAIN</span><span class="hero-coordinate coord-c">03 / BUILD</span>
     </div>
+    <div class="hero-visual-bottom"><span>HUMAN INPUT</span><span class="hero-visual-rule"></span><span>MODEL OUTPUT</span></div>
   </div>
 </section>
+<script>
+  let stopHeroField: (() => void) | undefined;
+  const setupHeroField = () => {
+    stopHeroField?.();
+    const canvas = document.querySelector<HTMLCanvasElement>("[data-hero-field]");
+    if (!canvas) return;
+    const context = canvas.getContext("2d", { alpha: true });
+    if (!context) return;
+    const host = canvas.parentElement;
+    if (!host) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const coarse = window.matchMedia("(pointer: coarse)").matches;
+    const pointer = { x: -1000, y: -1000 };
+    let width = 0, height = 0, frame = 0, raf = 0, visible = true;
+    const draw = (time: number) => {
+      context.clearRect(0, 0, width, height);
+      const t = reduced ? 0 : time * 0.00028;
+      const spacing = width < 500 ? 25 : 29;
+      for (let y = 10; y < height; y += spacing) for (let x = 10; x < width; x += spacing) {
+        const dx=x-pointer.x,dy=y-pointer.y,distance=Math.sqrt(dx*dx+dy*dy);
+        const influence=!coarse&&distance<180?1-distance/180:0;
+        const wave=Math.sin(x*.014+t*2.2)*5+Math.cos(y*.017-t*1.7)*4;
+        const px=x+(distance>0?dx/Math.max(distance,1)*influence*13:0);
+        const py=y+(distance>0?dy/Math.max(distance,1)*influence*13:0)+wave+influence*17;
+        const alpha=.12+(Math.sin(x*.025+y*.018+t)+1)*.11+influence*.42;
+        context.beginPath();context.arc(px,py,.7+influence*1.15,0,Math.PI*2);
+        context.fillStyle="rgba(45,212,191,"+Math.min(alpha,.72)+")";context.fill();
+      }
+    };
+    const resize=()=>{const b=host.getBoundingClientRect();width=b.width;height=b.height;const ratio=Math.min(window.devicePixelRatio||1,1.5);canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);context.setTransform(ratio,0,0,ratio,0,0);draw(0);};
+    const tick=(time:number)=>{if(!visible)return;frame=time;draw(time);if(!reduced)raf=requestAnimationFrame(tick);};
+    const pointerMove=(event:PointerEvent)=>{const b=host.getBoundingClientRect();pointer.x=event.clientX-b.left;pointer.y=event.clientY-b.top;if(reduced)draw(frame);};
+    const pointerLeave=()=>{pointer.x=-1000;pointer.y=-1000;};
+    const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible&&!reduced&&!raf)raf=requestAnimationFrame(tick);if(!visible&&raf)cancelAnimationFrame(raf);if(visible&&reduced)draw(0);});
+    observer.observe(host);const resizeObserver=new ResizeObserver(resize);resizeObserver.observe(host);
+    if(!coarse){host.addEventListener("pointermove",pointerMove,{passive:true});host.addEventListener("pointerleave",pointerLeave);}
+    resize();if(!reduced)raf=requestAnimationFrame(tick);
+    stopHeroField=()=>{cancelAnimationFrame(raf);observer.disconnect();resizeObserver.disconnect();host.removeEventListener("pointermove",pointerMove);host.removeEventListener("pointerleave",pointerLeave);};
+  };
+  document.addEventListener("astro:page-load",setupHeroField);setupHeroField();
+</script>

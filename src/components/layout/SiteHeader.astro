@@ -1,24 +1,4 @@
 ---
-const nav = [
-  { href: "/#work", label: "Karya" },
-  { href: "/#lab", label: "Lab" },
-  { href: "/#capabilities", label: "Fokus" },
-  { href: "/#contact", label: "Kontak" },
-];
+import SiteNavigation from "../islands/SiteNavigation";
 ---
-<header class="site-header site-container">
-  <a class="brand" href="/#home" aria-label="Arya Septian Anggara, beranda">
-    <span>arya<span class="accent">.</span></span>
-  </a>
-  <nav class="header-nav" aria-label="Navigasi utama">
-    {nav.map((item) => <a href={item.href}>{item.label}</a>)}
-  </nav>
-  <details class="mobile-menu">
-    <summary aria-label="Buka navigasi" aria-controls="mobile-nav">
-      <span></span><span></span><span></span>
-    </summary>
-    <nav id="mobile-nav" class="mobile-nav" aria-label="Navigasi mobile">
-      {nav.map((item) => <a href={item.href}>{item.label}</a>)}
-    </nav>
-  </details>
-</header>
+<SiteNavigation client:load />

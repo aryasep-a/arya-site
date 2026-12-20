@@ -1,15 +1,12 @@
 ---
 import "../styles/global.css";
+import { ClientRouter } from "astro:transitions";
 import SiteHeader from "../components/layout/SiteHeader.astro";
 import SiteFooter from "../components/layout/SiteFooter.astro";
-import MotionReveal from "../components/islands/MotionReveal";
+import ScrollEffects from "../components/islands/ScrollEffects";
+import InteractionEffects from "../components/islands/InteractionEffects";
 
-interface Props {
-  title: string;
-  description: string;
-  locale?: "id";
-  path?: string;
-}
+interface Props { title: string; description: string; locale?: "id"; path?: string; }
 const { title, description, path = Astro.url.pathname } = Astro.props;
 const canonical = new URL(path, Astro.site ?? "https://aryaseptian.my.id").toString();
 ---
@@ -30,13 +27,16 @@ const canonical = new URL(path, Astro.site ?? "https://aryaseptian.my.id").toStr
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <title>{title}</title>
+    <ClientRouter />
   </head>
   <body>
+    <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
     <div class="site-shell">
       <SiteHeader />
       <main><slot /></main>
       <SiteFooter />
     </div>
-    <MotionReveal client:load />
+    <ScrollEffects client:load />
+    <InteractionEffects client:load />
   </body>
 </html>
