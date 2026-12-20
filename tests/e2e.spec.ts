@@ -11,7 +11,9 @@ test("homepage content, brand and one-language navigation",async({page})=>{
  await expect(page.locator(".brand")).toHaveText("arya.");
  await expect(page.locator(".brand-mark,.language-toggle")).toHaveCount(0);
  await expect(page.locator(".hero img")).toHaveCount(0);
- await expect(page.locator("[data-hero-field]")).toBeVisible();\n await expect(page.locator(".hero-visual")).toHaveCount(0);\n await expect(page.locator(".hero-field")).toHaveCSS("position","absolute");
+ await expect(page.locator("[data-hero-field]")).toBeVisible();
+ await expect(page.locator(".hero-visual")).toHaveCount(0);
+ await expect(page.locator(".hero-field")).toHaveCSS("position","absolute");
  await expect(page.locator("#capabilities .section-kicker")).toContainText("FOKUS");
  await expect(page.getByText("Website portofolio bilingual")).toHaveCount(0);
  await expect(page.locator('a[href^="/en"]')).toHaveCount(0);
