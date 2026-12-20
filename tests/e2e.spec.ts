@@ -32,20 +32,20 @@ test("project pages use balanced metrics and natural visitor-facing copy", async
   await page.goto("/work/kawi-100m");
   await expect(page.getByRole("heading", { name: "Kawi-100M", level: 1 })).toBeVisible();
   await expect(page.locator(".detail-metric")).toHaveCount(6);
-  await expect(page.locator(".project-kawi-100m .detail-metrics")).toHaveCSS("grid-template-columns", /repeat\(3/);
+  expect(await page.locator(".project-kawi-100m .detail-metrics").evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(" ").length)).toBe(3);
   await expect(page.locator(".detail-back")).toHaveText(/Kembali ke karya pilihan/);
   await expect(page.locator(".detail-back")).toBeVisible();
   await expect(page.getByText("2,3052", { exact: true }).first()).toBeVisible();
 
   await page.goto("/work/kawi-corpus");
   await expect(page.locator(".detail-metric")).toHaveCount(4);
-  await expect(page.locator(".project-kawi-corpus .detail-metrics")).toHaveCSS("grid-template-columns", /repeat\(4/);
+  expect(await page.locator(".project-kawi-corpus .detail-metrics").evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(" ").length)).toBe(4);
   await expect(page.getByText(/11\.729\.405\.914/).first()).toBeVisible();
   await expect(page.getByText(/Inventaris audit mencatat/)).toHaveCount(0);
 
   await page.goto("/work/kawi-200m");
   await expect(page.locator(".detail-metric")).toHaveCount(2);
-  await expect(page.locator(".project-kawi-200m .detail-metrics")).toHaveCSS("grid-template-columns", /repeat\(2/);
+  expect(await page.locator(".project-kawi-200m .detail-metrics").evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(" ").length)).toBe(2);
   await expect(page.getByText(/Status per inventaris/)).toHaveCount(0);
   await expect(page.getByText(/Inventaris audit mencatat/)).toHaveCount(0);
 });
