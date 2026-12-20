@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "description": "Evidence-backed portfolio of Arya Septian Anggara",
-  "engines": { "node": ">=22" },
+  "engines": { "node": "22.x" },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
