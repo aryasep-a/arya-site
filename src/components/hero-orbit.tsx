@@ -6,7 +6,7 @@ export function HeroOrbit() {
         <span>KAWI-100M / LIVE DEMO</span>
         <a
           className="hero-demo-link"
-          href="https://huggingface.co/spaces/KawiLM/kawi-demo"
+          href="/kawi-demo"
           target="_blank"
           rel="noreferrer"
         >
@@ -15,7 +15,7 @@ export function HeroOrbit() {
       </div>
       <iframe
         className="hero-demo-frame"
-        src="https://kawilm-kawi-demo.static.hf.space"
+        src="/kawi-demo"
         title="Live demo Kawi-100M — LLM berjalan di browser"
         loading="lazy"
       />
