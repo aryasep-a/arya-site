@@ -7,7 +7,7 @@ test("Indonesian home shows selected work, lab status, and real contact details"
   await expect(page.getByRole("heading", { level: 1 })).toContainText("model bahasa Indonesia");
   await expect(page.locator("[data-spotlight]")).toHaveCount(4);
   await expect(page.getByRole("link", { name: /Coba Live Demo Kawi/i })).toHaveAttribute("href", "/kawi-demo");
-  await expect(page.getByText("Kawi-100M")).toBeVisible();
+  await expect(page.getByText("Kawi-100M").first()).toBeVisible();
   await expect(page.getByText("kawi-corpus")).toBeVisible();
   await expect(page.getByText("Nolra")).toBeVisible();
   await expect(page.getByText("Kawi-200M")).toBeVisible();
@@ -37,7 +37,7 @@ test("detail pages keep working header navigation and disclose project limits", 
   await expect(page.getByRole("navigation", { name: "Navigasi utama" }).getByRole("link", { name: "Karya" }))
     .toHaveAttribute("href", "/#work");
   await expect(page.getByText("2,3052", { exact: true }).first()).toBeVisible();
-  await expect(page.getByText(/HumanEval pass@1 0,0%/)).toBeVisible();
+  await expect(page.getByText(/HumanEval pass@1 0,0%/).first()).toBeVisible();
 
   await page.goto("/work/kawi-corpus");
   await expect(page.getByRole("heading", { name: "kawi-corpus", level: 1 })).toBeVisible();
@@ -77,7 +77,7 @@ test("legacy Kawi demo and API routes retain their response contracts", async ({
     headers: { "content-type": "application/json" },
     data: "not-json",
   });
-  expect(invalidApi.status()).toBe(400);
+  expect(invalidApi.status(), "unexpected /api/kawi status: " + invalidApi.status()).toBe(400);
 
   await page.goto("/kawi-demo");
   await expect(page).toHaveTitle(/Kawi-100M Instruct/);
