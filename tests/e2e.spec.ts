@@ -22,6 +22,7 @@ test("homepage content, brand and one-language navigation",async({page})=>{
 
 test("mobile drawer opens, closes by Escape, and closes after link selection",async({page})=>{
  await page.setViewportSize({width:375,height:812});await page.goto("/");
+ await page.waitForLoadState("networkidle");
  await page.getByRole("button",{name:"Buka navigasi"}).click();
  await expect(page.getByRole("navigation",{name:"Navigasi mobile"})).toBeVisible();
  await expect(page.getByRole("button",{name:"Tutup navigasi"})).toHaveAttribute("aria-expanded","true");
@@ -113,18 +114,24 @@ test("transitions and animation systems create no browser runtime errors",async(
  const errors:string[]=[];
  page.on("pageerror",error=>errors.push(error.message));
  page.on("console",message=>{if(message.type()==="error")errors.push(message.text());});
- await page.goto("/");await page.locator('a[href="/work/kawi-100m"]').click();
+ await page.goto("/");await page.waitForLoadState("networkidle");
+ await page.locator('a[href="/work/kawi-100m"]').click();
  await expect(page).toHaveURL(/\/work\/kawi-100m$/);
- await page.goto("/");await page.locator('a[href="/kawi-demo"]').first().click();
+ await page.waitForLoadState("networkidle");
+ await page.goto("/");await page.waitForLoadState("networkidle");
+ await page.locator('a[href="/kawi-demo"]').first().click();
  await expect(page).toHaveURL(/\/kawi-demo$/);expect(errors).toEqual([]);
 });
 
 test("capture final screenshots for the preview artifact",async({page})=>{
  await mkdir("artifacts/screenshots",{recursive:true});
+ await page.emulateMedia({reducedMotion:"reduce"});
  await page.setViewportSize({width:1280,height:937});await page.goto("/");
+ await page.waitForLoadState("networkidle");
  await page.screenshot({path:"artifacts/screenshots/desktop-hero.png"});
  await page.screenshot({path:"artifacts/screenshots/desktop-work-lab-contact.png",fullPage:true});
  await page.setViewportSize({width:375,height:812});await page.goto("/");
+ await page.waitForLoadState("networkidle");
  await page.screenshot({path:"artifacts/screenshots/mobile-375-closed.png"});
  await page.getByRole("button",{name:"Buka navigasi"}).click();
  await expect(page.getByRole("navigation",{name:"Navigasi mobile"})).toBeVisible();
