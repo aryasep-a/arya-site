@@ -9,13 +9,16 @@ export default function MotionReveal() {
     const stop = inView(
       "[data-motion-reveal]",
       (element) => {
+        if (!(element instanceof HTMLElement)) return;
         if (element.getAttribute("data-revealed") === "true") return;
+
         element.setAttribute("data-revealed", "true");
         if (reducedMotion) {
           element.style.opacity = "1";
           element.style.transform = "none";
           return;
         }
+
         animate(element, { opacity: 1, y: 0 }, {
           duration: 0.45,
           ease: [0.22, 1, 0.36, 1],
