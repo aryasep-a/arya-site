@@ -1286,3 +1286,12 @@ section {
   border-radius: 10px;
   display: block;
 }
+
+/* Bio naratif section Tentang */
+.about-bio {
+  max-width: 62ch;
+  margin-bottom: 40px;
+}
+.about-bio p + p {
+  margin-top: 16px;
+}

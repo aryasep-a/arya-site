@@ -21,7 +21,7 @@ export function ProjectCard({ project, locale = "id", index }: { project: Projec
         {copy.facts.slice(0, 2).map((fact) => <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}
       </dl>
       <Link className="project-open" href={href}>
-        {english ? "Open project" : "Lihat project"} <span aria-hidden="true">↗</span>
+        {english ? "Open project" : "Lihat proyek"} <span aria-hidden="true">↗</span>
       </Link>
     </article>
   );

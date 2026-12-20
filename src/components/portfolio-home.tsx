@@ -8,8 +8,8 @@ import { projects } from "@/content/projects";
 import { site, socialLinks } from "@/content/site";
 
 export const portfolioMetadata: Metadata = {
-  title: "Arya Septian Anggara — Independent Developer",
-  description: "Independent developer from Tangerang, Indonesia. Building Kawi and software for the web.",
+  title: "Arya Septian Anggara — Developer Independen",
+  description: "Developer independen dari Tangerang, Indonesia. Membangun Kawi (LLM bilingual dari nol) dan software untuk web.",
 };
 
 export function PortfolioHome({ locale = "id" }: { locale?: "id" | "en" }) {
@@ -38,7 +38,7 @@ export function PortfolioHome({ locale = "id" }: { locale?: "id" | "en" }) {
             <p className="hero-sub">
               {english
                 ? "I'm Arya. I train a small language model called Kawi, publish the dataset behind it, and build software for the web."
-                : "Saya Arya. Saya melatih model bahasa kecil bernama Kawi, mempublikasikan dataset di baliknya, dan membangun software untuk web."}
+                : "Saya Arya. Saya melatih model bahasa kecil bernama Kawi, mempublikasikan dataset di baliknya, dan membangun perangkat lunak untuk web."}
             </p>
             <p className="hero-note">
               {english
@@ -55,12 +55,12 @@ export function PortfolioHome({ locale = "id" }: { locale?: "id" | "en" }) {
               <span>{english ? "OPEN TO WORK" : "TERBUKA UNTUK KERJA"}</span>
             </div>
           </div>
-          <HeroOrbit />
+          <HeroOrbit locale={locale} />
           <div className="snapshot" data-testid="kawi-snapshot">
             <div className="snapshot-title">
               <span className="pulse-dot" aria-hidden="true" />
               {english ? "KAWI / INSTRUCT RELEASE" : "KAWI / RILIS INSTRUCT"}
-              <small>20 DEC 2026</small>
+              <small>20 DES 2026</small>
             </div>
             <strong className="snapshot-value">v1.0.0</strong>
             <div className="snapshot-detail">
@@ -80,9 +80,9 @@ export function PortfolioHome({ locale = "id" }: { locale?: "id" | "en" }) {
           <div className="section-heading">
             <div>
               <p className="section-kicker">01 / {english ? "SELECTED WORK" : "KARYA PILIHAN"}</p>
-              <h2>{english ? "Built & building." : "Karya pilihan."}</h2>
+              <h2>{english ? "Built & building." : "Sedang dan sudah dibangun."}</h2>
             </div>
-            <span>{english ? "3 PROJECTS" : "3 PROJECT"}</span>
+            <span>{english ? "3 PROJECTS" : "3 PROYEK"}</span>
           </div>
           <div className="project-grid">
             {projects.map((project, index) => (
@@ -96,10 +96,22 @@ export function PortfolioHome({ locale = "id" }: { locale?: "id" | "en" }) {
         <section className="capabilities-section page-width" id="about">
           <div className="section-heading">
             <div>
-              <p className="section-kicker">02 / {english ? "CAPABILITIES" : "KEAHLIAN"}</p>
-              <h2>{english ? "Tools I work with." : "Bidang yang dikerjakan."}</h2>
+              <p className="section-kicker">02 / {english ? "ABOUT" : "TENTANG"}</p>
+              <h2>{english ? "Who I am." : "Tentang saya."}</h2>
             </div>
-            <span>{english ? "EVIDENCE-BASED" : "SESUAI PROJECT"}</span>
+            <span>{english ? "EVIDENCE-BASED" : "SESUAI PROYEK"}</span>
+          </div>
+          <div className="about-bio">
+            <p>
+              {english
+                ? "I'm Arya Septian Anggara, an independent developer from Tangerang, Indonesia. I build language models from scratch — training, data pipeline, evaluation, deployment — and I build software for the web. What drives me is the same in both: making things that can be checked, not just claimed."
+                : "Saya Arya Septian Anggara, developer independen dari Tangerang, Indonesia. Saya membangun model bahasa dari nol — training, pipeline data, evaluasi, sampai deployment — dan juga membangun software untuk web. Yang menggerakkan saya di keduanya sama: membuat sesuatu yang bisa diperiksa, bukan sekadar diklaim."}
+            </p>
+            <p>
+              {english
+                ? "Right now that means Kawi: a 100M bilingual Indonesian–English LLM whose weights, dataset, and metrics are all public. Before and alongside it, I've shipped websites and tooling with Next.js, React, and TypeScript. I'm open to work — website projects, ML engineering, or data work where reproducibility matters."
+                : "Saat ini itu berarti Kawi: LLM 100M bilingual Indonesia–Inggris yang bobot, dataset, dan metriknya semuanya publik. Sebelum dan bersamaan dengan itu, saya merilis website dan tooling dengan Next.js, React, dan TypeScript. Saya terbuka untuk kerja — proyek website, engineering ML, atau pekerjaan data yang menuntut reproduktibilitas."}
+            </p>
           </div>
           <div className="capability-groups">
             <div><span>WEB</span><p>Next.js · React · TypeScript · CSS · SEO · Playwright</p></div>
@@ -112,11 +124,11 @@ export function PortfolioHome({ locale = "id" }: { locale?: "id" | "en" }) {
           <div className="contact-panel">
             <div>
               <p className="section-kicker">03 / {english ? "CONTACT" : "KONTAK"}</p>
-              <h2>{english ? "Have a project in mind?" : "Ada project?"}</h2>
+              <h2>{english ? "Have a project in mind?" : "Punya ide proyek?"}</h2>
               <p>
                 {english
                   ? "Open to selected website work and technical collaboration — the fastest way to reach me is Telegram."
-                  : "Terbuka untuk project website dan kolaborasi teknis — cara tercepat menghubungi saya lewat Telegram."}
+                  : "Terbuka untuk proyek website dan kolaborasi teknis — cara tercepat menghubungi saya lewat Telegram."}
               </p>
             </div>
             <div className="contact-actions">
@@ -138,7 +150,7 @@ export function PortfolioHome({ locale = "id" }: { locale?: "id" | "en" }) {
       <footer className="site-footer page-width">
         <span>© {new Date().getFullYear()} ARYA SEPTIAN ANGGARA</span>
         <span>{english ? "BUILT IN TANGERANG, INDONESIA" : "DIBANGUN DI TANGERANG, INDONESIA"}</span>
-        <a href="https://github.com/aryasep-a/arya-site">SOURCE ↗</a>
+        <a href="https://github.com/aryasep-a/arya-site">{english ? "SOURCE ↗" : "SUMBER ↗"}</a>
       </footer>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
     </>
