@@ -30,11 +30,10 @@ const structuredData = {
 <BaseLayout
   title={project.data.title + " — Arya Septian Anggara"}
   description={project.data.summary}
-  locale="id"
   path={"/work/" + project.id}
   structuredData={structuredData}
 >
-  <ProjectDetail project={project} locale="id">
+  <ProjectDetail project={project}>
     <Content />
   </ProjectDetail>
 </BaseLayout>
