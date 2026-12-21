@@ -36,7 +36,10 @@ test("Lenis smoothly navigates focus, work, lab, contact, hero CTA and footer to
       )
       .toBe(true);
   }
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
   await page.getByRole("link", { name: /Lihat karya/ }).click();
+  await expect(page).toHaveURL(/#work$/);
   await expect
     .poll(
       () =>
@@ -53,7 +56,10 @@ test("Lenis smoothly navigates focus, work, lab, contact, hero CTA and footer to
       { timeout: 5000 },
     )
     .toBe(true);
-  await page.locator(".site-footer").getByRole("link", { name: "Kembali ke atas ↑" }).click();
+  const backToTop = page.locator(".site-footer").getByRole("link", { name: "Kembali ke atas ↑" });
+  for (let index = 0; index < 6; index += 1) await page.mouse.wheel(0, 900);
+  await expect(backToTop).toBeInViewport();
+  await backToTop.click();
   await expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 5000 }).toBeLessThan(10);
 });
 
@@ -195,7 +201,7 @@ test("Kawi API rejects unsupported methods and cross-origin browser requests", a
   const endpoint = new URL("/api/kawi", page.url()).toString();
   const getResponse = await page.request.get(endpoint);
   expect(getResponse.status()).toBe(405);
-  await expect(getResponse.headers()).resolves.toMatchObject({ allow: "POST" });
+  expect(getResponse.headers()).toMatchObject({ allow: "POST" });
   const crossOriginResponse = await page.request.post(endpoint, {
     headers: { origin: "https://attacker.example" },
     data: { mode: "base", prompt: "print(1)" },
