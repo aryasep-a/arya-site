@@ -97,7 +97,7 @@ export default function ScrollEffects() {
             gsap.fromTo(
               wrap,
               { y: 18, opacity: 0.35 },
-              { y: 0, opacity: 1, duration: 0.68, ease: "power3.out", scrollTrigger: { trigger: wrap, start: "top 92%", once: true } },
+              { y: 0, opacity: 1, ease: "none", scrollTrigger: { trigger: wrap, start: "top 92%", end: "top 48%", scrub: 0.65 } },
             );
           });
           gsap.fromTo(
