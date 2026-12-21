@@ -23,7 +23,7 @@
   <circle cx="910" cy="230" r="18" fill="#2DD4BF" opacity=".14"/>
   <text x="86" y="150" fill="#5EEAD4" font-family="JetBrains Mono, monospace" font-size="18" letter-spacing="5">SOFTWARE / MODEL ENGINEERING</text>
   <text x="82" y="300" fill="#FAFAFA" font-family="Syne, Arial, sans-serif" font-size="76" font-weight="800" letter-spacing="-4">Arya Septian</text>
-  <text x="82" y="385" fill="#FAFAFA" font-family="Syne, Arial, sans-serif" font-size="76" font-weight="800" letter-spacing="-4">Anggara<span fill="#2DD4BF">.</span></text>
+  <text x="82" y="385" fill="#FAFAFA" font-family="Syne, Arial, sans-serif" font-size="76" font-weight="800" letter-spacing="-4">Anggara<tspan fill="#2DD4BF">.</tspan></text>
   <text x="88" y="475" fill="#A1A1AA" font-family="Inter, Arial, sans-serif" font-size="24">Portofolio · Indonesia</text>
   <path d="M88 520H1112" stroke="#27272A" stroke-width="2"/>
   <text x="88" y="562" fill="#71717A" font-family="JetBrains Mono, monospace" font-size="15">aryaseptian.my.id</text>
