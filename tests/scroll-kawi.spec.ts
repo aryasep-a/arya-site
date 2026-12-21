@@ -186,3 +186,16 @@ test("main portfolio stays overflow-free and produces no browser runtime errors 
   }
   expect(errors).toEqual([]);
 });
+
+test("Kawi API rejects unsupported methods and cross-origin browser requests", async ({ page }) => {
+  await page.goto("/");
+  const endpoint = new URL("/api/kawi", page.url()).toString();
+  const getResponse = await page.request.get(endpoint);
+  expect(getResponse.status()).toBe(405);
+  await expect(getResponse.headers()).resolves.toMatchObject({ allow: "POST" });
+  const crossOriginResponse = await page.request.post(endpoint, {
+    headers: { origin: "https://attacker.example" },
+    data: { mode: "base", prompt: "print(1)" },
+  });
+  expect(crossOriginResponse.status()).toBe(403);
+});
