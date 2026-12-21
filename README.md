@@ -8,7 +8,8 @@ Greenfield rebuild for **aryaseptian.my.id** using Astro 5, React 19 Islands, Ta
 - `npm run dev`
 
 ## Quality checks
-- `npm run format`\n- `npm run check` (executes `biome check .`)
+- `npm run format`
+- `npm run check` (executes `biome check .`)
 - `npm run build`
 - `npx playwright install chromium`
 - `npx playwright test`
