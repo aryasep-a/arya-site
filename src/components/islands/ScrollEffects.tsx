@@ -89,13 +89,29 @@ export default function ScrollEffects() {
             scrollTrigger: { trigger: section, start: "top 95%", end: "top 65%", once: true },
           });
           gsap.fromTo(
-            section.querySelectorAll(".section-kicker, .section-heading, .section-lede, .work-grid, .lab-grid, .capability-grid, .contact-panel"),
+            section.querySelectorAll(".section-kicker, .section-heading, .section-lede"),
             { y: 22, opacity: 0.35 },
-            { y: 0, opacity: 1, duration: 0.72, stagger: 0.07, ease: "power3.out", scrollTrigger: { trigger: section, start: "top 95%", once: true } },
+            { y: 0, opacity: 1, duration: 0.72, stagger: 0.075, ease: "power3.out", scrollTrigger: { trigger: section, start: "top 95%", once: true } },
+          );
+          gsap.utils.toArray<HTMLElement>(".spotlight-card-wrap", section).forEach((wrap) => {
+            gsap.fromTo(
+              wrap,
+              { y: 18, opacity: 0.35 },
+              { y: 0, opacity: 1, duration: 0.68, ease: "power3.out", scrollTrigger: { trigger: wrap, start: "top 92%", once: true } },
+            );
+          });
+          gsap.fromTo(
+            section.querySelectorAll(".capability, .contact-panel"),
+            { y: 18, opacity: 0.35 },
+            { y: 0, opacity: 1, duration: 0.68, stagger: 0.07, ease: "power3.out", scrollTrigger: { trigger: section, start: "top 88%", once: true } },
           );
         });
-        gsap.utils.toArray<HTMLElement>(".spotlight-card").forEach((card) => {
-          gsap.fromTo(card, { y: 18 }, { y: 0, ease: "none", scrollTrigger: { trigger: card, start: "top 92%", end: "top 48%", scrub: 0.65 } });
+        gsap.utils.toArray<HTMLElement>(".detail-hero .detail-metric").forEach((metric, index) => {
+          gsap.fromTo(
+            metric,
+            { y: 16, opacity: 0 },
+            { y: 0, opacity: 1, delay: index * 0.045, duration: 0.62, ease: "power3.out", scrollTrigger: { trigger: metric, start: "top 94%", once: true } },
+          );
         });
       });
       window.addEventListener("scroll", updateProgress, { passive: true });
