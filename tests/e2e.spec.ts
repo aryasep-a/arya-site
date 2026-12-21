@@ -159,7 +159,7 @@ test("public routes have no horizontal overflow at every required viewport", asy
     for (const [width, height] of [
       [375, 812],
       [768, 1024],
-      [1280, 937],
+      [1280, 900],
       [1440, 900],
     ]) {
       await page.setViewportSize({ width, height });
@@ -194,7 +194,7 @@ test("public routes have no horizontal overflow at every required viewport", asy
 test("hero heading, summary and CTA remain in view on phone and desktop", async ({ page }) => {
   for (const [width, height] of [
     [375, 812],
-    [1280, 937],
+    [1280, 900],
     [1440, 900],
   ]) {
     await page.setViewportSize({ width, height });
@@ -244,4 +244,20 @@ test("capture final screenshots for the preview artifact", async ({ page }) => {
   await page.getByRole("button", { name: "Buka navigasi" }).click();
   await expect(page.getByRole("navigation", { name: "Navigasi mobile" })).toBeVisible();
   await page.screenshot({ path: "artifacts/screenshots/mobile-375-open.png" });
+});
+
+test("homepage and project expose canonical Open Graph and structured metadata", async ({ page, request }) => {
+  await page.goto("/");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://aryaseptian.my.id/");
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", "https://aryaseptian.my.id/");
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", "https://aryaseptian.my.id/og.svg");
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute("content", "summary_large_image");
+  const person = await page.locator('script[type="application/ld+json"]').textContent();
+  expect(JSON.parse(person ?? "{}")).toMatchObject({ "@type": "Person", name: "Arya Septian Anggara" });
+  const og = await request.get("/og.svg");
+  expect(og.status()).toBe(200);
+  expect(await og.text()).toContain('width="1200"');
+  await page.goto("/work/kawi-100m");
+  const sourceCode = await page.locator('script[type="application/ld+json"]').textContent();
+  expect(JSON.parse(sourceCode ?? "{}")).toMatchObject({ "@type": "SoftwareSourceCode", name: "Kawi-100M" });
 });
