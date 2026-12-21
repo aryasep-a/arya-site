@@ -95,12 +95,12 @@ export async function POST({ request }: { request: Request }): Promise<Response>
   try {
     const response = await fetch(API_URL, {
       method: "POST",
-      headers: { "content-type": "application/json", authorization: "Bearer " + key },
+      headers: { "content-type": "application/json", authorization: `Bearer ${key}` },
       body: JSON.stringify(payload),
       signal: AbortSignal.timeout(30_000),
     });
     if (!response.ok)
-      return jsonError("Inference upstream tidak tersedia (HTTP " + response.status + ").", 502);
+      return jsonError(`Inference upstream tidak tersedia (HTTP ${response.status}).`, 502);
     const result: unknown = await response.json();
     if (!result || typeof result !== "object" || Array.isArray(result))
       return jsonError("Respons inference tidak valid.", 502);
