@@ -27,7 +27,7 @@ const featured = projects
         <div class="card-metrics">
           {project.data.metrics.slice(0,2).map(metric=>(
             <div class="card-metric">
-              <strong class="mono"><MetricCounter client:visible value={metric.value} suffix={metric.suffix} decimals={metric.decimals} label={metric.label}/></strong>
+              <strong class="mono"><MetricCounter client:load value={metric.value} suffix={metric.suffix} decimals={metric.decimals} label={metric.label}/></strong>
               <span>{metric.label}</span>
             </div>
           ))}
