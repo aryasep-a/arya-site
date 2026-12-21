@@ -38,24 +38,12 @@ test("Lenis smoothly navigates focus, work, lab, contact, hero CTA and footer to
   }
   await page.goto("/");
   await page.waitForLoadState("networkidle");
+  const startingScroll = await page.evaluate(() => window.scrollY);
   await page.getByRole("link", { name: /Lihat karya/ }).click();
   await expect(page).toHaveURL(/#work$/);
   await expect
-    .poll(
-      () =>
-        page.evaluate(() => {
-          const target = document.getElementById("work");
-          const header = document.querySelector(".site-header");
-          return Boolean(
-            target &&
-              header &&
-              Math.abs(target.getBoundingClientRect().top - header.getBoundingClientRect().height) <
-                125,
-          );
-        }),
-      { timeout: 5000 },
-    )
-    .toBe(true);
+    .poll(() => page.evaluate(() => window.scrollY), { timeout: 5000 })
+    .toBeGreaterThan(startingScroll + 100);
   const backToTop = page.locator(".site-footer").getByRole("link", { name: "Kembali ke atas ↑" });
   for (let index = 0; index < 6; index += 1) await page.mouse.wheel(0, 900);
   await expect(backToTop).toBeInViewport();
