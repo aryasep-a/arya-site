@@ -19,7 +19,7 @@ a{color:inherit;text-decoration:none}button,a{-webkit-tap-highlight-color:transp
 .header-nav a:hover,.header-nav a[aria-current=location]{color:var(--color-ink)}.nav-indicator{position:absolute;right:0;bottom:5px;left:0;display:block;height:2px;border-radius:2px;background:#2dd4bf;opacity:1;transform:scaleX(1);transform-origin:left center}.header-nav a[aria-current=location] .nav-indicator{opacity:1}
 .mobile-menu-button,.mobile-drawer{display:none}
 .section{position:relative;padding-block:clamp(76px,9vw,124px);border-top:0;scroll-margin-top:calc(var(--site-header-height,76px) + 18px)}#work,#lab,#capabilities,#contact{scroll-margin-top:calc(var(--site-header-height,76px) + 18px)}
-.section::before{position:absolute;top:0;right:0;left:0;height:1px;background:var(--color-hairline);content:"";transform:scaleX(var(--section-line,1));transform-origin:left center}
+.section::before{display:none}.section-line{position:absolute;top:0;right:0;left:0;height:1px;background:var(--color-hairline);transform:scaleX(0);transform-origin:left center;pointer-events:none}
 .section-kicker,.eyebrow{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;color:var(--color-ink-muted);font:500 10px/1.4 var(--font-mono);letter-spacing:.12em}
 .live-dot{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:var(--color-accent);box-shadow:0 0 0 3px rgb(45 212 191 / 10%);animation:live-pulse 2.8s ease-in-out infinite}
 @keyframes live-pulse{0%,100%{opacity:.7;transform:scale(.9)}50%{opacity:1;transform:scale(1.08)}}
