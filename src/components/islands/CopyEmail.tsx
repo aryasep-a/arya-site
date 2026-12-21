@@ -1,6 +1,6 @@
 import { Check, Copy } from "@phosphor-icons/react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 interface Props {
   value: string;
@@ -15,7 +15,9 @@ export default function CopyEmail({
   className = "copy-inline",
 }: Props) {
   const [copied, setCopied] = useState(false),
-    [failed, setFailed] = useState(false);
+    [failed, setFailed] = useState(false),
+    [hydrated, setHydrated] = useState(false);
+  useEffect(() => setHydrated(true), []);
   async function copyValue() {
     try {
       await navigator.clipboard.writeText(value);
@@ -33,6 +35,7 @@ export default function CopyEmail({
       <motion.button
         className={className}
         type="button"
+        data-hydrated={hydrated ? "true" : undefined}
         onClick={copyValue}
         whileHover={{ y: -2 }}
         whileTap={{ scale: 0.97 }}
