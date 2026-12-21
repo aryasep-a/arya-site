@@ -246,18 +246,39 @@ test("capture final screenshots for the preview artifact", async ({ page }) => {
   await page.screenshot({ path: "artifacts/screenshots/mobile-375-open.png" });
 });
 
-test("homepage and project expose canonical Open Graph and structured metadata", async ({ page, request }) => {
+test("homepage and project expose canonical Open Graph and structured metadata", async ({
+  page,
+  request,
+}) => {
   await page.goto("/");
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://aryaseptian.my.id/");
-  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", "https://aryaseptian.my.id/");
-  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", "https://aryaseptian.my.id/og.svg");
-  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute("content", "summary_large_image");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    "href",
+    "https://aryaseptian.my.id/",
+  );
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
+    "content",
+    "https://aryaseptian.my.id/",
+  );
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    "content",
+    "https://aryaseptian.my.id/og.svg",
+  );
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
+    "content",
+    "summary_large_image",
+  );
   const person = await page.locator('script[type="application/ld+json"]').textContent();
-  expect(JSON.parse(person ?? "{}")).toMatchObject({ "@type": "Person", name: "Arya Septian Anggara" });
+  expect(JSON.parse(person ?? "{}")).toMatchObject({
+    "@type": "Person",
+    name: "Arya Septian Anggara",
+  });
   const og = await request.get("/og.svg");
   expect(og.status()).toBe(200);
   expect(await og.text()).toContain('width="1200"');
   await page.goto("/work/kawi-100m");
   const sourceCode = await page.locator('script[type="application/ld+json"]').textContent();
-  expect(JSON.parse(sourceCode ?? "{}")).toMatchObject({ "@type": "SoftwareSourceCode", name: "Kawi-100M" });
+  expect(JSON.parse(sourceCode ?? "{}")).toMatchObject({
+    "@type": "SoftwareSourceCode",
+    name: "Kawi-100M",
+  });
 });
