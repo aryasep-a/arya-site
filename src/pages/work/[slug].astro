@@ -11,12 +11,28 @@ if (!project) {
   return Astro.rewrite("/404");
 }
 const { Content } = await render(project);
+const codeRepository = project.data.links.find((link) => /repository/i.test(link.label))?.href;
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  name: project.data.title,
+  description: project.data.summary,
+  url: new URL("/work/" + project.id, Astro.site ?? "https://aryaseptian.my.id").toString(),
+  programmingLanguage: project.data.stack,
+  ...(codeRepository ? { codeRepository } : {}),
+  author: {
+    "@type": "Person",
+    name: "Arya Septian Anggara",
+    url: "https://aryaseptian.my.id/",
+  },
+};
 ---
 <BaseLayout
   title={project.data.title + " — Arya Septian Anggara"}
   description={project.data.summary}
   locale="id"
   path={"/work/" + project.id}
+  structuredData={structuredData}
 >
   <ProjectDetail project={project} locale="id">
     <Content />
