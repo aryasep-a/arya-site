@@ -34,14 +34,10 @@
       "linter": {
         "enabled": false
       },
-      "includes": [
-        "**/*.astro"
-      ]
+      "includes": ["**/*.astro"]
     },
     {
-      "includes": [
-        "**/*.css"
-      ],
+      "includes": ["**/*.css"],
       "formatter": {
         "enabled": false
       },

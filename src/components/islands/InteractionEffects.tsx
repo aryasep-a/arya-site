@@ -11,20 +11,25 @@ export default function InteractionEffects() {
     if (
       !window.matchMedia("(hover: hover) and (pointer: fine)").matches ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) return;
+    )
+      return;
 
     let card: HTMLElement | null = null;
     let magnetic: HTMLElement | null = null;
     const applyCardTransform = () => {
       if (!card) return;
       card.style.transform =
-        "perspective(1000px) rotateX(" + tiltX.get() + "deg) rotateY(" + tiltY.get() + "deg) translate3d(0, 0, 8px)";
+        "perspective(1000px) rotateX(" +
+        tiltX.get() +
+        "deg) rotateY(" +
+        tiltY.get() +
+        "deg) translate3d(0, 0, 8px)";
     };
     const unsubscribers = [
       tiltX.on("change", applyCardTransform),
       tiltY.on("change", applyCardTransform),
-      magneticX.on("change", (value) => magnetic?.style.setProperty("--mag-x", value + "px")),
-      magneticY.on("change", (value) => magnetic?.style.setProperty("--mag-y", value + "px")),
+      magneticX.on("change", (value) => magnetic?.style.setProperty("--mag-x", `${value}px`)),
+      magneticY.on("change", (value) => magnetic?.style.setProperty("--mag-y", `${value}px`)),
     ];
 
     const move = (event: PointerEvent) => {
@@ -43,10 +48,10 @@ export default function InteractionEffects() {
         const rect = card.getBoundingClientRect();
         const x = (event.clientX - rect.left) / rect.width;
         const y = (event.clientY - rect.top) / rect.height;
-        card.style.setProperty("--mx", event.clientX - rect.left + "px");
-        card.style.setProperty("--my", event.clientY - rect.top + "px");
-        tiltX.set((0.5 - y) * 9);
-        tiltY.set((x - 0.5) * 9);
+        card.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+        card.style.setProperty("--my", `${event.clientY - rect.top}px`);
+        tiltX.set((0.5 - y) * 10);
+        tiltY.set((x - 0.5) * 10);
         applyCardTransform();
       } else {
         tiltX.set(0);
@@ -94,7 +99,9 @@ export default function InteractionEffects() {
       window.removeEventListener("pointermove", move);
       window.removeEventListener("blur", reset);
       if (card) card.style.removeProperty("transform");
-      unsubscribers.forEach((unsubscribe) => { unsubscribe(); });
+      unsubscribers.forEach((unsubscribe) => {
+        unsubscribe();
+      });
     };
   }, [tiltX, tiltY, magneticX, magneticY]);
 

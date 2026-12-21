@@ -19,10 +19,6 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install --no-audit --no-fund
-      - name: Biome format
-        run: npm run format
-      - name: Biome auto-fixes and check
-        run: npx biome check --write .
       - name: Biome check
         run: npm run check
       - name: TypeScript

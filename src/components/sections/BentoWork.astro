@@ -1,13 +1,17 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import type { Locale } from "../../lib/format";
 import { ArrowUpRight } from "@phosphor-icons/react";
 import MetricCounter from "../islands/MetricCounter";
 import ProjectGlyph from "./ProjectGlyph.astro";
 import SpotlightCard from "./SpotlightCard.astro";
-interface Props { projects: CollectionEntry<"work">[]; locale: Locale; }
+
+interface Props {
+  projects: CollectionEntry<"work">[];
+}
 const { projects } = Astro.props;
-const featured=projects.filter(p=>p.data.group==="selected").sort((a,b)=>a.id.localeCompare(b.id));
+const featured = projects
+  .filter((p) => p.data.group === "selected")
+  .sort((a, b) => a.id.localeCompare(b.id));
 ---
 <section class="section site-container" id="work" data-motion-reveal>
   <p class="section-kicker">01 / KARYA PILIHAN</p>
@@ -23,7 +27,7 @@ const featured=projects.filter(p=>p.data.group==="selected").sort((a,b)=>a.id.lo
         <div class="card-metrics">
           {project.data.metrics.slice(0,2).map(metric=>(
             <div class="card-metric">
-              <strong class="mono"><MetricCounter client:visible value={metric.value} suffix={metric.suffix} decimals={metric.decimals} locale="id" label={metric.label}/></strong>
+              <strong class="mono"><MetricCounter client:load value={metric.value} suffix={metric.suffix} decimals={metric.decimals} label={metric.label}/></strong>
               <span>{metric.label}</span>
             </div>
           ))}

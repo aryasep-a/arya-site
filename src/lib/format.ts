@@ -1,17 +1,5 @@
-export type Locale = "id" | "en";
-
-const locales: Record<Locale, string> = {
-  id: "id-ID",
-  en: "en-US",
-};
-
-export function formatMetric(
-  value: number,
-  suffix: string,
-  locale: Locale = "id",
-  decimals = 0,
-): string {
-  const formatted = new Intl.NumberFormat(locales[locale], {
+export function formatMetric(value: number, suffix: string, decimals = 0): string {
+  const formatted = new Intl.NumberFormat("id-ID", {
     minimumFractionDigits: decimals,
     maximumFractionDigits: decimals,
   }).format(value);

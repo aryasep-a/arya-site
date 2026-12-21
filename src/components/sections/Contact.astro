@@ -1,13 +1,24 @@
 ---
-import CopyEmail from "../islands/CopyEmail";
 import { ArrowUpRight } from "@phosphor-icons/react";
 import { siDiscord, siGithub, siInstagram, siReddit, siTelegram } from "simple-icons";
-import { DISCORD_PROFILE_URL, DISCORD_USER_ID } from "../../config/social";
-const socials=[
- {label:"GitHub",value:"aryasep-a",href:"https://github.com/aryasep-a",icon:siGithub},
- {label:"Instagram",value:"@aryasptn.a",href:"https://instagram.com/aryasptn.a",icon:siInstagram},
- {label:"Reddit",value:"u/aryasep-a",href:"https://www.reddit.com/u/aryasep-a",icon:siReddit},
- {label:"Telegram",value:"@aryaseptian",href:"https://t.me/aryaseptian",icon:siTelegram},
+import { DISCORD_PROFILE_URL } from "../../config/social";
+import CopyEmail from "../islands/CopyEmail";
+
+const socials = [
+  { label: "GitHub", value: "aryasep-a", href: "https://github.com/aryasep-a", icon: siGithub },
+  {
+    label: "Instagram",
+    value: "@aryasptn.a",
+    href: "https://instagram.com/aryasptn.a",
+    icon: siInstagram,
+  },
+  {
+    label: "Reddit",
+    value: "u/aryasep-a",
+    href: "https://www.reddit.com/u/aryasep-a",
+    icon: siReddit,
+  },
+  { label: "Telegram", value: "@aryaseptian", href: "https://t.me/aryaseptian", icon: siTelegram },
 ];
 ---
 <section class="section site-container" id="contact" data-motion-reveal>
@@ -15,7 +26,7 @@ const socials=[
   <h2 class="section-heading contact-heading">Mari ngobrol.</h2>
   <p class="section-lede">Terbuka untuk obrolan soal software, model bahasa, dan sistem web yang berguna.</p>
   <div class="contact-panel">
-    <div class="contact-email"><small>KIRIM EMAIL</small><strong>aryasep.anggara@gmail.com</strong><CopyEmail client:load value="aryasep.anggara@gmail.com" label="Salin" successLabel="Tersalin"/></div>
+    <div class="contact-email" data-magnetic><small>KIRIM EMAIL</small><strong>aryasep.anggara@gmail.com</strong><CopyEmail client:load value="aryasep.anggara@gmail.com" label="Salin" successLabel="Tersalin"/></div>
     <span class="contact-divider" aria-hidden="true"></span>
     <div class="contact-socials">
       {socials.map(item=>(
@@ -25,7 +36,7 @@ const socials=[
           <ArrowUpRight size={15} weight="bold"/>
         </a>
       ))}
-      <a class="social-link" href={DISCORD_PROFILE_URL} target="_blank" rel="noopener noreferrer" data-discord-link title={DISCORD_USER_ID ? "Buka profil Discord" : "Isi DISCORD_USER_ID di src/config/social.ts untuk membuka profil langsung"}>
+      <a class="social-link" href={DISCORD_PROFILE_URL} target="_blank" rel="noopener noreferrer" data-discord-link data-magnetic title="Buka profil Discord">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d={siDiscord.path}/></svg>
         <span><small>Discord</small><strong>aryaseptian.a</strong></span>
         <ArrowUpRight size={15} weight="bold"/>

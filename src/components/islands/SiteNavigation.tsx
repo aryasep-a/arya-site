@@ -18,18 +18,27 @@ export default function SiteNavigation() {
     const syncRoute = () => {
       observer?.disconnect();
       if (window.location.pathname.startsWith("/work/")) {
-        setActive(["kawi-200m", "nolra"].some((slug) => window.location.pathname.includes(slug)) ? "lab" : "work");
+        setActive(
+          ["kawi-200m", "nolra"].some((slug) => window.location.pathname.includes(slug))
+            ? "lab"
+            : "work",
+        );
         return;
       }
-      const sections = links.map((item) => document.getElementById(item.id))
+      const sections = links
+        .map((item) => document.getElementById(item.id))
         .filter((section): section is HTMLElement => section instanceof HTMLElement);
       if (!sections.length) return;
       setActive("");
-      observer = new IntersectionObserver((entries) => {
-        const visible = entries.filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible?.target instanceof HTMLElement) setActive(visible.target.id);
-      }, { rootMargin: "-22% 0px -58% 0px", threshold: [0.05, 0.2, 0.45] });
+      observer = new IntersectionObserver(
+        (entries) => {
+          const visible = entries
+            .filter((entry) => entry.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+          if (visible?.target instanceof HTMLElement) setActive(visible.target.id);
+        },
+        { rootMargin: "-22% 0px -58% 0px", threshold: [0.05, 0.2, 0.45] },
+      );
       sections.forEach((section) => {
         observer?.observe(section);
       });
@@ -71,7 +80,11 @@ export default function SiteNavigation() {
       </a>
       <nav className="header-nav" aria-label="Navigasi utama">
         {links.map((item) => (
-          <a href={item.href} key={item.id} aria-current={active === item.id ? "location" : undefined}>
+          <a
+            href={item.href}
+            key={item.id}
+            aria-current={active === item.id ? "location" : undefined}
+          >
             {item.label}
             {active === item.id && (
               <motion.span

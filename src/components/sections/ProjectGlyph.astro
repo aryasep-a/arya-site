@@ -1,8 +1,10 @@
 ---
-interface Props { variant: string; }
+interface Props {
+  variant: string;
+}
 const { variant } = Astro.props;
 ---
-<svg class:list={["project-glyph", "glyph-" + variant]} viewBox="0 0 120 86" fill="none" aria-hidden="true">
+<svg class:list={["project-glyph", "glyph-" + variant]} viewBox="0 0 120 86" fill="none" aria-hidden="true" data-project-glyph>
   {variant === "kawi-100m" && (
     <>
       <path class="glyph-draw" d="M12 44 38 17 68 34 101 12M12 44 39 69 68 34 101 70M68 34 105 45" />
@@ -38,3 +40,28 @@ const { variant } = Astro.props;
     </>
   )}
 </svg>
+
+<script>
+  let glyphObserver: IntersectionObserver | undefined;
+  const observeProjectGlyphs = () => {
+    const glyphs = document.querySelectorAll<SVGSVGElement>("[data-project-glyph]:not([data-glyph-observed])");
+    if (!glyphs.length) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+      glyphs.forEach((glyph) => glyph.setAttribute("data-drawn", "true"));
+      return;
+    }
+    glyphObserver ??= new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting || !(entry.target instanceof SVGSVGElement)) return;
+        entry.target.setAttribute("data-drawn", "true");
+        glyphObserver?.unobserve(entry.target);
+      });
+    }, { threshold: 0.28, rootMargin: "0px 0px -8% 0px" });
+    glyphs.forEach((glyph) => {
+      glyph.setAttribute("data-glyph-observed", "true");
+      glyphObserver?.observe(glyph);
+    });
+  };
+  document.addEventListener("astro:page-load", observeProjectGlyphs);
+  observeProjectGlyphs();
+</script>

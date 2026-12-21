@@ -1,12 +1,14 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import type { Locale } from "../../lib/format";
 import { ArrowUpRight } from "@phosphor-icons/react";
 import ProjectGlyph from "./ProjectGlyph.astro";
 import SpotlightCard from "./SpotlightCard.astro";
-interface Props { projects: CollectionEntry<"work">[]; locale: Locale; }
+
+interface Props {
+  projects: CollectionEntry<"work">[];
+}
 const { projects } = Astro.props;
-const lab=projects.filter(p=>p.data.group==="lab").sort((a,b)=>a.id.localeCompare(b.id));
+const lab = projects.filter((p) => p.data.group === "lab").sort((a, b) => a.id.localeCompare(b.id));
 ---
 <section class="section site-container" id="lab" data-motion-reveal>
   <p class="section-kicker">02 / LAB &amp; EKSPERIMEN</p>
