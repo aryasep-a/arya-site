@@ -1,10 +1,12 @@
 # Inventaris Bukti Terverifikasi (Gabungan Audit #1 & Audit #2)
+
 Tanggal konsolidasi: 21 Desember 2026
 Pemilik: Arya Septian Anggara (Arya) · GitHub: aryasep-a · Domain: aryaseptian.my.id
 
 ## Proyek PROVEN / LIVE
 
 ### Kawi-100M, Kawi-20M, dan Demo
+
 - Repository: https://github.com/aryasep-a/Kawi
 - Base v0.5.0: https://huggingface.co/KawiLM/kawi-100m (181 unduhan tercatat)
 - Instruct v1.0.0: https://huggingface.co/KawiLM/kawi-100m-instruct
@@ -19,6 +21,7 @@ Pemilik: Arya Septian Anggara (Arya) · GitHub: aryasep-a · Domain: aryaseptian
 - Export: safetensors, ONNX, GGUF.
 
 ### kawi-corpus
+
 - Dataset: https://huggingface.co/datasets/KawiLM/kawi-corpus
 - 11.729.405.914 token train + validation; 12.090.720 dokumen; 44,45 GB teks mentah.
 - 12 bagian utama; shard binary uint16; vocabulary 32.000 token.
@@ -26,11 +29,13 @@ Pemilik: Arya Septian Anggara (Arya) · GitHub: aryasep-a · Domain: aryaseptian
 - Lisensi kompilasi ODC-By 1.0; ketentuan sumber upstream tetap berlaku.
 
 ### Website portofolio
+
 Website publik merupakan bukti frontend engineering, i18n ID/EN, pengujian Playwright, SEO, dan deployment Vercel.
 
 ## Lab / eksperimen
 
 ### Nolra — ACTIVE WIP
+
 - Repository: https://github.com/NolraLM/Nolra
 - Dataset: https://huggingface.co/datasets/openfloop/nolra-corpus dan https://huggingface.co/datasets/openfloop/nolra-raw
 - Pipeline Polars streaming; target 50B raw token ID-dominan pada infrastruktur gratis Kaggle + Hugging Face.
@@ -39,15 +44,18 @@ Website publik merupakan bukti frontend engineering, i18n ID/EN, pengujian Playw
 - Belum ada bobot model.
 
 ### Kawi-200M — PLANNING
+
 - Repository: https://github.com/aryasep-a/Kawi-200M
 - Dokumen: docs/PLAN.md (fase 0–4) dan docs/DECISIONS.md.
 - Rencana model chat Indonesia fresh-start 200M parameter dengan target indonesian_rate ≥ 0,8.
 - Belum ada corpus, tokenizer, atau bobot model baru.
 
 ## Tidak boleh diklaim
+
 Jangan pajang kawi-learn, kawi-notes, Aether Tools, NEXORA AI, bot Telegram/musik, Roblox/Lua, HTML utilities, multi-GPU training, advanced RLHF, atau prompt engineering sebagai skill utama.
 
 ## Kontak
+
 - Email: aryasep.anggara@gmail.com
 - GitHub: https://github.com/aryasep-a
 - Discord: aryaseptian.a

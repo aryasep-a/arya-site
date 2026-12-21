@@ -1,12 +1,16 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import type { Locale } from "../../lib/format";
 import { ArrowUpRight } from "@phosphor-icons/react";
+import type { Locale } from "../../lib/format";
 import MetricCounter from "../islands/MetricCounter";
-interface Props { project: CollectionEntry<"work">; locale: Locale; }
-const { project }=Astro.props;
-const data=project.data;
-const isLab=data.group==="lab";
+
+interface Props {
+  project: CollectionEntry<"work">;
+  locale: Locale;
+}
+const { project } = Astro.props;
+const data = project.data;
+const isLab = data.group === "lab";
 ---
 <article class={"site-container project-detail project-"+project.id}>
   <header class="detail-hero">

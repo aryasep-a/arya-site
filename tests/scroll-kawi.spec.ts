@@ -1,6 +1,8 @@
 import { expect, test } from "@playwright/test";
 
-test("Lenis smoothly navigates focus, work, lab, contact, hero CTA and footer top", async ({ page }) => {
+test("Lenis smoothly navigates focus, work, lab, contact, hero CTA and footer top", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/");
   await page.waitForLoadState("networkidle");
@@ -13,32 +15,71 @@ test("Lenis smoothly navigates focus, work, lab, contact, hero CTA and footer to
   ];
   for (const step of steps) {
     await page.locator(".header-nav").getByRole("link", { name: step.label, exact: true }).click();
-    await expect.poll(() => page.evaluate((id) => {
-      const target = document.getElementById(id);
-      const header = document.querySelector(".site-header");
-      return Boolean(target && header && (Math.abs(target.getBoundingClientRect().top - header.getBoundingClientRect().height) < 125 || (id === "contact" && target.getBoundingClientRect().top < header.getBoundingClientRect().height + 180)));
-    }, step.id), { timeout: 5000 }).toBe(true);
+    await expect
+      .poll(
+        () =>
+          page.evaluate((id) => {
+            const target = document.getElementById(id);
+            const header = document.querySelector(".site-header");
+            return Boolean(
+              target &&
+                header &&
+                (Math.abs(
+                  target.getBoundingClientRect().top - header.getBoundingClientRect().height,
+                ) < 125 ||
+                  (id === "contact" &&
+                    target.getBoundingClientRect().top <
+                      header.getBoundingClientRect().height + 180)),
+            );
+          }, step.id),
+        { timeout: 5000 },
+      )
+      .toBe(true);
   }
   await page.getByRole("link", { name: /Lihat karya/ }).click();
-  await expect.poll(() => page.evaluate(() => {
-    const target = document.getElementById("work");
-    const header = document.querySelector(".site-header");
-    return Boolean(target && header && (Math.abs(target.getBoundingClientRect().top - header.getBoundingClientRect().height) < 125 || (id === "contact" && target.getBoundingClientRect().top < header.getBoundingClientRect().height + 180)));
-  }), { timeout: 5000 }).toBe(true);
+  await expect
+    .poll(
+      () =>
+        page.evaluate(() => {
+          const target = document.getElementById("work");
+          const header = document.querySelector(".site-header");
+          return Boolean(
+            target &&
+              header &&
+              (Math.abs(
+                target.getBoundingClientRect().top - header.getBoundingClientRect().height,
+              ) < 125 ||
+                (id === "contact" &&
+                  target.getBoundingClientRect().top <
+                    header.getBoundingClientRect().height + 180)),
+          );
+        }),
+      { timeout: 5000 },
+    )
+    .toBe(true);
   await page.locator(".site-footer").getByRole("link", { name: "Kembali ke atas ↑" }).click();
   await expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 5000 }).toBeLessThan(10);
 });
 
-test("sticky blur and complete Lab active indicator render on both lab detail pages", async ({ page }) => {
+test("sticky blur and complete Lab active indicator render on both lab detail pages", async ({
+  page,
+}) => {
   await page.goto("/");
   await page.evaluate(() => window.scrollTo(0, 500));
-  await expect.poll(() => page.locator(".site-header").evaluate((node) => getComputedStyle(node).backdropFilter)).toContain("blur(12px)");
+  await expect
+    .poll(() =>
+      page.locator(".site-header").evaluate((node) => getComputedStyle(node).backdropFilter),
+    )
+    .toContain("blur(12px)");
   for (const route of ["/work/kawi-200m", "/work/nolra"]) {
     await page.goto(route);
     const active = page.locator(".header-nav a[aria-current=location]");
     await expect(active).toHaveText("Lab");
     await expect(active.locator(".nav-indicator")).toBeVisible();
-    await expect(active.locator(".nav-indicator")).toHaveCSS("background-color", "rgb(45, 212, 191)");
+    await expect(active.locator(".nav-indicator")).toHaveCSS(
+      "background-color",
+      "rgb(45, 212, 191)",
+    );
   }
 });
 
@@ -50,24 +91,40 @@ test("SpotlightCard has actual X and Y 3D rotations on pointer hover", async ({ 
   const bounds = await card.boundingBox();
   if (!bounds) throw new Error("Spotlight card not measurable");
   await page.mouse.move(bounds.x + bounds.width * 0.85, bounds.y + bounds.height * 0.2);
-  await expect.poll(() => card.evaluate((node) => (node as HTMLElement).style.transform)).toContain("rotateX(");
-  await expect.poll(() => card.evaluate((node) => (node as HTMLElement).style.transform)).toContain("rotateY(");
+  await expect
+    .poll(() => card.evaluate((node) => (node as HTMLElement).style.transform))
+    .toContain("rotateX(");
+  await expect
+    .poll(() => card.evaluate((node) => (node as HTMLElement).style.transform))
+    .toContain("rotateY(");
 });
 
-test("Kawi demo replays public outputs offline and does not download model weights automatically", async ({ page }) => {
+test("Kawi demo replays public outputs offline and does not download model weights automatically", async ({
+  page,
+}) => {
   const modelRequests: string[] = [];
   page.on("request", (request) => {
-    if (/cdn\.jsdelivr\.net\/npm\/@huggingface\/transformers|huggingface\.co\/KawiLM\//i.test(request.url())) modelRequests.push(request.url());
+    if (
+      /cdn\.jsdelivr\.net\/npm\/@huggingface\/transformers|huggingface\.co\/KawiLM\//i.test(
+        request.url(),
+      )
+    )
+      modelRequests.push(request.url());
   });
-  page.route("**/api/kawi", (route) => route.fulfill({
-    status: 503,
-    contentType: "application/json",
-    body: JSON.stringify({ error: "Inference unavailable" }),
-  }));
+  page.route("**/api/kawi", (route) =>
+    route.fulfill({
+      status: 503,
+      contentType: "application/json",
+      body: JSON.stringify({ error: "Inference unavailable" }),
+    }),
+  );
   await page.goto("/kawi-demo");
   await expect(page).toHaveTitle(/Kawi-100M Instruct/);
   await expect(page.locator("body")).not.toContainText("</>");
-  await expect(page.getByRole("button", { name: "Instruct" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: "Instruct" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
   await expect(page.locator(".starter")).toHaveCount(4);
   await page.locator("#instruct-prompt").fill("Apa output program ini dan kenapa?");
   await page.getByRole("button", { name: "KIRIM" }).click();
@@ -89,7 +146,9 @@ test("Kawi demo replays public outputs offline and does not download model weigh
 test("Kawi demo is free of mobile/tablet overflow and page runtime errors", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
-  page.on("console", (message) => { if (message.type() === "error") errors.push(message.text()); });
+  page.on("console", (message) => {
+    if (message.type() === "error") errors.push(message.text());
+  });
   page.route("**/api/kawi", (route) => route.fulfill({ status: 503, body: "{}" }));
   await page.goto("/kawi-demo");
   for (const width of [375, 768, 1280, 1440]) {
@@ -105,7 +164,9 @@ test("Kawi demo is free of mobile/tablet overflow and page runtime errors", asyn
   expect(errors).toEqual([]);
 });
 
-test("main portfolio stays overflow-free and produces no browser runtime errors at target viewports", async ({ page }) => {
+test("main portfolio stays overflow-free and produces no browser runtime errors at target viewports", async ({
+  page,
+}) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => {

@@ -1,7 +1,7 @@
 import { animate } from "motion";
 import {
-  motion,
   MotionConfig,
+  motion,
   useInView,
   useMotionValue,
   useReducedMotion,
@@ -18,13 +18,7 @@ interface Props {
   label: string;
 }
 
-export default function MetricCounter({
-  value,
-  suffix,
-  locale,
-  decimals = 0,
-  label,
-}: Props) {
+export default function MetricCounter({ value, suffix, locale, decimals = 0, label }: Props) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.35 });
   const reducedMotion = useReducedMotion();

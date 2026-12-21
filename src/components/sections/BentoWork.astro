@@ -1,13 +1,19 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import type { Locale } from "../../lib/format";
 import { ArrowUpRight } from "@phosphor-icons/react";
+import type { Locale } from "../../lib/format";
 import MetricCounter from "../islands/MetricCounter";
 import ProjectGlyph from "./ProjectGlyph.astro";
 import SpotlightCard from "./SpotlightCard.astro";
-interface Props { projects: CollectionEntry<"work">[]; locale: Locale; }
+
+interface Props {
+  projects: CollectionEntry<"work">[];
+  locale: Locale;
+}
 const { projects } = Astro.props;
-const featured=projects.filter(p=>p.data.group==="selected").sort((a,b)=>a.id.localeCompare(b.id));
+const featured = projects
+  .filter((p) => p.data.group === "selected")
+  .sort((a, b) => a.id.localeCompare(b.id));
 ---
 <section class="section site-container" id="work" data-motion-reveal>
   <p class="section-kicker">01 / KARYA PILIHAN</p>

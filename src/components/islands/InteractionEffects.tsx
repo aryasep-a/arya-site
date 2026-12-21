@@ -11,14 +11,19 @@ export default function InteractionEffects() {
     if (
       !window.matchMedia("(hover: hover) and (pointer: fine)").matches ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) return;
+    )
+      return;
 
     let card: HTMLElement | null = null;
     let magnetic: HTMLElement | null = null;
     const applyCardTransform = () => {
       if (!card) return;
       card.style.transform =
-        "perspective(1000px) rotateX(" + tiltX.get() + "deg) rotateY(" + tiltY.get() + "deg) translate3d(0, 0, 8px)";
+        "perspective(1000px) rotateX(" +
+        tiltX.get() +
+        "deg) rotateY(" +
+        tiltY.get() +
+        "deg) translate3d(0, 0, 8px)";
     };
     const unsubscribers = [
       tiltX.on("change", applyCardTransform),
@@ -94,7 +99,9 @@ export default function InteractionEffects() {
       window.removeEventListener("pointermove", move);
       window.removeEventListener("blur", reset);
       if (card) card.style.removeProperty("transform");
-      unsubscribers.forEach((unsubscribe) => { unsubscribe(); });
+      unsubscribers.forEach((unsubscribe) => {
+        unsubscribe();
+      });
     };
   }, [tiltX, tiltY, magneticX, magneticY]);
 

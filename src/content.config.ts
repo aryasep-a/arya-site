@@ -22,11 +22,13 @@ const work = defineCollection({
     overview: z.string(),
     overviewEn: z.string(),
     metrics: z.array(metricSchema),
-    links: z.array(z.object({
-      label: z.string(),
-      labelEn: z.string(),
-      href: z.string().url(),
-    })),
+    links: z.array(
+      z.object({
+        label: z.string(),
+        labelEn: z.string(),
+        href: z.string().url(),
+      }),
+    ),
     limitations: z.array(z.string()).default([]),
     limitationsEn: z.array(z.string()).default([]),
     detailsEn: z.array(z.object({ title: z.string(), body: z.string() })).default([]),

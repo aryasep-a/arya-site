@@ -1,10 +1,10 @@
 ---
 import "../styles/global.css";
 import { ClientRouter } from "astro:transitions";
-import SiteHeader from "../components/layout/SiteHeader.astro";
-import SiteFooter from "../components/layout/SiteFooter.astro";
-import ScrollEffects from "../components/islands/ScrollEffects";
 import InteractionEffects from "../components/islands/InteractionEffects";
+import ScrollEffects from "../components/islands/ScrollEffects";
+import SiteFooter from "../components/layout/SiteFooter.astro";
+import SiteHeader from "../components/layout/SiteHeader.astro";
 
 interface Props {
   title: string;
@@ -19,12 +19,15 @@ canonicalUrl.search = "";
 canonicalUrl.hash = "";
 const canonical = canonicalUrl.toString();
 const ogImage = new URL("/og.svg", Astro.site ?? "https://aryaseptian.my.id").toString();
-const personStructuredData = path === "/" ? {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Arya Septian Anggara",
-  url: "https://aryaseptian.my.id/",
-} : undefined;
+const personStructuredData =
+  path === "/"
+    ? {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        name: "Arya Septian Anggara",
+        url: "https://aryaseptian.my.id/",
+      }
+    : undefined;
 const jsonLd = structuredData ?? personStructuredData;
 ---
 <!doctype html>

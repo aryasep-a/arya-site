@@ -1,5 +1,7 @@
 ---
-interface Props { variant: string; }
+interface Props {
+  variant: string;
+}
 const { variant } = Astro.props;
 ---
 <svg class:list={["project-glyph", "glyph-" + variant]} viewBox="0 0 120 86" fill="none" aria-hidden="true" data-project-glyph>

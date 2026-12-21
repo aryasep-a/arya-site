@@ -32,18 +32,25 @@ export async function POST({ request }: { request: Request }): Promise<Response>
   } catch {
     return jsonError("Body harus berupa JSON yang valid.", 400);
   }
-  if (!body || typeof body !== "object" || Array.isArray(body)) return jsonError("Payload tidak valid.", 400);
+  if (!body || typeof body !== "object" || Array.isArray(body))
+    return jsonError("Payload tidak valid.", 400);
 
   const input = body as Record<string, unknown>;
   const mode = input.mode;
-  if (mode !== "instruct" && mode !== "base") return jsonError("Mode harus instruct atau base.", 400);
+  if (mode !== "instruct" && mode !== "base")
+    return jsonError("Mode harus instruct atau base.", 400);
 
   const maxTokens = input.max_tokens === undefined ? 192 : input.max_tokens;
   const temperature = input.temperature === undefined ? 0.5 : input.temperature;
   if (!Number.isInteger(maxTokens) || (maxTokens as number) < 1 || (maxTokens as number) > 512) {
     return jsonError("max_tokens harus berupa integer 1 sampai 512.", 400);
   }
-  if (typeof temperature !== "number" || !Number.isFinite(temperature) || temperature < 0 || temperature > 1.5) {
+  if (
+    typeof temperature !== "number" ||
+    !Number.isFinite(temperature) ||
+    temperature < 0 ||
+    temperature > 1.5
+  ) {
     return jsonError("temperature harus berada pada rentang 0 sampai 1.5.", 400);
   }
 
@@ -54,24 +61,36 @@ export async function POST({ request }: { request: Request }): Promise<Response>
     }
     const messages: Message[] = [];
     for (const item of input.messages) {
-      if (!item || typeof item !== "object" || Array.isArray(item)) return jsonError("Format message tidak valid.", 400);
+      if (!item || typeof item !== "object" || Array.isArray(item))
+        return jsonError("Format message tidak valid.", 400);
       const message = item as Record<string, unknown>;
       if (
         (message.role !== "system" && message.role !== "user" && message.role !== "assistant") ||
         !validString(message.content, 4_000)
-      ) return jsonError("Role atau isi message tidak valid.", 400);
+      )
+        return jsonError("Role atau isi message tidak valid.", 400);
       messages.push({ role: message.role, content: message.content.trim() });
     }
-    if (messages[messages.length - 1]?.role !== "user") return jsonError("Message terakhir harus berasal dari user.", 400);
+    if (messages[messages.length - 1]?.role !== "user")
+      return jsonError("Message terakhir harus berasal dari user.", 400);
     payload = { mode, messages, max_tokens: maxTokens, temperature, repeat_penalty: 1.1 };
   } else {
-    if (!validString(input.prompt, 4_000)) return jsonError("Mode Base memerlukan prompt 1 sampai 4.000 karakter.", 400);
+    if (!validString(input.prompt, 4_000))
+      return jsonError("Mode Base memerlukan prompt 1 sampai 4.000 karakter.", 400);
     const prompt = input.prompt.trim();
-    payload = { mode, prompt, messages: [{ role: "user", content: prompt }], max_tokens: maxTokens, temperature, repeat_penalty: 1.08 };
+    payload = {
+      mode,
+      prompt,
+      messages: [{ role: "user", content: prompt }],
+      max_tokens: maxTokens,
+      temperature,
+      repeat_penalty: 1.08,
+    };
   }
 
   const key = process.env.KAWI_API_KEY;
-  if (!key?.trim()) return jsonError("Inference server belum dikonfigurasi. Gunakan Offline Replay.", 503);
+  if (!key?.trim())
+    return jsonError("Inference server belum dikonfigurasi. Gunakan Offline Replay.", 503);
 
   try {
     const response = await fetch(API_URL, {
@@ -80,10 +99,15 @@ export async function POST({ request }: { request: Request }): Promise<Response>
       body: JSON.stringify(payload),
       signal: AbortSignal.timeout(30_000),
     });
-    if (!response.ok) return jsonError("Inference upstream tidak tersedia (HTTP " + response.status + ").", 502);
+    if (!response.ok)
+      return jsonError("Inference upstream tidak tersedia (HTTP " + response.status + ").", 502);
     const result: unknown = await response.json();
-    if (!result || typeof result !== "object" || Array.isArray(result)) return jsonError("Respons inference tidak valid.", 502);
-    return Response.json(result, { status: 200, headers: { "cache-control": "no-store", "x-content-type-options": "nosniff" } });
+    if (!result || typeof result !== "object" || Array.isArray(result))
+      return jsonError("Respons inference tidak valid.", 502);
+    return Response.json(result, {
+      status: 200,
+      headers: { "cache-control": "no-store", "x-content-type-options": "nosniff" },
+    });
   } catch {
     return jsonError("Inference server tidak dapat dihubungi atau melewati batas waktu.", 502);
   }
