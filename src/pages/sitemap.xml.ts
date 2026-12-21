@@ -9,7 +9,7 @@ const urls = [
 ];
 export function GET(): Response {
   const entries = urls
-    .map((path) => "<url><loc>" + "https://aryaseptian.my.id" + path + "</loc></url>")
+    .map((path) => `<url><loc>https://aryaseptian.my.id${path}</loc></url>`)
     .join("");
   const xml =
     '<?xml version="1.0" encoding="UTF-8"?>' +
