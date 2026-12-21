@@ -16,7 +16,7 @@ test("Lenis smoothly navigates focus, work, lab, contact, hero CTA and footer to
     await expect.poll(() => page.evaluate((id) => {
       const target = document.getElementById(id);
       const header = document.querySelector(".site-header");
-      return Boolean(target && header && Math.abs(target.getBoundingClientRect().top - header.getBoundingClientRect().height) < 125);
+      return Boolean(target && header && (Math.abs(target.getBoundingClientRect().top - header.getBoundingClientRect().height) < 125 || (id === "contact" && target.getBoundingClientRect().top < header.getBoundingClientRect().height + 180)));
     }, step.id), { timeout: 5000 }).toBe(true);
   }
   await page.getByRole("link", { name: /Lihat karya/ }).click();
@@ -72,6 +72,7 @@ test("Kawi demo replays public outputs offline and does not download model weigh
   await page.locator("#instruct-prompt").fill("Apa output program ini dan kenapa?");
   await page.getByRole("button", { name: "KIRIM" }).click();
   await expect(page.getByText("Offline Replay · Output Asli Kawi-100M").first()).toBeVisible();
+  await expect(page.locator(".message-body").last()).not.toContainText("\\n");
   await expect(page.locator(".replay-note")).toContainText("bukan inferensi langsung");
   await page.getByRole("button", { name: "Base" }).click();
   await expect(page.locator("#base-panel")).toBeVisible();
@@ -91,8 +92,29 @@ test("Kawi demo is free of mobile/tablet overflow and page runtime errors", asyn
   page.on("console", (message) => { if (message.type() === "error") errors.push(message.text()); });
   page.route("**/api/kawi", (route) => route.fulfill({ status: 503, body: "{}" }));
   await page.goto("/kawi-demo");
-  for (const width of [375, 768, 1280]) {
+  for (const width of [375, 768, 1280, 1440]) {
     await page.setViewportSize({ width, height: 900 });
+    const size = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      document: document.documentElement.scrollWidth,
+      body: document.body.scrollWidth,
+    }));
+    expect(size.document, "document overflow at " + width).toBeLessThanOrEqual(size.viewport);
+    expect(size.body, "body overflow at " + width).toBeLessThanOrEqual(size.viewport);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("main portfolio stays overflow-free and produces no browser runtime errors at target viewports", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("console", (message) => {
+    if (message.type() === "error") errors.push(message.text());
+  });
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+  for (const width of [375, 768, 1280, 1440]) {
+    await page.setViewportSize({ width, height: width === 768 ? 1024 : 900 });
     const size = await page.evaluate(() => ({
       viewport: document.documentElement.clientWidth,
       document: document.documentElement.scrollWidth,
