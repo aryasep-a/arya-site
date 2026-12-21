@@ -1,14 +1,12 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import { ArrowUpRight } from "@phosphor-icons/react";
-import type { Locale } from "../../lib/format";
 import MetricCounter from "../islands/MetricCounter";
 import ProjectGlyph from "./ProjectGlyph.astro";
 import SpotlightCard from "./SpotlightCard.astro";
 
 interface Props {
   projects: CollectionEntry<"work">[];
-  locale: Locale;
 }
 const { projects } = Astro.props;
 const featured = projects
@@ -29,7 +27,7 @@ const featured = projects
         <div class="card-metrics">
           {project.data.metrics.slice(0,2).map(metric=>(
             <div class="card-metric">
-              <strong class="mono"><MetricCounter client:visible value={metric.value} suffix={metric.suffix} decimals={metric.decimals} locale="id" label={metric.label}/></strong>
+              <strong class="mono"><MetricCounter client:visible value={metric.value} suffix={metric.suffix} decimals={metric.decimals} label={metric.label}/></strong>
               <span>{metric.label}</span>
             </div>
           ))}
