@@ -6,9 +6,26 @@ import SiteFooter from "../components/layout/SiteFooter.astro";
 import ScrollEffects from "../components/islands/ScrollEffects";
 import InteractionEffects from "../components/islands/InteractionEffects";
 
-interface Props { title: string; description: string; locale?: "id"; path?: string; }
-const { title, description, path = Astro.url.pathname } = Astro.props;
-const canonical = new URL(path, Astro.site ?? "https://aryaseptian.my.id").toString();
+interface Props {
+  title: string;
+  description: string;
+  locale?: "id";
+  path?: string;
+  structuredData?: Record<string, unknown>;
+}
+const { title, description, path = Astro.url.pathname, structuredData } = Astro.props;
+const canonicalUrl = new URL(path, Astro.site ?? "https://aryaseptian.my.id");
+canonicalUrl.search = "";
+canonicalUrl.hash = "";
+const canonical = canonicalUrl.toString();
+const ogImage = new URL("/og.svg", Astro.site ?? "https://aryaseptian.my.id").toString();
+const personStructuredData = path === "/" ? {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Arya Septian Anggara",
+  url: "https://aryaseptian.my.id/",
+} : undefined;
+const jsonLd = structuredData ?? personStructuredData;
 ---
 <!doctype html>
 <html lang="id">
@@ -26,6 +43,12 @@ const canonical = new URL(path, Astro.site ?? "https://aryaseptian.my.id").toStr
     <meta property="og:site_name" content="Arya Septian Anggara" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     <title>{title}</title>
     <ClientRouter />
   </head>
