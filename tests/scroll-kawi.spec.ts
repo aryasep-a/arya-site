@@ -46,9 +46,8 @@ test("Lenis smoothly navigates focus, work, lab, contact, hero CTA and footer to
           return Boolean(
             target &&
               header &&
-              Math.abs(
-                target.getBoundingClientRect().top - header.getBoundingClientRect().height,
-              ) < 125,
+              Math.abs(target.getBoundingClientRect().top - header.getBoundingClientRect().height) <
+                125,
           );
         }),
       { timeout: 5000 },
@@ -178,8 +177,8 @@ test("main portfolio stays overflow-free and produces no browser runtime errors 
       document: document.documentElement.scrollWidth,
       body: document.body.scrollWidth,
     }));
-    expect(size.document, "document overflow at " + width).toBeLessThanOrEqual(size.viewport);
-    expect(size.body, "body overflow at " + width).toBeLessThanOrEqual(size.viewport);
+    expect(size.document, `document overflow at ${width}`).toBeLessThanOrEqual(size.viewport);
+    expect(size.body, `body overflow at ${width}`).toBeLessThanOrEqual(size.viewport);
   }
   expect(errors).toEqual([]);
 });
