@@ -26,7 +26,7 @@ const socials = [
   <h2 class="section-heading contact-heading">Mari ngobrol.</h2>
   <p class="section-lede">Terbuka untuk obrolan soal software, model bahasa, dan sistem web yang berguna.</p>
   <div class="contact-panel">
-    <div class="contact-email"><small>KIRIM EMAIL</small><strong>aryasep.anggara@gmail.com</strong><CopyEmail client:load value="aryasep.anggara@gmail.com" label="Salin" successLabel="Tersalin"/></div>
+    <div class="contact-email" data-magnetic><small>KIRIM EMAIL</small><strong>aryasep.anggara@gmail.com</strong><CopyEmail client:load value="aryasep.anggara@gmail.com" label="Salin" successLabel="Tersalin"/></div>
     <span class="contact-divider" aria-hidden="true"></span>
     <div class="contact-socials">
       {socials.map(item=>(
@@ -36,7 +36,7 @@ const socials = [
           <ArrowUpRight size={15} weight="bold"/>
         </a>
       ))}
-      <a class="social-link" href={DISCORD_PROFILE_URL} target="_blank" rel="noopener noreferrer" data-discord-link title="Buka profil Discord">
+      <a class="social-link" href={DISCORD_PROFILE_URL} target="_blank" rel="noopener noreferrer" data-discord-link data-magnetic title="Buka profil Discord">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d={siDiscord.path}/></svg>
         <span><small>Discord</small><strong>aryaseptian.a</strong></span>
         <ArrowUpRight size={15} weight="bold"/>
