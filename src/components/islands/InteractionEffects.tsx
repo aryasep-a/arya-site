@@ -29,7 +29,7 @@ export default function InteractionEffects() {
       tiltX.on("change", applyCardTransform),
       tiltY.on("change", applyCardTransform),
       magneticX.on("change", (value) => magnetic?.style.setProperty("--mag-x", `${value}px`)),
-      magneticY.on("change", (value) => magnetic?.style.setProperty("--mag-y", value + "px")),
+      magneticY.on("change", (value) => magnetic?.style.setProperty("--mag-y", `${value}px`)),
     ];
 
     const move = (event: PointerEvent) => {
