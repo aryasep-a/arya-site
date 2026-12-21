@@ -30,7 +30,7 @@ Pemilik: Arya Septian Anggara (Arya) · GitHub: aryasep-a · Domain: aryaseptian
 
 ### Website portofolio
 
-Website publik merupakan bukti frontend engineering, i18n ID/EN, pengujian Playwright, SEO, dan deployment Vercel.
+Website publik merupakan bukti frontend engineering, pengujian Playwright, SEO teknis, dan deployment Vercel.
 
 ## Lab / eksperimen
 
