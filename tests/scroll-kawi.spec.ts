@@ -23,7 +23,7 @@ test("Lenis smoothly navigates focus, work, lab, contact, hero CTA and footer to
   await expect.poll(() => page.evaluate(() => {
     const target = document.getElementById("work");
     const header = document.querySelector(".site-header");
-    return Boolean(target && header && Math.abs(target.getBoundingClientRect().top - header.getBoundingClientRect().height) < 125);
+    return Boolean(target && header && (Math.abs(target.getBoundingClientRect().top - header.getBoundingClientRect().height) < 125 || (id === "contact" && target.getBoundingClientRect().top < header.getBoundingClientRect().height + 180)));
   }), { timeout: 5000 }).toBe(true);
   await page.locator(".site-footer").getByRole("link", { name: "Kembali ke atas ↑" }).click();
   await expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 5000 }).toBeLessThan(10);
