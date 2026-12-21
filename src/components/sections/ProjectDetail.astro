@@ -10,7 +10,7 @@ const isLab=data.group==="lab";
 ---
 <article class={"site-container project-detail project-"+project.id}>
   <header class="detail-hero">
-    <a class="detail-back" href={isLab?"/#lab":"/#work"}>← Kembali ke {isLab?"Lab":"karya pilihan"}</a>
+    <a class="detail-back" href={isLab?"/#lab":"/#work"}><span class="detail-back-arrow" aria-hidden="true">←</span> Kembali ke {isLab?"Lab":"karya pilihan"}</a>
     <p class="section-kicker">{isLab?"LAB & EKSPERIMEN":"KARYA PILIHAN"}</p>
     <div class="card-topline detail-topline"><span class="card-index">{project.id}</span><span class="card-status">{data.status}</span></div>
     <h1 class="detail-title">{data.title}</h1>
