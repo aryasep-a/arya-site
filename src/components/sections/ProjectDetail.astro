@@ -1,12 +1,10 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import { ArrowUpRight } from "@phosphor-icons/react";
-import type { Locale } from "../../lib/format";
 import MetricCounter from "../islands/MetricCounter";
 
 interface Props {
   project: CollectionEntry<"work">;
-  locale: Locale;
 }
 const { project } = Astro.props;
 const data = project.data;
@@ -23,7 +21,7 @@ const isLab = data.group === "lab";
     <div class="detail-metrics">
       {data.metrics.map(metric=>(
         <div class="detail-metric">
-          <strong class="mono"><MetricCounter client:visible value={metric.value} suffix={metric.suffix} decimals={metric.decimals} locale="id" label={metric.label}/></strong>
+          <strong class="mono"><MetricCounter client:visible value={metric.value} suffix={metric.suffix} decimals={metric.decimals} label={metric.label}/></strong>
           <span>{metric.label}</span>
         </div>
       ))}
