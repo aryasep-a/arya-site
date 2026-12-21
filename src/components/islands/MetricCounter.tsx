@@ -7,7 +7,7 @@ import {
   useReducedMotion,
   useTransform,
 } from "motion/react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { formatMetric } from "../../lib/format";
 
 interface Props {
@@ -19,6 +19,8 @@ interface Props {
 
 export default function MetricCounter({ value, suffix, decimals = 0, label }: Props) {
   const ref = useRef<HTMLSpanElement>(null);
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => setHydrated(true), []);
   const inView = useInView(ref, { once: true, amount: 0.35 });
   const reducedMotion = useReducedMotion();
   const count = useMotionValue(value);
@@ -34,7 +36,7 @@ export default function MetricCounter({ value, suffix, decimals = 0, label }: Pr
 
   return (
     <MotionConfig reducedMotion="user">
-      <motion.span ref={ref} aria-label={`${label}: ${finalValue}`} data-final-value={finalValue}>
+      <motion.span ref={ref} aria-label={`${label}: ${finalValue}`} data-final-value={finalValue} data-metric-hydrated={hydrated ? "true" : undefined}>
         {formatted}
       </motion.span>
     </MotionConfig>
