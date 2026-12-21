@@ -6,11 +6,18 @@ type Message = { role: "system" | "user" | "assistant"; content: string };
 function jsonError(message: string, status: number): Response {
   return Response.json({ error: message }, { status, headers: { "cache-control": "no-store" } });
 }
+function isAllowedBrowserOrigin(request: Request): boolean {
+  const origin = request.headers.get("origin");
+  const fetchSite = request.headers.get("sec-fetch-site");
+  return (!origin || origin === new URL(request.url).origin) && fetchSite !== "cross-site";
+}
+
 function validString(value: unknown, maxLength: number): value is string {
   return typeof value === "string" && value.trim().length > 0 && value.length <= maxLength;
 }
 
 export async function POST({ request }: { request: Request }): Promise<Response> {
+  if (!isAllowedBrowserOrigin(request)) return jsonError("Origin request tidak diizinkan.", 403);
   let raw: string;
   try {
     raw = await request.text();
@@ -64,7 +71,7 @@ export async function POST({ request }: { request: Request }): Promise<Response>
   }
 
   const key = process.env.KAWI_API_KEY;
-  if (!key || !key.trim()) return jsonError("Inference server belum dikonfigurasi. Gunakan Offline Replay.", 503);
+  if (!key?.trim()) return jsonError("Inference server belum dikonfigurasi. Gunakan Offline Replay.", 503);
 
   try {
     const response = await fetch(API_URL, {
@@ -80,4 +87,11 @@ export async function POST({ request }: { request: Request }): Promise<Response>
   } catch {
     return jsonError("Inference server tidak dapat dihubungi atau melewati batas waktu.", 502);
   }
+}
+
+export function ALL(): Response {
+  return new Response(null, {
+    status: 405,
+    headers: { allow: "POST", "cache-control": "no-store" },
+  });
 }
