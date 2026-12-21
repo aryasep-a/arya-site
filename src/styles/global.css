@@ -152,6 +152,7 @@ a{color:inherit;text-decoration:none}button,a{-webkit-tap-highlight-color:transp
 }
 @media(min-width:768px) and (max-width:900px){.hero{grid-template-columns:minmax(0,1fr);padding-block:52px}.hero-visual{min-height:320px;max-width:620px}}
 @media(prefers-reduced-motion:reduce){
+ .section::before{display:block;transform:none}
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
  .hero-title-line,.hero-copy>.eyebrow,.hero-deck,.hero-actions,.hero-proof{opacity:1;transform:none;animation:none}.spotlight-card{transform:none!important}.project-glyph .glyph-draw{stroke-dashoffset:0;transition:none}.spotlight-card::after{animation:none!important}
 }
