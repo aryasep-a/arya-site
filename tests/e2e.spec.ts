@@ -98,7 +98,9 @@ test("email copy works and Discord is a direct link with configurable user ID", 
 }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/");
-  await page.locator(".contact-email").getByRole("button", { name: /Salin/ }).click();
+  const copyButton = page.locator(".contact-email").getByRole("button", { name: /Salin/ });
+  await expect(copyButton).toHaveAttribute("data-hydrated", "true");
+  await copyButton.click();
   await expect
     .poll(() => page.evaluate(() => navigator.clipboard.readText()))
     .toBe("aryasep.anggara@gmail.com");
@@ -216,9 +218,11 @@ test("transitions and animation systems create no browser runtime errors", async
   });
   await page.goto("/");
   await page.waitForLoadState("networkidle");
+  await expect(page.locator("[data-metric-hydrated=true]").first()).toBeVisible();
   await page.locator('a[href="/work/kawi-100m"]').click();
   await expect(page).toHaveURL(/\/work\/kawi-100m$/);
   await page.waitForLoadState("networkidle");
+  await expect(page.locator("[data-metric-hydrated=true]").first()).toBeVisible();
   await page.goto("/");
   await page.waitForLoadState("networkidle");
   await page.locator('a[href="/kawi-demo"]').first().click();
