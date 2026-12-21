@@ -91,8 +91,15 @@ test("SpotlightCard has actual X and Y 3D rotations on pointer hover", async ({ 
     .poll(() => card.evaluate((node) => (node as HTMLElement).style.transform))
     .toContain("rotateX(");
   await expect
-    .poll(() => card.evaluate((node) => (node as HTMLElement).style.transform))
-    .toContain("rotateY(");
+    .poll(() =>
+      card.evaluate((node) => {
+        const transform = (node as HTMLElement).style.transform;
+        const rotateX = Number(transform.match(/rotateX\((-?[\d.]+)deg\)/)?.[1] ?? 0);
+        const rotateY = Number(transform.match(/rotateY\((-?[\d.]+)deg\)/)?.[1] ?? 0);
+        return Math.abs(rotateX) > 0.5 && Math.abs(rotateY) > 0.5;
+      }),
+    )
+    .toBe(true);
 });
 
 test("Kawi demo replays public outputs offline and does not download model weights automatically", async ({
@@ -148,7 +155,7 @@ test("Kawi demo is free of mobile/tablet overflow and page runtime errors", asyn
   page.route("**/api/kawi", (route) => route.fulfill({ status: 503, body: "{}" }));
   await page.goto("/kawi-demo");
   for (const width of [375, 768, 1280, 1440]) {
-    await page.setViewportSize({ width, height: 900 });
+    await page.setViewportSize({ width, height: width === 375 ? 812 : width === 768 ? 1024 : 900 });
     const size = await page.evaluate(() => ({
       viewport: document.documentElement.clientWidth,
       document: document.documentElement.scrollWidth,
@@ -171,7 +178,7 @@ test("main portfolio stays overflow-free and produces no browser runtime errors 
   await page.goto("/");
   await page.waitForLoadState("networkidle");
   for (const width of [375, 768, 1280, 1440]) {
-    await page.setViewportSize({ width, height: width === 768 ? 1024 : 900 });
+    await page.setViewportSize({ width, height: width === 375 ? 812 : width === 768 ? 1024 : 900 });
     const size = await page.evaluate(() => ({
       viewport: document.documentElement.clientWidth,
       document: document.documentElement.scrollWidth,
