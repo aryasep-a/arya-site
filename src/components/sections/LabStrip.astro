@@ -1,13 +1,11 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import { ArrowUpRight } from "@phosphor-icons/react";
-import type { Locale } from "../../lib/format";
 import ProjectGlyph from "./ProjectGlyph.astro";
 import SpotlightCard from "./SpotlightCard.astro";
 
 interface Props {
   projects: CollectionEntry<"work">[];
-  locale: Locale;
 }
 const { projects } = Astro.props;
 const lab = projects.filter((p) => p.data.group === "lab").sort((a, b) => a.id.localeCompare(b.id));
