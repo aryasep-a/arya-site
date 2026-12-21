@@ -29,7 +29,7 @@ const isLab=data.group==="lab";
     <section class="detail-body prose" aria-label="Detail proyek">
       <slot/>
       {data.stack.length>0&&(<><h2>Tools dan teknik</h2><ul class="stack-list">{data.stack.map(item=><li>{item}</li>)}</ul></>)}
-      <div class="detail-links">{data.links.map(link=><a class="button button-secondary" href={link.href} target="_blank" rel="noreferrer">{link.label}<ArrowUpRight size={14} weight="bold"/></a>)}</div>
+      <div class="detail-links">{data.links.map(link=><a class="button button-secondary" href={link.href} target={link.href.startsWith("/") ? undefined : "_blank"} rel="noopener noreferrer">{link.label}<ArrowUpRight size={14} weight="bold"/></a>)}</div>
     </section>
     <aside class="limitations"><h2>Batasan yang diketahui</h2><ul>{data.limitations.map(item=><li>{item}</li>)}</ul></aside>
   </div>
