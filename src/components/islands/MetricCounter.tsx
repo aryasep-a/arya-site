@@ -36,7 +36,12 @@ export default function MetricCounter({ value, suffix, decimals = 0, label }: Pr
 
   return (
     <MotionConfig reducedMotion="user">
-      <motion.span ref={ref} aria-label={`${label}: ${finalValue}`} data-final-value={finalValue} data-metric-hydrated={hydrated ? "true" : undefined}>
+      <motion.span
+        ref={ref}
+        aria-label={`${label}: ${finalValue}`}
+        data-final-value={finalValue}
+        data-metric-hydrated={hydrated ? "true" : undefined}
+      >
         {formatted}
       </motion.span>
     </MotionConfig>
