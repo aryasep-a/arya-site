@@ -117,11 +117,18 @@ export default function ScrollEffects() {
       const context = gsap.context(() => {
         if (reduced) return;
         gsap.utils.toArray<HTMLElement>("[data-motion-reveal]").forEach((section) => {
+          let sectionLine = section.querySelector<HTMLElement>(".section-line");
+          if (!sectionLine) {
+            sectionLine = document.createElement("span");
+            sectionLine.className = "section-line";
+            sectionLine.setAttribute("aria-hidden", "true");
+            section.prepend(sectionLine);
+          }
           gsap.fromTo(
-            section,
-            { "--section-line": 0 },
+            sectionLine,
+            { scaleX: 0 },
             {
-              "--section-line": 1,
+              scaleX: 1,
               duration: 0.6,
               ease: "power2.out",
               scrollTrigger: { trigger: section, start: "top 95%", end: "top 65%", once: true },
