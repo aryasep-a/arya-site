@@ -23,7 +23,7 @@ export default function InteractionEffects() {
     const unsubscribers = [
       tiltX.on("change", applyCardTransform),
       tiltY.on("change", applyCardTransform),
-      magneticX.on("change", (value) => magnetic?.style.setProperty("--mag-x", value + "px")),
+      magneticX.on("change", (value) => magnetic?.style.setProperty("--mag-x", `${value}px`)),
       magneticY.on("change", (value) => magnetic?.style.setProperty("--mag-y", value + "px")),
     ];
 
@@ -43,10 +43,10 @@ export default function InteractionEffects() {
         const rect = card.getBoundingClientRect();
         const x = (event.clientX - rect.left) / rect.width;
         const y = (event.clientY - rect.top) / rect.height;
-        card.style.setProperty("--mx", event.clientX - rect.left + "px");
-        card.style.setProperty("--my", event.clientY - rect.top + "px");
-        tiltX.set((0.5 - y) * 9);
-        tiltY.set((x - 0.5) * 9);
+        card.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+        card.style.setProperty("--my", `${event.clientY - rect.top}px`);
+        tiltX.set((0.5 - y) * 10);
+        tiltY.set((x - 0.5) * 10);
         applyCardTransform();
       } else {
         tiltX.set(0);
