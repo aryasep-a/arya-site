@@ -6,6 +6,9 @@ const { class: className = "" } = Astro.props;
 ---
 <div class="spotlight-card-wrap">
   <article class:list={["spotlight-card", className]} data-spotlight>
-    <slot />
+    <span class="spotlight-card-glow" aria-hidden="true"></span>
+    <div class="spotlight-card-content">
+      <slot />
+    </div>
   </article>
 </div>
