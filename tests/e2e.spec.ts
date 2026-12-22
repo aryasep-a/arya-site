@@ -36,32 +36,23 @@ test("desktop hero canvas animates and responds to pointer hover", async ({ page
     (element as HTMLCanvasElement).toDataURL(),
   );
   await page.waitForTimeout(120);
-  const nextFrame = await canvas.evaluate((element) =>
-    (element as HTMLCanvasElement).toDataURL(),
-  );
+  const nextFrame = await canvas.evaluate((element) => (element as HTMLCanvasElement).toDataURL());
   expect(nextFrame).not.toBe(initialFrame);
 
   const bounds = await canvas.boundingBox();
   if (!bounds) throw new Error("Hero canvas is not visible");
   const point = { x: bounds.width * 0.83, y: bounds.height * 0.61 };
   const readPixel = () =>
-    canvas.evaluate(
-      (element, position) => {
-        const node = element as HTMLCanvasElement;
-        const context = node.getContext("2d");
-        if (!context) throw new Error("Hero canvas context is unavailable");
-        const ratio = node.width / node.clientWidth;
-        return Array.from(
-          context.getImageData(
-            Math.floor(position.x * ratio),
-            Math.floor(position.y * ratio),
-            1,
-            1,
-          ).data,
-        );
-      },
-      point,
-    );
+    canvas.evaluate((element, position) => {
+      const node = element as HTMLCanvasElement;
+      const context = node.getContext("2d");
+      if (!context) throw new Error("Hero canvas context is unavailable");
+      const ratio = node.width / node.clientWidth;
+      return Array.from(
+        context.getImageData(Math.floor(position.x * ratio), Math.floor(position.y * ratio), 1, 1)
+          .data,
+      );
+    }, point);
   const beforeHover = await readPixel();
   await page.mouse.move(bounds.x + point.x, bounds.y + point.y);
   await page.waitForTimeout(80);
@@ -94,7 +85,9 @@ test("spotlight cards keep the border beam, 3D depth, and reduced-motion fallbac
       card.evaluate((element) => {
         const style = getComputedStyle(element);
         const beam = getComputedStyle(element, "::after");
-        const depth = getComputedStyle(element.querySelector(".card-title")!);
+        const title = element.querySelector(".card-title");
+        if (!title) throw new Error("Spotlight card title is missing");
+        const depth = getComputedStyle(title);
         return {
           overflow: style.overflow,
           hasTransformTransition: style.transitionProperty
@@ -115,7 +108,9 @@ test("spotlight cards keep the border beam, 3D depth, and reduced-motion fallbac
   const motionState = await card.evaluate((element) => {
     const style = getComputedStyle(element);
     const beam = getComputedStyle(element, "::after");
-    const depth = getComputedStyle(element.querySelector(".card-title")!);
+    const title = element.querySelector(".card-title");
+    if (!title) throw new Error("Spotlight card title is missing");
+    const depth = getComputedStyle(title);
     return {
       transform: style.transform,
       depth: new DOMMatrixReadOnly(depth.transform).m43,
