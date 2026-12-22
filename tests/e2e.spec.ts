@@ -26,6 +26,75 @@ test("homepage content, brand and one-language navigation", async ({ page }) => 
   await expect(page.locator(".capability-icon svg")).toHaveCount(4);
 });
 
+test("spotlight cards keep the border beam, 3D depth, and reduced-motion fallback", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const sectionRule = page.locator("#work").evaluate((element) => {
+    const style = getComputedStyle(element, "::before");
+    return { display: style.display, content: style.content, transform: style.transform };
+  });
+  await expect
+    .poll(() => sectionRule)
+    .toMatchObject({ display: "block", content: '""', transform: "matrix(1, 0, 0, 1, 0, 0)" });
+
+  const card = page.locator("#work [data-spotlight]").first();
+  await card.scrollIntoViewIfNeeded();
+  const box = await card.boundingBox();
+  expect(box).not.toBeNull();
+  await page.mouse.move(box!.x + box!.width * 0.82, box!.y + box!.height * 0.2);
+  await expect(card).toHaveAttribute("data-spotlight-active", "true");
+  await expect
+    .poll(() =>
+      card.evaluate((element) => {
+        const style = getComputedStyle(element);
+        const beam = getComputedStyle(element, "::after");
+        const depth = getComputedStyle(element.querySelector(".card-title")!);
+        return {
+          overflow: style.overflow,
+          transitionProperty: style.transitionProperty,
+          transform: style.transform,
+          depth: new DOMMatrixReadOnly(depth.transform).m43,
+          beamAnimation: beam.animationName,
+          beamGradient: beam.backgroundImage,
+        };
+      }),
+    )
+    .toMatchObject({
+      overflow: "visible",
+      transitionProperty: "border-color, background",
+      beamAnimation: "border-beam",
+    });
+  const motionState = await card.evaluate((element) => {
+    const style = getComputedStyle(element);
+    const beam = getComputedStyle(element, "::after");
+    const depth = getComputedStyle(element.querySelector(".card-title")!);
+    return {
+      transform: style.transform,
+      depth: new DOMMatrixReadOnly(depth.transform).m43,
+      beamGradient: beam.backgroundImage,
+    };
+  });
+  expect(motionState.transform).toContain("matrix3d");
+  expect(motionState.depth).toBeGreaterThan(10);
+  expect(motionState.beamGradient).toContain("conic-gradient");
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload();
+  const reducedCard = page.locator("#work [data-spotlight]").first();
+  await reducedCard.hover();
+  await expect
+    .poll(() =>
+      reducedCard.evaluate((element) => ({
+        transform: getComputedStyle(element).transform,
+        animation: getComputedStyle(element, "::after").animationName,
+      })),
+    )
+    .toEqual({ transform: "none", animation: "none" });
+});
+
 test("mobile drawer opens, closes by Escape, and closes after link selection", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/");
