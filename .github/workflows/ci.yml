@@ -31,6 +31,7 @@ jobs:
         run: npm run test:e2e
         env:
           CI: true
+          DISCORD_USER_ID: "1415594328826450011"
       - name: Upload E2E screenshots
         if: always()
         uses: actions/upload-artifact@v4
