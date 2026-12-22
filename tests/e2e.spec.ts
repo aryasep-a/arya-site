@@ -106,7 +106,13 @@ test("email copy works and Discord is a direct link with configurable user ID", 
     .toBe("aryasep.anggara@gmail.com");
   const discord = page.locator("a[data-discord-link]");
   await expect(discord).toBeVisible();
-  await expect(discord).toHaveAttribute("href", /discord\.com\//);
+  const expectedDiscordUserId = process.env.DISCORD_USER_ID;
+  await expect(discord).toHaveAttribute(
+    "href",
+    expectedDiscordUserId
+      ? `https://discord.com/users/${expectedDiscordUserId}`
+      : /^https:\/\/discord\.com\/users\/\d+$/,
+  );
   await expect(discord).toHaveAttribute("target", "_blank");
   await expect(discord).toHaveAttribute("rel", "noopener noreferrer");
 });
