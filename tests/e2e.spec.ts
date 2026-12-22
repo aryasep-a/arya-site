@@ -26,6 +26,49 @@ test("homepage content, brand and one-language navigation", async ({ page }) => 
   await expect(page.locator(".capability-icon svg")).toHaveCount(4);
 });
 
+test("desktop hero canvas animates and responds to pointer hover", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const canvas = page.locator("[data-hero-field]");
+  await expect(canvas).toBeVisible();
+  const initialFrame = await canvas.evaluate((element) =>
+    (element as HTMLCanvasElement).toDataURL(),
+  );
+  await page.waitForTimeout(120);
+  const nextFrame = await canvas.evaluate((element) =>
+    (element as HTMLCanvasElement).toDataURL(),
+  );
+  expect(nextFrame).not.toBe(initialFrame);
+
+  const bounds = await canvas.boundingBox();
+  if (!bounds) throw new Error("Hero canvas is not visible");
+  const point = { x: bounds.width * 0.83, y: bounds.height * 0.61 };
+  const readPixel = () =>
+    canvas.evaluate(
+      (element, position) => {
+        const node = element as HTMLCanvasElement;
+        const context = node.getContext("2d");
+        if (!context) throw new Error("Hero canvas context is unavailable");
+        const ratio = node.width / node.clientWidth;
+        return Array.from(
+          context.getImageData(
+            Math.floor(position.x * ratio),
+            Math.floor(position.y * ratio),
+            1,
+            1,
+          ).data,
+        );
+      },
+      point,
+    );
+  const beforeHover = await readPixel();
+  await page.mouse.move(bounds.x + point.x, bounds.y + point.y);
+  await page.waitForTimeout(80);
+  const afterHover = await readPixel();
+  expect(afterHover[3]).toBeGreaterThan(beforeHover[3]);
+});
+
 test("spotlight cards keep the border beam, 3D depth, and reduced-motion fallback", async ({
   page,
 }) => {
