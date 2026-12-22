@@ -43,8 +43,8 @@ test("spotlight cards keep the border beam, 3D depth, and reduced-motion fallbac
   const card = page.locator("#work [data-spotlight]").first();
   await card.scrollIntoViewIfNeeded();
   const box = await card.boundingBox();
-  expect(box).not.toBeNull();
-  await page.mouse.move(box!.x + box!.width * 0.82, box!.y + box!.height * 0.2);
+  if (!box) throw new Error("Bento spotlight card is not visible");
+  await page.mouse.move(box.x + box.width * 0.82, box.y + box.height * 0.2);
   await expect(card).toHaveAttribute("data-spotlight-active", "true");
   await expect
     .poll(() =>
@@ -54,7 +54,9 @@ test("spotlight cards keep the border beam, 3D depth, and reduced-motion fallbac
         const depth = getComputedStyle(element.querySelector(".card-title")!);
         return {
           overflow: style.overflow,
-          hasTransformTransition: style.transitionProperty.split(",").some((property) => property.trim() === "transform"),
+          hasTransformTransition: style.transitionProperty
+            .split(",")
+            .some((property) => property.trim() === "transform"),
           transform: style.transform,
           depth: new DOMMatrixReadOnly(depth.transform).m43,
           beamAnimation: beam.animationName,
@@ -84,8 +86,8 @@ test("spotlight cards keep the border beam, 3D depth, and reduced-motion fallbac
   const labCard = page.locator("#lab [data-spotlight]").first();
   await labCard.scrollIntoViewIfNeeded();
   const labBox = await labCard.boundingBox();
-  expect(labBox).not.toBeNull();
-  await page.mouse.move(labBox!.x + labBox!.width * 0.8, labBox!.y + labBox!.height * 0.22);
+  if (!labBox) throw new Error("Lab spotlight card is not visible");
+  await page.mouse.move(labBox.x + labBox.width * 0.8, labBox.y + labBox.height * 0.22);
   await expect(labCard).toHaveAttribute("data-spotlight-active", "true");
   await expect
     .poll(() =>
