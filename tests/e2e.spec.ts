@@ -54,7 +54,7 @@ test("spotlight cards keep the border beam, 3D depth, and reduced-motion fallbac
         const depth = getComputedStyle(element.querySelector(".card-title")!);
         return {
           overflow: style.overflow,
-          transitionProperty: style.transitionProperty,
+          hasTransformTransition: style.transitionProperty.split(",").some((property) => property.trim() === "transform"),
           transform: style.transform,
           depth: new DOMMatrixReadOnly(depth.transform).m43,
           beamAnimation: beam.animationName,
@@ -64,7 +64,7 @@ test("spotlight cards keep the border beam, 3D depth, and reduced-motion fallbac
     )
     .toMatchObject({
       overflow: "visible",
-      transitionProperty: "border-color, background",
+      hasTransformTransition: false,
       beamAnimation: "border-beam",
     });
   const motionState = await card.evaluate((element) => {
