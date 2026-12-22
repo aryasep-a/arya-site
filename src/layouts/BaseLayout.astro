@@ -61,7 +61,7 @@ const jsonLd = structuredData ?? personStructuredData;
       <main><slot /></main>
       <SiteFooter />
     </div>
-    <ScrollEffects client:load />
-    <InteractionEffects client:load />
+    <ScrollEffects client:load transition:persist />
+    <InteractionEffects client:load transition:persist />
   </body>
 </html>
