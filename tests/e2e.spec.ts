@@ -81,6 +81,21 @@ test("spotlight cards keep the border beam, 3D depth, and reduced-motion fallbac
   expect(motionState.depth).toBeGreaterThan(10);
   expect(motionState.beamGradient).toContain("conic-gradient");
 
+  const labCard = page.locator("#lab [data-spotlight]").first();
+  await labCard.scrollIntoViewIfNeeded();
+  const labBox = await labCard.boundingBox();
+  expect(labBox).not.toBeNull();
+  await page.mouse.move(labBox!.x + labBox!.width * 0.8, labBox!.y + labBox!.height * 0.22);
+  await expect(labCard).toHaveAttribute("data-spotlight-active", "true");
+  await expect
+    .poll(() =>
+      labCard.evaluate((element) => ({
+        transform: getComputedStyle(element).transform,
+        beam: getComputedStyle(element, "::after").animationName,
+      })),
+    )
+    .toMatchObject({ beam: "border-beam" });
+
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.reload();
   const reducedCard = page.locator("#work [data-spotlight]").first();
