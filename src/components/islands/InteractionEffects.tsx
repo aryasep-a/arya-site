@@ -98,7 +98,7 @@ export default function InteractionEffects() {
     return () => {
       window.removeEventListener("pointermove", move);
       window.removeEventListener("blur", reset);
-      if (card) card.style.removeProperty("transform");
+      reset();
       unsubscribers.forEach((unsubscribe) => {
         unsubscribe();
       });
