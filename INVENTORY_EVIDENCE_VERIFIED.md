@@ -7,7 +7,7 @@ Pemilik: Arya Septian Anggara (Arya) · GitHub: aryasep-a · Domain: aryaseptian
 
 ### Kawi-100M, Kawi-20M, dan Demo
 
-- Repository: https://github.com/aryasep-a/Kawi
+- Repository: https://github.com/aryasep-a/Kawi-100M
 - Base v0.5.0: https://huggingface.co/KawiLM/kawi-100m (181 unduhan tercatat)
 - Instruct v1.0.0: https://huggingface.co/KawiLM/kawi-100m-instruct
 - Demo: https://aryaseptian.my.id/kawi-demo
@@ -45,7 +45,7 @@ Website publik merupakan bukti frontend engineering, pengujian Playwright, SEO t
 
 ### Kawi-200M — PLANNING
 
-- Repository: https://github.com/aryasep-a/Kawi-200M
+- Repository: https://github.com/aryasep-a/Kawi-200M (DIHAPUS 2026-12-25 — proyek di-reset)
 - Dokumen: docs/PLAN.md (fase 0–4) dan docs/DECISIONS.md.
 - Rencana model chat Indonesia fresh-start 200M parameter dengan target indonesian_rate ≥ 0,8.
 - Belum ada corpus, tokenizer, atau bobot model baru.
