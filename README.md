@@ -1,28 +1,24 @@
-# Arya Portfolio v2
+# arya-site v3
 
-Greenfield rebuild for **aryaseptian.my.id** using Astro 5, React 19 Islands, Tailwind CSS v4, Motion v12, and the Vercel adapter.
+Rebuild total dari nol. Static murni: HTML + CSS + vanilla JS, **tanpa framework, tanpa build step**.
 
-## Development
+- Domain: https://aryaseptian.my.id
+- Identitas yang dipertahankan dari situs lama: nama, email, dan tautan sosial.
+- Konten proyek hanya dari `INVENTORY_EVIDENCE_VERIFIED.md` (dokumen bukti situs lama) — item WIP dilabeli WIP.
 
-- Node.js 22
-- `npm install`
-- `npm run dev`
+## Struktur
 
-## Quality checks
+- `index.html` — satu halaman (hero, karya, tentang, kontak)
+- `styles.css` — tema light editorial (paper, ink, oranye), serif display + grotesk + mono
+- `script.js` — reveal on scroll + tombol salin email
+- `favicon.svg`
 
-- `npm run format`
-- `npm run check` (executes `biome check .`)
-- `npm run build`
-- `npx playwright install chromium`
-- `npx playwright test`
+## Deploy
 
-Playwright uses the production preview server on port 4321.
+Vercel project ter-link ke repo ini; push ke `main` otomatis deploy.
 
-## Retained Kawi routes
+## Catatan perubahan dari v2 (Astro)
 
-- `/kawi-demo` serves the existing standalone Kawi browser demo.
-- `POST /api/kawi` keeps the server-side API proxy. Configure `KAWI_API_KEY` as a Vercel server environment variable. The secret is not sent to the browser.
-
-## Evidence boundary
-
-Project content is scoped to `INVENTORY_EVIDENCE_VERIFIED.md`. Research items remain labelled ACTIVE WIP or PLANNING; targets are not described as completed outcomes.
+- Framework Astro 5 + React islands + Tailwind + Motion diganti static vanilla — build time 0, tanpa npm install.
+- `/kawi-demo` dan `POST /api/kawi` (proxy Kawi) dihapus dalam rebuild total ini. Demo Kawi tetap bisa dihidupkan lagi sebagai halaman statis terpisah kalau dibutuhkan.
+- Angka proyek (val loss, token, dll) disalin dari dokumen bukti, bukan dikarang.

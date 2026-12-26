@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arya Septian Anggara — Model & Web Engineer</title>
+<meta name="description" content="Arya Septian Anggara merakit model bahasa dari nol, pipeline data skala miliaran token, dan antarmuka web. Semua yang dipamerkan punya repo, metrik, atau demo yang bisa diperiksa.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Arya Septian Anggara — Model & Web Engineer">
+<meta property="og:description" content="Model bahasa dari nol, corpus miliaran token, dan web yang rapi.">
+<meta property="og:url" content="https://aryaseptian.my.id/">
+<meta name="theme-color" content="#f4efe7">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Langsung ke isi</a>
+
+<header class="top" data-reveal>
+  <a class="brand" href="/">Arya Septian Anggara</a>
+  <nav class="top-nav" aria-label="Navigasi utama">
+    <a href="#work">Karya</a>
+    <a href="#about">Tentang</a>
+    <a href="#contact">Kontak</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero">
+    <p class="kicker" data-reveal>Model &amp; Web Engineer — Tangerang, Indonesia</p>
+    <h1 data-reveal>
+      <span class="line">Ngerakit model bahasa</span>
+      <span class="line">dari nol, <em>lalu</em></span>
+      <span class="line">membuktikannya.</span>
+    </h1>
+    <p class="deck" data-reveal>
+      Saya melatih LLM kecil, membangun pipeline data miliaran token, dan menyiapkan
+      antarmuka web. Prinsipnya satu: <strong>apa pun yang dipamerkan di sini punya
+      repositori, angka evaluasi, atau demo yang bisa Anda periksa sendiri.</strong>
+    </p>
+    <div class="hero-actions" data-reveal>
+      <a class="btn btn-solid" href="#work">Lihat karya</a>
+      <a class="btn btn-ghost" href="mailto:aryasep.anggara@gmail.com">aryasep.anggara@gmail.com</a>
+    </div>
+    <dl class="hero-facts" data-reveal>
+      <div><dt>Token dilatih</dt><dd>5,24 miliar</dd></div>
+      <div><dt>Token corpus</dt><dd>11,7 miliar</dd></div>
+      <div><dt>Model terpublikasi</dt><dd>3 checkpoint</dd></div>
+    </dl>
+  </section>
+
+  <section class="work" id="work" aria-labelledby="work-h">
+    <div class="section-head" data-reveal>
+      <h2 id="work-h">Karya</h2>
+      <p>Proyek dengan bukti terverifikasi — bukan klaim.</p>
+    </div>
+
+    <article class="work-item" data-reveal>
+      <div class="work-meta">
+        <span class="work-index">01</span>
+        <span class="work-status status-live">Live</span>
+      </div>
+      <div class="work-body">
+        <h3>Kawi-100M</h3>
+        <p class="work-sub">Model bahasa 100M parameter, pretraining dari nol.</p>
+        <p>
+          Decoder-only PyTorch dengan RMSNorm, RoPE, SwiGLU, dan GQA.
+          100,1 juta parameter dilatih 10.000 langkah di atas 5,24 miliar token,
+          vocabulary byte-level BPE 32.000. Bobot tersedia dalam safetensors, ONNX,
+          dan GGUF — plus demo chat publik dan angka evaluasi yang diterbitkan apa adanya.
+        </p>
+        <ul class="specs">
+          <li><span>val loss</span><strong>2.3052</strong></li>
+          <li><span>BPB</span><strong>0.8909 → 0.8564</strong></li>
+          <li><span>MBPP pass@1</span><strong>0.39%</strong></li>
+        </ul>
+        <div class="work-links">
+          <a href="https://github.com/aryasep-a/Kawi-100M" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="https://huggingface.co/KawiLM/kawi-100m" target="_blank" rel="noopener noreferrer">Hugging Face Base ↗</a>
+          <a href="https://huggingface.co/KawiLM/kawi-100m-instruct" target="_blank" rel="noopener noreferrer">Instruct ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="work-item" data-reveal>
+      <div class="work-meta">
+        <span class="work-index">02</span>
+        <span class="work-status status-live">Live</span>
+      </div>
+      <div class="work-body">
+        <h3>kawi-corpus</h3>
+        <p class="work-sub">Corpus pretraining 11,7 miliar token, pipeline lengkap.</p>
+        <p>
+          12.090.720 dokumen, 44,45 GB teks mentah, 12 bagian utama, shard binary
+          uint16. Pipeline-nya: integrasi sumber upstream, cleaning &amp; filtering,
+          deduplication, decontamination, FIM untuk kode, tokenisasi 32K, sharding.
+          Kompilasi dilisensikan ODC-By 1.0.
+        </p>
+        <ul class="specs">
+          <li><span>token</span><strong>11.729.405.914</strong></li>
+          <li><span>dokumen</span><strong>12.090.720</strong></li>
+          <li><span>lisensi</span><strong>ODC-By 1.0</strong></li>
+        </ul>
+        <div class="work-links">
+          <a href="https://huggingface.co/datasets/KawiLM/kawi-corpus" target="_blank" rel="noopener noreferrer">Dataset ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="work-item" data-reveal>
+      <div class="work-meta">
+        <span class="work-index">03</span>
+        <span class="work-status status-wip">Active WIP</span>
+      </div>
+      <div class="work-body">
+        <h3>Nolra</h3>
+        <p class="work-sub">Pipeline data 50B token di infrastruktur gratis.</p>
+        <p>
+          Pipeline Polars streaming menargetkan 50 miliar raw token pada
+          infrastruktur gratis Kaggle + Hugging Face. Deduplication, decontamination,
+          state idempoten di disk, penanganan retry dan rate limit. Corpus mentah
+          sudah terpublikasi; bobot model belum ada — status dilaporkan apa adanya.
+        </p>
+        <div class="work-links">
+          <a href="https://github.com/NolraLM/Nolra" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="https://huggingface.co/datasets/openfloop/nolra-corpus" target="_blank" rel="noopener noreferrer">Corpus ↗</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="about-h">
+    <div class="section-head" data-reveal>
+      <h2 id="about-h">Tentang</h2>
+      <p>Fokus dan batas, sama jujurnya.</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-main" data-reveal>
+        <p>
+          Saya Arya Septian Anggara, engineer yang suka ujung ke ujung: dari memilih
+          dan membersihkan sumber data, melatih model kecil, sampai membangun
+          antarmuka web untuk mencobanya. Ketertarikan utama saya pada apa yang bisa
+          dicapai dengan sumber daya terbatas — dan bagaimana membuktikan hasilnya
+          dengan angka, bukan jargon.
+        </p>
+        <p>
+          Halaman ini sengaja dikurangi. Setiap proyek di atas punya tautan ke
+          repositori, dataset, atau demo — silakan audit sendiri. Hal yang belum
+          jalan dilabeli WIP, bukan dijual selesai.
+        </p>
+      </div>
+      <ul class="about-list" data-reveal>
+        <li><span>Fokus</span><strong>LLM kecil, corpus pipeline, web</strong></li>
+        <li><span>Tools harian</span><strong>PyTorch · Python · Polars · TypeScript</strong></li>
+        <li><span>Infrastruktur</span><strong>Kaggle · Hugging Face · Vercel</strong></li>
+        <li><span>Prinsip</span><strong>bukti dulu, klaim kemudian</strong></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <div class="section-head" data-reveal>
+      <h2 id="contact-h">Kontak</h2>
+      <p>Email paling cepet dibalas.</p>
+    </div>
+    <a class="contact-mail" data-reveal href="mailto:aryasep.anggara@gmail.com">
+      <small>EMAIL</small>
+      <span>aryasep.anggara@gmail.com</span>
+      <button type="button" class="copy" data-copy="aryasep.anggara@gmail.com">Salin</button>
+    </a>
+    <ul class="contact-grid" data-reveal>
+      <li><a href="https://github.com/aryasep-a" target="_blank" rel="noopener noreferrer"><span>GitHub</span><strong>aryasep-a</strong></a></li>
+      <li><a href="https://instagram.com/aryasptn.a" target="_blank" rel="noopener noreferrer"><span>Instagram</span><strong>aryasptn.a</strong></a></li>
+      <li><a href="https://t.me/aryaseptian" target="_blank" rel="noopener noreferrer"><span>Telegram</span><strong>aryaseptian</strong></a></li>
+      <li><a href="https://www.reddit.com/u/aryasep-a" target="_blank" rel="noopener noreferrer"><span>Reddit</span><strong>u/aryasep-a</strong></a></li>
+      <li><a href="https://huggingface.co/KawiLM" target="_blank" rel="noopener noreferrer"><span>Hugging Face</span><strong>KawiLM</strong></a></li>
+      <li><div class="contact-plain"><span>Discord</span><strong>aryaseptian.a</strong></div></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <span>© 2026 Arya Septian Anggara</span>
+  <a href="https://github.com/aryasep-a/arya-site" target="_blank" rel="noopener noreferrer">Situs ini di GitHub ↗</a>
+</footer>
+
+<script src="/script.js" defer></script>
+</body>
+</html>
