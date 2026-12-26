@@ -1,0 +1,9 @@
+{
+  "name": "arya-site",
+  "private": true,
+  "version": "3.0.0",
+  "description": "Static portfolio — no dependencies, no build step",
+  "scripts": {
+    "build": "echo 'static site, no build'"
+  }
+}
