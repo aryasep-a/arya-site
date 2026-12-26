@@ -3,21 +3,29 @@
 (function () {
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Reveal
-  var items = document.querySelectorAll("[data-reveal]");
-  if (reduced || !("IntersectionObserver" in window)) {
+  // Reveal (geometry-based — deterministic, no IntersectionObserver dependency)
+  var items = Array.prototype.slice.call(document.querySelectorAll("[data-reveal]"));
+  function check() {
+    var vh = window.innerHeight * 0.92;
+    items = items.filter(function (el) {
+      var rect = el.getBoundingClientRect();
+      if (rect.top < vh) { // in viewport or already scrolled past
+        el.setAttribute("data-reveal", "in");
+        return false;
+      }
+      return true;
+    });
+    if (!items.length) {
+      window.removeEventListener("scroll", check);
+      window.removeEventListener("resize", check);
+    }
+  }
+  if (reduced) {
     items.forEach(function (el) { el.setAttribute("data-reveal", "in"); });
   } else {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        // Reveal when intersecting, or when already scrolled past (anchor jumps)
-        if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
-          entry.target.setAttribute("data-reveal", "in");
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
-    items.forEach(function (el) { io.observe(el); });
+    window.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    check();
   }
 
   // Copy email
