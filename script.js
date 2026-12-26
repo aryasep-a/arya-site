@@ -10,7 +10,8 @@
   } else {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
+        // Reveal when intersecting, or when already scrolled past (anchor jumps)
+        if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
           entry.target.setAttribute("data-reveal", "in");
           io.unobserve(entry.target);
         }
